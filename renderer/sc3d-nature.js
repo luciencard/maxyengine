@@ -195,6 +195,7 @@ vec3 maxyWaves(vec2 p, float r, out vec3 n, out float jac) {
   return d;
 }`;
 
+const _shC = new THREE.Vector3(), _shF = new THREE.Vector3();
 const _o = new THREE.Vector3(), _c = new THREE.Vector3(), _v = new THREE.Vector3(), _t = new THREE.Vector3(), _look = new THREE.Vector3();
 const _n = new THREE.Vector3(0, 1, 0), _rot = new THREE.Matrix4(), _plane = new THREE.Plane(), _clip = new THREE.Vector4(), _q = new THREE.Vector4(), _size = new THREE.Vector2();
 
@@ -1133,14 +1134,30 @@ function sunVector(timeH, azimuthDeg) {
   return new THREE.Vector3(Math.cos(elev) * Math.sin(az), Math.sin(elev), Math.cos(elev) * Math.cos(az)).normalize();
 }
 
+// Étalonnage « heure dorée » du ciel : près de l'horizon, le ciel physique devient orangé quand le soleil est bas
+// (le modèle de base reste gris-bleu et sature en blanc autour du soleil). Le reflet du ciel (sable mouillé, mer) suit.
+function gradeSky(sky) {
+  const m = sky.material;
+  if (m.userData.graded) return;
+  m.uniforms.uGrade = { value: new THREE.Vector3(1, 1, 1) };
+  m.fragmentShader = 'uniform vec3 uGrade;\n' + m.fragmentShader.replace('gl_FragColor = vec4( retColor, 1.0 );',
+    'retColor *= mix(vec3(1.0), uGrade, 1.0 - smoothstep(-0.08, 0.55, direction.y));\n\t\t\tgl_FragColor = vec4( retColor, 1.0 );');
+  m.needsUpdate = true; m.userData.graded = true;
+}
 function updateSky(world) {
   const N = world.nature; if (!N) return;
   const nat = N.nat, W = WEATHER[nat.weather] || WEATHER.clair;
   const sun = sunVector(N.clock, +nat.azimuth || 200);
   const u = world.physSky.material.uniforms;
   u.sunPosition.value.copy(sun);
+  gradeSky(world.physSky);
+  {
+    const g = THREE.MathUtils.smoothstep(sun.y, -0.04, 0.03) * (1 - THREE.MathUtils.smoothstep(sun.y, 0.08, 0.32)) * (1 - W.clouds);
+    u.uGrade.value.set(1 + 0.28 * g, 1 - 0.16 * g, 1 - 0.42 * g);
+  }
   const dusk = (1 - THREE.MathUtils.smoothstep(sun.y, 0.0, 0.3)) * (1 - W.clouds); // air plus chargé au coucher : ciel orangé
-  u.turbidity.value = W.turbidity + dusk * 6; u.rayleigh.value = W.rayleigh + dusk * 0.9; u.mieCoefficient.value = 0.005; u.mieDirectionalG.value = 0.82;
+  // coucher : ciel plus saturé (peu de voile blanc), horizon orangé, halo doré autour du soleil
+  u.turbidity.value = W.turbidity + dusk * 2.2; u.rayleigh.value = W.rayleigh + dusk * 2.1; u.mieCoefficient.value = 0.005 + dusk * 0.006; u.mieDirectionalG.value = 0.82 + dusk * 0.06;
   const dayK = THREE.MathUtils.smoothstep(sun.y, -0.12, 0.12); // 0 la nuit, 1 le jour
   const lowK = 1 - THREE.MathUtils.smoothstep(sun.y, 0.02, 0.4); // soleil bas : lumière chaude
   // Lumière principale : le soleil le jour, la lune la nuit
@@ -1149,10 +1166,13 @@ function updateSky(world) {
   const dir = dayK > 0.02 ? sun : moonDir;
   light.position.copy(dir).multiplyScalar(80);
   const warm = new THREE.Color('#fff3df').lerp(new THREE.Color('#ff9a52'), lowK);
+  // tout près de l'horizon : lumière dorée puis rouge orangé (heure dorée)
+  warm.lerp(new THREE.Color('#ff6a24'), (1 - THREE.MathUtils.smoothstep(sun.y, 0.0, 0.16)) * 0.75);
   light.color.copy(dayK > 0.02 ? warm : new THREE.Color('#9fb6ff'));
-  light.intensity = (dayK > 0.02 ? 3.2 * dayK : 0.35) * W.light + N.flash * 4;
-  world.hemi.intensity = (0.15 + 0.85 * dayK) * (0.55 + 0.45 * W.light) * 0.9 + N.flash * 2.5;
-  world.hemi.color.set('#bcd4ff').lerp(new THREE.Color('#ffd8b0'), lowK * dayK);
+  const goldK = lowK * dayK * (1 - W.clouds); N.goldK = goldK;
+  light.intensity = (dayK > 0.02 ? 3.2 * dayK * (1 + 0.7 * goldK) : 0.35) * W.light + N.flash * 4;
+  world.hemi.intensity = (0.15 + 0.85 * dayK) * (0.55 + 0.45 * W.light) * 0.9 * (1 - 0.5 * goldK) + N.flash * 2.5;
+  world.hemi.color.set('#bcd4ff').lerp(new THREE.Color('#ffc895'), lowK * dayK);
   // Étoiles, lune, nuages
   world.stars.visible = nat.stars !== false;
   const starA = (1 - dayK) * (1 - W.clouds * 0.85), tw = world.waterTime || 0;
@@ -1304,6 +1324,17 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   if (camera && world.skyRoot) { camera.getWorldPosition(world.skyRoot.position); world.skyRoot.updateMatrixWorld(true); }
   if (camera && camera.isPerspectiveCamera) world.camFar = camera.far;
   updateSky(world);
+  // Ombres du soleil autour de ce que regarde la caméra (la zone d'ombre suit le joueur), alignées sur les texels (pas de scintillement)
+  if (camera && world.sun && world.sun.castShadow) {
+    const c = camera.getWorldPosition(_shC), fw = camera.getWorldDirection(_shF);
+    fw.y = 0; if (fw.lengthSq() > 1e-6) c.addScaledVector(fw.normalize(), 16);
+    const sc = world.sun.shadow.camera, texel = (sc.right - sc.left) / world.sun.shadow.mapSize.x;
+    c.x = Math.round(c.x / texel) * texel; c.z = Math.round(c.z / texel) * texel; c.y = 0;
+    world.sun.target.position.copy(c); world.sun.target.updateMatrixWorld();
+    world.sun.position.add(c);
+    if (world.sun.shadow.mapSize.x < 4096) { world.sun.shadow.mapSize.set(4096, 4096); if (world.sun.shadow.map) { world.sun.shadow.map.dispose(); world.sun.shadow.map = null; } }
+    world.sun.shadow.normalBias = 0.03;
+  }
   // Rafales : le vent varie doucement (arbres, pluie, neige)
   const tw = world.waterTime;
   N.gust = 1 + 0.32 * Math.sin(tw * 0.31) * Math.sin(tw * 1.7 + 1) + 0.12 * Math.sin(tw * 3.1);
@@ -1322,7 +1353,10 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   sousLEau(world, camera, N);
   updatePrecip(world.snow, camera, dt, 1, gw);
   if (renderer) {
-    renderer.toneMappingExposure = 0.42 + 0.18 * (N.dayK ?? 1);
+    // soleil bas : exposition plus faible, le ciel près du soleil reste orangé au lieu de saturer en blanc (heure dorée)
+    const sy = world.physSky ? world.physSky.material.uniforms.sunPosition.value.y : 1;
+    const golden = THREE.MathUtils.smoothstep(sy, -0.02, 0.04) * (1 - THREE.MathUtils.smoothstep(sy, 0.06, 0.3));
+    renderer.toneMappingExposure = (0.42 + 0.18 * (N.dayK ?? 1)) * (1 - 0.32 * golden);
     // Reflets : le ciel physique rendu en carte d'environnement, au plus deux fois par seconde
     const key = `${N.sun.x.toFixed(2)}|${N.sun.y.toFixed(2)}|${nat.weather}|${(N.dayK ?? 1).toFixed(2)}`;
     const now = performance.now();
@@ -1336,12 +1370,14 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
       }
       world.envNight.visible = world.night.visible;
       const a = world.envSky.material.uniforms, b = world.physSky.material.uniforms;
+      gradeSky(world.envSky);
       for (const k of ['turbidity', 'rayleigh', 'mieCoefficient', 'mieDirectionalG']) a[k].value = b[k].value;
+      if (b.uGrade) a.uGrade.value.copy(b.uGrade.value);
       a.sunPosition.value.copy(b.sunPosition.value);
       const old = world.envRT;
       world.envRT = world.pmrem.fromScene(world.envScene, 0, 0.1, 2000);
       world.scene.environment = world.envRT.texture;
-      world.scene.environmentIntensity = (0.3 + 0.7 * (N.dayK ?? 1)) * (1 - W.clouds * 0.65) * (0.4 + 0.6 * W.light);
+      world.scene.environmentIntensity = (0.3 + 0.7 * (N.dayK ?? 1)) * (1 - W.clouds * 0.65) * (0.4 + 0.6 * W.light) * (1 - 0.45 * (N.goldK || 0));
       if (old) old.dispose();
     }
   }
@@ -1743,26 +1779,27 @@ float mxBump; float mxWet; float mxFilm; float mxGlint;
     c *= 1.0 - grass * (0.22 * (1.0 - n3) + 0.2 * (n4 - 0.5));
     // Sable : rides du vent (profil dissymétrique : pente douce au vent, raide sous le vent), grandes rides, grains de couleur, débris
     vec2 dW = vec2(0.83, 0.56);
-    float wv = (tN(P.xz * 0.9) - 0.5) * 1.6 + (tN(P.xz * 3.1) - 0.5) * 0.35;
+    float wv = (tN(P.xz * 0.9) - 0.5) * 2.4 + (tN(P.xz * 3.1) - 0.5) * 0.6 + (tN(P.xz * 0.23) - 0.5) * 3.0;
+    float ripPatch = mix(0.12, 1.0, smoothstep(0.38, 0.72, tN(P.xz * 0.07 + 3.7)));   // rides par plaques, pas partout
     float fr1 = fract(dot(P.xz, dW) * 9.5 + wv * 2.2), fr2 = fract(dot(P.xz, vec2(0.7, 0.71)) * 1.7 + wv * 0.8 + n2 * 2.0);
     float r1 = (fr1 < 0.78 ? fr1 / 0.78 : (1.0 - fr1) / 0.22), r2 = (fr2 < 0.7 ? fr2 / 0.7 : (1.0 - fr2) / 0.3);
     r1 = r1 * r1 * (3.0 - 2.0 * r1) * kF; r2 = r2 * r2 * (3.0 - 2.0 * r2) * kM;
-    float rip = (r1 - 0.5) * 0.6 + (r2 - 0.5);
+    float rip = ((r1 - 0.5) * 0.6 + (r2 - 0.5)) * ripPatch;
     float grainS = tH(floor(P.xz * 140.0)), grainM = tH(floor(P.xz * 37.0) + 7.0);
     vec3 sc = c * (0.93 + 0.14 * n2);
-    sc *= 1.0 - (1.0 - r1) * 0.07 * kF - (1.0 - r2) * 0.06 * kM;                    // creux des rides : grains lourds, plus sombres
-    sc = mix(sc, sc * vec3(0.55, 0.5, 0.46), step(0.93, grainS) * kF * 0.8);        // grains sombres (minéraux)
-    sc = mix(sc, vec3(0.97, 0.95, 0.9), step(0.95, grainM) * kF * 0.55);            // grains clairs (quartz, coquillages)
+    sc *= 1.0 - ((1.0 - r1) * 0.05 * kF + (1.0 - r2) * 0.05 * kM) * ripPatch;                    // creux des rides : grains lourds, plus sombres
+    sc = mix(sc, sc * vec3(0.55, 0.5, 0.46), step(0.93, grainS) * kF * 0.3);        // grains sombres (minéraux)
+    sc = mix(sc, vec3(0.97, 0.95, 0.9), step(0.95, grainM) * kF * 0.2);            // grains clairs (quartz, coquillages)
     sc = mix(sc, sc * vec3(1.06, 1.0, 0.92), smoothstep(0.55, 0.8, n1) * 0.4);      // plaques plus claires / plus dorées
     float debris = step(0.985, tH(floor(P.xz * 9.0) + 3.0)) * step(length(fract(P.xz * 9.0) - 0.5), 0.18) * kF;
-    sc = mix(sc, vec3(0.93, 0.86, 0.8), debris * 0.85);                               // éclats de coquillages
+    sc = mix(sc, vec3(0.93, 0.86, 0.8), debris * 0.45);                               // éclats de coquillages
     c = mix(c, sc, sand);
     mxGlint = sand * step(0.975, grainS) * kF;
     // Roche : strates, fissures
     float strata = sin(P.y * 2.6 + n2 * 5.0 + n3 * 1.2);
     c *= 1.0 + rock * (strata * 0.07 + (n3 - 0.5) * 0.4 + (n4 - 0.5) * 0.18);
     c = mix(c, c * vec3(0.9, 0.95, 1.08), snow * 0.5);
-    mxBump = sand * (rip * 0.018 + n4 * 0.003 + debris * 0.004) + rock * (n3 * 0.09 + strata * 0.02 + n4 * 0.02) + grass * (n4 * 0.02 + n3 * 0.025) + snow * n3 * 0.015;
+    mxBump = sand * (rip * 0.011 + n4 * 0.003 + debris * 0.004) + rock * (n3 * 0.09 + strata * 0.02 + n4 * 0.02) + grass * (n4 * 0.02 + n3 * 0.025) + snow * n3 * 0.015;
     // Bord de mer : la vague monte sur la plage (écume blanche devant), mouille le sable, puis redescend
     mxWet = 0.0; mxFilm = 0.0;
     if (uShoreOn > 0.5) {
@@ -1773,25 +1810,33 @@ float mxBump; float mxWet; float mxFilm; float mxGlint;
         float edge = run - 0.08 + (tN(P.xz * 0.9) - 0.5) * 0.08;
         float under = smoothstep(edge + 0.015, edge - 0.04, e);
         float maxRun = uShoreRun * (0.85 + 0.3 * tF(P.xz * 0.05));
-        mxWet = max(under, smoothstep(maxRun + 0.12, maxRun * 0.5, e));
+        // bande mouillée large (la vague y est passée il y a peu) : sable sombre et lisse, comme un miroir
+        mxWet = max(under, smoothstep(maxRun * 1.7 + 0.35, maxRun * 0.55, e));
         mxFilm = under * smoothstep(-0.5, -0.05, e) + under * step(e, -0.05) * 0.6;
+        // l'eau se retire en laissant un film qui brille encore un moment
+        mxFilm = max(mxFilm, smoothstep(maxRun * 0.9, maxRun * 0.2, e) * (1.0 - under) * 0.55 * (0.6 + 0.4 * tN(P.xz * 0.4)));
         float lace = tN(P.xz * 3.1 + vec2(uFTime * 0.2, 0.0)) * 0.6 + mix(0.5, tN(P.xz * 9.0 - uFTime * 0.3), kF) * 0.4;
         float rushing = 1.0 - smoothstep(0.25, 0.45, cyc);
-        float front = exp(-pow((e - edge) * 30.0, 2.0)) * (0.5 + 0.5 * rushing);
-        float bubbles = under * smoothstep(0.6, 0.8, lace) * smoothstep(edge - 0.2, edge, e) * 0.5;
+        float front = exp(-pow((e - edge) * 48.0, 2.0)) * (0.45 + 0.55 * rushing);
+        float bubbles = under * smoothstep(0.66, 0.82, lace) * smoothstep(edge - 0.12, edge, e) * 0.35;
         float foam = clamp(front * smoothstep(0.35, 0.6, lace + 0.15) + bubbles, 0.0, 1.0) * (sand + grass * 0.6 + rock * 0.4);
-        c = mix(c, c * vec3(0.52, 0.5, 0.48), mxWet * (1.0 - rock * 0.5));
-        c = mix(c, c * 0.55 + vec3(0.03, 0.09, 0.1), mxFilm * 0.55);
+        c = mix(c, c * vec3(0.5, 0.45, 0.4), mxWet * (1.0 - rock * 0.5));
+        c = mix(c, c * 0.6 + vec3(0.02, 0.05, 0.06), mxFilm * 0.45);
         c = mix(c, vec3(0.9, 0.93, 0.94), foam);
         mxWet = max(mxWet, foam * 0.3);
       }
     }
+    // sable mouillé et lisse : plus de rides ni de grains en relief
+    mxBump *= 1.0 - mxWet * 0.85;
     mxCaus = 0.0;
     if (uShoreOn > 0.5 && P.y < uShoreLevel - 0.15) {
       float dpt = uShoreLevel - P.y;
-      vec2 cp = P.xz * 0.7;
-      float c1 = tN(cp + vec2(uFTime * 0.45, uFTime * 0.25)), c2 = tN(cp * 1.31 - vec2(uFTime * 0.32, -uFTime * 0.38));
-      mxCaus = pow(1.0 - abs(c1 - c2), 9.0) * exp(-dpt / 14.0) * smoothstep(0.15, 1.2, dpt) * kM;
+      // caustiques : réseau fin et mouvant (deux couches), qui s'estompe avec la profondeur
+      vec2 cp = P.xz * 1.7 + (vec2(tN(P.xz * 0.31), tN(P.xz * 0.29 + 5.0)) - 0.5) * 1.4;
+      float c1 = tN(cp + vec2(uFTime * 0.5, uFTime * 0.3)), c2 = tN(cp * 1.37 - vec2(uFTime * 0.36, -uFTime * 0.41));
+      float c3 = tN(cp * 2.3 + vec2(-uFTime * 0.6, uFTime * 0.2)), c4 = tN(cp * 2.9 + vec2(uFTime * 0.27, uFTime * 0.55));
+      float ca = pow(1.0 - abs(c1 - c2), 16.0), cb = pow(1.0 - abs(c3 - c4), 18.0) * 0.6;
+      mxCaus = (ca + cb) * exp(-dpt / 10.0) * smoothstep(0.1, 0.9, dpt) * mix(0.6, 1.0, kM) * 0.75;
       c *= mix(vec3(0.82, 0.92, 0.92), vec3(0.32, 0.6, 0.66), smoothstep(0.5, 18.0, dpt));   // la lumière rouge disparaît avec la profondeur
     }
     diffuseColor.rgb = c;
@@ -1799,9 +1844,9 @@ float mxBump; float mxWet; float mxFilm; float mxGlint;
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vec3(0.95, 1.0, 0.9) * mxCaus * 0.55 * uSunK * ombreNuage(vTW);')
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n  { float om = ombreNuage(vTW); reflectedLight.directDiffuse *= om; reflectedLight.directSpecular *= om; }')
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-  roughnessFactor = mix(roughnessFactor, 0.32, mxWet * 0.8);
+  roughnessFactor = mix(roughnessFactor, 0.14, mxWet * 0.92);   // sable mouillé : reflète le ciel et le soleil
   roughnessFactor = mix(roughnessFactor, 0.25, mxGlint);   // grains de quartz qui brillent au soleil
-  roughnessFactor = mix(roughnessFactor, 0.06, mxFilm);`)
+  roughnessFactor = mix(roughnessFactor, 0.035, mxFilm);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   {
     // Relief fin (comme une carte de relief, calculé sur place)
@@ -1813,6 +1858,6 @@ float mxBump; float mxWet; float mxFilm; float mxGlint;
     normal = normalize(mix(normalize(abs(det) * normal - grad), normal, mxFilm * 0.8));
   }`);
   };
-  mat.customProgramCacheKey = () => 'maxy-terrain-2';
+  mat.customProgramCacheKey = () => 'maxy-terrain-4';
   return mat;
 }

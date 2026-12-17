@@ -7,6 +7,7 @@ import { initPublish } from './publish.js';
 import { UiEditor, UI_TYPES, UI_ICON, defaultUiElement } from './ui-editor.js';
 import { AnimEditor, newClip } from './anim-editor.js';
 import { MAXY_DTS, JSCONFIG, jsTemplate, pyTemplate } from './maxyjs-types.js';
+import { openSoundStudio } from './sound-studio.js';
 import { compileMaxyCode, originalLine, originOf, findImports, STDLIB } from './maxycode.js';
 
 hydrateIcons();
@@ -111,6 +112,18 @@ async function refreshTree() {
   renderFolders(); renderAssets();
 }
 async function writeText(rel, text) { markOwnWrite(rel); await studio.writeFile(DIR, rel, text); }
+// Studio son : musiques et effets sonores enregistrés en WAV dans assets/sons
+function soundStudio() {
+  if (!studio.writeBinary) return toast('Le Studio son est disponible dans l\u2019application MaxyStudio pour ordinateur.', true);
+  openSoundStudio({
+    writeBinary: async (rel, b64) => { markOwnWrite(rel); await studio.mkdir(DIR, rel.split('/').slice(0, -1).join('/')).catch(() => {}); await studio.writeBinary(DIR, rel, b64); },
+    writeText: (rel, text) => writeText(rel, text),
+    readText: rel => studio.readFile(DIR, rel),
+    files: async () => allFiles(),
+    refresh: () => refreshTree(),
+    toast
+  });
+}
 
 // ---------------- Scène : chargement, sauvegarde, annuler ----------------
 function normalizeScene(sc = S.scene) {
@@ -208,7 +221,7 @@ async function createObject(kind, extra = {}, parent = null) {
   if (S.type === '3d') {
     const label = { empty: 'Objet vide', light: 'Lumière', camera: 'Caméra', model: 'Modèle', terrain: 'Terrain', particles: 'Particules', water: 'Océan', tree: 'Arbre' }[kind] || core.SHAPE_NAMES[kind] || kind;
     const spawn = spawnPoint();
-    if (kind === 'plane' || kind === 'model' || kind === 'tree') spawn[1] = 0;
+    if (kind === 'plane' || kind === 'model' || kind === 'tree' || kind === 'rock') spawn[1] = 0;
     if (kind === 'terrain') { spawn[0] = 0; spawn[1] = 0; spawn[2] = 0; }
     def = core.defaultObject(kind, uniqueName(extra.name || label), Object.assign({ position: spawn }, extra));
     def.name = uniqueName(def.name);
@@ -321,7 +334,7 @@ function applyChange(target, path, value, how) {
 }
 
 // ---------------- Hiérarchie ----------------
-const OBJ_ICON = { tree: 'tree', water: 'globe', terrain: 'mountain', particles: 'sparkles', empty: 'empty', cube: 'box', sphere: 'sphere', cylinder: 'box', cone: 'box', capsule: 'box', plane: 'grid', torus: 'sphere', model: 'box', light: 'light', camera: 'camera', sprite: 'sprite' };
+const OBJ_ICON = { rock: 'sphere', tree: 'tree', water: 'globe', terrain: 'mountain', particles: 'sparkles', empty: 'empty', cube: 'box', sphere: 'sphere', cylinder: 'box', cone: 'box', capsule: 'box', plane: 'grid', torus: 'sphere', model: 'box', light: 'light', camera: 'camera', sprite: 'sprite' };
 function renderHier() {
   if (uiEd) uiEd.render();
   const box = $('#hier');
@@ -404,6 +417,7 @@ function createItems(parent = null) {
     '-', { label: 'Caméra', ic: 'camera', fn: () => createObject('camera', { camera: { fov: 60, main: !S.scene.objects.some(o => o.kind === 'camera') } }, parent) },
     { label: 'Modèle 3D (depuis les assets)…', ic: 'box', fn: pickModel },
     '-', 'Monde', { label: 'Terrain', ic: 'mountain', fn: () => createObject('terrain', {}, parent) },
+    { label: 'Rocher (galet ou cassé)', ic: 'sphere', fn: () => createObject('rock', { name: 'Rocher', rock: { ...core.defaultRock(), seed: 1 + Math.floor(Math.random() * 9999) } }) },
     { label: 'Arbre (généré)', ic: 'tree', fn: () => createObject('tree', { tree: { ...core.defaultTree(), seed: 1 + Math.floor(Math.random() * 9999) } }, parent) },
     { label: 'Océan (vagues réalistes)', ic: 'globe', fn: () => createObject('water', { name: 'Océan', water: core.defaultWater() }, parent) },
     { label: 'Lac (eau calme)', ic: 'globe', fn: () => createObject('water', { name: 'Lac', water: { ...core.defaultWater(), size: 60, height: 0.12, length: 9, choppiness: 0.2, deep: '#14404a', shallow: '#2f7d6e', horizon: false } }, parent) },
@@ -505,7 +519,9 @@ function renderObj3D(box, o) {
       ${lbl('Graine', 'terrain.seed', 0.2)}<div class="in-row2">${num('terrain.seed', t.seed, 1)}<button class="un-btn sm" data-act="terrainSeed" title="Un autre relief du même type">${icon('refresh', 12)}Autre</button></div>
       ${lbl('Hauteur', 'terrain.height', 0.05)}${num('terrain.height', t.height, 0.5)}
       ${lbl('Taille', 'terrain.size', 0.2)}${num('terrain.size', t.size, 1)}
-      ${lbl('Détail')}${selectF('terrain.res', t.res, [[48, 'Bas'], [96, 'Moyen'], [144, 'Élevé']])}
+      ${lbl('Détail')}${selectF('terrain.res', t.res, [[48, 'Bas'], [96, 'Moyen'], [144, 'Élevé'], [192, 'Très élevé']])}
+      ${lbl('Érosion', 'terrain.erosion', 0.01)}${num('terrain.erosion', t.erosion || 0, 0.1)}
+      ${lbl('Sol déformable')}${check('terrain.deformable', !!t.deformable, 'Le sable se creuse (traces, empreintes)')}
       <div class="full in-note">Changer le relief, la graine ou la hauteur recrée le terrain (Ctrl+Z pour revenir en arrière).</div>
       <div class="full in-sub">Sculpter</div>
       <div class="full in-tools">${tools.map(([k, l]) => `<button class="un-btn sm${S.sculpt.tool === k ? ' on' : ''}" data-sculpt="${k}">${l}</button>`).join('')}</div>
@@ -518,6 +534,15 @@ function renderObj3D(box, o) {
       ${lbl('Niveau du sable', 'terrain.levels.sand', 0.02)}${num('terrain.levels.sand', lv.sand ?? 0.4, 0.1)}
       ${lbl('Niveau de la neige', 'terrain.levels.snow', 0.05)}${num('terrain.levels.snow', lv.snow ?? 12, 0.5)}
       <div class="full in-note">Les objets avec la physique marchent sur le relief. Bloc : <code>(terrain height at x: (0) z: (0))</code>.</div>`);
+  }
+  if (o.kind === 'rock') {
+    const r = o.rock = Object.assign(core.defaultRock(), o.rock || {});
+    html += comp('rock', 'sphere', 'Rocher', `${lbl('Forme')}${selectF('rock.style', r.style, core.ROCK_STYLES)}
+      ${lbl('Graine', 'rock.seed', 0.2)}${num('rock.seed', r.seed, 1)}
+      ${lbl('Taille (m)', 'rock.size', 0.02)}${num('rock.size', r.size, 0.1)}
+      ${lbl('Couleur')}${color('rock.color', r.color)}
+      ${lbl('Cassable')}${check('rock.breakable', r.breakable !== false, 'Se casse en deux pendant le jeu')}
+      <div class="full in-note">Avec la physique, un rocher roule et glisse, et creuse le sable des terrains « déformables ». Pour le casser : bloc <code>break rock [Rocher]</code>, ou en JavaScript <code>this.breakApart()</code> ; la cassure montre l'intérieur, plus clair.</div>`);
   }
   if (o.kind === 'tree') {
     const t = o.tree || core.defaultTree();
@@ -583,7 +608,7 @@ function renderObj3D(box, o) {
   html += `<div class="in-add"><button class="un-btn" data-act="addComp">${icon('plus', 13)}Ajouter un composant</button></div>`;
   box.innerHTML = html;
   bindInsp(box, o, k => /^(position|rotation|scale)\./.test(k) ? 'transform' : k === 'name' ? 'name' : (k === 'kind' || k === 'light.type' || k === 'model') ? 'rebuild+insp'
-    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height') ? 'terrainGen' : k === 'particles.preset' ? 'particlePreset' : 'rebuild');
+    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'particles.preset' ? 'particlePreset' : 'rebuild');
   box.querySelectorAll('[data-sculpt]').forEach(b => b.onclick = () => setSculpt(S.sculpt.tool === b.dataset.sculpt ? null : b.dataset.sculpt));
   box.querySelectorAll('[data-brush]').forEach(r => r.oninput = () => {
     S.sculpt[r.dataset.brush] = +r.value;
@@ -976,6 +1001,7 @@ async function afterImport(list) {
 $('#importBtn').onclick = importAssets;
 $('#createBtn').onclick = e => menuAt(e.currentTarget, ['Créer',
   { label: 'Script MaxyCode', ic: 'fileCode', fn: () => newScript('Script', 'when app run\n') },
+  { label: 'Musique ou effet sonore', ic: 'music', fn: soundStudio },
   { label: 'Dossier', ic: 'folderPlus', fn: async () => { const n = await ask('Nom du dossier', 'Nouveau dossier'); if (n) { await studio.mkdir(DIR, (S.folder ? S.folder + '/' : '') + n.replace(/[<>:"/\\|?*]/g, '')); await refreshTree(); } } }
 ]);
 // Glisser des fichiers depuis l'explorateur
@@ -1232,6 +1258,7 @@ async function runScene(sc, scene, vars, name, debug = DBG.on) {
   // Le tampon doit appartenir à la fenêtre du moteur (sinon « instanceof ArrayBuffer » échoue)
   await sc.loadSb3(new frame.contentWindow.Uint8Array(bytes).buffer);
   await sc.loadExtension(EXTUI);
+  await sc.loadExtension(EXTPLUS);
   if (S.type === '3d') await sc.loadExtension(EXT3D);
   frame.contentWindow.__scProject = { type: S.type, scene: JSON.parse(JSON.stringify(scene)), base: S.base };
   frame.contentWindow.__maxySceneName = name;
@@ -1897,6 +1924,7 @@ async function onEngineFrameLoad(doc) {
 }
 const EXT3D = new URL('sc3d-ext.js', location.href).href;
 const EXTUI = new URL('scui-ext.js', location.href).href;
+const EXTPLUS = new URL('maxy-ext.js', location.href).href;
 async function readScript(rel) {
   if (!rel) return '';
   if (S.models.has(rel)) return S.models.get(rel).getValue();
@@ -2060,6 +2088,7 @@ const MENUS = {
   assets: () => [
     { label: 'Importer des assets…', ic: 'download', fn: importAssets },
     { label: 'Créer un script', ic: 'fileCode', fn: () => newScript('Script', 'when app run\n') },
+    { label: 'Studio son (musique, effets sonores)…', ic: 'music', fn: soundStudio },
     '-',
     { label: 'Afficher le dossier assets', ic: 'external', fn: () => studio.reveal(DIR, 'assets') },
     { label: 'Actualiser', ic: 'refresh', fn: async () => { await refreshTree(); toast('Fichiers actualisés'); } }
@@ -2081,6 +2110,7 @@ const MENUS = {
     { label: 'Interface', ic: 'app', key: 'Ctrl+3', fn: () => activateTab('ui') },
     { label: 'Projet', ic: 'folder', key: 'Ctrl+5', fn: () => showBottom('project') },
     { label: 'Console', ic: 'terminal', key: 'Ctrl+Maj+C', fn: () => showBottom('console') },
+    { label: 'Studio son', ic: 'music', key: 'Ctrl+Maj+M', fn: soundStudio },
     '-',
     { label: 'Disposition par défaut', ic: 'grid', fn: () => { const m = $('#main'); m.style.removeProperty('--hier-w'); m.style.removeProperty('--insp-w'); m.style.removeProperty('--bottom-h'); localStorage.removeItem('studio.layout'); } }
   ],

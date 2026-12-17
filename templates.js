@@ -115,6 +115,100 @@ const T3D = {
   }
 };
 
+// Nature réaliste : ciel physique, heure, météo (le moteur calcule soleil, nuages, ombres)
+const natureEnv = (time, extra = {}) => env(deepMerge({ nature: { realistic: true, time, daySpeed: 0, weather: 'clair', azimuth: 150, clouds: true, stars: true, moon: true } }, extra));
+const MOVE_FPS = 'when app run\nturn physics [on v]\nfirst person camera on [myself] eye height (1.6)\nforever\n    move forward ((axis [vertical v]) * (0.09))\n    move sideways ((axis [horizontal v]) * (0.07))\n    if <key (space v) pressed?> then\n        jump with force (5.5)\n    end\nend\n';
+const SNAP = 'when app run\nset position to x: ([x position v] of object [myself]) y: (terrain height at x: ([x position v] of object [myself]) z: ([z position v] of object [myself])) z: ([z position v] of object [myself])\n';
+Object.assign(T3D, {
+  // Réalité virtuelle : salle d'entraînement, cubes à viser avec la manette (gâchette)
+  vr: () => {
+    const cubes = [[-1.2, 1.05, -2.5, '#ff8c1a'], [0, 1.05, -2.5, '#4c97ff'], [1.2, 1.05, -2.5, '#cf63cf'], [-2.6, 1.6, -5, '#ff6680'], [0, 2.1, -6, '#0fbd8c'], [2.6, 1.6, -5, '#ffcc33']];
+    return {
+      'scripts/Monde.mc': 'when app run\nset [score v] to (0)\nshow VR button\nshow message [Mets ton casque, puis clique sur « Entrer en VR ». Joystick gauche : marcher. Joystick droit : tourner. Gâchette : toucher un cube.]\n',
+      'scripts/Joueur.mc': MOVE_FPS,
+      'scripts/Cube.mc': 'when app run\nforever\n    rotate by x: (0) y: (1) z: (0) degrees\nend\n\nwhen this object clicked\nset color to [#59c059]\nvibrate for (60) ms\nchange [score v] by (1)\nshow message (join [Cubes touchés : ] (score))\n',
+      'scenes/Main.scene': scene('3d', {
+        environment: natureEnv(10.5), worldScript: 'scripts/Monde.mc',
+        objects: [
+          camera([0, 1.6, 2], [0, 0, 0]),
+          obj('cube', 'Sol', { position: [0, -0.25, 0], scale: [30, 0.5, 30], mesh: { color: '#8f96a3', roughness: 0.9 } }),
+          obj('capsule', 'Joueur', { position: [0, 1, 2], rotation: [0, 180, 0], script: 'scripts/Joueur.mc', rigidbody: { enabled: true }, mesh: { color: '#4c97ff' } }),
+          obj('cube', 'Table', { position: [0, 0.45, -2.5], scale: [4, 0.9, 1], mesh: { color: '#7a5c44', roughness: 0.7 } }),
+          ...cubes.map(([x, y, z, c], i) => obj('cube', `Cube ${i + 1}`, { position: [x, y, z], scale: [0.3, 0.3, 0.3], script: 'scripts/Cube.mc', mesh: { color: c, roughness: 0.4 } })),
+          obj('cube', 'Mur du fond', { position: [0, 2, -9], scale: [16, 4, 0.3], mesh: { color: '#d7dbe2' } }),
+          obj('light', 'Lampe', { position: [0, 3, -3], light: { color: '#fff1dc', intensity: 3, range: 12 } })
+        ]
+      })
+    };
+  },
+  // Mobile : joystick et bouton Saut à l'écran (marchent aussi à la souris), vue à la troisième personne
+  mobile: () => {
+    const plats = [[0, 0.6, -6, '#4c97ff'], [4, 1.4, -10, '#ff8c1a'], [-2, 2.2, -14, '#59c059'], [3, 3, -18, '#cf63cf']];
+    const gems = [[0, 1.6, -6], [4, 2.4, -10], [-2, 3.2, -14], [3, 4, -18], [-5, 0.8, -3]];
+    return {
+      'scripts/Monde.mc': 'when app run\nset [gemmes v] to (0)\nshow touch controls\nshow message [Joystick : bouger. Bouton Saut : sauter. Ramasse les 5 gemmes.]\n\nwhen I receive [gagné v]\nvibrate for (200) ms\nshow message [Bravo, tu as toutes les gemmes !]\n',
+      'scripts/Joueur.mc': 'when app run\nturn physics [on v]\ncamera follow [myself] distance (6) height (3)\nforever\n    rotate by x: (0) y: ((axis [horizontal v]) * (-3)) z: (0) degrees\n    move forward ((axis [vertical v]) * (0.11))\n    if <key (space v) pressed?> then\n        jump with force (6.5)\n    end\n    if <([y position v] of object [myself]) < (-10)> then\n        set position to x: (0) y: (2) z: (0)\n    end\nend\n',
+      'scripts/Gemme.mc': 'when app run\nforever\n    rotate by x: (0) y: (3) z: (0) degrees\nend\n\nwhen this object touches [Joueur]\nhide object [myself]\nvibrate for (40) ms\nchange [gemmes v] by (1)\nif <(gemmes) = (5)> then\n    broadcast [gagné v]\nend\n',
+      'scenes/Main.scene': scene('3d', {
+        environment: natureEnv(16.5), worldScript: 'scripts/Monde.mc',
+        objects: [
+          camera([0, 4, 7], [-18, 0, 0]),
+          obj('cube', 'Sol', { position: [0, -0.25, 0], scale: [40, 0.5, 40], mesh: { color: '#7fbf6a' } }),
+          obj('capsule', 'Joueur', { position: [0, 1, 0], rotation: [0, 180, 0], script: 'scripts/Joueur.mc', rigidbody: { enabled: true }, mesh: { color: '#ff6680' } }),
+          ...plats.map(([x, y, z, c], i) => obj('cube', `Plateforme ${i + 1}`, { position: [x, y, z], scale: [3, 0.4, 3], mesh: { color: c } })),
+          ...gems.map(([x, y, z], i) => obj('sphere', `Gemme ${i + 1}`, { position: [x, y, z], scale: [0.45, 0.6, 0.45], script: 'scripts/Gemme.mc', collider: false, mesh: { color: '#5cd6ff', metalness: 0.2, roughness: 0.15 } }))
+        ]
+      })
+    };
+  },
+  // Plage réaliste : coucher de soleil, vagues sur le sable, rochers à pousser, à casser et sable à creuser
+  plage: () => {
+    const rocks = [['Galet 1', 'galet', 11, 1.3, [-4, 4, -6]], ['Galet 2', 'galet', 23, 0.9, [2, 4, -4]], ['Rocher', 'casse', 7, 1.6, [6, 4, -7]],
+      ['Bloc', 'falaise', 5, 2.2, [-9, 4, -2]], ['Galet 3', 'galet', 31, 0.6, [0, 4, -2]], ['Galet 4', 'galet', 41, 1.1, [-2, 3, 4]]];
+    return {
+      'scripts/Joueur.mc': MOVE_FPS.replace('end\nend\n', 'end\n    if <key (e v) pressed?> then\n        dig sand at x: ([x position v] of object [myself]) z: (([z position v] of object [myself]) - (1)) radius (0.5) depth (0.03)\n    end\nend\n'),
+      'scripts/Monde.mc': 'when app run\nshow message [Pousse les galets, clique sur un rocher pour le casser, E pour creuser le sable.]\nwait (6) seconds\nhide message\n',
+      'scripts/Rocher.mc': 'when this object clicked\nbreak rock [myself]\n',
+      'scenes/Main.scene': scene('3d', {
+        environment: natureEnv(19.4, { nature: { azimuth: 180, wind: 3 } }), worldScript: 'scripts/Monde.mc',
+        objects: [
+          obj('terrain', 'Plage', { collider: true, terrain: { preset: 'plage', seed: 4, size: 120, res: 192, height: 6, erosion: 0.6, deformable: true,
+            colors: { sand: '#d8bf94', grass: '#c9b48a', rock: '#8a7f72', snow: '#f2f4f7' }, levels: { sand: 6, snow: 400 } } }),
+          obj('water', 'Mer', { collider: false, water: { size: 600, detail: 'ultra', waves: true, height: 0.25, length: 18, speed: 1, direction: 0, choppiness: 0.4,
+            deep: '#0a3c55', shallow: '#2a9c96', foam: true, opacity: 0.92, floating: false, splashes: true, reactive: true, horizon: true, reflections: true } }),
+          ...rocks.map(([name, style, seed, size, pos]) => obj('rock', name, { position: pos, script: 'scripts/Rocher.mc', rock: { style, seed, size, color: '#8d7f70', breakable: true }, rigidbody: { enabled: true, gravity: 1, bounce: 0.05 } })),
+          obj('capsule', 'Joueur', { position: [14, 4, -2], rotation: [0, -90, 0], script: 'scripts/Joueur.mc', rigidbody: { enabled: true }, mesh: { color: '#c9ccd4', opacity: 0, castShadow: false } }),
+          camera([14, 2, -2], [-6, 90, 0])
+        ]
+      })
+    };
+  },
+  // Monde ouvert : vallée érodée, forêt, première personne
+  monde: () => {
+    const trees = [];
+    let r = 7;
+    const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 26; i++) {
+      const a = rnd() * Math.PI * 2, d = 14 + rnd() * 70;
+      trees.push(obj('tree', `Arbre ${i + 1}`, { position: [Math.cos(a) * d, 0, Math.sin(a) * d], script: 'scripts/Arbre.mc', tree: { species: ['pin', 'chene', 'bouleau'][i % 3], seed: i + 1, height: 7 + rnd() * 6 } }));
+    }
+    return {
+      'scripts/Joueur.mc': 'when app run\nset position to x: (0) y: ((terrain height at x: (0) z: (0)) + (3)) z: (0)\n' + MOVE_FPS.replace('when app run\n', ''),
+      'scripts/Arbre.mc': SNAP,
+      'scripts/Monde.mc': 'when app run\nshow message [Clique sur la scène pour regarder à la souris. ZQSD ou flèches pour marcher, espace pour sauter.]\n\nwhen stage clicked\nlock mouse pointer\n',
+      'scenes/Main.scene': scene('3d', {
+        environment: natureEnv(9.5, { nature: { daySpeed: 0.02 } }), worldScript: 'scripts/Monde.mc',
+        objects: [
+          obj('terrain', 'Vallée', { collider: true, terrain: { preset: 'vallee', seed: 12, size: 260, res: 192, height: 38, erosion: 0.7, colors: { sand: '#cdb98a', grass: '#5b8f3e', rock: '#80786c', snow: '#f2f4f7' }, levels: { sand: -60, snow: 30 }, data: '' } }),
+          ...trees,
+          obj('capsule', 'Joueur', { position: [0, 30, 0], script: 'scripts/Joueur.mc', rigidbody: { enabled: true }, mesh: { color: '#4c97ff' } }),
+          camera([0, 32, 6], [-10, 0, 0])
+        ]
+      })
+    };
+  }
+});
+
 // ---------- Modèles Application ----------
 const TAPP = {
   // Vide : un fond blanc, sans code. Le modèle Quiz est un exemple.

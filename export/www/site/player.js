@@ -229,6 +229,7 @@ export async function runGame(frame, id, archive, log = () => {}, step = () => {
     await sc.loadSb3(new win.Uint8Array(bytes).buffer);
     if (first) step('Chargement des extensions…', 0.7);
     await sc.loadExtension(ext('scui-ext.js'));
+    await sc.loadExtension(ext('maxy-ext.js'));
     if (project.type === '3d') await sc.loadExtension(ext('sc3d-ext.js'));
     win.__scProject = { type: project.type, scene: JSON.parse(JSON.stringify(scene)), base: `/jeux-cache/${id}/` };
     win.__maxySceneName = name;

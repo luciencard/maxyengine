@@ -9,6 +9,8 @@ import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial } from './sc3d-nature.js';
+import { buildRock, defaultRock, rockHalves, ROCK_STYLES } from './sc3d-rock.js';
+export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
 export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater } from './sc3d-nature.js';
 
 export { THREE };
@@ -49,6 +51,7 @@ export function defaultObject(kind, name, extra = {}) {
   if (kind === 'particles') o.particles = particlePreset('feu');
   if (kind === 'water') o.water = defaultWater();
   if (kind === 'tree') o.tree = defaultTree();
+  if (kind === 'rock') { o.rock = defaultRock(); o.rigidbody = { enabled: false, gravity: 1, bounce: 0.05 }; }
   return Object.assign(o, extra);
 }
 
@@ -162,6 +165,8 @@ export async function buildObject(def, resolveUrl, opts = {}) {
     obj.castShadow = true; obj.receiveShadow = true;
   } else if (def.kind === 'tree') {
     obj = buildTree(def.tree || (def.tree = defaultTree()));
+  } else if (def.kind === 'rock') {
+    obj = buildRock(def.rock || (def.rock = defaultRock()));
   } else if (def.kind === 'particles') {
     // Un préréglage seul ({ preset: 'feu' }, écrit par un assistant IA) est complété avec ses valeurs
     if (!def.particles || def.particles.rate == null) def.particles = { ...particlePreset(def.particles && def.particles.preset), ...(def.particles || {}) };
@@ -257,7 +262,8 @@ export function worldBox(obj, out = new THREE.Box3()) {
 
 // ---------------- Terrain ----------------
 // Hauteurs d'une grille (res + 1) x (res + 1), enregistrées en base64 (entiers 16 bits, au centimètre).
-export const TERRAIN_PRESETS = [['plat', 'Plat'], ['collines', 'Collines'], ['montagnes', 'Montagnes'], ['ile', 'Île'], ['dunes', 'Dunes']];
+export const TERRAIN_PRESETS = [['plat', 'Plat'], ['collines', 'Collines'], ['montagnes', 'Montagnes'], ['ile', 'Île'], ['dunes', 'Dunes'],
+  ['plage', 'Plage et mer'], ['falaises', 'Falaises'], ['canyon', 'Canyon'], ['vallee', 'Vallée'], ['volcan', 'Volcan']];
 export function defaultTerrain() {
   return {
     preset: 'collines', seed: 1, size: 60, res: 96, height: 8,
@@ -290,6 +296,34 @@ function terrainShape(preset, u, v, seed, height) {
     case 'montagnes': { const r = 1 - Math.abs(2 * fbm(u * 3, v * 3, seed + 7, 6) - 1); return (r * r * 1.6 + n * 0.4 - 0.55) * height * 1.6; }
     case 'ile': { const d = Math.hypot(u - 0.5, v - 0.5) * 2; return ((n * 1.2 + 0.25) * (1 - smooth(0.35, 0.95, d)) - 0.15) * height * 1.2; }
     case 'dunes': return (Math.sin((u * 9 + n * 2.2) * Math.PI) * 0.5 + 0.5) * height * 0.35 + (n - 0.5) * height * 0.3;
+    case 'plage': {
+      // terre en haut (petites dunes), plage en pente douce, la mer en bas (barres de sable et rides)
+      const s = v + (fbm(u * 2, v * 2, seed + 3, 4) - 0.5) * 0.22;
+      const dunes = (Math.sin((u * 7 + n * 2) * Math.PI) * 0.5 + 0.5) * 0.35 + n * 0.25;
+      const land = (0.42 - s) * height * 0.9 + dunes * height * 0.25 * smooth(0.42, 0.2, s);
+      const beach = (0.5 - s) * height * 0.35;
+      const sea = -(s - 0.5) * height * 1.3 - Math.sin(s * 60 + n * 6) * height * 0.015 - smooth(0.62, 0.66, s) * height * 0.05 * Math.sin(u * 20);
+      return s < 0.42 ? Math.max(land, beach) : s < 0.5 ? beach : sea;
+    }
+    case 'falaises': {
+      const plateau = smooth(0.48, 0.53, fbm(u * 2.5, v * 2.5, seed + 4, 5) + (0.5 - v) * 0.6);
+      return (plateau * 0.9 + n * 0.12 - 0.2) * height * 1.5;
+    }
+    case 'canyon': {
+      const path = Math.abs(u - 0.5 - (fbm(v * 2, 0.3, seed + 6, 4) - 0.5) * 0.6);
+      const walls = smooth(0.04, 0.13, path);
+      return (walls * 0.85 + n * 0.2 + Math.floor(n * 6) / 6 * 0.08 * walls) * height * 1.4 - height * 0.4;
+    }
+    case 'vallee': {
+      const d = Math.abs(u - 0.5 + (fbm(v * 1.5, 0.7, seed + 8, 3) - 0.5) * 0.4) * 2;
+      const r = 1 - Math.abs(2 * fbm(u * 3, v * 3, seed + 7, 5) - 1);
+      return (d * d * 1.2 + r * 0.35 * d + n * 0.15 - 0.25) * height * 1.4;
+    }
+    case 'volcan': {
+      const d = Math.hypot(u - 0.5, v - 0.5) * 2 + (n - 0.5) * 0.12;
+      const cone = Math.max(0, 1 - d) ** 1.6, crater = smooth(0.16, 0.06, d) * 0.55;
+      return (cone - crater + n * 0.08 - 0.1) * height * 2.2;
+    }
     default: return (n - 0.32) * height * 1.5;
   }
 }
@@ -325,7 +359,70 @@ function resampleHeights(arr, N) {
 function shapeHeights(t, N) {
   const arr = new Float32Array(N * N);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) arr[j * N + i] = terrainShape(t.preset, i / (N - 1), j / (N - 1), t.seed | 0, +t.height || 8);
+  const er = Math.max(0, Math.min(1, +t.erosion || 0));
+  if (er > 0) erode(arr, N, (+t.size || 60) / (N - 1), er, t.seed | 0);
   return arr;
+}
+/**
+ * Érosion hydraulique : des milliers de gouttes coulent sur le relief, arrachent du sol sur les pentes
+ * et le déposent plus bas. Donne des ravines, des cônes de dépôt et des pentes naturelles.
+ */
+function erode(H, N, cell, amount, seed) {
+  const drops = Math.round(N * N * 1.6 * amount), inertia = 0.05, capF = 4, minSlope = 0.01, depo = 0.3, ero = 0.3, evap = 0.02, grav = 4, life = 40;
+  let s = (seed * 2654435761) >>> 0 || 1;
+  const rand = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const grad = (x, z) => {
+    const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, k = j * N + i;
+    const a = H[k], b = H[k + 1], c = H[k + N], d = H[k + N + 1];
+    return { h: a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v, gx: (b - a) * (1 - v) + (d - c) * v, gz: (c - a) * (1 - u) + (d - b) * u };
+  };
+  for (let n = 0; n < drops; n++) {
+    let x = rand() * (N - 2), z = rand() * (N - 2), dx = 0, dz = 0, speed = 1, water = 1, sed = 0;
+    for (let l = 0; l < life; l++) {
+      const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, k = j * N + i;
+      const g = grad(x, z);
+      dx = dx * inertia - g.gx * (1 - inertia); dz = dz * inertia - g.gz * (1 - inertia);
+      const len = Math.hypot(dx, dz); if (len < 1e-6) break;
+      dx /= len; dz /= len;
+      const nx = x + dx, nz = z + dz;
+      if (nx < 0 || nz < 0 || nx >= N - 2 || nz >= N - 2) break;
+      const dh = grad(nx, nz).h - g.h;
+      const cap = Math.max(-dh / cell, minSlope) * speed * water * capF * cell * 0.15;
+      if (sed > cap || dh > 0) {
+        const put = dh > 0 ? Math.min(dh, sed) : (sed - cap) * depo;
+        sed -= put;
+        H[k] += put * (1 - u) * (1 - v); H[k + 1] += put * u * (1 - v); H[k + N] += put * (1 - u) * v; H[k + N + 1] += put * u * v;
+      } else {
+        const take = Math.min((cap - sed) * ero, -dh);
+        H[k] -= take * (1 - u) * (1 - v); H[k + 1] -= take * u * (1 - v); H[k + N] -= take * (1 - u) * v; H[k + N + 1] -= take * u * v;
+        sed += take;
+      }
+      speed = Math.sqrt(Math.max(0, speed * speed - dh * grav));
+      water *= 1 - evap;
+      x = nx; z = nz;
+    }
+  }
+}
+/**
+ * Sol qui se déforme : creuse (depth > 0) ou bombe (depth < 0) le terrain autour de (x, z), en coordonnées locales.
+ * mode « creux » : trou rond aux bords relevés (empreinte, trace d'un rocher qu'on traîne).
+ */
+export function deformTerrain(t, x, z, radius, depth, mode = 'creux') {
+  const res = terrainRes(t), N = res + 1, size = +t.size || 60, H = terrainHeights(t), cell = size / res;
+  const ci = (x / size + 0.5) * res, cj = (z / size + 0.5) * res, rc = Math.max(0.5, radius / cell) * 1.6;
+  let changed = false;
+  for (let j = Math.max(0, Math.floor(cj - rc)); j <= Math.min(res, Math.ceil(cj + rc)); j++) {
+    for (let i = Math.max(0, Math.floor(ci - rc)); i <= Math.min(res, Math.ceil(ci + rc)); i++) {
+      const d = Math.hypot(i - ci, j - cj) * cell / Math.max(0.05, radius);
+      if (d > 1.6) continue;
+      // creux au centre, petit bourrelet de sable repoussé autour (comme une vraie empreinte)
+      const k = d < 1 ? Math.cos(d * Math.PI / 2) ** 2 : (mode === 'creux' ? -0.25 * Math.sin((d - 1) / 0.6 * Math.PI) : 0);
+      H[j * N + i] -= depth * k;
+      changed = true;
+    }
+  }
+  if (changed) setTerrainHeights(t, H);
+  return changed;
 }
 const terrainCache = new WeakMap();
 const terrainRes = t => Math.max(8, Math.min(192, Math.round(+t.res || 96)));

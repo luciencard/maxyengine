@@ -82,6 +82,8 @@ declare namespace Maxy {
     distanceTo(name: string): number; moveForward(distance: number): void; rotate(x?: number, y?: number, z?: number): void;
     lookAt(nameOrX: string | number, y?: number, z?: number): void; physics(on?: boolean): void; jump(force?: number): void;
     setColor(color: string): void; playAnimation(name: string, once?: boolean): void; destroy(): void;
+    /** Rocher : le casse en deux éclats. */
+    breakApart(dir?: [number, number, number]): Promise<boolean>;
   }
   /** Variables de la Scène, partagées avec MaxyCode : Maxy.vars.score += 1 */
   const vars: Record<string, any>;
@@ -103,6 +105,10 @@ declare namespace Maxy {
   function keyPressed(name: string): boolean;
   /** -1 à 1 : flèches, ZQSD, WASD, manette. */
   function axis(name: 'horizontal' | 'vertical'): number;
+  /** Téléphone et tablette : joystick à l'écran, boutons Saut et Action, inclinaison, vibration. */
+  const touch: { show(): void; hide(): void; tilt(): { leftRight: number; frontBack: number }; vibrate(ms?: number): void };
+  /** Réalité virtuelle (WebXR). */
+  const vr: { showButton(show?: boolean): void; readonly active: boolean; pressed(button?: 'trigger' | 'grip' | 'A/X' | 'B/Y' | 'stick', hand?: 'right' | 'left'): boolean; hand(hand?: 'right' | 'left'): { x: number; y: number; z: number } | null };
   const mouse: { x: number; y: number; down: boolean };
   /** Un autre objet de la scène, par son nom. */
   function find(name: string): (Sprite2D & Object3D) | null;
@@ -145,6 +151,8 @@ declare namespace Maxy {
     waterHeight(x: number, z: number, swellOnly?: boolean): number | null;
     /** Éclaboussure et ronds dans l'eau (force 0 à 3). */
     splash(x: number, y: number, z: number, strength?: number): boolean;
+    /** Creuse le sable d'un terrain (profondeur négative : bosse). */
+    dig(x: number, z: number, radius?: number, depth?: number): boolean;
     setWeather(weather: 'clair' | 'nuageux' | 'pluie' | 'orage' | 'brouillard' | 'neige'): boolean;
     /** Vent en m/s ; dir : degrés, direction vers laquelle il souffle (pluie, nuages, arbres, petites vagues). */
     setWind(speed: number, dir?: number): boolean;

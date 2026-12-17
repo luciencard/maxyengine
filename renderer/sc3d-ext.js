@@ -52,10 +52,183 @@
   }
   function axis(name) {
     const k = c => W.keys.has(c) ? 1 : 0;
+    const vl = vrPads().left, dz = x => Math.abs(x) < 0.15 ? 0 : x;
     let v;
-    if (name === 'vertical') v = (k('KeyW') || k('ArrowUp')) - (k('KeyS') || k('ArrowDown')) - gamepadAxis(1);
-    else v = (k('KeyD') || k('ArrowRight')) - (k('KeyA') || k('ArrowLeft')) + gamepadAxis(0);
+    if (name === 'vertical') v = (k('KeyW') || k('ArrowUp')) - (k('KeyS') || k('ArrowDown')) - gamepadAxis(1) - W.touch.y - (vl ? dz(vl.axes[3] || 0) : 0);
+    else v = (k('KeyD') || k('ArrowRight')) - (k('KeyA') || k('ArrowLeft')) + gamepadAxis(0) + W.touch.x + (vl ? dz(vl.axes[2] || 0) : 0);
     return Math.max(-1, Math.min(1, v));
+  }
+
+  // ---------- Commandes tactiles (téléphone, tablette) et inclinaison ----------
+  // Joystick à gauche, boutons à droite ; glisser le doigt ailleurs sur l'écran tourne la vue en première personne.
+  // Le joystick et les boutons envoient aussi les touches (flèches, espace, E) aux scripts : « touche pressée ? » marche en 2D comme en 3D.
+  W.touch = { x: 0, y: 0, el: null, arrows: {} };
+  W.tilt = { lr: 0, fb: 0 };
+  addEventListener('deviceorientation', e => {
+    W.tilt.lr = Math.max(-1, Math.min(1, (e.gamma || 0) / 45));
+    W.tilt.fb = Math.max(-1, Math.min(1, ((e.beta || 0) - 35) / 45));
+  });
+  function postKey(key, down) { try { runtime.ioDevices.keyboard.postData({ key, isDown: down }); } catch (e) { /* pas de clavier Scratch */ } }
+  function stickArrows() {
+    const t = W.touch, want = { ArrowRight: t.x > 0.4, ArrowLeft: t.x < -0.4, ArrowUp: t.y < -0.4, ArrowDown: t.y > 0.4 };
+    for (const [k, on] of Object.entries(want)) if (!!t.arrows[k] !== on) { t.arrows[k] = on; postKey(k, on); }
+  }
+  function touchControls(show) {
+    if (!W.touch.el) {
+      if (!show) return;
+      if (!document.getElementById('mx-touch-css')) {
+        const st = document.createElement('style'); st.id = 'mx-touch-css';
+        st.textContent = `.mx-touch{position:absolute;inset:0;z-index:4;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none}
+.mx-stick{position:absolute;left:4%;bottom:6%;width:min(26vmin,150px);aspect-ratio:1;border-radius:50%;background:rgba(20,22,28,.28);border:1.5px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+.mx-knob{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;margin:-21% 0 0 -21%;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.mx-btns{position:absolute;right:4%;bottom:6%;display:flex;gap:12px;align-items:flex-end}
+.mx-btns button{pointer-events:auto;touch-action:none;width:min(15vmin,78px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(20,22,28,.32);color:#fff;font:600 12px system-ui,sans-serif;letter-spacing:.02em}
+.mx-btns button.big{width:min(19vmin,96px)}
+.mx-btns button.on{background:rgba(255,255,255,.35)}`;
+        document.head.appendChild(st);
+      }
+      const el = document.createElement('div'); el.className = 'mx-touch';
+      el.innerHTML = '<div class="mx-stick"><div class="mx-knob"></div></div><div class="mx-btns"><button data-key="e">Action</button><button class="big" data-key=" ">Saut</button></div>';
+      const stick = el.querySelector('.mx-stick'), knob = el.querySelector('.mx-knob');
+      let sid = null;
+      const moveStick = e => {
+        const r = stick.getBoundingClientRect(), R = r.width / 2;
+        let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
+        const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+        W.touch.x = dx; W.touch.y = dy;
+        knob.style.transform = `translate(${dx * R * 0.6}px,${dy * R * 0.6}px)`;
+        stickArrows();
+      };
+      stick.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); sid = e.pointerId; stick.setPointerCapture(sid); moveStick(e); });
+      stick.addEventListener('pointermove', e => { if (e.pointerId === sid) moveStick(e); });
+      const release = e => { if (e.pointerId !== sid) return; sid = null; W.touch.x = 0; W.touch.y = 0; knob.style.transform = ''; stickArrows(); };
+      stick.addEventListener('pointerup', release); stick.addEventListener('pointercancel', release);
+      el.querySelectorAll('.mx-btns button').forEach(b => {
+        const up = () => { if (!b.classList.contains('on')) return; b.classList.remove('on'); postKey(b.dataset.key, false); };
+        b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId); b.classList.add('on'); postKey(b.dataset.key, true); });
+        b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
+      });
+      // regard au doigt (première personne) : glisser hors du joystick et des boutons
+      let look = null;
+      const box = stageBox();
+      box.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && W.touch.el && W.touch.el.style.display !== 'none') look = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+      box.addEventListener('pointermove', e => {
+        if (!look || e.pointerId !== look.id) return;
+        if (W.fps) { W.fps.yaw -= (e.clientX - look.x) * 0.006; W.fps.pitch = Math.max(-1.5, Math.min(1.5, W.fps.pitch - (e.clientY - look.y) * 0.006)); }
+        W.accX += e.clientX - look.x; W.accY += e.clientY - look.y;
+        look.x = e.clientX; look.y = e.clientY;
+      });
+      const endLook = e => { if (look && e.pointerId === look.id) look = null; };
+      box.addEventListener('pointerup', endLook); box.addEventListener('pointercancel', endLook);
+      box.appendChild(el); W.touch.el = el;
+    }
+    W.touch.el.style.display = show ? 'block' : 'none';
+    if (!show) { W.touch.x = 0; W.touch.y = 0; stickArrows(); }
+  }
+
+  // ---------- Réalité virtuelle (WebXR : Meta Quest, Pico, casques SteamVR…) ----------
+  W.vr = { session: null, rig: null, cam: null, hands: [], btn: null, turnReady: true };
+  function vrPads() {
+    const out = {}, s = W.vr && W.vr.session;
+    if (s) for (const src of s.inputSources) if (src.gamepad) out[src.handedness] = src.gamepad;
+    return out;
+  }
+  async function vrSupported() { try { return !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-vr')); } catch (e) { return false; } }
+  async function vrButton(show) {
+    if (!W.vr.btn) {
+      if (!show) return;
+      const b = document.createElement('button');
+      Object.assign(b.style, { position: 'absolute', left: '50%', bottom: '14px', transform: 'translateX(-50%)', zIndex: '5', padding: '7px 16px', borderRadius: '4px', border: '1px solid rgba(255,255,255,.35)', background: 'rgba(16,18,22,.78)', color: '#fff', font: '600 13px system-ui,sans-serif', cursor: 'pointer' });
+      b.onclick = e => { e.stopPropagation(); if (W.vr.session) W.vr.session.end(); else enterVR(); };
+      b.onmousedown = e => e.stopPropagation();
+      stageBox().appendChild(b); W.vr.btn = b;
+    }
+    if (show) {
+      const ok = await vrSupported();
+      W.vr.btn.disabled = !ok; W.vr.btn.style.opacity = ok ? '1' : '.6';
+      W.vr.btn.textContent = W.vr.session ? 'Quitter la VR' : ok ? 'Entrer en VR' : 'Casque VR non détecté';
+    }
+    W.vr.btn.style.display = show ? 'block' : 'none';
+  }
+  function clickObject(o) {
+    const t = runtime.targets.find(x => x.isOriginal && !x.isStage && x.getName() === o.name);
+    if (t) runtime.startHats('sc3dengine_whenClicked', null, t);
+  }
+  function vrSelect(c) {
+    if (!W.running || !W.world) return;
+    const THREE = core.THREE, ray = new THREE.Raycaster();
+    ray.ray.origin.setFromMatrixPosition(c.matrixWorld);
+    ray.ray.direction.set(0, 0, -1).applyMatrix4(new THREE.Matrix4().extractRotation(c.matrixWorld));
+    for (const h of ray.intersectObjects([...W.objects.values()], true)) {
+      let o = h.object;
+      while (o && !o.userData.def) o = o.parent;
+      if (o && o.visible) { W.underMouse = o.name; clickObject(o); return; }
+    }
+  }
+  async function enterVR() {
+    if (!navigator.xr) { print('La VR demande un casque ou un navigateur compatible WebXR.', 'error'); return; }
+    if (!W.world || W.vr.session) return;
+    const THREE = core.THREE, v = W.vr;
+    let s;
+    try { s = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking'] }); }
+    catch (e) { print('Impossible de démarrer la VR : ' + (e.message || e), 'error'); return; }
+    if (!v.rig) {
+      v.rig = new THREE.Group(); v.rig.name = '__vrRig';
+      v.cam = new THREE.PerspectiveCamera(70, 1, 0.05, 4000);
+      v.rig.add(v.cam);
+      for (let i = 0; i < 2; i++) {
+        const c = W.renderer.xr.getController(i), g = W.renderer.xr.getControllerGrip(i);
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 }));
+        line.scale.z = 8; c.add(line);
+        g.add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), new THREE.MeshStandardMaterial({ color: 0xd8dbe2, roughness: 0.45 })));
+        c.addEventListener('connected', e => { c.userData.hand = g.userData.hand = e.data.handedness; });
+        c.addEventListener('selectstart', () => vrSelect(c));
+        v.rig.add(c, g); v.hands.push({ c, g });
+      }
+    }
+    v.session = s;
+    W.world.scene.add(v.rig);
+    placeRig(true);
+    W.renderer.xr.enabled = true;
+    W.renderer.xr.setReferenceSpaceType('local-floor');
+    await W.renderer.xr.setSession(s);
+    W.renderer.setAnimationLoop(t => frame(t, true));
+    if (v.btn) v.btn.textContent = 'Quitter la VR';
+    s.addEventListener('end', () => {
+      v.session = null; W.renderer.setAnimationLoop(null); W.renderer.xr.enabled = false;
+      if (v.rig.parent) v.rig.parent.remove(v.rig);
+      if (v.btn) v.btn.textContent = 'Entrer en VR';
+      W.last = 0; requestAnimationFrame(frame);
+    });
+  }
+  // Place le joueur VR : sur l'objet suivi par la caméra (ses pieds), sinon là où était la caméra
+  const _vrP = { box: null };
+  function placeRig(first, dt = 0) {
+    const THREE = core.THREE, v = W.vr, f = W.fps || W.follow;
+    const pads = vrPads(), dz = x => Math.abs(x) < 0.2 ? 0 : x;
+    // rotation par crans de 30° (joystick droit)
+    const rx = pads.right ? dz(pads.right.axes[2] || 0) : 0;
+    if (Math.abs(rx) > 0.7 && v.turnReady) { v.rig.rotation.y -= Math.sign(rx) * Math.PI / 6; v.turnReady = false; }
+    if (Math.abs(rx) < 0.3) v.turnReady = true;
+    const look = new THREE.Vector3(); v.cam.getWorldDirection(look); look.y = 0;
+    if (look.lengthSq() < 1e-6) look.set(0, 0, -1); look.normalize();
+    if (f && f.obj.parent) {
+      _vrP.box = _vrP.box || new THREE.Box3();
+      const b = _vrP.box.setFromObject(f.obj), p = f.obj.getWorldPosition(new THREE.Vector3());
+      v.rig.position.set(p.x, b.isEmpty() ? p.y : b.min.y, p.z);
+      // « avancer » suit le regard
+      f.obj.rotation.y = Math.atan2(look.x, look.z);
+      if (W.fps) W.fps.yaw = f.obj.rotation.y;
+      f.obj.visible = false;
+    } else if (first) {
+      const c = W.defaultCam, p = c.getWorldPosition(new THREE.Vector3());
+      v.rig.position.set(p.x, p.y - 1.6, p.z);
+    } else if (dt) {
+      // pas de joueur : le joystick gauche déplace directement (2 m/s)
+      const right = new THREE.Vector3(-look.z, 0, look.x);
+      v.rig.position.addScaledVector(look, axis('vertical') * 2 * dt).addScaledVector(right, axis('horizontal') * 2 * dt);
+      if (W.terrains.size) { const h = W.api.terrainHeight ? W.api.terrainHeight(v.rig.position.x, v.rig.position.z) : null; if (Number.isFinite(h)) v.rig.position.y = h; }
+    }
   }
 
   // ---------- Monde ----------
@@ -101,9 +274,7 @@
   function onPointerDown(e) {
     if (!W.running || !alive()) return;
     const o = pick(e);
-    if (!o) return;
-    const t = runtime.targets.find(x => x.isOriginal && !x.isStage && x.getName() === o.name);
-    if (t) runtime.startHats('sc3dengine_whenClicked', null, t);
+    if (o) clickObject(o);
   }
   function onPointerMove(e) { if (W.running && alive()) { const o = pick(e); W.underMouse = o ? o.name : ''; } }
 
@@ -148,6 +319,9 @@
     W.sounds.forEach(a => a.pause()); W.sounds = [];
     if (W.hud) W.hud.style.display = 'none';
     if (document.pointerLockElement) document.exitPointerLock();
+    if (W.vr.session) W.vr.session.end().catch(() => {});
+    if (W.vr.btn) W.vr.btn.style.display = 'none';
+    if (W.touch.el) touchControls(false);
   }
 
   W.dispose = () => { stopWorld(); W.world = null; };
@@ -187,6 +361,9 @@
       if (me.isEmpty()) continue;
       for (const [o, b] of others) {
         if (!me.intersectsBox(b)) continue;
+        // les deux éclats d'un même rocher cassé ne se repoussent pas (ils se touchent par la cassure)
+        const g1 = obj.userData.def.breakGroup, g2 = o.userData.def && o.userData.def.breakGroup;
+        if (g1 && g1 === g2) continue;
         if (overlapping.has(o) && ax !== 'y') continue;
         if (overlapping.has(o) && d > 0) continue;
         const push = d > 0 ? b.min[ax] - me.max[ax] - 1e-4 : b.max[ax] - me.min[ax] + 1e-4;
@@ -199,6 +376,75 @@
     groundOnTerrain(obj, body, blocked);
     return blocked;
   }
+  // ---------- Sable qui se déforme (terrain « déformable ») ----------
+  const dirtyTerrains = new Set();
+  function terrainUnder(x, z) {
+    let best = null, bh = -Infinity;
+    for (const t of W.terrains) {
+      if (!t.parent || !t.visible) continue;
+      const h = core.terrainHeightWorld(t, x, z);
+      if (h != null && h > bh) { bh = h; best = t; }
+    }
+    return best ? { t: best, h: bh } : null;
+  }
+  /** Creuse (depth > 0) ou bombe (depth < 0) le sol des terrains sous (x, z), rayon en mètres. */
+  function dig(x, z, radius, depth, mode) {
+    const hit = terrainUnder(x, z);
+    if (!hit) return false;
+    const p = hit.t.worldToLocal(new core.THREE.Vector3(x, 0, z));
+    const sc = hit.t.scale.x || 1;
+    if (core.deformTerrain(hit.t.userData.def.terrain, p.x, p.z, radius / sc, depth / (hit.t.scale.y || 1), mode)) dirtyTerrains.add(hit.t);
+    return true;
+  }
+  // Un objet qui roule, glisse ou tombe sur un terrain déformable y laisse sa trace (taille et poids selon l'objet).
+  function imprint(obj, body) {
+    if (!W.terrains.size || W.terrains.has(obj)) return;
+    const me = core.worldBox(obj);
+    if (me.isEmpty()) return;
+    const cx = (me.min.x + me.max.x) / 2, cz = (me.min.z + me.max.z) / 2;
+    const hit = terrainUnder(cx, cz);
+    if (!hit || !hit.t.userData.def.terrain.deformable || me.min.y - hit.h > 0.06) return;
+    const ud = obj.userData, now = performance.now(), sp = Math.hypot(body.v.x, body.v.z);
+    const landed = ud.prevVy != null && ud.prevVy < -2.5;
+    ud.prevVy = body.v.y;
+    const last = ud.lastPrint;
+    const w = Math.min(me.max.x - me.min.x, me.max.z - me.min.z), r = Math.max(0.12, w * 0.42);
+    if (!landed && (sp < 0.25 || (last && now - last.t < 70) || (last && Math.hypot(cx - last.x, cz - last.z) < r * 0.45))) return;
+    const vol = (me.max.x - me.min.x) * (me.max.y - me.min.y) * (me.max.z - me.min.z);
+    const depth = Math.min(0.14, 0.015 + Math.cbrt(vol) * 0.035) * (landed ? 1.6 : 1);
+    dig(cx, cz, r, depth, 'creux');
+    ud.lastPrint = { t: now, x: cx, z: cz };
+  }
+  // Casser un rocher : deux éclats qui s'écartent, la cassure montre l'intérieur plus clair.
+  async function breakRock(obj, dir) {
+    const def = obj && obj.userData.def;
+    if (!def || def.kind !== 'rock' || (def.rock && def.rock.breakable === false)) return false;
+    const THREE = core.THREE;
+    const d = dir && dir.length === 3 ? new THREE.Vector3().fromArray(dir) : new THREE.Vector3(Math.random() - 0.5, 0, Math.random() - 0.5);
+    const halves = core.rockHalves(def.rock, d.toArray());
+    const at = obj.position.clone(), rot = [obj.rotation.x, obj.rotation.y, obj.rotation.z].map(r => r * 180 / Math.PI);
+    const size = (def.rock.size || 1.2) * (obj.scale.x || 1);
+    obj.parent && obj.parent.remove(obj); W.objects.delete(obj.userData.id); W.bodies.delete(obj);
+    const cut = new THREE.Vector3().fromArray(halves[0].cut).normalize();
+    const group = core.newId();
+    for (const [k, h] of halves.entries()) {
+      const sgn = k ? -1 : 1;
+      const nd = JSON.parse(JSON.stringify(def));
+      nd.id = core.newId(); nd.name = `${def.name} (éclat ${k + 1})`; nd.parent = null;
+      nd.rock = { ...h, size: def.rock.size || 1.2 };
+      nd.position = at.clone().addScaledVector(cut, -sgn * size * 0.18).toArray();
+      nd.rotation = rot; nd.scale = obj.scale.toArray();
+      nd.rigidbody = { enabled: true, gravity: 1, bounce: 0.08 };
+      nd.breakGroup = group;
+      await addObject(nd);
+      for (const o of W.objects.values()) if (o.userData.id === nd.id) {
+        const b = W.bodies.get(o); if (b) b.v.set(-cut.x * sgn * 1.6, 1.2, -cut.z * sgn * 1.6);
+      }
+    }
+    if (W.world) dig(at.x, at.z, size * 0.5, 0.04, "creux");
+    return true;
+  }
+
   // Hauteur du sol des terrains sous un point (la plus haute), ou null
   function groundAt(x, z, except) {
     let best = null;
@@ -213,8 +459,15 @@
     if (!W.terrains.size || W.terrains.has(obj)) return;
     const me = core.worldBox(obj);
     if (me.isEmpty()) return;
-    const h = groundAt((me.min.x + me.max.x) / 2, (me.min.z + me.max.z) / 2, obj);
+    const cx = (me.min.x + me.max.x) / 2, cz = (me.min.z + me.max.z) / 2;
+    let h = groundAt(cx, cz, obj);
     if (h == null) return;
+    if (obj.userData.def && obj.userData.def.kind === 'rock') {
+      // un rocher repose sur le sol sous toute sa base, pas seulement sous son centre
+      const ex = (me.max.x - me.min.x) * 0.3, ez = (me.max.z - me.min.z) * 0.3;
+      const hs = [[ex, ez], [-ex, ez], [ex, -ez], [-ex, -ez]].map(([dx, dz]) => groundAt(cx + dx, cz + dz, obj)).filter(v => v != null);
+      if (hs.length) h = (h + hs.reduce((a, b) => a + b, 0)) / (hs.length + 1) - 0.03;
+    }
     if (me.min.y < h - 1e-4) {
       obj.position.y += h - me.min.y;
       blocked.y = true;
@@ -254,7 +507,18 @@
       for (const ax of ['x', 'y', 'z']) if (blocked[ax]) body.v[ax] = -body.v[ax] * body.bounce;
       boxes.delete(obj);
       floatOnWater(obj, body, dt);
+      imprint(obj, body);
+      if (body.grounded && obj.userData.def && obj.userData.def.kind === 'rock') {
+        const k = Math.max(0, 1 - 2.2 * dt);
+        body.v.x *= k; body.v.z *= k;
+        // il roule : rotation selon sa vitesse
+        const sp = Math.hypot(body.v.x, body.v.z), rad = Math.max(0.2, (core.worldBox(obj).max.y - core.worldBox(obj).min.y) / 2);
+        if (sp > 0.05) { obj.rotateOnWorldAxis(new THREE.Vector3(body.v.z, 0, -body.v.x).normalize(), sp * dt / rad); }
+      }
     }
+    // les terrains creusés sont recalculés une fois par image
+    for (const t of dirtyTerrains) { core.refreshTerrainGeometry(t.geometry, t.userData.def.terrain); }
+    dirtyTerrains.clear();
     for (const m of W.mixers.values()) m.mixer.update(dt);
     core.updateEffects(W.world.scene, dt, false);
     core.updateNature(W.world, dt, { camera: W.camera, renderer: W.renderer, playing: true });
@@ -278,6 +542,7 @@
   }
   function updateCamera(dt) {
     const THREE = core.THREE;
+    if (W.vr.session) { placeRig(false, dt); W.camera = W.vr.cam; return; }
     crosshair(!!(W.fps && W.running && document.pointerLockElement));
     if (W.fps && W.fps.obj.parent) {
       const f = W.fps;
@@ -303,16 +568,17 @@
     }
   }
 
-  function frame(now) {
+  function frame(now, xr) {
     if (!alive()) return;
-    requestAnimationFrame(frame);
+    if (!xr) { if (W.vr.session) return; requestAnimationFrame(frame); }
     if (!W.world || !W.renderer) return;
-    const dt = Math.min(0.05, (now - (W.last || now)) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - (W.last || now)) / 1000));   // jamais négatif (horloges différentes, pause)
     W.last = now;
     if (W.running && !window.__scPaused) simulate(dt);
     render();
   }
   function render() {
+    if (W.vr.session) { W.renderer.render(W.world.scene, W.vr.cam); return; }
     const c = W.canvas;
     const w = c.clientWidth, h = c.clientHeight;
     if (!w || !h) return;
@@ -327,6 +593,13 @@
 
   // ---------- API pour les scripts JavaScript (maxyjs.js) ----------
   W.api = {
+    touchControls: show => touchControls(show !== false),
+    tilt: () => ({ leftRight: W.tilt.lr, frontBack: W.tilt.fb }),
+    vrButton: show => vrButton(show !== false),
+    inVR: () => !!W.vr.session,
+    vrPressed: (btn = 'trigger', hand = 'right') => MaxyCode3D.prototype.vrPressed({ BTN: btn, HAND: hand }),
+    vrHand: (hand = 'right') => { const h = W.vr.hands.find(x => x.g.userData.hand === hand); return h && W.vr.session ? h.g.getWorldPosition(new core.THREE.Vector3()) : null; },
+    vibrate: ms => MaxyCode3D.prototype.vibrate({ MS: ms }),
     move: (o, v, body) => moveWithCollision(o, v, body),
     touching: (o, name) => touching(o, name),
     physics: (o, on) => { if (!on) W.bodies.delete(o); else if (!W.bodies.has(o)) W.bodies.set(o, { v: new core.THREE.Vector3(), grounded: false, gravity: 1, bounce: 0 }); },
@@ -345,7 +618,10 @@
     timeOfDay: () => (W.world ? core.timeOfDay(W.world) : null),
     setWaveHeight: h => W.world && core.setWaveHeight(W.world, h),
     trail: (x, z, w) => !!(W.world && core.trail(W.world, +x, +z, w)),
-    spray: (x, y, z, dx, dz, n) => !!(W.world && core.spray(W.world, +x, +y, +z, +dx, +dz, n))
+    spray: (x, y, z, dx, dz, n) => !!(W.world && core.spray(W.world, +x, +y, +z, +dx, +dz, n)),
+    // Sable qui se creuse et rochers qui se cassent
+    dig: (x, z, radius, depth) => dig(+x, +z, Math.max(0.05, +radius || 0.5), +depth || 0.1, 'creux'),
+    breakRock: (o, dir) => breakRock(o, dir)
   };
 
   // ---------- Outils pour les blocs ----------
@@ -490,6 +766,8 @@
           cmd('setWeather', 'set weather to [W]', { W: { type: Scratch.ArgumentType.STRING, menu: 'weather', defaultValue: 'pluie' } }),
           rep('waterHeight', 'water height at x: [X] z: [Z]', { X: N(0), Z: N(0) }),
           cmd('splash', 'splash at x: [X] y: [Y] z: [Z] strength [S]', { X: N(0), Y: N(0), Z: N(0), S: N(1) }),
+          cmd('digSand', 'dig sand at x: [X] z: [Z] radius [R] depth [D]', { X: N(0), Z: N(0), R: N(0.5), D: N(0.1) }),
+          cmd('breakRock', 'break rock [OBJ]', { OBJ }),
           cmd('setWaveHeight', 'set wave height to [H]', { H: N(1.2) }),
           cmd('waterTrail', 'leave foam trail at x: [X] z: [Z] width [W]', { X: N(0), Z: N(0), W: N(0.8) }),
           cmd('setWaves', 'turn waves [ONOFF]', { ONOFF: { type: Scratch.ArgumentType.STRING, menu: 'onoff', defaultValue: 'on' } }),
@@ -502,7 +780,16 @@
           cmd('playFile', 'play sound file [ASSET]', { ASSET: S('assets/son.mp3') }),
           cmd('stopFiles', 'stop sound files'),
           rep('deltaTime', 'delta time'),
-          cmd('print', 'print [TEXT]', { TEXT: S('Bonjour') })
+          cmd('print', 'print [TEXT]', { TEXT: S('Bonjour') }),
+          cmd('touchControls', 'show touch controls'),
+          cmd('touchControlsOff', 'hide touch controls'),
+          rep('tilt', 'device tilt [TILT]', { TILT: { type: Scratch.ArgumentType.STRING, menu: 'tilts', defaultValue: 'left-right' } }),
+          cmd('vibrate', 'vibrate for [MS] ms', { MS: N(80) }),
+          cmd('vrButton', 'show VR button'),
+          cmd('vrButtonOff', 'hide VR button'),
+          bool('inVR', 'in VR?'),
+          bool('vrPressed', 'VR [BTN] pressed on [HAND] hand?', { BTN: { type: Scratch.ArgumentType.STRING, menu: 'vrbtns', defaultValue: 'trigger' }, HAND: { type: Scratch.ArgumentType.STRING, menu: 'hands', defaultValue: 'right' } }),
+          rep('vrHand', '[AXIS] of VR [HAND] hand', { AXIS: { type: Scratch.ArgumentType.STRING, menu: 'axes3', defaultValue: 'x' }, HAND: { type: Scratch.ArgumentType.STRING, menu: 'hands', defaultValue: 'right' } })
         ],
         menus: {
           props: { acceptReporters: false, items: ['x position', 'y position', 'z position', 'x rotation', 'y rotation', 'z rotation', 'x scale', 'y scale', 'z scale'] },
@@ -512,6 +799,9 @@
           axes: { acceptReporters: false, items: ['horizontal', 'vertical'] },
           axes3: { acceptReporters: false, items: ['x', 'y', 'z'] },
           xy: { acceptReporters: false, items: ['x', 'y'] },
+          tilts: { acceptReporters: false, items: ['left-right', 'front-back'] },
+          vrbtns: { acceptReporters: false, items: ['trigger', 'grip', 'A/X', 'B/Y', 'stick'] },
+          hands: { acceptReporters: false, items: ['right', 'left'] },
           effects: { acceptReporters: true, items: ['explosion', 'feu', 'fumee', 'etincelles', 'magie', 'poussiere', 'pluie', 'neige'] }
         }
       };
@@ -623,6 +913,28 @@
     }
     camFree() { W.follow = null; W.fps = null; }
     axis(a) { return axis(a.AXIS); }
+    touchControls() { touchControls(true); }
+    touchControlsOff() { touchControls(false); }
+    tilt(a) { return Math.round((a.TILT === 'front-back' ? W.tilt.fb : W.tilt.lr) * 1000) / 1000; }
+    vibrate(a) {
+      const ms = Math.max(0, Math.min(2000, num(a.MS)));
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* pas de vibreur */ }
+      for (const g of Object.values(vrPads())) { const h = g.hapticActuators && g.hapticActuators[0]; if (h && h.pulse) h.pulse(0.6, ms).catch(() => {}); }
+    }
+    vrButton() { return vrButton(true); }
+    vrButtonOff() { return vrButton(false); }
+    inVR() { return !!W.vr.session; }
+    vrPressed(a) {
+      const g = vrPads()[a.HAND === 'left' ? 'left' : 'right'];
+      const i = { trigger: 0, grip: 1, stick: 3, 'A/X': 4, 'B/Y': 5 }[a.BTN] ?? 0;
+      return !!(g && g.buttons[i] && g.buttons[i].pressed);
+    }
+    vrHand(a) {
+      const h = W.vr.hands.find(x => x.g.userData.hand === (a.HAND === 'left' ? 'left' : 'right'));
+      if (!h || !W.vr.session) return 0;
+      const p = h.g.getWorldPosition(new core.THREE.Vector3());
+      return Math.round(p[a.AXIS === 'y' ? 'y' : a.AXIS === 'z' ? 'z' : 'x'] * 1000) / 1000;
+    }
     mouseMove(a) { return a.XY === 'y' ? -W.mdy : W.mdx; }
     lockMouse() { const c = Scratch.renderer.canvas; if (c.requestPointerLock && document.pointerLockElement !== c) c.requestPointerLock(); }
     unlockMouse() { if (document.pointerLockElement) document.exitPointerLock(); }
@@ -650,6 +962,8 @@
     setWeather(a) { return W.ready.then(() => { if (W.world && !core.setWeather(W.world, Cast.toString(a.W).toLowerCase())) print('Météo : choisis clair, nuageux, pluie, orage, brouillard ou neige (ciel réaliste activé).', 'warn'); }); }
     waterHeight(a) { if (!W.world) return 0; const r = core.waterAt(W.world, num(a.X), num(a.Z)); return r ? Math.round(r.height * 1000) / 1000 : 0; }
     splash(a) { return W.ready.then(() => { if (W.world) core.splash(W.world, num(a.X), num(a.Y), num(a.Z), num(a.S)); }); }
+    digSand(a) { return W.ready.then(() => { if (W.world) W.api.dig(num(a.X), num(a.Z), num(a.R), num(a.D)); }); }
+    breakRock(a, u) { return withObj(a.OBJ, u, o => W.api.breakRock(o)); }
     waterTrail(a) { if (W.world) core.trail(W.world, num(a.X), num(a.Z), num(a.W)); }
     setWaveHeight(a) { return W.ready.then(() => { if (W.world) core.setWaveHeight(W.world, num(a.H)); }); }
     setWaves(a) { return W.ready.then(() => { if (W.world) core.setWavesOn(W.world, a.ONOFF !== 'off'); }); }

@@ -110,6 +110,8 @@ class Object3D {
   touching(name = 'anything') { return this.W.api.touching(this.o, name); }
   distanceTo(name) { const t = Maxy.find(name); return t && t.o ? this.o.getWorldPosition(this.o.position.clone()).distanceTo(t.o.getWorldPosition(this.o.position.clone())) : Infinity; }
   destroy() { this.W.api.remove(this.o); }
+  /** Rocher : le casse en deux éclats (dir : [x, y, z], direction du coup). */
+  breakApart(dir) { return this.W.api.breakRock(this.o, dir); }
 }
 
 /** La Scène (script du monde ou de l'arrière-plan). */
@@ -176,7 +178,25 @@ const Maxy = {
     const v = name === 'vertical'
       ? (k('w') || k('z') || k('arrowup')) - (k('s') || k('arrowdown')) - pad(1)
       : (k('d') || k('arrowright')) - (k('a') || k('q') || k('arrowleft')) + pad(0);
-    return Math.max(-1, Math.min(1, v));
+    const W = window.__sc3d, t = W && W.touch;   // joystick tactile
+    return Math.max(-1, Math.min(1, v + (t ? (name === 'vertical' ? -t.y : t.x) : 0)));
+  },
+  /** Téléphone et tablette : joystick, boutons Saut (espace) et Action (E), regard au doigt. */
+  touch: {
+    show: () => { const W = window.__sc3d; W && W.api && W.api.touchControls(true); },
+    hide: () => { const W = window.__sc3d; W && W.api && W.api.touchControls(false); },
+    /** Inclinaison de l'appareil, de -1 à 1. */
+    tilt: () => { const W = window.__sc3d; return W && W.api ? W.api.tilt() : { leftRight: 0, frontBack: 0 }; },
+    vibrate: (ms = 80) => { const W = window.__sc3d; W && W.api && W.api.vibrate(ms); }
+  },
+  /** Réalité virtuelle (WebXR : Meta Quest, Pico, SteamVR). */
+  vr: {
+    showButton: (show = true) => { const W = window.__sc3d; W && W.api && W.api.vrButton(show); },
+    get active() { const W = window.__sc3d; return !!(W && W.api && W.api.inVR()); },
+    /** bouton : 'trigger', 'grip', 'A/X', 'B/Y', 'stick' ; main : 'right' ou 'left'. */
+    pressed: (button = 'trigger', hand = 'right') => { const W = window.__sc3d; return !!(W && W.api && W.api.vrPressed(button, hand)); },
+    /** Position de la manette dans le monde, ou null hors VR. */
+    hand: (hand = 'right') => { const W = window.__sc3d; return W && W.api ? W.api.vrHand(hand) : null; }
   },
   get mouse() {
     const m = state && state.runtime.ioDevices.mouse;
@@ -217,6 +237,8 @@ const Maxy = {
   nature: {
     waterHeight: (x, z, swellOnly = false) => { const W = window.__sc3d; return W && W.api ? W.api.waterHeight(x, z, swellOnly) : null; },
     splash: (x, y, z, strength = 1) => { const W = window.__sc3d; return !!(W && W.api && W.api.splash(x, y, z, strength)); },
+    /** Creuse le sable (ou la terre) d'un terrain : rayon et profondeur en mètres (profondeur négative : bosse). */
+    dig: (x, z, radius = 0.5, depth = 0.1) => { const W = window.__sc3d; return !!(W && W.api && W.api.dig(x, z, radius, depth)); },
     setWeather: w => { const W = window.__sc3d; return !!(W && W.api && W.api.setWeather(w)); },
     setWind: (speed, dir) => { const W = window.__sc3d; return !!(W && W.api && W.api.setWind(speed, dir)); },
     wind: () => { const W = window.__sc3d; return W && W.api ? W.api.wind() : { x: 0, z: 0, speed: 0, dir: 0 }; },
