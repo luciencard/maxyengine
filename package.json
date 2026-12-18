@@ -52,7 +52,11 @@
       "plugins-catalog/**",
       "library/**",
       "vendor/**",
-      "package.json"
+      "package.json",
+      "maxy-export.js",
+      "node_modules/resedit/**",
+      "node_modules/pe-library/**",
+      "!export/android-src/**"
     ],
     "fileAssociations": [
       {

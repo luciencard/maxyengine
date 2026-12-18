@@ -4,6 +4,7 @@ import { SceneView3D } from './scene-view3d.js';
 import { SceneView2D } from './scene-view2d.js';
 import { initPlugins } from './plugins.js';
 import { initPublish } from './publish.js';
+import { initExport } from './export.js';
 import { UiEditor, UI_TYPES, UI_ICON, defaultUiElement } from './ui-editor.js';
 import { AnimEditor, newClip } from './anim-editor.js';
 import { MAXY_DTS, JSCONFIG, jsTemplate, pyTemplate } from './maxyjs-types.js';
@@ -1466,20 +1467,10 @@ function detachPrefab(id) {
 
 
 
-// ---------------- Export du jeu en application ----------------
-async function exportGameApp() {
-  if (!studio.exportGame) return;
-  if (S.mode !== 'edit') stop();
-  await saveAll();
-  try {
-    const r = await studio.exportGame(DIR);
-    if (!r) return;
-    toast(`Jeu exporté : ${r.launcher}`);
-    log('ok', `Jeu exporté. Lance-le avec : ${r.launcher}. Pour le partager, compresse le dossier « ${r.folder} » en .zip.`);
-    studio.reveal(r.folder, '');
-  } catch (e) { toast('Export impossible : ' + cleanErr(e), true); }
-}
-if (studio.onExportProgress) studio.onExportProgress((text, pct) => status(`Export du jeu : ${text} (${pct} %)`));
+// ---------------- Export du jeu ----------------
+const saveConfig = () => writeText(allFiles().includes('project.maxycode') ? 'project.maxycode' : 'project.scratchcode', JSON.stringify(S.config, null, 2));
+const askSecret = title => modal(title, '<input class="f" type="password" autocomplete="off">');
+const exporter = initExport({ esc, icon, studio, S, DIR, cleanErr, saveConfig, askSecret, filesBy, resolveUrl, saveAll: () => saveAll(), stop: () => stop(), log: (l, t) => log(l, t) });
 
 // ---------------- Assistants IA (MCP) ----------------
 /** Un assistant vient peut-être d'écrire sur le disque : on relit scène et scripts avant de lancer (sinon l'ancienne copie en mémoire serait réenregistrée). */
@@ -2064,7 +2055,7 @@ const MENUS = {
     { label: 'Tout enregistrer', ic: 'save', key: 'Ctrl+S', fn: saveAll },
     ...(publisher ? [{ label: 'Publier sur MaxyGame…', ic: 'rocket', fn: () => publisher.publish() }, { label: 'Compte MaxyGame…', ic: 'settings', fn: () => publisher.accountMenu() }] : []),
     { label: 'Exporter le projet (.maxycode)…', ic: 'share', fn: exportProject },
-    { label: `Exporter le jeu en application (${studio.platform === 'win32' ? '.exe Windows' : studio.platform === 'darwin' ? '.app macOS' : 'Linux'})…`, ic: 'rocket', fn: exportGameApp },
+    { label: 'Exporter le jeu…', ic: 'rocket', fn: () => exporter.open() },
     '-',
     ...(EDITORS.length
       ? EDITORS.map(ed => ({ label: `Ouvrir dans ${ed.label}`, ic: 'code', fn: () => openInEditor(ed.id) }))
@@ -2143,7 +2134,7 @@ async function exportProject() {
     if (p) { toast('Projet exporté : ' + p); log('ok', 'Projet exporté : ' + p); }
   } catch (e) { toast(cleanErr(e), true); }
 }
-$('#exportBtn').onclick = exportProject;
+$('#exportBtn').onclick = () => exporter.open();
 // Publication sur MaxyGame (bouton Publier et menu Fichier)
 const publisher = studio.publish ? initPublish({ $, esc, modal, toast, log, status, S, DIR, cleanErr, play: () => play(), stop: () => stop(), saveAll: () => saveAll(), activateTab: t => activateTab(t) }) : null;
 if ($('#publishBtn')) { if (publisher) $('#publishBtn').onclick = () => publisher.publish(); else $('#publishBtn').hidden = true; }

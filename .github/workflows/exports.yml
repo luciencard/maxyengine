@@ -21,14 +21,16 @@ jobs:
           curl -sSLo bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
           mv sortie/*.apk jeu.apk; mv sortie/*.aab jeu.aab
           java -jar bundletool.jar validate --bundle=jeu.aab | tail -3
-          java -jar bundletool.jar build-apks --bundle=jeu.aab --output=jeu.apks --mode=universal && unzip -p jeu.apks universal.apk > universel.apk
+          keytool -genkeypair -keystore essai.jks -storepass essai123 -keypass essai123 -alias essai -keyalg RSA -dname CN=Essai 2>/dev/null
+          java -jar bundletool.jar build-apks --bundle=jeu.aab --output=jeu.apks --mode=universal --ks=essai.jks --ks-pass=pass:essai123 --ks-key-alias=essai --key-pass=pass:essai123 && unzip -p jeu.apks universal.apk > universel.apk
           cat > essai.sh <<'S'
+          adb shell settings put secure immersive_mode_confirmations confirmed
           jouer() {
             adb uninstall com.haydar.demo >/dev/null 2>&1; adb install "$1" || return 1
             adb logcat -c; adb shell am start -W -n com.haydar.demo/com.maxygame.player.MainActivity
             for i in $(seq 1 120); do adb logcat -d | grep -q MAXY_PRET && break; sleep 2; done
             adb logcat -d | grep -E "chromium|AndroidRuntime|cr_" | cut -c1-300 | tail -30
-            adb exec-out screencap -p > "$2"; adb logcat -d | grep -q MAXY_PRET
+            sleep 15; adb exec-out screencap -p > "$2"; adb logcat -d | grep -q MAXY_PRET
           }
           jouer jeu.apk apk.png && echo APK_OK && jouer universel.apk aab.png && echo AAB_OK
           S

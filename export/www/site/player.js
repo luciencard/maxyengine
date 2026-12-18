@@ -11,6 +11,7 @@ const MIME = {
   ply: 'application/octet-stream', dae: 'model/vnd.collada+xml', json: 'application/json', sc: 'text/plain', mc: 'text/plain', md: 'text/plain', js: 'text/javascript', anim: 'application/json'
 };
 const ENGINE_CSS = `
+  .coords{display:none!important}
   html,body{background:#0d0f14!important;overflow:hidden!important}
   .menubar,.editor-pane,.target-pane,.stage-header,.bottom-nav,.m-sheet,.sheet-back,.toast,.modal-back,.backpack{display:none!important}
   .gui{padding:0!important;margin:0!important;height:100vh!important;display:flex!important;align-items:center!important;justify-content:center!important}

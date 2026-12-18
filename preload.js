@@ -13,6 +13,18 @@ contextBridge.exposeInMainWorld('studio', {
   readProject: (dir) => ipcRenderer.invoke('project:read', dir),
   exportProject: (dir, name) => ipcRenderer.invoke('project:export', dir, name),
   exportGame: (dir) => ipcRenderer.invoke('export:game', dir),
+  exporter: {
+    defaults: (dir) => ipcRenderer.invoke('export:defaults', dir),
+    check: (dir, target, opts) => ipcRenderer.invoke('export:check', dir, target, opts),
+    run: (dir, target, opts, icon, out) => ipcRenderer.invoke('export:run', dir, target, opts, icon, out),
+    pickDir: (from) => ipcRenderer.invoke('export:pickDir', from),
+    open: (file) => ipcRenderer.invoke('export:open', file),
+    keyInfo: (id) => ipcRenderer.invoke('export:keyInfo', id),
+    keySave: (id, pass) => ipcRenderer.invoke('export:keySave', id, pass),
+    keyLoad: (id, pass) => ipcRenderer.invoke('export:keyLoad', id, pass),
+    xcode: () => ipcRenderer.invoke('xcode:status'),
+    xcodeRun: (dir, action) => ipcRenderer.invoke('xcode:run', dir, action)
+  },
   onExportProgress: (cb) => ipcRenderer.on('export:progress', (_e, text, pct) => cb(text, pct)),
   playArchive: (dir, spec) => ipcRenderer.invoke('play:archive', dir, spec),
   importAssets: (dir, folder) => ipcRenderer.invoke('assets:import', dir, folder),

@@ -1,7 +1,7 @@
 // Export d'un jeu MaxyStudio vers chaque plateforme. Ce module ne dépend pas d'Electron : l'application et les tests l'utilisent pareil.
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
-const { buildWww } = require('./www'), { buildAndroid } = require('./android'), { newKey } = require('./signature'), { pngRGBA, pngRGB } = require('./png');
+const { buildWww } = require('./www'), { buildAndroid } = require('./android'), { newKey, certDer } = require('./signature'), { pngRGBA, pngRGB } = require('./png');
 const { desktopFiles, asciiName } = require('./bureau'), { tgz, deb } = require('./linux'), { buildMsix } = require('./msix'), { steamFiles } = require('./steam'), { xcodeProject, buildSteps } = require('./xcode');
 const { writeZip } = require('./zip');
 
@@ -103,4 +103,4 @@ async function exportTo(ctx, target, { files, game, icon, keys, out, send = () =
   }
   throw new Error('Plateforme inconnue.');
 }
-module.exports = { exportTo, check, newKey, iconSet, asciiName, buildSteps, writeZip, buildWww, freshDir, writeTree };
+module.exports = { exportTo, check, newKey, certDer, iconSet, asciiName, buildSteps, writeZip, buildWww, freshDir, writeTree };
