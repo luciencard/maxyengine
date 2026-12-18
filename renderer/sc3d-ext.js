@@ -490,6 +490,10 @@
     // option « Au lancement » décochée : pas d'éclaboussure pour les objets posés au-dessus de l'eau qui y tombent au démarrage
     const debut = def.startSplash === false && (W.world.waterTime || 0) < 4;
     if (sub > 0 && !wasIn && body.v.y < -3 && !debut) core.splash(W.world, p.x, hit.height, p.z, Math.min(3, -body.v.y / 6));
+    // un objet qui avance à la surface laisse un sillage
+    const wp = obj.userData.wPrev, mv = wp ? Math.hypot(p.x - wp.x, p.z - wp.z) : 0;
+    if (def.reactive !== false && sub > 0 && sub < 1 && mv > 0.012 && mv < 4) core.disturb(W.world, p.x, p.z, Math.max(0.35, (box.max.x - box.min.x + box.max.z - box.min.z) * 0.22), Math.min(0.3, (mv / Math.max(dt, 1e-3)) * 0.05), false, wp.x, wp.z);
+    if (wp) wp.copy(p); else obj.userData.wPrev = p.clone();
     if (sub <= 0 || def.floating === false) return;
     body.v.y += W.gravity * body.gravity * sub * 2.1 * dt;
     const k = Math.max(0, 1 - 1.6 * sub * dt);

@@ -172,9 +172,9 @@ Object.assign(T3D, {
       'scenes/Main.scene': scene('3d', {
         environment: natureEnv(19.4, { nature: { azimuth: 180, wind: 3 } }), worldScript: 'scripts/Monde.mc',
         objects: [
-          obj('terrain', 'Plage', { collider: true, terrain: { preset: 'plage', seed: 4, size: 120, res: 192, height: 6, erosion: 0.6, deformable: true,
+          obj('terrain', 'Plage', { collider: true, terrain: { preset: 'plage', seed: 4, size: 120, res: 192, height: 6, erosion: 0, deformable: true,
             colors: { sand: '#d8bf94', grass: '#c9b48a', rock: '#8a7f72', snow: '#f2f4f7' }, levels: { sand: 6, snow: 400 } } }),
-          obj('water', 'Mer', { collider: false, water: { size: 600, detail: 'ultra', waves: true, height: 0.25, length: 18, speed: 1, direction: 0, choppiness: 0.4,
+          obj('water', 'Mer', { collider: false, water: { size: 600, detail: 'ultra', waves: true, height: 1.1, length: 36, speed: 1, direction: 0, choppiness: 0.55,
             deep: '#0a3c55', shallow: '#2a9c96', foam: true, opacity: 0.92, floating: false, splashes: true, reactive: true, horizon: true, reflections: true } }),
           ...rocks.map(([name, style, seed, size, pos]) => obj('rock', name, { position: pos, script: 'scripts/Rocher.mc', rock: { style, seed, size, color: '#8d7f70', breakable: true }, rigidbody: { enabled: true, gravity: 1, bounce: 0.05 } })),
           obj('capsule', 'Joueur', { position: [14, 4, -2], rotation: [0, -90, 0], script: 'scripts/Joueur.mc', rigidbody: { enabled: true }, mesh: { color: '#c9ccd4', opacity: 0, castShadow: false } }),

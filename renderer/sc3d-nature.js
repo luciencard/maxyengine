@@ -1,10 +1,12 @@
 // Nature réaliste de MaxyStudio : ciel physique (soleil, lune, étoiles, nuages), cycle jour/nuit, météo,
-// et océan à vagues (vagues de Gerstner) qui fait flotter les objets et réagit aux impacts.
+// et océan côtier (sc3d-ocean.js) qui fait flotter les objets et réagit aux impacts.
 // Utilisé par l'éditeur (vue Scène) et par le moteur de jeu, pour que les deux montrent exactement la même chose.
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
+import { oceanUniforms, oceanSetup, oceanHeight, shoreField, disturb, updateSim, SIMU, GLSL_OCEAN, GLSL_SIM, N_CAP } from './sc3d-ocean.js';
 import { Lensflare, LensflareElement } from 'three/addons/objects/Lensflare.js';
 
+export { disturb };
 export const WEATHER_NAMES = { clair: 'Ciel clair', nuageux: 'Nuageux', pluie: 'Pluie', orage: 'Orage', brouillard: 'Brouillard', neige: 'Neige' };
 // Réglages de chaque météo : trouble de l'air, couverture nuageuse, lumière, force des vagues, brouillard, précipitations
 const WEATHER = {
@@ -24,59 +26,6 @@ export function defaultWater() {
     size: 300, detail: 'ultra', waves: true, height: 1.2, length: 36, speed: 1, direction: 0, choppiness: 0.55,
     deep: '#06324f', shallow: '#1b8a8f', foam: true, opacity: 0.95, floating: true, splashes: true, startSplash: true, reactive: true, horizon: true, reflections: true
   };
-}
-
-// ---------------------------------------------------------------- Vagues (mêmes calculs sur le processeur et la carte graphique)
-// Houle : 8 grandes vagues (longueur relative, direction, part de la hauteur).
-const WAVE_SHAPE = [[1, 0, 0.3], [0.79, 23, 0.21], [0.61, -31, 0.17], [0.47, 47, 0.12], [0.36, -58, 0.09], [0.27, 79, 0.06], [0.2, -14, 0.035], [0.14, 113, 0.025]];
-// Clapot : 12 petites vagues en vrai relief (longueur en mètres, direction autour du vent).
-const CHOP_SHAPE = [[6.1, 12], [4.7, -34], [3.6, 47], [2.8, -8], [2.15, 63], [1.65, -55], [1.27, 26], [0.98, -71], [0.76, 39], [0.59, -19], [0.46, 81], [0.36, -44]];
-const NW = WAVE_SHAPE.length + CHOP_SHAPE.length;
-const PHASE = Array.from({ length: NW }, (_, i) => (((Math.sin(i * 12.9898 + 1) * 43758.5453) % 1) + 1) % 1 * Math.PI * 2);
-/** État de la mer (0 = plate, 1 = normale, 2 = forte) : règle la pente des petites vagues. */
-function seaState(w, weatherFactor) {
-  const H = Math.max(0, +w.height || 0);
-  return w.waves && H > 0 ? Math.min(2, Math.max(0.15, H / 1.2)) * Math.sqrt(weatherFactor) : 0;
-}
-/** Les vagues d'un plan d'eau : direction, nombre d'onde, amplitude, raideur, vitesse, longueur, phase. */
-function waveSet(w, weatherFactor = 1, wind = null) {
-  if (!w.waves) return [];
-  const H = Math.max(0, +w.height || 0) * weatherFactor, L = Math.max(2, +w.length || 36), base = ((+w.direction || 0) * Math.PI) / 180, sp = +w.speed || 1;
-  // Le clapot naît du vent : il suit sa direction et grossit avec sa force (la houle, elle, vient de loin)
-  const wBase = wind ? wind.dir : base, wK = wind ? Math.min(1.8, Math.max(0.3, Math.sqrt(wind.speed / 7))) : 1;
-  // Crêtes : la part « pointue » des vagues (Gerstner) ; la tempête les rend plus raides
-  const chop = Math.min(1, Math.max(0, Math.min(1, +w.choppiness || 0)) * (0.85 + 0.2 * weatherFactor));
-  const swell = WAVE_SHAPE.map(([lf, deg, af], i) => {
-    const k = (2 * Math.PI) / (L * lf), a = base + (deg * Math.PI) / 180;
-    return { dx: Math.sin(a), dz: Math.cos(a), k, A: H * af, c: Math.sqrt(9.81 / k) * sp, L: L * lf, ph: PHASE[i], Q: 0 };
-  });
-  const sea = seaState(w, weatherFactor);
-  const small = CHOP_SHAPE.map(([len, deg], j) => {
-    const k = (2 * Math.PI) / len, a = wBase + (deg * Math.PI) / 180;
-    return { dx: Math.sin(a), dz: Math.cos(a), k, A: (0.072 * sea * wK) / k, c: Math.sqrt(9.81 / k) * sp, L: len, ph: PHASE[WAVE_SHAPE.length + j], Q: 0 };
-  });
-  // Somme des pentes « pointues » < 1 : les crêtes se resserrent sans se retourner
-  for (const [list, part] of [[swell, 0.55], [small, 0.6]]) for (const v of list) v.Q = v.A > 0 ? Math.min(1, (chop * part) / (v.k * v.A * list.length)) : 0;
-  return swell.concat(small);
-}
-function displace(waves, x, z, t, out) {
-  out.x = 0; out.y = 0; out.z = 0;
-  for (const v of waves) {
-    const f = v.k * (v.dx * x + v.dz * z - v.c * t) + v.ph, c = Math.cos(f);
-    out.x += v.Q * v.A * v.dx * c; out.z += v.Q * v.A * v.dz * c; out.y += v.A * Math.sin(f);
-  }
-  return out;
-}
-function rippleHeight(ripples, x, z, t) {
-  let y = 0;
-  for (const r of ripples) {
-    const age = t - r.t;
-    if (age < 0 || age > 6) continue;
-    const d = Math.hypot(x - r.x, z - r.z);
-    if (d > age * 5.5) continue;
-    y += r.s * Math.exp(-d * 0.12 - age * 0.9) * Math.sin(d * 2.4 - age * 9);
-  }
-  return y;
 }
 
 /**
@@ -146,107 +95,52 @@ function detailTexture() {
   return (DETAIL = t);
 }
 
-const GLSL_WAVES = /* glsl */`
-uniform float uTime;
-uniform vec4 uWave[${NW}];     // dx, dz, k, A
-uniform vec4 uWaveQC[${NW}];   // Q, c, longueur, phase
-uniform vec4 uRip[8];          // x, z, t0, force
-uniform vec2 uGridOff;
-varying float vCrest;
-varying float vJac;
-varying vec3 vWorldWater;
-varying vec2 vLocalW;
-varying vec2 vP0;
-float maxyRipple(vec2 p) {
-  float y = 0.0;
-  for (int i = 0; i < 8; i++) {
-    float age = uTime - uRip[i].z;
-    if (uRip[i].w == 0.0 || age < 0.0 || age > 6.0) continue;
-    float d = distance(p, uRip[i].xy);
-    if (d > age * 5.5) continue;
-    y += uRip[i].w * exp(-d * 0.12 - age * 0.9) * sin(d * 2.4 - age * 9.0);
-  }
-  return y;
-}
-// r : distance à la caméra. Une vague trop petite pour la grille à cette distance s'efface (pas de scintillement).
-vec3 maxyWaves(vec2 p, float r, out vec3 n, out float jac) {
-  vec3 d = vec3(0.0); n = vec3(0.0, 1.0, 0.0);
-  float crest = 0.0, amp = 0.0, jxx = 1.0, jzz = 1.0, jxz = 0.0;
-  for (int i = 0; i < ${NW}; i++) {
-    vec4 w = uWave[i]; vec4 q = uWaveQC[i];
-    // empreinte d'un sommet = 1,2 x l'écart entre deux anneaux de la grille ; chaque vague s'efface à sa propre taille
-    float A = w.w * (1.0 - smoothstep(0.18 * q.z, 0.5 * q.z, 0.0135 * r));
-    if (A <= 0.0) continue;
-    float f = w.z * (dot(w.xy, p) - q.y * uTime) + q.w;
-    float cf = cos(f), sf = sin(f), QA = q.x * A;
-    d.x += QA * w.x * cf; d.z += QA * w.y * cf; d.y += A * sf;
-    n.x -= w.x * w.z * A * cf; n.z -= w.y * w.z * A * cf; n.y -= q.x * w.z * A * sf;
-    float s = QA * w.z * sf;
-    jxx -= s * w.x * w.x; jzz -= s * w.y * w.y; jxz -= s * w.x * w.y;
-    if (i < ${WAVE_SHAPE.length}) { crest += A * sf; amp += A; }
-  }
-  float rp = maxyRipple(p);
-  float e = 0.35;
-  float rx = maxyRipple(p + vec2(e, 0.0)) - rp, rz = maxyRipple(p + vec2(0.0, e)) - rp;
-  n = normalize(n + vec3(-rx / e, 0.0, -rz / e));
-  d.y += rp;
-  vCrest = amp > 0.0 ? clamp(crest / amp, -1.0, 1.0) : 0.0;
-  jac = jxx * jzz - jxz * jxz;
-  return d;
-}`;
-
+const _vp = new THREE.Vector4(), _cc = new THREE.Color(), _lvl = new THREE.Vector3(), _lv2 = new THREE.Vector3();
 const _shC = new THREE.Vector3(), _shF = new THREE.Vector3();
 const _o = new THREE.Vector3(), _c = new THREE.Vector3(), _v = new THREE.Vector3(), _t = new THREE.Vector3(), _look = new THREE.Vector3();
 const _n = new THREE.Vector3(0, 1, 0), _rot = new THREE.Matrix4(), _plane = new THREE.Plane(), _clip = new THREE.Vector4(), _q = new THREE.Vector4(), _size = new THREE.Vector2();
 
 /** Le maillage d'un plan d'eau (objet « water »). */
+const _defDeep = new THREE.Color('#06324f'), _defShal = new THREE.Color('#1b8a8f');
 export function buildWater(def) {
   const w = (def.water = Object.assign(defaultWater(), def.water || {}));
   const size = Math.max(10, Math.min(2000, +w.size || 300));
   const geo = polarGrid(SEGMENTS.ultra);   // une seule qualité : Realistic Water
+  // Couleurs choisies : teintes par rapport à l'eau de mer naturelle
+  const tint = (hex, ref) => { const c = new THREE.Color(hex || '#1b8a8f'); return new THREE.Vector3(...['r', 'g', 'b'].map(k => Math.max(0.3, Math.min(3, (c[k] + 0.02) / (ref[k] + 0.02))))); };
+  const op = Math.max(0.3, Math.min(1, +w.opacity || 0.95));
   const uniforms = {
-    uTime: { value: 0 },
-    uWave: { value: Array.from({ length: NW }, () => new THREE.Vector4()) },
-    uWaveQC: { value: Array.from({ length: NW }, () => new THREE.Vector4()) },
+    ...oceanUniforms(), ...SIMU, ...CSH,
     uGridOff: { value: new THREE.Vector2() },
     uHalf: { value: w.horizon ? 0 : size / 2 },
     uTrail: { value: Array.from({ length: 24 }, () => new THREE.Vector4(0, 0, -99, 0)) },
-    uSunDir: { value: new THREE.Vector3(0, 1, 0) },
-    uSunK: { value: 1 },
-    uChop: { value: 1 },
-    uSea: { value: 1 },
-    uDetO: { value: new THREE.Vector4() }, uDetO2: { value: new THREE.Vector2() }, uDetO3: { value: new THREE.Vector4() }, ...CSH,
-    uSunCol: { value: new THREE.Color(1, 0.95, 0.85) }, uSlope2: { value: 0.04 },
-    uDetail: { value: detailTexture() },
-    uRefl: { value: null },
-    uReflMat: { value: new THREE.Matrix4() },
-    uReflOn: { value: 0 },
-    uLevel: { value: 0 },
-    uRip: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
-    uShallow: { value: new THREE.Color(w.shallow) },
-    uFoam: { value: w.foam ? 1 : 0 },
-    uRain: { value: 0 },
-    uTerr: SHORE.uTerr, uTerrOn: SHORE.uTerrOn, uTerrInv: SHORE.uTerrInv, uTerrInfo: SHORE.uTerrInfo,
-    uWindDir: { value: new THREE.Vector2(0, 1) }
+    uDetail: { value: detailTexture() }, uDetO: { value: new THREE.Vector4() },
+    uRefl: { value: null }, uReflD: { value: null }, uReflInv: { value: new THREE.Matrix4() }, uReflMat: { value: new THREE.Matrix4() }, uReflOn: { value: 0 },
+    uRefr: { value: null }, uRefrD: { value: null }, uRefrOn: { value: 0 }, uPV: { value: new THREE.Matrix4() }, uPVi: { value: new THREE.Matrix4() },
+    uTintD: { value: tint(w.deep, _defDeep) }, uTintS: { value: tint(w.shallow, _defShal) },
+    uFoam: { value: w.foam === false ? 0 : 1 }, ocGris: { value: 0 }
   };
-  const mat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(w.deep), roughness: 0.05, metalness: 0, ior: 1.333, specularIntensity: 1, envMapIntensity: 1,
-    transparent: true, opacity: +w.opacity || 1, side: THREE.DoubleSide
-  });
+  uniforms.ocSig.value.multiplyScalar(op > 0.95 ? 1 + (op - 0.95) * 6 : Math.pow(op / 0.95, 2.5));
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, metalness: 0, ior: 1.333, envMapIntensity: 1, transparent: true, side: THREE.DoubleSide });
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uniforms);
-    sh.vertexShader = GLSL_WAVES + '\n' + sh.vertexShader
-      .replace('#include <beginnormal_vertex>', `vec3 gp = position; gp.xz += uGridOff;
-  vec3 wp0 = (modelMatrix * vec4(gp, 1.0)).xyz; vec3 waveN; float waveJ;
-  vec3 waveD = maxyWaves(wp0.xz, max(1.0, distance(cameraPosition.xz, wp0.xz)), waveN, waveJ);
-  vJac = waveJ; vLocalW = gp.xz; vP0 = wp0.xz; vec3 objectNormal = waveN;`)
-      .replace('#include <begin_vertex>', 'vec3 transformed = gp + waveD; vWorldWater = wp0 + waveD;');
-    sh.fragmentShader = `uniform vec3 uShallow; uniform float uFoam; uniform float uRain; uniform float uTime; varying float vCrest; varying float vJac; varying vec3 vWorldWater; varying vec2 vLocalW;
-uniform vec4 uTrail[24]; uniform vec3 uSunDir; uniform float uSunK; uniform float uChop; uniform float uSea; uniform float uHalf;
-uniform vec3 uSunCol; uniform float uSlope2; uniform vec4 uDetO3; uniform vec4 uDetO; uniform vec2 uDetO2; uniform vec2 uWindDir; uniform sampler2D uTerr; uniform float uTerrOn; uniform mat4 uTerrInv; uniform vec4 uTerrInfo; uniform sampler2D uDetail; uniform sampler2D uRefl; uniform mat4 uReflMat; uniform float uReflOn; uniform float uLevel;
-// Gouttes de pluie : un cercle qui s'ouvre dans chaque case de 0,6 m, à un moment au hasard
-precision highp sampler3D;
-uniform sampler3D uCsNoise; uniform float uCsOn; uniform float uCsCover; uniform float uCsBase; uniform vec3 uCsSun; uniform vec3 uCsShift;
+    sh.vertexShader = GLSL_OCEAN + GLSL_SIM + `
+uniform vec2 uGridOff; varying vec3 vWorldWater; varying vec2 vLocalW;
+` + sh.vertexShader
+      .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);')
+      .replace('#include <begin_vertex>', `vec3 gp = position; gp.xz += uGridOff; vLocalW = gp.xz;
+  vec3 wp0 = (modelMatrix * vec4(gp, 1.0)).xyz; float rw = distance(cameraPosition.xz, wp0.xz), hw = ocTide;
+  if (rw < 6000.0) {
+    ocField(wp0.xz);
+    hw = ocWave(wp0.xz, ocS, ocAl(wp0.xz), ocBed, 0.0112 * max(1.0, rw));
+    if (rw < 60.0) hw += ocSimAt(wp0.xz).r * 0.26 * smoothstep(-0.02, 0.18, hw - ocBed);
+  }
+  vec3 transformed = gp; transformed.y += hw - wp0.y; vWorldWater = vec3(wp0.x, hw, wp0.z);`);
+    sh.fragmentShader = 'precision highp sampler3D;\n' + GLSL_OCEAN + GLSL_SIM + `
+varying vec3 vWorldWater; varying vec2 vLocalW;
+uniform vec4 uTrail[24], uDetO; uniform float ocGris, uHalf, uFoam, uReflOn, uRefrOn; uniform vec3 uTintD, uTintS;
+uniform sampler2D uDetail, uRefl, uRefr; uniform highp sampler2D uRefrD, uReflD; uniform mat4 uReflInv, uReflMat, uPV, uPVi;
+uniform sampler3D uCsNoise; uniform float uCsOn, uCsCover, uCsBase; uniform vec3 uCsSun, uCsShift;
 // Ombre des nuages en volume : le point de la couche de nuages au-dessus, dans la direction du soleil
 float ombreNuage(vec3 w) {
   if (uCsOn < 0.5) return 1.0;
@@ -255,230 +149,199 @@ float ombreNuage(vec3 w) {
   float wm = clamp((texture(uCsNoise, vec3(q / 2500.0, 0.37)).r - 0.5) / 0.34, 0.0, 1.0) * 0.75 + clamp((texture(uCsNoise, vec3(q / 900.0, 0.71)).r - 0.5) / 0.34, 0.0, 1.0) * 0.25;
   return 1.0 - 0.62 * smoothstep(1.0 - uCsCover + 0.05, 1.0 - uCsCover + 0.3, wm);
 }
-float mxOmbre;
-float mxH2(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 15743.123); }
+// Gouttes de pluie : un cercle qui s'ouvre dans chaque case, à un moment au hasard
 vec2 mxRain(vec2 p, float t) {
   vec2 s = vec2(0.0);
   for (int l = 0; l < 2; l++) {
-    vec2 q = p * (1.7 + float(l) * 1.4) + float(l) * 7.3;
-    vec2 i = floor(q), f = fract(q) - 0.5;
-    float ph = fract(t * 0.85 + mxH2(i));
-    vec2 c = f - (vec2(mxH2(i + 3.1), mxH2(i + 5.7)) - 0.5) * 0.5;
-    float d = length(c), rad = ph * 0.45;
-    float w = exp(-pow((d - rad) * 26.0, 2.0)) * (1.0 - ph);
-    s += c / (d + 1e-3) * w * 1.1;
+    vec2 q = p * (3.4 + float(l) * 2.3) + float(l) * 7.3, i = floor(q), f = fract(q) - 0.5;
+    float ph = fract(t * 0.85 + ocH1(i));
+    vec2 c = f - (vec2(ocH1(i + 3.1), ocH1(i + 5.7)) - 0.5) * 0.5;
+    float d = length(c);
+    s += c / (d + 1e-3) * exp(-pow((d - ph * 0.45) * 26.0, 2.0)) * (1.0 - ph) * 1.1;
   }
   return s;
 }
-// Pente du relevé de mer (3 tailles qui dérivent dans des sens différents : pas de motif qui se répète)
-// fp : taille d'un pixel sur l'eau (m). Un détail plus fin qu'un pixel est retiré (sinon il scintille en points)
-// et sa pente est rendue au reflet sous forme de flou (mxLost).
-float mxLost;
-vec2 mxDetail(vec2 p, float t, float vd, float fp) {
-  float ka = 1.0 - smoothstep(0.06, 0.25, fp), kb = 1.0 - smoothstep(0.16, 0.7, fp), kc = 1.0 - smoothstep(0.015, 0.06, fp), ke = 1.0 - smoothstep(0.5, 2.0, fp);
-  vec2 a = texture2D(uDetail, p / 9.0 + uDetO.xy + vec2(t * 0.021, t * 0.013)).rg - 0.5;
-  vec2 q = mat2(0.8, -0.6, 0.6, 0.8) * p;
-  vec2 b = texture2D(uDetail, q / 23.0 + uDetO2 - vec2(t * 0.011, -t * 0.017)).rg - 0.5;
-  vec2 c = texture2D(uDetail, p.yx / 2.7 + uDetO.zw + vec2(-t * 0.05, t * 0.03)).rg - 0.5;
-  float wb = 0.75 * smoothstep(6.0, 60.0, vd), wc = 0.45 * (1.0 - smoothstep(3.0, 22.0, vd));
-  mxLost = 0.55 * (1.0 - ka) + wb * (1.0 - kb) + wc * (1.0 - kc);
-  // grande échelle (60 m) : la mer garde son grain jusqu'à l'horizon
-  vec2 e = texture2D(uDetail, q.yx / 61.0 + uDetO.zw * 0.044 + vec2(t * 0.006, -t * 0.004)).rg - 0.5;
-  float we = 0.55 * smoothstep(30.0, 300.0, vd);
-  mxLost += we * (1.0 - ke);
-  // très loin / très haut : grandes rides du vent (260 m) et nappes (1,1 km), filtrées comme le reste
-  float kf = 1.0 - smoothstep(4.0, 16.0, fp), kg = 1.0 - smoothstep(18.0, 70.0, fp);
-  vec2 f2d = texture2D(uDetail, p / 260.0 + uDetO3.xy + vec2(t * 0.0015, t * 0.001)).rg - 0.5;
-  vec2 g2d = texture2D(uDetail, q.yx / 1100.0 + uDetO3.zw + vec2(-t * 0.0004, t * 0.0006)).rg - 0.5;
-  float wf = 0.45 * smoothstep(150.0, 1500.0, vd), wg = 0.3 * smoothstep(900.0, 6000.0, vd);
-  mxLost += wf * (1.0 - kf) + wg * (1.0 - kg);
-  e = e * we * ke + f2d * wf * kf + g2d * wg * kg; we = 1.0; ke = 1.0;
-  return a * 0.55 * ka + b * wb * kb + c.yx * wc * kc + e * we * ke;
+// Monde derrière la surface (image de la scène sans l'eau, avec sa profondeur)
+vec2 mxUv(vec3 p) { vec4 c = uPV * vec4(p, 1.0); return c.xy / max(c.w, 1e-4) * 0.5 + 0.5; }
+vec4 mxFond(vec2 uv) { float z = texture2D(uRefrD, uv).r; vec4 p = uPVi * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); return vec4(p.xyz / p.w, z < 0.9999999 ? 1.0 : 0.0); }
+vec2 mxMir(vec3 p) { vec4 c = uReflMat * vec4(p, 1.0); return c.xy / max(c.w, 1e-3); }
+float mxMirD(vec2 uv, vec3 P, vec3 R) { uv = clamp(uv, 0.002, 0.998); float z = texture2D(uReflD, uv).r; if (z > 0.99999) return 60.0; vec4 q = uReflInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 d = q.xyz / q.w - P; return length(d) * sign(dot(d.xz, R.xz) + 0.35); }
+float mxGgx(vec3 N, vec3 V, vec3 L, float a) {
+  vec3 H = normalize(V + L); float nh = max(0.0, dot(N, H)), nv = max(1e-4, dot(N, V)), nl = max(0.0, dot(N, L));
+  if (nl <= 0.0) return 0.0;
+  float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0, k = (a + 1.0) * (a + 1.0) * 0.125;
+  return min(45.0, a2 / max(1e-6, 3.14159265 * d * d) * (nv / (nv * (1.0 - k) + k)) * (nl / (nl * (1.0 - k) + k)) / (4.0 * nv));
 }
-// Profondeur sous la surface (fond = premier terrain de la scène) : grande si pas de terrain
-float mxDepth(vec3 w) {
-  if (uTerrOn < 0.5) return 100.0;
-  vec4 l = uTerrInv * vec4(w.x, 0.0, w.z, 1.0);
-  vec2 g = (l.xz / uTerrInfo.x + 0.5) * uTerrInfo.y;
-  if (g.x < 0.0 || g.y < 0.0 || g.x > uTerrInfo.y || g.y > uTerrInfo.y) return 100.0;
-  float h = texture2D(uTerr, (g + 0.5) / (uTerrInfo.y + 1.0)).r;
-  return w.y - (uTerrInfo.z + h * uTerrInfo.w);
-}
-// Vraies vagues en 3D, calculées pour chaque pixel (dérivées exactes de la somme de Gerstner) :
-// les crêtes restent nettes même là où la grille est large. Chaque vague s'efface quand elle devient
-// plus petite que le pixel (pas de grain ni de scintillement vers l'horizon).
-uniform vec4 uWave[${NW}]; uniform vec4 uWaveQC[${NW}]; uniform vec4 uRip[8]; varying vec2 vP0;
-vec3 mxN; float mxJ;
-float mxRipF(vec2 p) {
-  float y = 0.0;
-  for (int i = 0; i < 8; i++) {
-    float age = uTime - uRip[i].z;
-    if (uRip[i].w == 0.0 || age < 0.0 || age > 6.0) continue;
-    float d = distance(p, uRip[i].xy);
-    if (d > age * 5.5) continue;
-    y += uRip[i].w * exp(-d * 0.12 - age * 0.9) * sin(d * 2.4 - age * 9.0);
+vec3 mxN; float mxVd, mxRough, mxDep, mxPx, mxPxB, mxOmbre, mxSimB;
+// Normale de la surface : vraies vagues + rides fines, filtrées selon la taille du pixel (aucun scintillement)
+void mxSurface() {
+  vec3 P = vWorldWater; mxVd = distance(P, cameraPosition);
+  ocField(P.xz);
+  float al = ocAl(P.xz), s = ocS, bed = ocBed; vec2 g = ocG;
+  vec2 fw = fwidth(P.xz); mxPx = max(length(fw), 1e-4); mxPxB = max(min(length(dFdx(P)), length(dFdy(P))), 1e-4);
+  float e = clamp(mxPx * 0.85, 0.035, 1.25);
+  float hX = ocWave(P.xz + vec2(e, 0.0), s + e * g.x, al + e * ocAlong.x, bed, mxPx), hZ = ocWave(P.xz + vec2(0.0, e), s + e * g.y, al + e * ocAlong.y, bed, mxPx);
+  float h0 = ocWave(P.xz, s, al, bed, mxPx);   // en dernier : garde l'écume du point lui-même
+  vec2 sl = vec2(hX - h0, hZ - h0) / e; float var = ocVar;
+  if (ocSimC.z > 0.5 && distance(cameraPosition.xz, P.xz) < 60.0) {
+    vec4 q = ocSimAt(P.xz); float k = 0.26 * smoothstep(-0.02, 0.18, P.y - bed);
+    sl += vec2(ocSimAt(P.xz + vec2(0.14, 0.0)).r - q.r, ocSimAt(P.xz + vec2(0.0, 0.14)).r - q.r) / 0.14 * k; mxSimB = q.b;
   }
-  return y;
-}
-void mxGerstner(vec2 p) {
-  float fp = 2.0 * (fwidth(p.x) + fwidth(p.y));
-  vec3 dPdx = vec3(1.0, 0.0, 0.0), dPdz = vec3(0.0, 0.0, 1.0);
-  for (int i = 0; i < ${NW}; i++) {
-    vec4 w = uWave[i]; vec4 q = uWaveQC[i];
-    float A = w.w * (1.0 - smoothstep(0.18 * q.z, 0.5 * q.z, fp));
-    if (A <= 0.0) continue;
-    float f = w.z * (dot(w.xy, p) - q.y * uTime) + q.w;
-    float cf = cos(f), sf = sin(f), kA = w.z * A, QkA = q.x * kA * sf;
-    dPdx += vec3(-QkA * w.x * w.x, kA * w.x * cf, -QkA * w.x * w.y);
-    dPdz += vec3(-QkA * w.x * w.y, kA * w.y * cf, -QkA * w.y * w.y);
+  float dep = max(0.0, ocTide - bed), calm = smoothstep(0.02, 0.45, dep), wz = ocWind.z;
+  vec2 w = P.xz + ocOrig, gu = w * 0.032 - ocWind.xy * (ocT * (0.08 + wz * 0.015));
+  float gust = smoothstep(0.24, 0.76, ocN(gu) * 0.65 + ocN(gu * 2.3) * 0.35), amp = (0.52 + 0.68 * gust) * calm;
+  vec2 rP = P.xz + (vec2(ocN(w * 0.31 + ocT * 0.05), ocN(w * 0.31 + 5.7 - ocT * 0.04)) - 0.5) * 1.5 + (vec2(ocN(w * 1.1 - ocT * 0.1), ocN(w * 1.1 + 3.3)) - 0.5) * 0.45;
+  for (int i = 0; i < ${N_CAP}; i++) {
+    float lam = 6.2832 / ocC[i].z, vis = smoothstep(mxPx * 1.7, mxPx * 4.6, lam), A = ocC[i].w * amp * 0.72;
+    if (vis > 0.002) { float ph = ocC[i].z * dot(ocC[i].xy, rP) + ocCp[i].y - ocT * ocCp[i].x; sl += ocC[i].xy * ((sin(ph) + 0.28 * ocChop * sin(2.0 * ph)) * A * vis); }
+    var += (1.0 - vis * vis) * A * A * 0.55;
   }
-  mxN = normalize(cross(dPdz, dPdx));
-  mxJ = dPdx.x * dPdz.z - dPdx.z * dPdz.x;
-  if (fp < 1.5) {
-    float e = 0.2, r0 = mxRipF(p);
-    mxN = normalize(mxN + vec3(-(mxRipF(p + vec2(e, 0.0)) - r0) / e, 0.0, -(mxRipF(p + vec2(0.0, e)) - r0) / e));
-  }
+  // Relevé de mer (irrégulier) : casse la régularité des sinus, du premier plan jusqu'à l'horizon
+  float ka = 1.0 - smoothstep(0.05, 0.2, mxPx), kb = 1.0 - smoothstep(0.2, 0.8, mxPx), kc = 1.0 - smoothstep(1.2, 5.0, mxPx), kw = 0.35 + 0.65 * min(1.6, wz / 6.0);
+  vec2 q2 = mat2(0.8, -0.6, 0.6, 0.8) * P.xz;
+  vec2 da = texture2D(uDetail, P.xz / 7.3 + uDetO.xy + vec2(ocT * 0.021, ocT * 0.013)).rg - 0.5, db = texture2D(uDetail, q2 / 27.0 - vec2(ocT * 0.011, -ocT * 0.017)).rg - 0.5, dc = texture2D(uDetail, q2.yx / 171.0 + vec2(ocT * 0.003, -ocT * 0.002)).rg - 0.5;
+  sl += (da * 0.50 * ka + db * 0.42 * kb + dc * 0.34 * kc * smoothstep(40.0, 300.0, mxVd)) * kw * calm * (0.6 + 0.55 * gust);
+  var += ((1.0 - ka) * 0.0028 + (1.0 - kb) * 0.0020 + (1.0 - kc) * 0.0012) * kw * kw * calm;
+  if (ocRain > 0.0) { sl += mxRain(w, ocT) * ocRain * exp(-mxVd / 45.0) * (1.0 - smoothstep(0.01, 0.035, mxPx)) * 0.32; var += ocRain * 0.0012; }
+  float br = 0.018 + ocRain * 0.018 + (1.0 - calm) * 0.008;
+  mxRough = clamp(sqrt(br * br + var), 0.016, 0.36); 
+  vec2 vh = cameraPosition.xz - P.xz; float loin = smoothstep(15.0, 220.0, mxVd), graz = 1.0 - smoothstep(0.1, 0.6, (cameraPosition.y - P.y) / mxVd);
+  sl -= normalize(vh + 1e-5) * sqrt(max(var, (0.003 + 0.0045 * min(wz, 20.0)) * loin * calm)) * 0.95 * graz;   // au loin, on ne voit que les faces tournées vers nous
+  mxN = normalize(vec3(-sl.x, 1.0, -sl.y)); mxDep = P.y - bed;
 }
-float mxHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float mxNoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
-  return mix(mix(mxHash(i), mxHash(i + vec2(1, 0)), u.x), mix(mxHash(i + vec2(0, 1)), mxHash(i + vec2(1, 1)), u.x), u.y); }
 ` + sh.fragmentShader
       // reflet du ciel : une face qui renverrait vers le bas prend le ciel juste au-dessus de l'horizon (pas de taches grises)
-      .replace('#include <envmap_physical_pars_fragment>', THREE.ShaderChunk.envmap_physical_pars_fragment.replace('reflectVec = inverseTransformDirection( reflectVec, viewMatrix );', 'reflectVec = inverseTransformDirection( reflectVec, viewMatrix ); reflectVec.y = abs( reflectVec.y ) + 0.002; reflectVec = normalize( reflectVec );'))
+      .replace('#include <envmap_physical_pars_fragment>', THREE.ShaderChunk.envmap_physical_pars_fragment.replace('reflectVec = inverseTransformDirection( reflectVec, viewMatrix );', 'reflectVec = inverseTransformDirection( reflectVec, viewMatrix ); reflectVec.y = abs( reflectVec.y ) * 0.2 + max( 0.0025, reflectVec.y ) * 0.8; reflectVec = normalize( reflectVec );'))
       .replace('#include <clipping_planes_fragment>', `if (uHalf > 0.0 && (abs(vLocalW.x) > uHalf || abs(vLocalW.y) > uHalf)) discard;
 #include <clipping_planes_fragment>`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-  // Eau peu profonde : turquoise et transparente (on voit le sable), écume qui monte et redescend sur le bord
-  float depthW = mxDepth(vWorldWater);
-  float shallow = 1.0 - smoothstep(0.0, 3.0, depthW);
-  diffuseColor.rgb = mix(diffuseColor.rgb, uShallow * 1.4 + vec3(0.0, 0.05, 0.04), shallow * 0.85);
-  diffuseColor.a *= mix(1.0, 0.35, pow(shallow, 1.5));
-  // eau profonde : opaque (on ne voit plus le carré du fond marin à travers la mer)
-  diffuseColor.a = mix(diffuseColor.a, 1.0, smoothstep(4.0, 14.0, depthW));
-  mxOmbre = ombreNuage(vWorldWater);
-  mxGerstner(vP0);
-  float near = 1.0 - smoothstep(60.0, 450.0, length(vViewPosition));
-  // Écume : là où les vagues se resserrent et déferlent (mesure de la compression de la surface), en filaments
-  vec2 fp = vWorldWater.xz;
-  float px = length(fwidth(fp));
-  // Filaments d'écume étirés dans le sens du vent ; les plus fins s'effacent au loin (pas de points qui scintillent)
-  vec2 wq = mat2(uWindDir.y, -uWindDir.x, uWindDir.x, uWindDir.y) * fp * vec2(1.0, 0.45);
-  float f1 = mxNoise(wq * 0.55 + vec2(0.0, uTime * 0.11)), f2 = mix(0.5, mxNoise(wq * 2.3 - vec2(uTime * 0.3, 0.0)), 1.0 - smoothstep(0.15, 0.5, px)), f3 = mix(0.5, mxNoise(fp * 7.0 + uTime * 0.5), 1.0 - smoothstep(0.05, 0.16, px));
-  float streaks = smoothstep(0.42, 0.78, f1 * 0.55 + f2 * 0.3 + f3 * 0.15);
-  float jacF = mix(mxJ, vJac, smoothstep(40.0, 220.0, length(vViewPosition)));
-  float breakF = smoothstep(0.6 + 0.22 * clamp(uSea - 0.9, 0.0, 1.0), 0.18, jacF + (f1 - 0.5) * 0.25) * smoothstep(0.2, 0.7, uSea) * (1.0 - smoothstep(600.0, 1600.0, length(vViewPosition)));
-  // seules certaines crêtes déferlent, au hasard (groupes de vagues), sinon l'écume forme des rangées régulières
-  float groupe = smoothstep(0.5, 0.78, mxNoise(fp * 0.031 + vec2(uTime * 0.017, -uTime * 0.011)) * 0.6 + mxNoise(fp * 0.093 - vec2(uTime * 0.04, 0.0)) * 0.4);
-  float foam = uFoam * clamp(breakF * (0.3 + 0.7 * streaks) + smoothstep(0.85, 1.0, vCrest) * 0.12 * streaks, 0.0, 1.0);
-  float moutK = clamp((uChop - 0.85) * 1.6, 0.0, 1.0);
-  float mout = smoothstep(0.78 - 0.16 * moutK, 0.92 - 0.12 * moutK, mxNoise(fp * 0.09 + vec2(uTime * 0.03, 0.0)) * 0.6 + mix(0.5, mxNoise(fp * 0.35 - uTime * 0.05), 1.0 - smoothstep(0.2, 0.6, px)) * 0.4)
-    * smoothstep(0.1, 0.7, vCrest) * moutK * (1.0 - smoothstep(0.25, 1.1, px));
-  foam = max(foam, uFoam * mout * (0.45 + 0.55 * streaks));
-  // mer forte : les crêtes déferlent (blanc), et traînées d'écume étirées par le vent sur toute la surface
-  foam = max(foam, uFoam * smoothstep(0.45, 0.88, vCrest + (f2 - 0.5) * 0.3) * smoothstep(1.2, 2.2, uSea) * (0.55 + 0.45 * streaks));
-  foam = max(foam, uFoam * smoothstep(1.4, 2.4, uSea) * smoothstep(0.55, 0.85, streaks) * 0.55);
-  foam *= mix(1.0, groupe, 0.85);
-  float wake = 0.0;
-  for (int i = 0; i < 24; i++) {
-    float age = uTime - uTrail[i].z;
-    if (age < 0.0 || age > 7.0 || uTrail[i].w <= 0.0) continue;
-    float w = uTrail[i].w * (1.0 + age * 0.35);
-    float d = distance(fp, uTrail[i].xy);
-    wake += exp(-d * d / (w * w)) * (1.0 - age / 7.0);
-  }
-  foam = clamp(foam + min(1.0, wake) * (0.35 + 0.65 * streaks), 0.0, 1.0);
-  {
-    float surge = 0.5 + 0.5 * sin(uTime * 0.9 - depthW * 2.6 + f1 * 5.0);
-    float band = 1.0 - smoothstep(0.0, 0.25 + 0.55 * surge, depthW);
-    float lace = smoothstep(0.35, 0.65, f1 * 0.5 + f2 * 0.3 + f3 * 0.2 + surge * 0.15);
-    foam = max(foam, uFoam * band * (0.45 + 0.55 * lace) * step(-0.05, depthW));
-  }
-  diffuseColor.rgb = mix(diffuseColor.rgb * 0.45, vec3(0.95, 0.97, 0.98), foam);`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-  // Au loin, les vagues trop petites pour être vues rendent le reflet plus flou (comme une vraie mer vers l'horizon)
-  // nappes de calme (vent plus faible par endroits) : bandes plus lisses qui reflètent mieux le ciel
-  float slick = smoothstep(0.6, 0.9, mxNoise(wq / 420.0 + vec2(uTime * 0.002, 0.0)) * 0.6 + mxNoise(wq / 110.0) * 0.4);
-  roughnessFactor = clamp(roughnessFactor * (1.0 - slick * 0.15) + foam * 0.55 + uRain * 0.12 + smoothstep(20.0, 500.0, length(vViewPosition)) * 0.36, 0.0, 1.0);`)
+  mxSimB = 0.0; mxSurface(); mxOmbre = ombreNuage(vWorldWater);
+  vec3 mxV = normalize(cameraPosition - vWorldWater);
+  { float f = gl_FrontFacing ? 1.0 : -1.0, nv = dot(mxN * f, mxV); if (nv < 0.015) mxN = normalize(mxN + f * mxV * (0.02 - nv)); }
+  roughnessFactor = clamp(sqrt(mxRough), 0.05, 1.0);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-  {
-    float vd = length(vViewPosition), fpx = length(fwidth(vWorldWater.xz));
-    // la forme vient des vraies vagues (par pixel) ; le relevé de mer n'ajoute plus qu'un fin détail qui s'atténue au loin
-    normal = normalize((viewMatrix * vec4(mxN, 0.0)).xyz) * (gl_FrontFacing ? 1.0 : -1.0);
-    float dk = 1.35 * uChop * (0.35 + 0.65 * min(uSea, 1.6)) * (1.0 + uRain * 0.5) * (1.0 - slick * 0.15) * (0.55 * exp(-vd / 500.0) + 0.18);
-    vec2 sl = mxDetail(vWorldWater.xz, uTime, vd, fpx) * dk + mxRain(vWorldWater.xz, uTime) * uRain * exp(-vd / 45.0) * (1.0 - smoothstep(0.015, 0.05, fpx));
-    // Anti-scintillement : la variation de la normale d'un pixel à l'autre (et le détail retiré) devient de la rugosité
-    vec3 nv = normalize(normal + (viewMatrix * vec4(-sl.x, 0.0, -sl.y, 0.0)).xyz);
-    // face cachée derrière une crête : la normale est ramenée vers la caméra (pas de points noirs sur les crêtes)
-    vec3 vv = normalize(vViewPosition); float nd = dot(nv, vv);
-    if (nd < 0.08) nv = normalize(nv + vv * (0.08 - nd));
-    vec3 dnx = dFdx(nv), dny = dFdy(nv);
-    float nvar = min(0.25, dot(dnx, dnx) + dot(dny, dny)) * smoothstep(25.0, 300.0, vd) + mxLost * dk * 0.06;
-    roughnessFactor = min(1.0, sqrt(roughnessFactor * roughnessFactor + nvar * 4.5));
-    normal = nv;
-  }`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-  {
-    // Lumière du soleil qui traverse le haut des vagues : seulement les faces raides des crêtes, quand on regarde vers le soleil
-    vec3 V = normalize(cameraPosition - vWorldWater);
-    vec3 wn2 = inverseTransformDirection(normal, viewMatrix);
-    vec2 vh = normalize(-V.xz + 1e-5), sh2 = normalize(uSunDir.xz + 1e-5);
-    float versSoleil = clamp(dot(vh, sh2), 0.0, 1.0);
-    float haut = clamp(vCrest * 0.5 + 0.5, 0.0, 1.0);
-    totalEmissiveRadiance += vec3(0.035, 0.3, 0.27) * versSoleil * versSoleil * haut * (0.35 + 4.0 * (1.0 - wn2.y)) * 0.35 * uSunK * (1.0 - foam) * (0.3 + 0.7 * near) * mxOmbre;
-    // Lumière qui entre dans l'eau, s'y diffuse et ressort : bleu nuit profond, presque rien en rasant
-    float facing = clamp(dot(V, wn2), 0.0, 1.0);
-    vec3 diffus = vec3(0.006, 0.03, 0.048) * 2.4;
-    totalEmissiveRadiance += diffus * (0.06 + 0.4 * facing * facing) * (0.12 + 0.88 * uSunK * mxOmbre) * (1.0 - foam) * (0.55 + 0.45 * mxOmbre);
-    // Paillettes du soleil (HDR) : reflet sur chaque facette, net tout près
-    {
-      vec3 Rw = reflect(-V, wn2); Rw.y = abs(Rw.y) + 0.002; Rw = normalize(Rw);
-      float rl = max(dot(Rw, uSunDir), 0.0);
-      float dv = length(vViewPosition);
-      float gl = pow(rl, 90.0) * 1.2 * (1.0 - smoothstep(150.0, 600.0, dv)) + pow(rl, 12.0) * 0.06 + pow(rl, 1400.0) * 40.0 * (1.0 - smoothstep(25.0, 160.0, dv));
-      totalEmissiveRadiance += uSunCol * gl * 0.22 * uSunK * mxOmbre * (1.0 - foam) * step(0.0, uSunDir.y) * (1.0 - 0.6 * smoothstep(40.0, 400.0, length(vViewPosition)));
-    }
-    totalEmissiveRadiance += vec3(0.16, 0.18, 0.2) * foam * (0.35 + 0.65 * uSunK);
-    // Reflet du soleil vu de loin / de haut : la mer est faite de millions de petites facettes (pentes de Cox-Munk selon le vent),
-    // le soleil s'y reflète en une grande traînée scintillante
-    {
-      vec3 Hs = normalize(V + uSunDir);
-      float ch = max(Hs.y, 0.05), t2 = (1.0 - ch * ch) / (ch * ch);
-      float pg = exp(-t2 / uSlope2) / (3.14159 * uSlope2 * ch * ch * ch * ch);
-      float fr = 0.02 + 0.98 * pow(1.0 - max(dot(V, Hs), 0.0), 5.0);
-      float glit = pg * fr / (4.0 * max(V.y, 0.06)) * step(0.0, uSunDir.y);
-      float loin = smoothstep(40.0, 400.0, length(vViewPosition));
-      totalEmissiveRadiance += uSunCol * min(glit, 40.0) * uSunK * mxOmbre * (1.0 - foam) * loin * 0.55;
-    }   // l'écume diffuse la lumière du ciel : blanche même par temps gris
-  }`)
-      .replace('#include <opaque_fragment>', `if (!gl_FrontFacing) {
-    vec3 Vd = normalize(vWorldWater - cameraPosition);
-    float up = clamp(Vd.y, 0.0, 1.0);
-    vec3 ciel = vec3(0.62, 0.84, 0.92) * (0.2 + 0.8 * uSunK), fond = vec3(0.02, 0.15, 0.18) * (0.15 + 0.85 * uSunK);
-    outgoingLight = mix(fond, ciel, smoothstep(0.66, 0.82, up + (mxNoise(vWorldWater.xz * 0.8 + uTime * 0.4) - 0.5) * 0.06))
-      + vec3(1.0, 0.95, 0.8) * pow(max(dot(Vd, uSunDir), 0.0), 40.0) * uSunK * 2.5;
-    diffuseColor.a = 0.97;
-  }
-  #include <opaque_fragment>`)
-      .replace('#include <aomap_fragment>', `#include <aomap_fragment>
-  reflectedLight.directDiffuse *= mxOmbre; reflectedLight.directSpecular *= mxOmbre; reflectedLight.indirectSpecular *= 0.78 + 0.22 * mxOmbre;`)
+  normal = normalize((viewMatrix * vec4(mxN, 0.0)).xyz) * (gl_FrontFacing ? 1.0 : -1.0);`)
       .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
+  vec3 mxSky = vec3(0.3, 0.4, 0.5);
   #if defined( RE_IndirectSpecular )
+#ifdef USE_ENVMAP
+  mxSky = radiance / max(envMapIntensity, 1e-3);   // lumière du ciel sans le réglage d'ambiance, comme dans l'image miroir
+  #endif
   if (uReflOn > 0.5) {
-    // Reflet réel (ciel, nuages, soleil couchant, objets), déformé par les vagues
-    vec3 wn = inverseTransformDirection(normal, viewMatrix);
-    vec4 rc = uReflMat * vec4(vWorldWater.x, uLevel, vWorldWater.z, 1.0);
-    vec2 ruv = rc.xy / rc.w + clamp(wn.xz, -0.5, 0.5) * 0.09 * (1.0 - 0.75 * smoothstep(40.0, 500.0, length(vViewPosition)));
-    float edge = smoothstep(0.0, 0.05, ruv.x) * smoothstep(1.0, 0.95, ruv.x) * smoothstep(0.0, 0.05, ruv.y) * smoothstep(1.0, 0.95, ruv.y);
-    vec3 rcol = texture2D(uRefl, clamp(ruv, 0.002, 0.998)).rgb;
-    radiance = mix(radiance, rcol, edge * (1.0 - smoothstep(0.12, 0.45, material.roughness)));
+    // Reflet réel (ciel, nuages, objets), déformé par les vagues
+    vec3 mR = reflect(-mxV, mxN); mR.y = abs(mR.y) * 0.2 + max(0.004, mR.y) * 0.8; mR = normalize(mR);
+    vec3 mP = vec3(vWorldWater.x, ocTide, vWorldWater.z);
+    // distance de ce qui se reflète ici (rocher proche ou ciel lointain), puis le vrai point touché
+    vec2 m0 = mxMir(mP + mR * 8.0); float md = clamp(mxMirD(m0, mP, mR), 0.5, 60.0);
+    vec2 m1 = mxMir(mP + mR * md), mo = max(vec2(0.0), abs(m1 - 0.5) - 0.48);
+    float ok = 1.0 - smoothstep(0.0, 0.4, max(mo.x, mo.y));
+    m1 = clamp(m1, 0.004, 0.996);
+    if (mxMirD(m1, mP, mR) < 0.0) ok = 0.0;   // objet placé devant l'eau, pas derrière : il ne s'y reflète pas
+    mxSky = mix(mxSky, texture2D(uRefl, m1).rgb, ok);
   }
-  #endif`);
+  #endif`)
+      .replace('#include <opaque_fragment>', `
+  {
+    vec3 P = vWorldWater, V = mxV, N = mxN, L = ocLDir, rad = ocLight * mxOmbre, amb = RECIPROCAL_PI * (irradiance + iblIrradiance);
+    float jour = clamp(dot(ocLight, vec3(0.6)), 0.0, 1.0);
+    vec3 sig = ocSig, scat = mix(vec3(0.012, 0.19, 0.26) * uTintS, vec3(0.018, 0.14, 0.125) * uTintD, 0.2);
+    scat = mix(scat, vec3(0.060, 0.098, 0.088), ocGris * 0.75); sig = mix(sig, vec3(0.62, 0.24, 0.22), ocGris * 0.7);   // gros temps : eau grise, chargée de sable
+    vec2 uv = uRefrOn > 0.5 ? mxUv(P) : gl_FragCoord.xy;
+    if (gl_FrontFacing) {
+      float nv = clamp(dot(N, V), 0.001, 1.0), F = 0.0204 + (max(1.0 - mxRough * 0.85, 0.0204) - 0.0204) * pow(1.0 - nv, 5.0);
+      vec3 R = reflect(-V, N);
+      vec3 refl = mix(mix(scat * (amb * 1.1 + rad * 0.22) * 0.72, mxSky, 0.45), mxSky, smoothstep(-0.30, 0.04, R.y));
+      // Éclat du soleil (ou de la lune) sur les facettes
+      float hF = 0.0204 + 0.9796 * pow(1.0 - max(0.0, dot(normalize(V + L), V)), 5.0);
+      vec3 spec = rad * (mxGgx(N, V, L, max(0.016, mxRough * 0.75)) * 0.68 + mxGgx(N, V, L, min(0.38, mxRough * 2.1)) * 0.32) * hF;
+      // Réfraction : on suit le rayon dans l'eau jusqu'au vrai fond (sable, rochers, objets)
+      vec3 rr = refract(-V, N, 0.75), bedC = vec3(0.0); float dep = max(0.0, mxDep), path = min(dep / max(0.20, -rr.y), 400.0), dObj = 9.0;
+      if (uRefrOn > 0.5) {
+        vec4 b0 = mxFond(uv); float d0 = b0.w > 0.5 ? max(0.0, P.y - b0.y) : 60.0;
+        if (b0.w > 0.5) dObj = min(d0, distance(b0.xyz, P));
+        vec2 u1 = mxUv(P + rr * (min(d0, dep + 0.5) / max(0.2, -rr.y)));
+        u1 = mix(uv, u1, smoothstep(0.0, 0.03, min(min(u1.x, 1.0 - u1.x), min(u1.y, 1.0 - u1.y))));
+        vec4 b1 = mxFond(u1);
+        if (b1.w > 0.5 && b1.y < P.y + 0.01) { vec2 u2 = mxUv(P + rr * ((P.y - b1.y) / max(0.2, -rr.y))); u2 = mix(uv, u2, smoothstep(0.0, 0.05, min(min(u2.x, 1.0 - u2.x), min(u2.y, 1.0 - u2.y)))); vec4 b2 = mxFond(u2); if (b2.w > 0.5 && b2.y < P.y + 0.01) { u1 = u2; b1 = b2; } }
+        if (b1.w > 0.5 && (b1.y > P.y + 0.01 || distance(b1.xyz, cameraPosition) < distance(P, cameraPosition) - 0.05)) { u1 = uv; b1 = b0; }
+        path = b1.w > 0.5 ? distance(b1.xyz, P) : 400.0;
+        bedC = texture2D(uRefr, u1).rgb;
+        // Bord du terrain et bord de l'image : le fond s'efface dans le bleu
+        ocField(b1.xyz.xz); path += ocEdge * smoothstep(1.0, 4.0, P.y - b1.y) * 60.0;
+      } else bedC = vec3(0.26, 0.21, 0.15) * (amb + rad * 0.5);
+      vec3 T = exp(-sig * path);
+      float turb = smoothstep(4.5, 0.2, dep) * (ocBore * 0.45 + ocLace * 0.2);
+      vec3 sc = mix(scat, vec3(0.14, 0.17, 0.13), clamp(turb, 0.0, 0.45));
+      float hg = 0.65 + 0.55 * pow(max(0.0, 0.5 + 0.5 * dot(-V, L)), 2.5);
+      vec3 refrC = bedC * T + sc * (amb * 1.15 + rad * 0.42 * hg) * (1.0 - T);
+      // Lumière qui traverse les crêtes
+      vec3 back = normalize(L + N * 0.46);
+      vec3 sss = vec3(0.026, 0.443, 0.338) * uTintS * rad * (pow(max(0.0, dot(V, -back)), 3.4) * 0.88 + pow(1.0 - nv, 2.4) * max(0.0, L.y + 0.22) * 0.28) * clamp(ocThin * 1.45, 0.0, 2.0) * smoothstep(0.05, 0.6, dep) * 0.8;
+      vec3 col = mix(refrC + sss, refl, F) + spec;
+      // Écume : rouleaux, dentelle derrière la vague, liseré de la nappe, contour des objets, sillages
+      float thin = min(dep, dObj), rim = smoothstep(0.045, 0.002, thin) * smoothstep(0.0004, 0.005, thin);
+      float obj = smoothstep(0.35, 0.02, dObj) * smoothstep(0.12, 0.5, dep - dObj) * min(1.0, 0.25 + ocSwell * 0.6);
+      float wake = 0.0;
+      for (int i = 0; i < 24; i++) {
+        float age = ocT - uTrail[i].z;
+        if (age < 0.0 || age > 7.0 || uTrail[i].w <= 0.0) continue;
+        float tw = uTrail[i].w * (1.0 + age * 0.35), d = distance(P.xz, uTrail[i].xy);
+        wake += exp(-d * d / (tw * tw)) * (1.0 - age / 7.0);
+      }
+      wake = min(1.0, wake) + min(0.7, mxSimB * 0.8);
+      float pot = ocBore + ocLace + rim + obj + wake;
+      if (uFoam > 0.01 && pot > 0.004) {
+        float fin = smoothstep(1.8, 0.04, mxPxB); vec2 fp = P.xz + ocOrig;
+        // l'écume avance avec la vague vers la plage
+        vec2 dr = (length(ocG) > 0.2 ? normalize(ocG) : -ocWind.xy) * ocT * 0.52;
+        float bil = ocFbm(fp * 3.2 + dr * 1.6), bore = smoothstep(0.12, 0.68, ocBore * (0.60 + 0.58 * bil));
+        float fr = (ocLace + rim + obj + wake) > 0.004 ? ocFroth(fp * 1.65 + dr, fin) : 0.0;
+        // au cœur du rouleau : bulles et trous, jamais un blanc uni
+        bore *= mix(0.86, 0.66 + 0.34 * smoothstep(0.25, 0.65, ocN(fp * 9.0 + dr * 3.0) * 0.6 + ocN(fp * 23.0 + dr * 4.0) * 0.4), fin);
+        float tf = clamp((bore * 0.95 + ocLace * fr * 0.92 + rim * (0.38 + 0.62 * fr) * 0.85 + obj * (0.2 + 0.8 * fr) * 0.8 + wake * fr * 0.9) * uFoam, 0.0, 0.95);
+        if (tf > 0.003) {
+          vec3 fn = normalize(N + vec3((bil - 0.5) * 0.6, 0.45, (fr - 0.5) * 0.4));
+          vec3 fc = mix(vec3(0.76, 0.88, 0.90), vec3(0.97, 0.975, 0.98), bore) * (0.82 + 0.18 * bil);
+          col = mix(col, fc * (amb * (0.68 + 0.32 * fn.y) + rad * (0.24 + 0.54 * max(0.0, dot(fn, L)))), tf);
+        }
+      }
+      // Tempête : embruns arrachés aux crêtes
+      if (ocWind.z > 16.0 && ocBore > 0.02) col = mix(col, amb * 1.15 + rad * 0.28, clamp(smoothstep(16.0, 30.0, ocWind.z) * ocBore * ocFbm(P.xz * 0.6 - ocWind.xy * ocT * 4.0) * 0.42, 0.0, 0.5));
+      outgoingLight = col;
+    } else {
+      // Vue de dessous : fenêtre de Snell (tout le ciel dans un cercle), miroir autour
+      vec3 n = -N, fog = scat * (amb * 1.18 + rad * 0.42);
+      #ifdef USE_FOG
+      fog = fogColor;   // même bleu que l'eau autour de la caméra
+      #endif
+      // hors de la fenêtre, la surface est un miroir : on y voit le fond, déjà teinté par l'eau
+      vec3 rd = reflect(-V, n), mir = fog; rd.y = min(rd.y, -0.03); float lb = min(max(0.1, mxDep) / -rd.y, 60.0);
+      if (uRefrOn > 0.5) { vec2 ub = mxUv(P + rd * lb); float k = smoothstep(0.0, 0.08, min(min(ub.x, 1.0 - ub.x), min(ub.y, 1.0 - ub.y))); mir = mix(vec3(0.30, 0.25, 0.17) * (amb + rad * 0.4), texture2D(uRefr, clamp(ub, 0.001, 0.999)).rgb, k); }
+      mir = mix(fog, mir, exp(-lb * 0.16) * 0.8) * (0.86 + 0.5 * smoothstep(0.0, 0.35, length(N.xz)));
+      float ci = clamp(dot(n, V), 0.0, 1.0), s2 = 1.7777 * (1.0 - ci * ci);
+      vec3 col = mir;
+      if (s2 < 1.0) {
+        float ct = sqrt(1.0 - s2), rs = (1.3333 * ci - ct) / (1.3333 * ci + ct), rp = (ci - 1.3333 * ct) / (ci + 1.3333 * ct), F = clamp(0.5 * (rs * rs + rp * rp), 0.0, 1.0);
+        vec3 d = refract(-V, n, 1.3333); d.y = max(0.002, d.y); d = normalize(d);
+        vec3 sky = amb * 1.6 + vec3(0.02, 0.03, 0.04) * jour;
+        #ifdef ENVMAP_TYPE_CUBE_UV
+        sky = textureCubeUV(envMap, d, 0.06).rgb * envMapIntensity;
+        #endif
+        if (uRefrOn > 0.5) { vec2 u1 = mxUv(P + d * 25.0); float k = smoothstep(0.0, 0.06, min(min(u1.x, 1.0 - u1.x), min(u1.y, 1.0 - u1.y))); sky = mix(sky, texture2D(uRefr, clamp(u1, 0.001, 0.999)).rgb, k); }
+        col = mix(sky + rad * pow(max(dot(d, L), 0.0), 600.0) * 12.0, mir, F);
+      }
+      outgoingLight = col;
+    }
+    diffuseColor.a = 1.0;
+  }
+  #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey = () => 'maxy-water-14';
+  mat.forceSinglePass = true;   // sinon three dessine les deux côtés en deux fois et la vue de dessous se croit au-dessus
+  mat.customProgramCacheKey = () => 'maxy-ocean-2';
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.receiveShadow = true;
+  mesh.receiveShadow = false;
   mesh.frustumCulled = false;
-  mesh.userData.water = { def: w, uniforms, waves: [], ripples: [], factor: 1 };
+  mesh.userData.water = { def: w, uniforms, factor: 1, field: null };
   mesh.renderOrder = 1;
   // Sélection dans l'éditeur : le carré de la taille choisie (la grille, elle, suit la caméra)
   const box = new THREE.Box3(new THREE.Vector3(-size / 2, -1, -size / 2), new THREE.Vector3(size / 2, 1, size / 2));
@@ -493,6 +356,36 @@ float mxNoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 -
   mesh.userData.box = box;
   // Avant chaque image : grille centrée sur la caméra, puis le reflet (vue miroir sous la surface)
   const refl = { rt: null, cam: new THREE.PerspectiveCamera(), busy: false, mat: uniforms.uReflMat.value };
+  // Le monde vu à travers l'eau : la scène sans la mer (couleur et profondeur), pour la réfraction et l'épaisseur d'eau
+  const behind = (renderer, scene, camera, under) => {
+    uniforms.uRefrOn.value = 0;
+    if (!camera.isPerspectiveCamera || (renderer.xr && renderer.xr.isPresenting)) return;
+    renderer.getCurrentViewport(_vp);
+    const OV = 1.22, k = Math.min(OV, 2200 / Math.max(1, _vp.z)), rw = Math.max(64, Math.round(_vp.z * k)), rh = Math.max(64, Math.round(_vp.w * k));
+    if (!refl.rf) { refl.rf = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType }); refl.rf.depthTexture = new THREE.DepthTexture(rw, rh, THREE.FloatType); }
+    else if (refl.rf.width !== rw || refl.rf.height !== rh) refl.rf.setSize(rw, rh);
+    const hide = [], hid = o => { if (o && o.visible) { o.visible = false; hide.push(o); } };
+    scene.traverse(o => { if (o.userData.water && o.visible) hide.push(o); }); for (const o of hide) o.visible = false;
+    for (const n of ['__volClouds', '__flare', '__rain', '__snow', '__drops']) hid(scene.getObjectByName(n));
+    const sky = scene.getObjectByName('__skyRoot'), skyVis = sky && sky.visible, bg = scene.background, f = scene.fog, f0 = f && f.near, f1 = f && f.far;
+    if (sky) sky.visible = under;                       // vue de dessous : le ciel se voit à travers la surface
+    scene.background = null; if (f && f.isFog) { f.near = 1e8; f.far = 1e9; }
+    const prevRT = renderer.getRenderTarget(), prevShadow = renderer.shadowMap.autoUpdate, auto = renderer.autoClear, al = renderer.getClearAlpha(); renderer.getClearColor(_cc);
+    const mir = MIRROR.uMirOn.value; MIRROR.uMirOn.value = 0;
+    // champ un peu plus large que l'écran : la réfraction ne manque jamais de fond au bord de l'image
+    const oc = refl.ov || (refl.ov = new THREE.PerspectiveCamera()); oc.matrixAutoUpdate = oc.matrixWorldAutoUpdate = false;
+    oc.matrixWorld.copy(camera.matrixWorld); oc.matrixWorldInverse.copy(camera.matrixWorldInverse); oc.near = camera.near; oc.far = camera.far; oc.layers.mask = camera.layers.mask;
+    oc.projectionMatrix.copy(camera.projectionMatrix); oc.projectionMatrix.elements[0] /= OV; oc.projectionMatrix.elements[5] /= OV; oc.projectionMatrixInverse.copy(oc.projectionMatrix).invert();
+    refl.busy = true; renderer.shadowMap.autoUpdate = false; renderer.autoClear = true; renderer.setClearColor(0x000000, 1);
+    try { renderer.setRenderTarget(refl.rf); renderer.state.buffers.depth.setMask(true); renderer.render(scene, oc); } finally {
+      renderer.shadowMap.autoUpdate = prevShadow; renderer.autoClear = auto; renderer.setClearColor(_cc, al); renderer.setRenderTarget(prevRT);
+      if (camera.viewport !== undefined) renderer.state.viewport(camera.viewport);
+      for (const o of hide) o.visible = true; if (sky) sky.visible = skyVis; scene.background = bg; if (f && f.isFog) { f.near = f0; f.far = f1; }
+      MIRROR.uMirOn.value = mir; refl.busy = false;
+    }
+    uniforms.uRefr.value = refl.rf.texture; uniforms.uRefrD.value = refl.rf.depthTexture; uniforms.uRefrOn.value = 1;
+    uniforms.uPV.value.multiplyMatrices(oc.projectionMatrix, oc.matrixWorldInverse); uniforms.uPVi.value.copy(uniforms.uPV.value).invert();
+  };
   mesh.onBeforeRender = (renderer, scene, camera) => {
     if (refl.busy) return;
     mesh.getWorldPosition(_o); _c.setFromMatrixPosition(camera.matrixWorld);
@@ -500,12 +393,14 @@ float mxNoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 -
     const half = uniforms.uHalf.value;
     if (half > 0) { ox = Math.max(-half, Math.min(half, ox)); oz = Math.max(-half, Math.min(half, oz)); }
     uniforms.uGridOff.value.set(ox, oz);
-    uniforms.uLevel.value = _o.y;
-    uniforms.uReflOn.value = 0;
-    if (w.reflections === false || !camera.isPerspectiveCamera || _c.y < _o.y + 0.02) return;
+    const under = _c.y < _o.y + 3 && _c.y < oceanHeight(mesh.userData.water, _c.x, _c.z, _o.y);
+    uniforms.uReflOn.value = 0; uniforms.ocTide.value = _o.y;
+    behind(renderer, scene, camera, under);
+    mesh.getWorldPosition(_o); _c.setFromMatrixPosition(camera.matrixWorld);
+    if (under || w.reflections === false || !camera.isPerspectiveCamera || _c.y < _o.y + 0.02) return;
     renderer.getDrawingBufferSize(_size);
-    const rk = 1, rw = Math.max(64, Math.round(_size.x * rk)), rh = Math.max(64, Math.round(_size.y * rk));
-    if (!refl.rt) refl.rt = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, samples: 4 });
+    const rk = Math.min(0.7, 1100 / Math.max(1, _size.x)), rw = Math.max(64, Math.round(_size.x * rk)), rh = Math.max(64, Math.round(_size.y * rk));
+    if (!refl.rt) { refl.rt = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, samples: 4 }); refl.rt.depthTexture = new THREE.DepthTexture(rw, rh, THREE.FloatType); }
     else if (refl.rt.width !== rw || refl.rt.height !== rh) refl.rt.setSize(rw, rh);
     const vc = refl.cam;
     // Caméra miroir (comme un reflet dans un lac), coupée sous la surface
@@ -519,7 +414,7 @@ float mxNoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 -
     vc.far = camera.far; vc.near = camera.near;
     vc.layers.mask = camera.layers.mask;
     vc.updateMatrixWorld();
-    vc.projectionMatrix.copy(camera.projectionMatrix);
+    vc.projectionMatrix.copy(camera.projectionMatrix); vc.projectionMatrix.elements[0] /= 1.12; vc.projectionMatrix.elements[5] /= 1.12;
     refl.mat.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
     refl.mat.multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse);
     _plane.setFromNormalAndCoplanarPoint(_n, _t.set(_c.x, _o.y - 0.35, _c.z)).applyMatrix4(vc.matrixWorldInverse);
@@ -528,13 +423,13 @@ float mxNoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 -
     _q.set((Math.sign(_clip.x) + pm[8]) / pm[0], (Math.sign(_clip.y) + pm[9]) / pm[5], -1, (1 + pm[10]) / pm[14]);
     _clip.multiplyScalar(2 / _clip.dot(_q));
     pm[2] = _clip.x; pm[6] = _clip.y; pm[10] = _clip.z + 1; pm[14] = _clip.w;
+    uniforms.uReflInv.value.multiplyMatrices(vc.projectionMatrix, vc.matrixWorldInverse).invert();
     const flare = refl.flare !== undefined ? refl.flare : (refl.flare = scene.getObjectByName('__flare') || null);
     const flareVis = flare && flare.visible;
     const vol = refl.vol !== undefined ? refl.vol : (refl.vol = scene.getObjectByName('__volClouds') || null);
     const volVis = vol ? vol.visible : false;
-    if (vol) vol.visible = false;   // nuages en volume : pas dans le reflet (trop coûteux), le ciel et le voile d'altitude y sont
     const prevRT = renderer.getRenderTarget(), prevXR = renderer.xr.enabled, prevShadow = renderer.shadowMap.autoUpdate;
-    refl.busy = true; mesh.visible = false; if (flare) flare.visible = false;
+    refl.busy = true; mesh.visible = false; if (flare) flare.visible = false; MIRROR.uMirOn.value = 0;
     renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
     try {
       renderer.setRenderTarget(refl.rt);
@@ -548,8 +443,9 @@ float mxNoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 -
       mesh.visible = true; if (flare) flare.visible = flareVis; refl.busy = false;
       if (vol) vol.visible = volVis;
     }
-    uniforms.uRefl.value = refl.rt.texture;
+    uniforms.uRefl.value = refl.rt.texture; uniforms.uReflD.value = refl.rt.depthTexture;
     uniforms.uReflOn.value = 1;
+    if (Math.abs(_lvl.y - uniforms.ocTide.value) < 1e-3) { MIRROR.uMir.value = refl.rt.texture; MIRROR.uMirMat.value.copy(refl.mat); MIRROR.uMirOn.value = 1; }   // le sable mouillé reflète la même image
   };
   setWaves(mesh, 1);
   return mesh;
@@ -557,46 +453,22 @@ float mxNoise(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 -
 function setWaves(mesh, factor, wind = mesh.userData.water.wind || null) {
   const st = mesh.userData.water;
   st.factor = factor; st.wind = wind;
-  st.waves = waveSet(st.def, factor, wind);
-  for (const v of st.waves) v.ph0 = v.ph;
-  applyOrigin(mesh);
-  st.uniforms.uSea.value = seaState(st.def, factor);
-  for (let i = 0; i < NW; i++) {
-    const v = st.waves[i];
-    st.uniforms.uWave.value[i].set(v ? v.dx : 0, v ? v.dz : 0, v ? v.k : 0, v ? v.A : 0);
-    st.uniforms.uWaveQC.value[i].set(v ? v.Q : 0, v ? v.c : 0, v ? v.L : 0, v ? v.ph : 0);
-  }
+  oceanSetup(st, st.field, ORIGIN);
+  const fr = v => v - Math.floor(v);
+  st.uniforms.uDetO.value.set(fr(ORIGIN.x / 7.3), fr(ORIGIN.z / 7.3), 0, 0);
 }
 
 /** Origine du monde (jeux sur de très grandes cartes, avec une origine qui suit le joueur) : l'eau continue sans saut. */
 const ORIGIN = { x: 0, z: 0 };
-function applyOrigin(mesh) {
-  const st = mesh.userData.water, u = st.uniforms, TAU = Math.PI * 2, fr = v => v - Math.floor(v);
-  for (let i = 0; i < st.waves.length; i++) {
-    const v = st.waves[i];
-    v.ph = ((v.ph0 + v.k * (v.dx * ORIGIN.x + v.dz * ORIGIN.z)) % TAU + TAU) % TAU;
-    u.uWaveQC.value[i].w = v.ph;
-  }
-  u.uDetO.value.set(fr(ORIGIN.x / 9), fr(ORIGIN.z / 9), fr(ORIGIN.z / 2.7), fr(ORIGIN.x / 2.7));
-  u.uDetO2.value.set(fr((0.8 * ORIGIN.x - 0.6 * ORIGIN.z) / 23), fr((0.6 * ORIGIN.x + 0.8 * ORIGIN.z) / 23));
-  u.uDetO3.value.set(fr(ORIGIN.x / 260), fr(ORIGIN.z / 260), fr((0.6 * ORIGIN.x + 0.8 * ORIGIN.z) / 1100), fr((0.8 * ORIGIN.x - 0.6 * ORIGIN.z) / 1100));
-}
 export function setOrigin(world, x, z) {
   ORIGIN.x = +x || 0; ORIGIN.z = +z || 0;
-  for (const m of waters(world)) applyOrigin(m);
+  for (const m of waters(world)) setWaves(m, m.userData.water.factor);
   if (world.vol) world.vol.material.uniforms.uOrigin.value.set(ORIGIN.x, 0, ORIGIN.z);
   return true;
 }
-const tmp = { x: 0, y: 0, z: 0 };
-/** Hauteur de la surface de cette eau au point (x, z) du monde (en tenant compte du déplacement horizontal des vagues). */
+/** Hauteur de la surface de cette eau au point (x, z) du monde. */
 function surfaceAt(mesh, x, z, swellOnly = false) {
-  const st = mesh.userData.water, t = st.uniforms.uTime.value;
-  const waves = swellOnly ? st.waves.slice(0, WAVE_SHAPE.length) : st.waves;
-  const o = mesh.getWorldPosition(new THREE.Vector3());
-  let px = x, pz = z;
-  for (let i = 0; i < 4; i++) { displace(waves, px, pz, t, tmp); px = x - tmp.x; pz = z - tmp.z; }
-  displace(waves, px, pz, t, tmp);
-  return o.y + tmp.y + rippleHeight(st.ripples, x, z, t);
+  return oceanHeight(mesh.userData.water, x, z, mesh.getWorldPosition(_lv2).y, !swellOnly);
 }
 function inside(mesh, x, z) {
   const st = mesh.userData.water;
@@ -639,11 +511,7 @@ export function splash(world, x, y, z, strength = 1) {
   if (!hit) return false;
   const st = hit.water.userData.water;
   const s = Math.max(0.1, Math.min(3, +strength || 1));
-  if (st.def.reactive !== false) {
-    st.ripples.push({ x, z, t: st.uniforms.uTime.value, s: 0.35 * s });
-    if (st.ripples.length > 8) st.ripples.shift();
-    st.ripples.forEach((r, i) => st.uniforms.uRip.value[i].set(r.x, r.z, r.t, r.s));
-  }
+  if (st.def.reactive !== false) disturb(world, x, z, 0.7 + 0.5 * s, 0.35 * s, true);
   if (st.def.splashes !== false) {
     const d = dropsFor(world), pos = d.points.geometry.attributes.position.array;
     const n = Math.round(40 * s);
@@ -664,8 +532,10 @@ export function trail(world, x, z, width = 0.8) {
   if (!hit) return false;
   const st = hit.water.userData.water;
   st.trail = st.trail || [];
-  st.trail.push({ x, z, t: st.uniforms.uTime.value, w: Math.max(0.1, Math.min(6, +width || 0.8)) });
+  st.trail.push({ x, z, t: st.uniforms.ocT.value, w: Math.max(0.1, Math.min(6, +width || 0.8)) });
   if (st.trail.length > 24) st.trail.shift();
+  const last = st.trail[st.trail.length - 2], near = last && st.uniforms.ocT.value - last.t < 0.6 && Math.hypot(x - last.x, z - last.z) < 8;
+  if (st.def.reactive !== false) disturb(world, x, z, Math.min(2.5, 0.35 + (+width || 0.8) * 0.4), 0.16, false, near ? last.x : x, near ? last.z : z);
   st.trail.forEach((r, i) => st.uniforms.uTrail.value[i].set(r.x, r.z, r.t, r.w));
   return true;
 }
@@ -1172,6 +1042,8 @@ function updateSky(world) {
   const goldK = lowK * dayK * (1 - W.clouds); N.goldK = goldK;
   light.intensity = (dayK > 0.02 ? 3.2 * dayK * (1 + 0.7 * goldK) : 0.35) * W.light + N.flash * 4;
   world.hemi.intensity = (0.15 + 0.85 * dayK) * (0.55 + 0.45 * W.light) * 0.9 * (1 - 0.5 * goldK) + N.flash * 2.5;
+  const hi = THREE.MathUtils.smoothstep(sun.y, 0.12, 0.5) * (1 - W.clouds * 0.9);
+  world.hemi.intensity *= 1 - 0.55 * hi; light.intensity *= 1 + 0.35 * hi;
   world.hemi.color.set('#bcd4ff').lerp(new THREE.Color('#ffc895'), lowK * dayK);
   // Étoiles, lune, nuages
   world.stars.visible = nat.stars !== false;
@@ -1239,15 +1111,8 @@ function updateSky(world) {
   // Force des vagues selon la météo
   const wKey = `${W.waves}|${N.wind.speed.toFixed(1)}|${N.wind.dir.toFixed(2)}`;
   for (const m of waters(world)) if (m.userData.water.key !== wKey) { m.userData.water.key = wKey; setWaves(m, W.waves, N.wind); }
-  for (const m of waters(world)) {
-    const u = m.userData.water.uniforms;
-    u.uRain.value = W.rain > 0 ? 1 : 0;
-    u.uSunDir.value.copy(sun);
-    u.uSunK.value = dayK * W.light;
-    u.uChop.value = (0.8 + 0.4 * W.waves) * Math.min(1.5, Math.max(0.5, Math.sqrt(N.wind.speed / 7)));
-    u.uWindDir.value.set(Math.sin(N.wind.dir), Math.cos(N.wind.dir));
-    u.uSunCol.value.copy(warm); u.uSlope2.value = 0.003 + 0.00512 * Math.min(25, N.wind.speed);   // Cox et Munk (1954)
-  }
+  N.gris = THREE.MathUtils.smoothstep(W.clouds, 0.5, 1) * Math.min(1, W.waves / 2);
+  N.rainK = W.rain > 0 ? Math.min(1, W.rain) : 0;
   N.dayK = dayK; N.sun = sun; FLORA_SUN.value = dayK * W.light;
 }
 
@@ -1282,20 +1147,21 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   world.waterTime = (world.waterTime || 0) + dt;
   FLORA.uTime.value = world.waterTime;
   // Vagues sur la plage : niveau de la première eau, montée selon la houle
-  const sea = waters(world)[0];
-  FLORA.uShoreOn.value = sea && sea.visible ? 1 : 0;
+  const list = waters(world), sea = list[0];
+  FLORA.uShoreOn.value = sea ? 1 : 0;
   if (sea) {
-    if (!world.seabedAt || world.waterTime - world.seabedAt > 0.5) { world.seabedAt = world.waterTime; updateSeabed(world); }
-    sea.getWorldPosition(_o);
-    const st = sea.userData.water, H = st.def.waves ? Math.max(0, +st.def.height || 0) * (st.factor || 1) : 0;
-    FLORA.uShoreLevel.value = _o.y; FLORA.uShoreRun.value = 0.15 + Math.min(1.2, H * 0.22);
+    if (!world.seabedAt || world.waterTime - world.seabedAt > 0.5 || SHORE.world !== world) { world.seabedAt = world.waterTime; SHORE.world = world; updateSeabed(world, sea, list); }
+    sea.getWorldPosition(_lvl);
+    FLORA.uShoreLevel.value = _lvl.y;
   }
+  for (const m of list) {
+    const u = m.userData.water.uniforms;
+    u.ocT.value += dt * (m.userData.water.oc ? m.userData.water.oc.speed : 1); u.ocTide.value = m.getWorldPosition(_lv2).y; u.ocRain.value = world.nature ? world.nature.rainK || 0 : 0; u.ocGris.value = world.nature ? world.nature.gris || 0 : 0;
+  }
+  for (const k in SEA) SEA[k].value = sea ? sea.userData.water.uniforms[k].value : SEA[k].value;
+  SEA.ocOn.value = sea ? 1 : 0; if (!sea) MIRROR.uMirOn.value = 0;
+  if (renderer) updateSim(world, renderer, camera, sea ? dt : 0);
   if (!world.nature) FLORA.uWind.value.set(1.2, 1.2, 0.35);
-  for (const m of waters(world)) {
-    const st = m.userData.water;
-    st.uniforms.uTime.value = world.waterTime;
-    st.ripples = st.ripples.filter(r => world.waterTime - r.t < 6);
-  }
   if (world.drops) {
     const d = world.drops, pos = d.points.geometry.attributes.position.array;
     let alive = false;
@@ -1309,7 +1175,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
     if (alive) d.points.geometry.attributes.position.needsUpdate = true;
   }
   const N = world.nature;
-  if (!N) return;
+  if (!N) { seaLight(world, list); return; }
   const nat = N.nat, W = WEATHER[nat.weather] || WEATHER.clair;
   if (playing && +nat.daySpeed) N.clock = (N.clock + dt * (+nat.daySpeed) / 60) % 24; // daySpeed = heures par minute de jeu
   // Éclairs pendant l'orage
@@ -1350,13 +1216,15 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
       if (st && hit.height - hit.water.getWorldPosition(_o).y > Math.max(0.3, (+st.def.height || 1) * st.factor * 0.28)) spray(world, x, hit.height, z, gw.x * 1.4, gw.z * 1.4, 1.8);
     }
   }
+  seaLight(world, list);
   sousLEau(world, camera, N);
   updatePrecip(world.snow, camera, dt, 1, gw);
   if (renderer) {
     // soleil bas : exposition plus faible, le ciel près du soleil reste orangé au lieu de saturer en blanc (heure dorée)
     const sy = world.physSky ? world.physSky.material.uniforms.sunPosition.value.y : 1;
+    const hi = THREE.MathUtils.smoothstep(sy, 0.12, 0.5) * (1 - W.clouds * 0.9);   // plein jour : moins d'ambiance, soleil plus franc
     const golden = THREE.MathUtils.smoothstep(sy, -0.02, 0.04) * (1 - THREE.MathUtils.smoothstep(sy, 0.06, 0.3));
-    renderer.toneMappingExposure = (0.42 + 0.18 * (N.dayK ?? 1)) * (1 - 0.32 * golden);
+    renderer.toneMappingExposure = (0.42 + 0.18 * (N.dayK ?? 1)) * (1 - 0.32 * golden) * (1 - 0.24 * hi);
     // Reflets : le ciel physique rendu en carte d'environnement, au plus deux fois par seconde
     const key = `${N.sun.x.toFixed(2)}|${N.sun.y.toFixed(2)}|${nat.weather}|${(N.dayK ?? 1).toFixed(2)}`;
     const now = performance.now();
@@ -1377,10 +1245,18 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
       const old = world.envRT;
       world.envRT = world.pmrem.fromScene(world.envScene, 0, 0.1, 2000);
       world.scene.environment = world.envRT.texture;
-      world.scene.environmentIntensity = (0.3 + 0.7 * (N.dayK ?? 1)) * (1 - W.clouds * 0.65) * (0.4 + 0.6 * W.light) * (1 - 0.45 * (N.goldK || 0));
+      world.scene.environmentIntensity = (0.3 + 0.7 * (N.dayK ?? 1)) * (1 - W.clouds * 0.65) * (0.4 + 0.6 * W.light) * (1 - 0.45 * (N.goldK || 0)) * (1 - 0.6 * hi);
       if (old) old.dispose();
     }
   }
+}
+
+/** Lumière de l'eau et du sable : celle du soleil (ou de la lune) de la scène. */
+function seaLight(world, list) {
+  const L = world.sun; if (!L) return;
+  _o.setFromMatrixPosition(L.target.matrixWorld); _c.copy(L.position).sub(L.target.position); if (_c.lengthSq() < 1e-6) _c.set(0, 1, 0); _c.normalize();
+  const k = L.visible === false ? 0 : L.intensity * 0.513;
+  for (const u of [...list.map(m => m.userData.water.uniforms), SEA]) { u.ocLight.value.set(L.color.r * k, L.color.g * k, L.color.b * k); u.ocLDir.value.copy(_c); }
 }
 
 /** Caméra sous la surface : brume bleu-vert qui s'épaissit avec la profondeur, pluie cachée. */
@@ -1449,34 +1325,43 @@ export function windAt(world) {
 
 // ---------------------------------------------------------------- Végétation et sol : arbres générés, terrain détaillé, vagues sur la plage
 /** Uniformes partagés par tous les arbres et terrains : temps, vent (x, z, force), niveau de la mer et vagues sur la plage. */
-const SHORE = { uTerr: { value: null }, uTerrOn: { value: 0 }, uTerrInv: { value: new THREE.Matrix4() }, uTerrInfo: { value: new THREE.Vector4(60, 96, 0, 1) }, key: '' };
-/** Fond de l'eau : les hauteurs du premier terrain en texture (recalculée quand on sculpte). */
-function updateSeabed(world) {
+const SHORE = { key: '', tex: null, F: null, world: null };
+/** Réglages de la mer partagés avec le sable (première eau de la scène), et son image miroir pour le sable mouillé. */
+const SEA = oceanUniforms();
+const MIRROR = { uMir: { value: null }, uMirMat: { value: new THREE.Matrix4() }, uMirOn: { value: 0 } };
+/** Fond et rivage : les hauteurs du premier terrain et la distance à la côte, en texture (recalculées quand on sculpte). */
+function updateSeabed(world, sea, list) {
   let ter = null;
   world.scene.traverse(o => { if (!ter && o.isMesh && o.visible && o.userData.def && o.userData.def.kind === 'terrain' && o.userData.def.terrain) ter = o; });
-  if (!ter) { SHORE.uTerrOn.value = 0; return; }
-  const t = ter.userData.def.terrain, pos = ter.geometry.attributes.position, n = Math.round(Math.sqrt(pos.count));
-  const key = ter.geometry.uuid + '|' + pos.version + '|' + n;
-  if (key !== SHORE.key && n * n === pos.count) {
-    SHORE.key = key;
-    const data = new Uint16Array(n * n);
-    for (let k = 0; k < n * n; k++) data[k] = THREE.DataUtils.toHalfFloat(pos.getY(k));
-    if (SHORE.uTerr.value) SHORE.uTerr.value.dispose();
-    const tex = new THREE.DataTexture(data, n, n, THREE.RedFormat, THREE.HalfFloatType);
-    tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
-    SHORE.uTerr.value = tex;
+  const level = sea.getWorldPosition(_o).y;
+  let F = null;
+  if (ter) {
+    const t = ter.userData.def.terrain, pos = ter.geometry.attributes.position, n = Math.round(Math.sqrt(pos.count)), size = +t.size || 60;
+    ter.updateWorldMatrix(true, false);
+    const e = ter.matrixWorld.elements, sy = Math.hypot(e[4], e[5], e[6]), sx = Math.hypot(e[0], e[1], e[2]);
+    const key = [ter.geometry.uuid, pos.version, n, level.toFixed(3), e.map(v => v.toFixed(3)).join()].join('|');
+    if (key !== SHORE.key && n * n === pos.count) {
+      SHORE.key = key;
+      const H = new Float32Array(n * n); for (let k = 0; k < n * n; k++) H[k] = pos.getY(k);
+      const f = shoreField(H, n, (size * sx) / (n - 1), e[13], sy, level, e[0] / sx, -e[2] / sx);
+      if (SHORE.tex) SHORE.tex.dispose();
+      SHORE.tex = new THREE.DataTexture(f.data, n, n, THREE.RGBAFormat, THREE.FloatType); SHORE.tex.needsUpdate = true;
+      SHORE.F = { on: true, n, size, y: e[13], sy, data: f.data, off: f.off, level, inv: ter.matrixWorld.clone().invert() };
+    }
+    F = SHORE.F;
+  } else SHORE.key = '';
+  for (const m of list) {
+    const st = m.userData.water, u = st.uniforms, lv = m.getWorldPosition(_o).y;
+    u.ocTerOn.value = F ? (Math.abs(lv - F.level) < 0.05 ? 1 : 2) : 0;
+    if (F) { u.ocTer.value = SHORE.tex; u.ocTerInv.value = F.inv; u.ocTerInfo.value.set(F.size, F.n - 1, F.y, F.sy); }
+    if (st.field !== F) { st.field = F; setWaves(m, st.factor); }
   }
-  ter.updateWorldMatrix(true, false);
-  SHORE.uTerrInv.value.copy(ter.matrixWorld).invert();
-  const e = ter.matrixWorld.elements;
-  SHORE.uTerrInfo.value.set(+t.size || 60, n - 1, e[13], Math.hypot(e[4], e[5], e[6]));
-  SHORE.uTerrOn.value = SHORE.uTerr.value ? 1 : 0;
 }
 export const FLORA_SUN = { value: 1 };
 const CSH = { uCsNoise: { value: null }, uCsOn: { value: 0 }, uCsCover: { value: 0.3 }, uCsBase: { value: 500 }, uCsSun: { value: new THREE.Vector3(0, 1, 0) }, uCsShift: { value: new THREE.Vector3() } };
 export const FLORA = {
   uTime: { value: 0 }, uWind: { value: new THREE.Vector3(1.2, 1.2, 0.35) },
-  uShoreOn: { value: 0 }, uShoreLevel: { value: 0 }, uShoreRun: { value: 0.5 }
+  uShoreOn: { value: 0 }, uShoreLevel: { value: 0 }
 };
 export const TREE_SPECIES = [['chene', 'Chêne'], ['bouleau', 'Bouleau'], ['pin', 'Pin'], ['sapin', 'Sapin'], ['palmier', 'Palmier']];
 export function defaultTree() { return { species: 'chene', seed: 1, height: 9 }; }
@@ -1744,11 +1629,13 @@ export function buildTree(t) {
 export function terrainMaterial() {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 });
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uFTime: FLORA.uTime, uShoreOn: FLORA.uShoreOn, uShoreLevel: FLORA.uShoreLevel, uShoreRun: FLORA.uShoreRun, uSunK: FLORA_SUN }, CSH);
+    Object.assign(sh.uniforms, { uSunK: FLORA_SUN }, SEA, MIRROR, CSH);
     sh.vertexShader = 'attribute vec3 aMat; varying vec3 vMat; varying vec3 vTW;\n' + sh.vertexShader
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n  vMat = aMat; vTW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = `varying vec3 vMat; varying vec3 vTW; uniform float uFTime; uniform float uShoreOn; uniform float uShoreLevel; uniform float uShoreRun; uniform float uSunK; float mxCaus;
+    sh.fragmentShader = `varying vec3 vMat; varying vec3 vTW; uniform float uSunK; vec3 mxCaus;
 precision highp sampler3D;
+${GLSL_OCEAN}
+uniform sampler2D uMir; uniform mat4 uMirMat; uniform float uMirOn;
 uniform sampler3D uCsNoise; uniform float uCsOn; uniform float uCsCover; uniform float uCsBase; uniform vec3 uCsSun; uniform vec3 uCsShift;
 // Ombre des nuages en volume : le point de la couche de nuages au-dessus, dans la direction du soleil
 float ombreNuage(vec3 w) {
@@ -1764,6 +1651,17 @@ float tN(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 
   return mix(mix(tH(i), tH(i + vec2(1, 0)), u.x), mix(tH(i + vec2(0, 1)), tH(i + vec2(1, 1)), u.x), u.y); }
 float tF(vec2 p) { return tN(p) * 0.55 + tN(p * 2.07 + 5.3) * 0.3 + tN(p * 4.3 + 1.7) * 0.15; }
 float mxBump; float mxWet; float mxFilm; float mxGlint;
+float mxGr = 0.0;
+// grain : (relief du caillou, teinte, tirage)
+vec3 mxGrain(vec2 p) {
+  vec2 i = floor(p), f = fract(p); vec3 r = vec3(0.0); float m = 9.0;
+  for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) {
+    vec2 g = vec2(float(x), float(y)), h = i + g; float a = ocH1(h), b = ocH1(h + 17.3);
+    vec2 d = g + 0.2 + 0.6 * vec2(a, b) - f; float l = length(d * vec2(1.0, 0.8 + 0.5 * b)) / (0.42 + 0.34 * fract(a * 7.0));
+    if (l < m) { m = l; r = vec3(0.0, fract(a * 13.7 + b), fract(b * 9.1)); }
+  }
+  r.x = sqrt(max(0.0, 1.0 - m * m)); return r;
+}
 ` + sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
   {
@@ -1777,76 +1675,97 @@ float mxBump; float mxWet; float mxFilm; float mxGlint;
     // Herbe : taches sèches et plus sombres, brins
     c = mix(c, c * vec3(1.2, 1.08, 0.62), grass * smoothstep(0.5, 0.78, n2) * 0.55);
     c *= 1.0 - grass * (0.22 * (1.0 - n3) + 0.2 * (n4 - 0.5));
-    // Sable : rides du vent (profil dissymétrique : pente douce au vent, raide sous le vent), grandes rides, grains de couleur, débris
-    vec2 dW = vec2(0.83, 0.56);
-    float wv = (tN(P.xz * 0.9) - 0.5) * 2.4 + (tN(P.xz * 3.1) - 0.5) * 0.6 + (tN(P.xz * 0.23) - 0.5) * 3.0;
-    float ripPatch = mix(0.12, 1.0, smoothstep(0.38, 0.72, tN(P.xz * 0.07 + 3.7)));   // rides par plaques, pas partout
-    float fr1 = fract(dot(P.xz, dW) * 9.5 + wv * 2.2), fr2 = fract(dot(P.xz, vec2(0.7, 0.71)) * 1.7 + wv * 0.8 + n2 * 2.0);
-    float r1 = (fr1 < 0.78 ? fr1 / 0.78 : (1.0 - fr1) / 0.22), r2 = (fr2 < 0.7 ? fr2 / 0.7 : (1.0 - fr2) / 0.3);
-    r1 = r1 * r1 * (3.0 - 2.0 * r1) * kF; r2 = r2 * r2 * (3.0 - 2.0 * r2) * kM;
-    float rip = ((r1 - 0.5) * 0.6 + (r2 - 0.5)) * ripPatch;
-    float grainS = tH(floor(P.xz * 140.0)), grainM = tH(floor(P.xz * 37.0) + 7.0);
-    vec3 sc = c * (0.93 + 0.14 * n2);
-    sc *= 1.0 - ((1.0 - r1) * 0.05 * kF + (1.0 - r2) * 0.05 * kM) * ripPatch;                    // creux des rides : grains lourds, plus sombres
-    sc = mix(sc, sc * vec3(0.55, 0.5, 0.46), step(0.93, grainS) * kF * 0.3);        // grains sombres (minéraux)
-    sc = mix(sc, vec3(0.97, 0.95, 0.9), step(0.95, grainM) * kF * 0.2);            // grains clairs (quartz, coquillages)
-    sc = mix(sc, sc * vec3(1.06, 1.0, 0.92), smoothstep(0.55, 0.8, n1) * 0.4);      // plaques plus claires / plus dorées
-    float debris = step(0.985, tH(floor(P.xz * 9.0) + 3.0)) * step(length(fract(P.xz * 9.0) - 0.5), 0.18) * kF;
-    sc = mix(sc, vec3(0.93, 0.86, 0.8), debris * 0.45);                               // éclats de coquillages
+    // Sable : grain fin, variations de ton, rides du vent très douces, minéraux sombres et rares éclats de coquillage
+    vec2 W = P.xz + ocOrig;
+    ocField(P.xz);
+    float al = ocAl(P.xz), sh = ocOn > 0.5 && ocTerOn > 0.5 ? ocS : -50.0;
+    float gVis = smoothstep(0.18, 0.015, px), mVis = smoothstep(0.6, 0.08, px);
+    float grain = mix(0.5, ocN(W * 26.0), gVis), grain2 = mix(0.5, ocN(W * 91.0 + 4.0), smoothstep(0.03, 0.006, px)), sv = ocFbm(W * 0.42), big = ocN(W * 0.06 + 2.0);
+    vec3 teinte = mix(vec3(1.0), clamp(diffuseColor.rgb / vec3(0.690, 0.540, 0.285), 0.35, 1.8), sand);
+    vec3 sc = mix(vec3(0.55, 0.435, 0.29), vec3(0.69, 0.575, 0.405), clamp(sv * 0.72 + grain * 0.28, 0.0, 1.0)) * teinte * (0.90 + 0.18 * big);
+    sc *= 1.0 + (grain2 - 0.5) * 0.34 + (grain - 0.5) * 0.10;
+    float mineral = smoothstep(0.60, 0.86, ocFbm(vec2(al * 0.35, sh * 1.9) + ocN(W * 0.5) * 1.6)) * mVis;             // traînées de sable noir, parallèles à la mer
+    sc = mix(sc, sc * vec3(0.62, 0.58, 0.56), mineral * 0.38);
+    // vrais grains vus de près : petits cailloux ronds, chacun sa couleur et sa taille
+    float g1 = smoothstep(0.006, 0.0015, px), g2 = smoothstep(0.016, 0.004, px);
+    if (g2 > 0.01) {
+      vec2 Wr = mat2(0.866, -0.5, 0.5, 0.866) * W; vec3 a1 = mxGrain(Wr * 290.0), a2 = mxGrain(Wr.yx * 118.0 + 5.0);
+      sc *= mix(1.0, (0.80 + 0.42 * a1.y) * (0.82 + 0.26 * a1.x), g1);
+      sc = mix(sc, mix(vec3(0.16, 0.12, 0.09), vec3(0.90, 0.80, 0.66), step(0.5, a2.z)) * teinte, a2.x * step(0.93, a2.y) * g2 * 0.48);
+      mxGr = (a1.x * g1 * 0.0007 + a2.x * step(0.93, a2.y) * g2 * 0.0010);
+    }
+    vec2 ci = floor(W * 5.0), cf = fract(W * 5.0) - 0.5 - (vec2(ocH1(ci + 1.7), ocH1(ci + 8.1)) - 0.5) * 0.6;
+    float shell = step(0.988, ocH1(ci + 3.0)) * smoothstep(0.075, 0.05, length(cf * mat2(1.0, 0.4, -0.3, 1.4))) * smoothstep(0.05, 0.012, px);
+    sc = mix(sc, vec3(0.80, 0.74, 0.66), shell * 0.75);
+    // rides du vent, seulement sur le sable sec et par plaques ; sous l'eau, rides de courant parallèles au rivage
+    float wv = (ocN(W * 0.9) - 0.5) * 2.4 + (ocN(W * 0.23) - 0.5) * 3.0, f1 = fract(dot(W, vec2(0.70, 0.71)) * 4.2 + wv);
+    float r1 = f1 < 0.7 ? f1 / 0.7 : (1.0 - f1) / 0.3; r1 = r1 * r1 * (3.0 - 2.0 * r1) * mVis;
+    float rip = r1 * smoothstep(0.42, 0.75, ocN(W * 0.07 + 3.7));
+    float bosse = (ocFbm(W * 1.3) - 0.5) * mVis;                                                                      // sable foulé, creux et bosses
     c = mix(c, sc, sand);
-    mxGlint = sand * step(0.975, grainS) * kF;
+    mxGlint = sand * step(0.985, ocH1(floor(W * 55.0))) * gVis;
     // Roche : strates, fissures
     float strata = sin(P.y * 2.6 + n2 * 5.0 + n3 * 1.2);
     c *= 1.0 + rock * (strata * 0.07 + (n3 - 0.5) * 0.4 + (n4 - 0.5) * 0.18);
     c = mix(c, c * vec3(0.9, 0.95, 1.08), snow * 0.5);
-    mxBump = sand * (rip * 0.011 + n4 * 0.003 + debris * 0.004) + rock * (n3 * 0.09 + strata * 0.02 + n4 * 0.02) + grass * (n4 * 0.02 + n3 * 0.025) + snow * n3 * 0.015;
-    // Bord de mer : la vague monte sur la plage (écume blanche devant), mouille le sable, puis redescend
-    mxWet = 0.0; mxFilm = 0.0;
-    if (uShoreOn > 0.5) {
-      float e = P.y - uShoreLevel;
-      if (e > -1.0 && e < uShoreRun + 0.6) {
-        float ph = uFTime / 7.0 + tF(P.xz * 0.03) * 1.6, cyc = fract(ph);
-        float run = uShoreRun * (cyc < 0.3 ? smoothstep(0.0, 0.3, cyc) : 1.0 - smoothstep(0.3, 1.0, cyc));
-        float edge = run - 0.08 + (tN(P.xz * 0.9) - 0.5) * 0.08;
-        float under = smoothstep(edge + 0.015, edge - 0.04, e);
-        float maxRun = uShoreRun * (0.85 + 0.3 * tF(P.xz * 0.05));
-        // bande mouillée large (la vague y est passée il y a peu) : sable sombre et lisse, comme un miroir
-        mxWet = max(under, smoothstep(maxRun * 1.7 + 0.35, maxRun * 0.55, e));
-        mxFilm = under * smoothstep(-0.5, -0.05, e) + under * step(e, -0.05) * 0.6;
-        // l'eau se retire en laissant un film qui brille encore un moment
-        mxFilm = max(mxFilm, smoothstep(maxRun * 0.9, maxRun * 0.2, e) * (1.0 - under) * 0.55 * (0.6 + 0.4 * tN(P.xz * 0.4)));
-        float lace = tN(P.xz * 3.1 + vec2(uFTime * 0.2, 0.0)) * 0.6 + mix(0.5, tN(P.xz * 9.0 - uFTime * 0.3), kF) * 0.4;
-        float rushing = 1.0 - smoothstep(0.25, 0.45, cyc);
-        float front = exp(-pow((e - edge) * 48.0, 2.0)) * (0.45 + 0.55 * rushing);
-        float bubbles = under * smoothstep(0.66, 0.82, lace) * smoothstep(edge - 0.12, edge, e) * 0.35;
-        float foam = clamp(front * smoothstep(0.35, 0.6, lace + 0.15) + bubbles, 0.0, 1.0) * (sand + grass * 0.6 + rock * 0.4);
-        c = mix(c, c * vec3(0.5, 0.45, 0.4), mxWet * (1.0 - rock * 0.5));
-        c = mix(c, c * 0.6 + vec3(0.02, 0.05, 0.06), mxFilm * 0.45);
-        c = mix(c, vec3(0.9, 0.93, 0.94), foam);
-        mxWet = max(mxWet, foam * 0.3);
+    float seche = 1.0;
+    float sandB = grain * 0.0011 + grain2 * 0.0006 + shell * 0.004 + mxGr;
+    mxBump = rock * (n3 * 0.09 + strata * 0.02 + n4 * 0.02) + grass * (n4 * 0.02 + n3 * 0.025) + snow * n3 * 0.015;
+    // Bord de mer : le sable se souvient des vagues passées (12 dernières secondes), reste sombre et brille comme un miroir
+    mxWet = 0.0; mxFilm = 0.0; mxCaus = vec3(0.0);
+    if (ocOn > 0.5) {
+      float e = P.y - ocTide, live = ocTide; float laisse = 0.0;
+      if (e < ocRun * 1.7 + 0.5) {
+        float jag = ocJag(P.xz);
+        if (sh < 6.2 && e > -1.2) live = ocWave(P.xz, sh, al, ocBed, px);   // exactement la surface de l'eau
+        float lags[5] = float[5](0.5, 1.8, 3.8, 6.8, 11.0), dec[5] = float[5](0.97, 0.88, 0.74, 0.54, 0.32);
+        if (sh < 6.2 && e > -0.6) {
+          for (int j = 0; j < 5; j++) {
+            float y = ocSwash(al, ocT - lags[j], jag);
+            mxWet = max(mxWet, smoothstep(0.045, -0.015, P.y - y) * dec[j]);
+            float l = (P.y - y) / 0.011; laisse = max(laisse, exp(-l * l) * dec[j] * dec[j]);                          // liseré d'écume laissé par la vague
+          }
+        }
+        mxWet = max(mxWet, smoothstep(0.16, -0.03, e) * 0.84);
+        mxWet = max(mxWet, smoothstep(ocRun * 0.95 + 0.12, ocRun * 0.35, e) * 0.5 * smoothstep(0.1, 0.5, ocSwell));    // sable encore humide plus haut
       }
+      mxWet = clamp(max(mxWet, ocRain * 0.78), 0.0, 1.0);
+      float sous = smoothstep(0.0, 0.03, live - P.y);
+      mxWet = max(mxWet, sous);
+      mxFilm = mxWet * mxWet * smoothstep(0.35, 0.95, mxWet * (0.82 + 0.36 * ocN(W * 0.6))) * (1.0 - sous) * (sand + grass * 0.3) * 1.0;
+      c = mix(c, c * vec3(0.42, 0.39, 0.35), mxWet * (sand + grass * 0.5));
+      if (laisse > 0.01 && sous < 0.9) {
+        float fr = ocFroth(W * 2.6, smoothstep(0.12, 0.01, px));
+        c = mix(c, vec3(0.82, 0.85, 0.85), clamp(laisse * (0.15 + 0.9 * fr) * (1.0 - sous) * sand, 0.0, 0.75));
+      }
+      if (P.y < ocTide - 0.02) {
+        float dpt = ocTide - P.y;
+        mxCaus = c * ocLight * ocCaustics(P, live, px) * exp(-ocSig * dpt * 0.82);
+        sandB += sin(sh * 5.2 + sin(al * 0.85) * 1.2 + (ocN(W * 0.8) - 0.5) * 2.0) * 0.012 * exp(-abs(sh - 5.0) * 0.055) * mVis;   // rides de courant
+      }
+      seche = 1.0 - mxWet;
     }
-    // sable mouillé et lisse : plus de rides ni de grains en relief
-    mxBump *= 1.0 - mxWet * 0.85;
-    mxCaus = 0.0;
-    if (uShoreOn > 0.5 && P.y < uShoreLevel - 0.15) {
-      float dpt = uShoreLevel - P.y;
-      // caustiques : réseau fin et mouvant (deux couches), qui s'estompe avec la profondeur
-      vec2 cp = P.xz * 1.7 + (vec2(tN(P.xz * 0.31), tN(P.xz * 0.29 + 5.0)) - 0.5) * 1.4;
-      float c1 = tN(cp + vec2(uFTime * 0.5, uFTime * 0.3)), c2 = tN(cp * 1.37 - vec2(uFTime * 0.36, -uFTime * 0.41));
-      float c3 = tN(cp * 2.3 + vec2(-uFTime * 0.6, uFTime * 0.2)), c4 = tN(cp * 2.9 + vec2(uFTime * 0.27, uFTime * 0.55));
-      float ca = pow(1.0 - abs(c1 - c2), 16.0), cb = pow(1.0 - abs(c3 - c4), 18.0) * 0.6;
-      mxCaus = (ca + cb) * exp(-dpt / 10.0) * smoothstep(0.1, 0.9, dpt) * mix(0.6, 1.0, kM) * 0.75;
-      c *= mix(vec3(0.82, 0.92, 0.92), vec3(0.32, 0.6, 0.66), smoothstep(0.5, 18.0, dpt));   // la lumière rouge disparaît avec la profondeur
-    }
+    sandB += (rip * 0.007 + bosse * 0.045) * seche * seche;
+    mxBump += sandB * sand;
+    mxBump *= 1.0 - mxFilm * 0.8;
     diffuseColor.rgb = c;
   }`)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += vec3(0.95, 1.0, 0.9) * mxCaus * 0.55 * uSunK * ombreNuage(vTW);')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += mxCaus * ombreNuage(vTW);')
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n  { float om = ombreNuage(vTW); reflectedLight.directDiffuse *= om; reflectedLight.directSpecular *= om; }')
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-  roughnessFactor = mix(roughnessFactor, 0.14, mxWet * 0.92);   // sable mouillé : reflète le ciel et le soleil
-  roughnessFactor = mix(roughnessFactor, 0.25, mxGlint);   // grains de quartz qui brillent au soleil
-  roughnessFactor = mix(roughnessFactor, 0.035, mxFilm);`)
+  roughnessFactor = mix(roughnessFactor, 0.42, mxWet * 0.9);   // sable mouillé
+  roughnessFactor = mix(roughnessFactor, 0.28, mxGlint * (1.0 - mxWet));   // grains de quartz qui brillent au soleil
+  roughnessFactor = mix(roughnessFactor, 0.07, smoothstep(0.05, 0.8, mxFilm));   // film d'eau : miroir`)
+      .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
+  #if defined( RE_IndirectSpecular )
+  if (uMirOn > 0.5 && mxFilm > 0.01) {
+    // Miroir du sable mouillé : ciel, nuages et rochers, pris dans l'image miroir de la mer
+    vec4 rc = uMirMat * vec4(vTW.x, ocTide, vTW.z, 1.0); vec3 wn = inverseTransformDirection(normal, viewMatrix);
+    vec2 ruv = rc.xy / rc.w + clamp(wn.xz, -0.4, 0.4) * 0.10;
+    float ed = smoothstep(0.0, 0.05, ruv.x) * smoothstep(1.0, 0.95, ruv.x) * smoothstep(0.0, 0.05, ruv.y) * smoothstep(1.0, 0.95, ruv.y);
+    radiance = mix(radiance, texture2D(uMir, clamp(ruv, 0.002, 0.998)).rgb, ed * mxFilm);
+  }
+  #endif`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
   {
     // Relief fin (comme une carte de relief, calculé sur place)
@@ -1855,9 +1774,9 @@ float mxBump; float mxWet; float mxFilm; float mxGlint;
     vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
     float det = dot(dpx, r1);
     vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
-    normal = normalize(mix(normalize(abs(det) * normal - grad), normal, mxFilm * 0.8));
+    normal = normalize(mix(normalize(abs(det) * normal - grad), normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), mxFilm * 0.74));
   }`);
   };
-  mat.customProgramCacheKey = () => 'maxy-terrain-4';
+  mat.customProgramCacheKey = () => 'maxy-terrain-6';
   return mat;
 }

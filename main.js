@@ -648,7 +648,7 @@ async function exportGame(win, dir) {
   fs.writeFileSync(path.join(www, 'favicon.svg'), fs.readFileSync(path.join(ROOT, 'engine', 'favicon.svg')));
   fs.mkdirSync(path.join(www, 'studio'), { recursive: true });
   // Tous les modules du moteur (sc3d-core importe sc3d-nature, maxyjs importe maxynet) : un oubli empêche le jeu de démarrer
-  for (const f of ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-rock.js', 'sc3d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'maxynet.js']) fs.writeFileSync(path.join(www, 'studio', f), fs.readFileSync(path.join(UI_DIR, f)));
+  for (const f of ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'maxynet.js']) fs.writeFileSync(path.join(www, 'studio', f), fs.readFileSync(path.join(UI_DIR, f)));
   fs.mkdirSync(path.join(www, 'three', 'build'), { recursive: true });
   fs.writeFileSync(path.join(www, 'three', 'build', 'three.module.min.js'), fs.readFileSync(path.join(THREE_DIR, 'build', 'three.module.min.js')));
   copyTree(path.join(ROOT, 'vendor', 'three-addons'), path.join(www, 'three', 'examples', 'jsm'));

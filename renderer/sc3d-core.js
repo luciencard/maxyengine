@@ -11,7 +11,7 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial } from './sc3d-nature.js';
 import { buildRock, defaultRock, rockHalves, ROCK_STYLES } from './sc3d-rock.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
-export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater } from './sc3d-nature.js';
+export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb } from './sc3d-nature.js';
 
 export { THREE };
 
@@ -289,7 +289,7 @@ export function fbm(x, y, seed, octaves = 5) {
   return sum / norm;
 }
 const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-function terrainShape(preset, u, v, seed, height) {
+function terrainShape(preset, u, v, seed, height, size = 120) {
   const n = fbm(u * 4, v * 4, seed, 5);
   switch (preset) {
     case 'plat': return 0;
@@ -297,13 +297,15 @@ function terrainShape(preset, u, v, seed, height) {
     case 'ile': { const d = Math.hypot(u - 0.5, v - 0.5) * 2; return ((n * 1.2 + 0.25) * (1 - smooth(0.35, 0.95, d)) - 0.15) * height * 1.2; }
     case 'dunes': return (Math.sin((u * 9 + n * 2.2) * Math.PI) * 0.5 + 0.5) * height * 0.35 + (n - 0.5) * height * 0.3;
     case 'plage': {
-      // terre en haut (petites dunes), plage en pente douce, la mer en bas (barres de sable et rides)
-      const s = v + (fbm(u * 2, v * 2, seed + 3, 4) - 0.5) * 0.22;
-      const dunes = (Math.sin((u * 7 + n * 2) * Math.PI) * 0.5 + 0.5) * 0.35 + n * 0.25;
-      const land = (0.42 - s) * height * 0.9 + dunes * height * 0.25 * smooth(0.42, 0.2, s);
-      const beach = (0.5 - s) * height * 0.35;
-      const sea = -(s - 0.5) * height * 1.3 - Math.sin(s * 60 + n * 6) * height * 0.015 - smooth(0.62, 0.66, s) * height * 0.05 * Math.sin(u * 20);
-      return s < 0.42 ? Math.max(land, beach) : s < 0.5 ? beach : sea;
+      // Vraie plage : pente douce au bord de l'eau, dunes derrière, creux puis banc de sable où les vagues déferlent, grand large
+      const k = height / 6, al = u * size;
+      const sO = (v - 0.46) * size + 3.6 * Math.sin(al * 0.036 + seed) + 1.3 * Math.cos(al * 0.083 + 0.6 + seed) + (fbm(u * 3, v * 3, seed + 3, 3) - 0.5) * 3;
+      let h = -0.072 * sO;
+      const back = Math.max(0, -sO - 7);
+      h += 0.0075 * back ** 1.3 * (0.6 + 0.9 * n) + smooth(4, 22, back) * ((fbm(u * 9, v * 9, seed + 11, 4) - 0.42) * 1.9 + n * 0.5);
+      if (sO > 2.5) h -= 0.065 * (sO - 2.5) * smooth(0, 12, sO - 2.5);
+      h += 0.52 * Math.exp(-(((sO - 22) / 7) ** 2)) * smooth(3, 11, sO) - smooth(22, 170, sO) * 0.24 * Math.max(0, sO - 22);
+      return h * k;
     }
     case 'falaises': {
       const plateau = smooth(0.48, 0.53, fbm(u * 2.5, v * 2.5, seed + 4, 5) + (0.5 - v) * 0.6);
@@ -358,7 +360,7 @@ function resampleHeights(arr, N) {
 }
 function shapeHeights(t, N) {
   const arr = new Float32Array(N * N);
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) arr[j * N + i] = terrainShape(t.preset, i / (N - 1), j / (N - 1), t.seed | 0, +t.height || 8);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) arr[j * N + i] = terrainShape(t.preset, i / (N - 1), j / (N - 1), t.seed | 0, +t.height || 8, +t.size || 60);
   const er = Math.max(0, Math.min(1, +t.erosion || 0));
   if (er > 0) erode(arr, N, (+t.size || 60) / (N - 1), er, t.seed | 0);
   return arr;
