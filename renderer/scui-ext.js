@@ -86,7 +86,7 @@
     hudLayer.className = 'scui-hud';
     Object.assign(hudLayer.style, { position: 'absolute', inset: '0', zIndex: '4', pointerEvents: 'none', overflow: 'hidden' });
     box.appendChild(hudLayer);
-    const fit = () => hudLayer.style.setProperty('--u', (box.clientWidth / 480) + 'px');
+    const fit = () => hudLayer.style.setProperty('--u', Math.min(box.clientWidth / 480, box.clientHeight / 360) + 'px');
     new ResizeObserver(fit).observe(box);
     fit();
     return hudLayer;

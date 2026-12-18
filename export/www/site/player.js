@@ -187,19 +187,43 @@ import { compileMaxyCode, originalLine, originOf } from '/studio/maxycode.js';
  * @param {(level: string, text: string) => void} log
  * @param {(text: string, fraction: number) => void} step progression du démarrage (0 à 1)
  */
-export async function runGame(frame, id, archive, log = () => {}, step = () => {}) {
+// Joystick et boutons pour un jeu 2D sur téléphone : ils appuient sur les flèches, espace et E (en 3D, le moteur a les siens)
+function manette2D(win, vm) {
+  const doc = win.document, key = (k, d) => vm.postIOData('keyboard', { key: k, isDown: d });
+  const st = doc.createElement('style');
+  st.textContent = `.mx2{position:fixed;inset:0;z-index:50;pointer-events:none;user-select:none;-webkit-user-select:none}.mx2 *{touch-action:none;pointer-events:auto;box-sizing:border-box}
+.mx2 .p{position:absolute;left:max(3%,env(safe-area-inset-left));bottom:7%;width:min(34vmin,170px);aspect-ratio:1;border-radius:50%;background:rgba(20,22,28,.28);border:1.5px solid rgba(255,255,255,.35)}
+.mx2 .k{position:absolute;left:29%;top:29%;width:42%;height:42%;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none}
+.mx2 .b{position:absolute;right:max(3%,env(safe-area-inset-right));bottom:7%;display:flex;gap:12px;align-items:flex-end;pointer-events:none}
+.mx2 button{width:min(17vmin,80px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(20,22,28,.32);color:#fff;font:600 12px system-ui,sans-serif}.mx2 button.g{width:min(22vmin,100px)}.mx2 button.on{background:rgba(255,255,255,.35)}`;
+  doc.head.appendChild(st);
+  const el = doc.createElement('div'); el.className = 'mx2';
+  el.innerHTML = '<div class="p"><div class="k"></div></div><div class="b"><button data-k="e">Action</button><button class="g" data-k=" ">Saut</button></div>';
+  const pad = el.querySelector('.p'), knob = el.querySelector('.k'), bas = {}; let pid = null;
+  const set = (x, y) => { for (const [k, on] of [['ArrowRight', x > 0.38], ['ArrowLeft', x < -0.38], ['ArrowUp', y < -0.38], ['ArrowDown', y > 0.38]]) if (!!bas[k] !== on) { bas[k] = on; key(k, on); } };
+  const move = e => { if (e.pointerId !== pid) return; const r = pad.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } knob.style.transform = `translate(${x * 70}%,${y * 70}%)`; set(x, y); };
+  const fin = e => { if (e.pointerId === pid) { pid = null; knob.style.transform = ''; set(0, 0); } };
+  pad.addEventListener('pointerdown', e => { pid = e.pointerId; pad.setPointerCapture(pid); move(e); }); pad.addEventListener('pointermove', move); pad.addEventListener('pointerup', fin); pad.addEventListener('pointercancel', fin);
+  for (const b of el.querySelectorAll('button')) { const up = () => { if (b.classList.contains('on')) { b.classList.remove('on'); key(b.dataset.k, false); } }; b.addEventListener('pointerdown', e => { e.preventDefault(); b.classList.add('on'); key(b.dataset.k, true); }); for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, up); }
+  doc.body.appendChild(el);
+}
+const CLAVIER = /\bkey\b|\baxis\b|\bisKey|keyPressed|keyDown|\btouche\b|\bflèche|ArrowUp|KeyW/i;
+
+/** opts : plein (le jeu 3D remplit l'écran), tactile ('auto' : joystick si le jeu lit le clavier, 'oui', 'non'). */
+export async function runGame(frame, id, archive, log = () => {}, step = () => {}, opts = {}) {
   step('Lecture du jeu…', 0.02);
-  const files = await unzip(archive);
+  // Application de téléphone : les fichiers arrivent déjà séparés, et c'est l'application qui les sert (pas de cache à remplir)
+  const livre = !(archive instanceof Uint8Array), files = livre ? archive : await unzip(archive);
   const project = readProject(files);
   step('Préparation des images, des sons et des modèles…', 0.1);
-  await cacheFiles(id, files);
+  if (!livre) await cacheFiles(id, files);
   step('Démarrage du moteur de jeu…', 0.2);
   await new Promise(res => {
     frame.addEventListener('load', res, { once: true });
     frame.src = '/moteur.html?studio=1&jeu=' + encodeURIComponent(id);
   });
   const win = frame.contentWindow, doc = frame.contentDocument;
-  const st = doc.createElement('style'); st.textContent = ENGINE_CSS; doc.head.appendChild(st);
+  const st = doc.createElement('style'); st.textContent = ENGINE_CSS + (opts.plein && project.type !== '2d' ? '\n  .stage-wrap{width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important}' : ''); doc.head.appendChild(st);
   doc.addEventListener('keydown', e => {
     if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key) && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) e.preventDefault();
   });
@@ -221,6 +245,8 @@ export async function runGame(frame, id, archive, log = () => {}, step = () => {
   const ext = f => new URL(`/studio/${f}`, location.href).href;
   const sceneFiles = Object.keys(files).filter(r => r.endsWith('.scene'));
   let current = project.scenePath;
+  const scripts = () => Object.entries(files).filter(([r]) => /\.(mc|sc|js|py)$/i.test(r) && !/^types\//.test(r)).map(([, d]) => dec.decode(d)).join('\n');
+  const tactile = project.type !== 'app' && (opts.tactile === 'oui' || (opts.tactile === 'auto' && win.navigator.maxTouchPoints > 0 && CLAVIER.test(scripts())));
 
   async function launch(scene, vars, name, first) {
     sc.vm.stopAll();
@@ -265,6 +291,7 @@ export async function runGame(frame, id, archive, log = () => {}, step = () => {
     }
     if (first) step("C'est parti !", 1);
     vm.greenFlag();
+    if (tactile && project.type === '3d') { const W = win.__sc3d; if (W && W.api && W.api.touchControls) W.api.touchControls(true); } else if (tactile && first) manette2D(win, vm);
     frame.focus();
   }
 

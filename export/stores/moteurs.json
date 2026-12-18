@@ -1,0 +1,5 @@
+{
+  "electron": "33.2.1",
+  "linux-x64": "3b66a507ece29684a105b0f9609db50c88235333ddad696d01eefebefd4b1aab",
+  "win32-x64": "c325a6d905c67107e166267813ea2151ae7fd316c0a88de0081db0b9851a9946"
+}

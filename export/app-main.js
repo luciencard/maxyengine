@@ -12,12 +12,15 @@ const path = require('path');
 
 const WWW = path.join(__dirname, 'www');
 const GAME = JSON.parse(fs.readFileSync(path.join(WWW, 'game.json'), 'utf8'));
+const ICONE = path.join(__dirname, 'icone.png');
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp',
   '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.m4a': 'audio/mp4', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf',
   '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json'
 };
+// Version Steam : l'interface de Steam (Maj+Tab) se dessine par-dessus le jeu seulement avec ces réglages
+if (GAME.steam) { app.commandLine.appendSwitch('in-process-gpu'); app.commandLine.appendSwitch('disable-direct-composition'); }
 app.setName(GAME.name || 'Jeu');
 if (!app.requestSingleInstanceLock()) app.quit();
 
@@ -37,7 +40,7 @@ app.whenReady().then(() => {
   });
   server.listen(0, '127.0.0.1', () => {
     const win = new BrowserWindow({
-      width: 1280, height: 900, minWidth: 480, minHeight: 360, title: GAME.name || 'Jeu', backgroundColor: '#0d0f14',
+      width: 1280, height: 900, minWidth: 480, minHeight: 360, title: GAME.name || 'Jeu', backgroundColor: '#0d0f14', ...(fs.existsSync(ICONE) ? { icon: ICONE } : {}),
       autoHideMenuBar: true, webPreferences: { contextIsolation: true, sandbox: true }
     });
     win.loadURL(`http://127.0.0.1:${server.address().port}/jouer.html`);

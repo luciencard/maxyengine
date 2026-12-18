@@ -16,6 +16,7 @@
   "dependencies": {
     "monaco-editor": "0.52.2",
     "pyodide": "^314.0.8",
+    "resedit": "1.7.2",
     "three": "0.169.0"
   },
   "devDependencies": {

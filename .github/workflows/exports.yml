@@ -1,0 +1,110 @@
+# Essaie les jeux exportés sur de vraies machines : Android (émulateur), Linux (.deb), iPhone (simulateur) et Windows (MSIX).
+name: Essai des exports
+on:
+  push:
+    branches: [essai-exports]
+  workflow_dispatch:
+env:
+  MOTEURS: ${{ github.workspace }}/moteurs
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && node tools/essai-export.js demo sortie apk aab
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          curl -sSLo bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          mv sortie/*.apk jeu.apk; mv sortie/*.aab jeu.aab
+          java -jar bundletool.jar validate --bundle=jeu.aab | tail -3
+          java -jar bundletool.jar build-apks --bundle=jeu.aab --output=jeu.apks --mode=universal && unzip -p jeu.apks universal.apk > universel.apk
+          cat > essai.sh <<'S'
+          jouer() {
+            adb uninstall com.haydar.demo >/dev/null 2>&1; adb install "$1" || return 1
+            adb logcat -c; adb shell am start -W -n com.haydar.demo/com.maxygame.player.MainActivity
+            for i in $(seq 1 120); do adb logcat -d | grep -q MAXY_PRET && break; sleep 2; done
+            adb logcat -d | grep -E "chromium|AndroidRuntime|cr_" | cut -c1-300 | tail -30
+            adb exec-out screencap -p > "$2"; adb logcat -d | grep -q MAXY_PRET
+          }
+          jouer jeu.apk apk.png && echo APK_OK && jouer universel.apk aab.png && echo AAB_OK
+          S
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash essai.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: "*.png" }
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && node tools/essai-export.js demo sortie linux
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq xvfb imagemagick ./sortie/*.deb
+          mkdir t && tar xzf sortie/*.tar.gz -C t
+          jouer() {
+            xvfb-run -a -s "-screen 0 1280x900x24" bash -c "\"$1\" --enable-logging=stderr > $2.log 2>&1 & p=\$!; for i in \$(seq 1 90); do grep -q MAXY_PRET $2.log && break; sleep 1; done; sleep 4; import -window root $2.png; kill \$p"
+            tail -15 $2.log; grep -q MAXY_PRET $2.log
+          }
+          jouer /usr/bin/demo-ete deb && echo DEB_OK
+          jouer "$PWD/t/demo-ete/demo-ete" tar && echo TAR_OK
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: linux, path: "*.png" }
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && node tools/essai-export.js demo sortie ios
+      - run: |
+          set -o pipefail; cd sortie/*Xcode*; xcodebuild -version
+          xcodebuild -project Jeu.xcodeproj -scheme Jeu -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -15
+          xcodebuild -project Jeu.xcodeproj -scheme Jeu -configuration Release -destination 'generic/platform=iOS' -archivePath build/Jeu.xcarchive CODE_SIGNING_ALLOWED=NO archive | tail -5 && echo ARCHIVE_OK
+          ID=$(xcrun simctl list devices available | grep -m1 -E "iPhone (16|17)" | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl bootstatus "$ID" -b | tail -2
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Jeu.app
+          xcrun simctl launch "$ID" com.haydar.demo
+          for i in 1 2 3 4 5 6; do sleep 15; xcrun simctl io "$ID" screenshot "$GITHUB_WORKSPACE/ios$i.png"; done
+          xcrun simctl spawn "$ID" launchctl list | grep haydar && echo IOS_VIVANT
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ios, path: "*.png" }
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts && node tools/essai-export.js demo sortie msix
+      - shell: pwsh
+        run: |
+          $k = (Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe' | Sort-Object FullName)[-1].DirectoryName
+          $f = (Get-ChildItem sortie\*.msix)[0].FullName
+          & "$k\makeappx.exe" unpack /p $f /d depaquete | Select-Object -Last 2; if ($LASTEXITCODE) { exit 1 }; echo MAKEAPPX_OK
+          $c = New-SelfSignedCertificate -Type Custom -Subject 'CN=MaxyTest' -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          Export-Certificate -Cert $c -FilePath c.cer | Out-Null; Import-Certificate c.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          & "$k\signtool.exe" sign /fd SHA256 /sha1 $c.Thumbprint $f; if ($LASTEXITCODE) { exit 1 }
+          Add-AppxPackage $f; $p = Get-AppxPackage Maxy.Demo; if (-not $p) { exit 1 }; echo MSIX_INSTALLE
+          Start-Process "shell:AppsFolder\$($p.PackageFamilyName)!Jeu"; Start-Sleep 25
+          Get-Process | Where-Object { $_.Path -like '*Maxy.Demo*' } | Select-Object ProcessName, MainWindowTitle | Format-Table
+          if (-not (Get-Process | Where-Object { $_.Path -like '*Maxy.Demo*' -and $_.MainWindowTitle })) { exit 1 }; echo MSIX_LANCE
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$PWD\msix.png")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows, path: "*.png" }

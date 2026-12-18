@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modèle : MaxyStudio remplace le nom, l'identifiant, la version et l'orientation au moment de l'export. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.maxygame.modele" android:versionCode="1" android:versionName="1.0.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-feature android:glEsVersion="0x00030000" android:required="true" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+  <application android:label="Jeu" android:icon="@mipmap/ic_launcher" android:appCategory="game" android:allowBackup="true" android:hardwareAccelerated="true" android:largeHeap="true" android:enableOnBackInvokedCallback="false" android:theme="@style/Jeu">
+    <activity android:name="com.maxygame.player.MainActivity" android:exported="true" android:launchMode="singleTask" android:screenOrientation="sensorLandscape" android:resizeableActivity="true"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|layoutDirection|locale">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

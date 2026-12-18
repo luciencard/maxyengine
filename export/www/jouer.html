@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <title>Jeu</title>
   <style>
     html, body { margin: 0; height: 100%; background: #0d0f14; overflow: hidden; }
@@ -44,11 +44,23 @@
       document.title = info.name || 'Jeu';
       $('title').textContent = info.name || '';
       status('Ouverture du jeu…', 5);
-      const archive = new Uint8Array(await (await fetch('/game.maxycode')).arrayBuffer());
+      let archive;
+      if (info.natif) {
+        $('made').textContent = 'Fait avec MaxyStudio';
+        archive = {}; const reste = info.files.slice(); let n = 0;
+        await Promise.all(Array.from({ length: 6 }, async () => {
+          for (let f; (f = reste.pop());) {
+            const r = await fetch('/jeux-cache/jeu/' + f.split('/').map(encodeURIComponent).join('/'));
+            if (!r.ok) throw new Error(`Fichier du jeu illisible : ${f}`);
+            archive[f] = new Uint8Array(await r.arrayBuffer()); status(null, 5 + 10 * ++n / info.files.length);
+          }
+        }));
+      } else archive = new Uint8Array(await (await fetch('/game.maxycode')).arrayBuffer());
       const frame = document.createElement('iframe');
       frame.allow = 'fullscreen; autoplay; gamepad';
       document.body.appendChild(frame);
-      await runGame(frame, 'jeu', archive, (level, text) => console[level === 'error' ? 'error' : 'log'](text), (text, f) => status(text, 5 + f * 95));
+      await runGame(frame, 'jeu', archive, (level, text) => console[level === 'error' ? 'error' : 'log'](text), (text, f) => status(text, 5 + f * 95), { plein: info.plein !== false, tactile: info.tactile || (info.natif ? 'auto' : 'non') });
+      console.log('MAXY_PRET');
       frame.classList.add('ready');
       frame.focus();
       setTimeout(() => { $('load').classList.add('gone'); setTimeout(() => $('load').remove(), 400); }, 250);
