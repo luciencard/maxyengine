@@ -36,7 +36,7 @@ let seed = 5; const rnd = (a = 0, b = 1) => a + (b - a) * ((seed = (seed * 16807
 
 project('salon', 'Salon', 'Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.', { sky: 'park_bench', rotation: 298, power: 1.5, sun: 2.8, start: [2.9, 0.95, 2.1], look: 232, camera: [3.3, 1.55, 2.5], cameraRot: [-6, 52, 0], fov: 62 }, s => {
   s.box('Parquet', [0, -0.05, 0], [8, 0.1, 6], 'laminate_floor_02', 2.2);
-  s.box('Plafond', [0, 2.95, 0], [8, 0.1, 6], null, 0, { color: '#f4f1ea', roughness: 0.95 }); s.box('Toit', [0, 3.3, 0], [9, 0.8, 7], null, 0, { color: '#8a8580' }); s.box('Façade de droite', [4.35, 1.45, 0], [0.5, 2.9, 7], 'beige_wall_001', 2); s.box('Façade avant', [0, 1.45, 3.35], [9, 2.9, 0.5], 'beige_wall_001', 2); s.box('Façade du fond', [0, 1.45, -3.35], [9, 2.9, 0.5], 'beige_wall_001', 2);
+  s.box('Plafond', [0, 2.95, 0], [8, 0.1, 6], null, 0, { color: '#f4f1ea', roughness: 0.95 }); s.box('Toit', [0, 3.32, 0], [9, 0.76, 7], null, 0, { color: '#8a8580' }); s.box('Façade de droite', [4.35, 1.45, 0], [0.5, 2.9, 7], 'beige_wall_001', 2); s.box('Façade avant', [0, 1.45, 3.35], [9, 2.9, 0.5], 'beige_wall_001', 2); s.box('Façade du fond', [0, 1.45, -3.35], [9, 2.9, 0.5], 'beige_wall_001', 2);
   s.box('Mur du fond', [0, 1.45, -3.05], [8.2, 2.9, 0.1], 'beige_wall_001', 2);
   s.box('Mur de droite', [4.05, 1.45, 0], [0.1, 2.9, 6], 'beige_wall_001', 2);
   s.box('Mur avant', [0, 1.45, 3.05], [8.2, 2.9, 0.1], 'beige_wall_001', 2);
