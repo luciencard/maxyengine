@@ -2253,6 +2253,7 @@ window.addEventListener('keydown', e => {
   if (ctrl && k === '1') { e.preventDefault(); activateTab('scene'); return; }
   if (ctrl && k === '2') { e.preventDefault(); activateTab('game'); return; }
   if (ctrl && k === '3') { e.preventDefault(); activateTab('ui'); return; }
+  if (ctrl && e.shiftKey && k === 'm') { e.preventDefault(); soundStudio(); return; }
   if (ctrl && e.shiftKey && k === 'c') { e.preventDefault(); showBottom('console'); return; }
   if (ctrl && e.shiftKey && k === 'n' && S.type === '3d') { e.preventDefault(); createObject('empty'); return; }
   if (ctrl && (k === 'w' || e.key === 'F4') && !FIXED_TABS.includes(S.active)) { e.preventDefault(); closeTab(S.active); return; }
