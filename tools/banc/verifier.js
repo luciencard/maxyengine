@@ -39,7 +39,7 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
       return { heavy, meshes: rest.size, n, hit, full: full / n, fast: fast / n, wrong };`);
     out.pick = p; if (p.wrong.length) out.problems.push(`visée différente pour ${p.wrong.length} rayons sur ${p.n} : ${JSON.stringify(p.wrong.slice(0, 5))}`);
     // ---------- Ombres ----------
-    out.shadows = await ev(`const W = w.__sc3d, core = await w.eval("import('/studio/sc3d-core.js')"), THREE = core.THREE, R = W.renderer, gl = R.getContext(), scene = W.world.scene, was = W.running; W.running = false;
+    out.shadows = await ev(`const W = w.__sc3d, core = await w.eval("import('/studio/sc3d-core.js')"), THREE = core.THREE, R = W.renderer, gl = R.getContext(), scene = W.world.scene, was = W.running; W.running = false; W.batches.always = true;
       const cam = W.camera, width = gl.drawingBufferWidth, height = gl.drawingBufferHeight, A = new Uint8Array(width * height * 4), B = new Uint8Array(width * height * 4), draws = [];
       const shot = (to, game) => { if (game) W.draw(cam); else { if (W.world.env.lod) W.lod.begin(cam, height); try { R.render(scene, cam); } finally { W.lod.end(); } } gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, to); };
       const rows = [], visible = []; scene.traverseVisible(o => { if (o.isMesh && o.castShadow && !o.isSkinnedMesh) visible.push(o); });

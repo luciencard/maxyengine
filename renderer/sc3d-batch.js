@@ -7,6 +7,7 @@ import * as THREE from 'three';
 const MIN = 3;            // en dessous, un groupe ne fait rien gagner
 const LIGHT = 64;         // triangles : forme légère, un seul groupe pour tout le monde
 const CELL = 24;          // mètres : les formes plus lourdes sont groupées par zone, pour ne pas dessiner ce qui est hors de l'écran
+const WORTH = 16, REST = 60;   // moins de 16 dessins économisés : chercher les groupes coûte plus que ça ne rapporte, on regarde à nouveau 60 images plus tard
 const ENTRY = Symbol('regroupement');
 const base = THREE.Object3D.prototype, plain = THREE.Material.prototype;
 
@@ -38,7 +39,7 @@ const TURN = 30;
 /** À créer une fois par scène. begin() juste avant le dessin, end() juste après (même en cas d'erreur). */
 export function batchScene(scene) {
   const root = new THREE.Group(); root.matrixAutoUpdate = false; root.name = '__groupes';
-  const groups = new Map(), materials = new Map(), hidden = []; let frame = 0, open = false, keys = 0;
+  const groups = new Map(), materials = new Map(), hidden = []; let frame = 0, open = false, keys = 0, rest = 0;
   const keyIds = new Map(), stats = { groups: 0, grouped: 0, alone: 0 };
 
   /** État d'une matière cette image : { id (0 : ne se regroupe pas) }. */
@@ -126,8 +127,12 @@ export function batchScene(scene) {
 
   function begin() {
     if (open) end();
-    open = true; frame++; stats.alone = stats.grouped = stats.groups = 0;
+    if (rest > 0 && !api.always) { rest--; return; }
+    frame++; stats.alone = stats.grouped = stats.groups = 0;
     scene.traverseVisible(o => { if (o.isMesh) look(o); });
+    let saved = 0; for (const g of groups.values()) { let n = 0; for (const e of g.list) if (e.seen === frame) n++; if (n >= MIN) saved += n - 1; }
+    if (saved < WORTH && !api.always) { rest = REST; materials.clear(); for (const g of groups.values()) { drop(g); for (const e of g.list) { e.group = null; e.flags = -1; } } groups.clear(); return; }
+    open = true;
     for (const g of [...groups.values()]) {
       for (let i = g.list.length - 1; i >= 0; i--) if (g.list[i] && g.list[i].seen !== frame) leave(g.list[i]);   // retiré ou caché
       if (!g.list.length) continue;
@@ -146,5 +151,6 @@ export function batchScene(scene) {
     for (const e of hidden) e.o.layers.mask = e.mask;
     hidden.length = 0;
   }
-  return { begin, end, stats, dispose() { end(); for (const g of groups.values()) drop(g); groups.clear(); materials.clear(); } };
+  const api = { begin, end, stats, always: false, dispose() { end(); for (const g of groups.values()) drop(g); groups.clear(); materials.clear(); } };
+  return api;
 }
