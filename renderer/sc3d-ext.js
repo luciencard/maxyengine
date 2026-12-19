@@ -329,6 +329,10 @@
       W.world = world;
     } finally { load.end(); }
     W.shadows = core.cacheShadows(W.world.scene);
+    if (W.batches) W.batches.dispose();
+    W.batches = core.batchScene(W.world.scene);
+    if (W.lod) W.lod.dispose();
+    W.lod = core.lodScene(W.world.scene);
     W.gravity = +(W.world.env.gravity ?? 9.81);
     for (const obj of W.world.byId.values()) {
       obj.traverse(o => { if (o.userData.def && o.userData.id) register(o); });
@@ -374,7 +378,7 @@
     removed.push(o);
   }
 
-  W.dispose = () => { stopWorld(); if (W.world && core) core.freeWorld(W.world, null); W.world = null; };
+  W.dispose = () => { stopWorld(); if (W.batches) W.batches.dispose(); if (W.lod) W.lod.dispose(); if (W.world && core) core.freeWorld(W.world, null); W.world = null; };
   runtime.on('PROJECT_START', () => { if (alive()) W.ready = startWorld().catch(e => print('Erreur 3D : ' + (e.message || e), 'error')); });
   runtime.on('PROJECT_STOP_ALL', () => { if (!alive()) return; W.running = false; W.sounds.forEach(a => a.pause()); if (document.pointerLockElement) document.exitPointerLock(); });
 
@@ -642,15 +646,27 @@
     } finally { if (P) P.frameEnd(W.renderer); }
   }
   function render() {
-    if (W.vr.session) { W.renderer.render(W.world.scene, W.vr.cam); return; }
+    if (W.vr.session) { draw(W.vr.cam); return; }
     const c = W.canvas;
     const w = c.clientWidth, h = c.clientHeight;
     if (!w || !h) return;
     const dpr = Math.min(2, devicePixelRatio || 1);
     if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) W.renderer.setSize(w * dpr, h * dpr, false);
     if (W.camera.isPerspectiveCamera && Math.abs(W.camera.aspect - w / h) > 1e-3) { W.camera.aspect = w / h; W.camera.updateProjectionMatrix(); }
-    W.renderer.render(W.world.scene, W.camera);
+    draw(W.camera);
   }
+  /** Dessine la scène, les objets identiques regroupés. Les positions sont calculées une fois, même si l'eau redessine la scène pour ses reflets. */
+  function draw(camera) {
+    const scene = W.world.scene, auto = scene.matrixWorldAutoUpdate;
+    if (auto) scene.updateMatrixWorld();
+    scene.matrixWorldAutoUpdate = false;
+    try {
+      W.shadows.begin(W.renderer, camera);
+      if (W.world.env.lod) W.lod.begin(camera, W.canvas.height);
+      W.batches.begin(); W.renderer.render(scene, camera);
+    } finally { W.batches.end(); W.lod.end(); W.shadows.end(); scene.matrixWorldAutoUpdate = auto; }
+  }
+  W.draw = draw;
   requestAnimationFrame(frame);
   // Pas à pas depuis l'éditeur (bouton « Image suivante »)
   W.stepOnce = (dt = 1 / 30) => { if (W.world) { simulate(dt); render(); } };   // aussi pour enregistrer une vidéo image par image

@@ -21,10 +21,10 @@ const noop = THREE.Object3D.prototype.onBeforeShadow;
 const always = o => !!(o.customDepthMaterial || o.customDistanceMaterial || o.isBatchedMesh || o.onBeforeShadow !== noop || [].concat(o.material).some(m => m.clipShadows));
 const version = a => (a ? (a.isInterleavedBufferAttribute ? a.data.version : a.version) : -1);
 
-/** À appeler une fois par scène. Renvoie { force() : tout redessiner à la prochaine image, stats }. */
+/** À créer une fois par scène. begin(renderer, camera) avant le dessin (positions à jour, objets pas encore regroupés), end() après ; force() : tout redessiner à la prochaine image. */
 export function cacheShadows(scene) {
   const casters = new Map(), lamps = new Map(); let frame = 0, forced = true, current = null;
-  const stats = { lamps: 0, drawn: 0 }, changed = [], before = scene.onBeforeRender, after = scene.onAfterRender;
+  const stats = { lamps: 0, drawn: 0 }, changed = [];
   // Zones où une ombre a pu changer : une sphère, ou null quand on ne sait pas (toutes les lampes)
   const touch = (r, sphere) => changed.push(sphere ? r.sphere.clone() : null);
   const bounds = (o, r) => {
@@ -59,10 +59,10 @@ export function cacheShadows(scene) {
     if (l.isDirectionalLight) return l.shadow.getFrustum().intersectsSphere(s);
     const range = l.distance || l.shadow.camera.far; return _v.setFromMatrixPosition(l.matrixWorld).distanceTo(s.center) <= range + s.radius;
   };
-  scene.onBeforeRender = function (renderer, sc, camera, target) {
-    before.call(this, renderer, sc, camera, target);
+  function begin(renderer, camera) {
+    end();
     const sm = renderer.shadowMap;
-    if (!sm.enabled || !sm.autoUpdate) return;           // reflet ou réfraction de l'eau : ombres déjà faites
+    if (!sm.enabled || !sm.autoUpdate) return;
     frame++; changed.length = 0; const lights = [];
     scene.traverseVisible(o => {
       if (o.isLight) { if (o.castShadow && o.shadow) lights.push(o); }
@@ -76,17 +76,15 @@ export function cacheShadows(scene) {
       if (!r) lamps.set(l, r = { key: '', seen: -1 });
       const draw = forced || !l.shadow.map || r.key !== key || r.seen !== frame - 1 || changed.some(s => concerns(l, s));
       r.key = key; r.seen = frame; if (draw) stats.drawn++;
-      if (r.auto === undefined) r.auto = l.shadow.autoUpdate;   // déjà retenu si le rendu précédent s'est arrêté sur une erreur
-      l.shadow.autoUpdate = false; if (draw && r.auto) l.shadow.needsUpdate = true;
+      r.auto = l.shadow.autoUpdate; l.shadow.autoUpdate = false; if (draw && r.auto) l.shadow.needsUpdate = true;
     }
     for (const [l, r] of lamps) if (r.seen !== frame) lamps.delete(l);
     forced = false; current = lights;
-  };
-  scene.onAfterRender = function (renderer, sc, camera) {
-    after.call(this, renderer, sc, camera);
-    if (!renderer.shadowMap.autoUpdate || !current) return;
+  }
+  function end() {
+    if (!current) return;
     for (const l of current) { const r = lamps.get(l); if (r && r.auto !== undefined) { l.shadow.autoUpdate = r.auto; r.auto = undefined; } }
     current = null;
-  };
-  return { force: () => { forced = true; }, stats };
+  }
+  return { begin, end, force: () => { forced = true; }, stats };
 }

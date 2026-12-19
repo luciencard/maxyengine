@@ -3,6 +3,7 @@
 //   npm run banc                                  Salon, Ruelle et Canyon, 3 essais chacun
 //   npm run banc -- Salon Cubes-1500-0            scènes au choix ; Cubes-F-D : F cubes fixes et D cubes qui tombent
 //   npm run banc -- --contre=<commit>             compare le code actuel à un commit, en alternant les deux
+//   npm run banc -- Canyon+lod+cascades           avec ces réglages de scène
 //   npm run banc -- --verifier Salon              souris, ombres et mémoire : rien ne doit changer ni monter (verifier.js)
 //
 // Autres options : --essais=3 --images=600 --projets=<dossier> --sortie=<fichier.json> --captures=<dossier>
@@ -41,7 +42,15 @@ function languages(name) {
     'scripts/Rattle.rt': '#![dialect(Rust)]\nuse maxy::*;\n#[derive(Default)]\nstruct R { n: f32 }\nimpl Script for R {\n    fn update(&mut self, me: &mut Object, dt: f32) {\n        let mut n = 0.0;\n        for i in 0..20000 { n += i as f32; }\n        self.n = n;\n        me.set_rotation(0.0, self.n % 360.0, 0.0);\n    }\n}\n'
   });
 }
-function sceneFiles(name) {
+/** « Canyon+lod+cascades » : la scène, avec ces réglages activés. */
+function sceneFiles(full) {
+  const [name, ...on] = full.split('+'), files = baseFiles(name); if (!on.length) return files;
+  const main = JSON.parse(files['project.maxycode']).mainScene || 'scenes/Main.scene', s = JSON.parse(files[main]), e = s.environment = s.environment || {};
+  if (on.includes('lod')) e.lod = true;
+  if (on.includes('cascades')) e.sun = { direction: [-0.5, -1, -0.3], color: '#ffffff', intensity: 1.5, shadows: true, ...e.sun, cascades: true };
+  files[main] = Buffer.from(JSON.stringify(s)); return files;
+}
+function baseFiles(name) {
   let files; const c = /^Cubes-(\d+)-(\d+)$/.exec(name);
   if (c) files = cubes(name, +c[1], +c[2]);
   else if (name === 'Langages') files = languages(name);
@@ -116,7 +125,7 @@ async function run(root, name, files, shot, version) {
     const load = Date.now() - t0;
     // Prêt quand plus aucune texture, géométrie ni shader n'arrive pendant 2 s
     let last = '', same = 0;
-    while (same < 8) { const k = await ev('const i = w.__sc3d.renderer.info; return [i.programs.length, i.memory.textures, i.memory.geometries].join()'); same = k === last ? same + 1 : 0; last = k; await wait(250); }
+    while (same < 8) { const k = await ev('const i = w.__sc3d.renderer.info; return [i.programs.length, i.memory.textures, i.memory.geometries, w.__sc3d.lod && w.__sc3d.world.env.lod ? (await w.eval("import(\'/studio/sc3d-lod.js\')")).lodReady() || Math.random() : 0].join()'); same = k === last ? same + 1 : 0; last = k; await wait(250); }
     steady(app.getAppMetrics().map(p => p.pid));
     if (CHECK) { const r = await require('./verifier.js')({ ev, until, wait, name, version }); if (errors.length) r.problems.push(...new Set(errors)); return r; }
     const r = await ev(`return w.__maxyPerf.measure({ images: ${IMAGES} })`);
@@ -138,7 +147,7 @@ app.whenReady().then(async () => {
   const all = {}, checks = []; let card = '', size = '', failed = false;
   for (const name of SCENES) {
     const files = sceneFiles(name), got = Object.fromEntries(versions.map(v => [v.id, []]));
-    if (CHECK) { for (const v of versions) { const r = await run(v.root, name, files, '', v.id); checks.push(r); console.log(JSON.stringify({ ...r, shadows: r.shadows && [r.shadows.length + ' essais', ...r.shadows.filter(x => x.diff)], memory: [r.memory[0], r.memory[9]] })); if (v.id === 'actuel' && r.problems.length) failed = true; } continue; }
+    if (CHECK) { for (const v of versions) { const r = await run(v.root, name, files, '', v.id); checks.push(r); console.log(JSON.stringify({ ...r, shadows: r.shadows && [r.shadows.length + ' essais', `regroupés ${r.shadows[1].grouped} en ${r.shadows[1].groups}`, ...r.shadows.filter(x => x.diff).map(x => `${x.what} ${x.diff}/${x.noise}`)], memory: r.memory.map(m => `${m.geometries}/${m.textures}/${Math.round(m.mb)}`).join(' '), problems: r.problems.slice(0, 4) })); if (v.id === 'actuel' && r.problems.length) failed = true; } continue; }
     for (let i = 0; i < TRIES; i++) for (const v of i % 2 ? versions.slice().reverse() : versions) {
       const r = await run(v.root, name, files, SHOTS && !i ? `${name}-${v.id}` : ''); got[v.id].push(r); card = r.renderer; size = r.size.join(' x ');
       if (r.errors.length) { failed = true; console.log(`  ERREURS ${name} ${v.id} : ${[...new Set(r.errors)].join(' | ')}`); }

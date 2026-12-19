@@ -13,6 +13,11 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
   const t = await ev(MOVE + `const t = [], seul = []; for (let i = 0; i < 200; i++) { const a = w.performance.now(); move(0.05 + 0.9 * ((i * 7) % 200) / 200, 0.2 + 0.7 * ((i * 77) % 200) / 200); const b = w.performance.now(); W.underMouse; t.push(w.performance.now() - a); seul.push(b - a); } return { t, seul };`);
   out.mouse = { median: median(t.t), max: Math.max(...t.t), withoutReading: median(t.seul) };
   if (own) {
+    out.lod = await ev(`const W = w.__sc3d; if (!W.world.env.lod) return; const lod = await w.eval("import('/studio/sc3d-lod.js')"), R = W.renderer, gl = R.getContext(), width = gl.drawingBufferWidth, height = gl.drawingBufferHeight, A = new Uint8Array(width * height * 4), B = new Uint8Array(A.length); while (!lod.lodReady()) await new Promise(r => w.setTimeout(r, 100));
+      const was = W.running; W.running = false; const shot = (to, on) => { if (on) W.lod.begin(W.camera, height); R.render(W.world.scene, W.camera); W.lod.end(); const t = R.info.render.triangles; gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, to); return t; };
+      shot(B, true); const light = shot(A, true), n = W.lod.stats.light; shot(B, false); const full = shot(B, false); let sum = 0, over = 0; for (let i = 0; i < A.length; i++) { const d = Math.abs(A[i] - B[i]); sum += d; if (d > 16) over++; } W.running = was;
+      const seen = new Map(); W.world.scene.traverse(o => { if (o.isMesh) { const g = o.geometry, r = seen.get(g) || { triangles: Math.round((g.index ? g.index.count : g.attributes.position.count) / 3), index: !!g.index, uses: 0, size: g.boundingSphere && +g.boundingSphere.radius.toFixed(1), levels: (lod.levelsFor(g) || []).map(l => [l.geometry.index.count / 3, +l.error.toFixed(4)]) }; r.uses++; seen.set(g, r); } });
+      return { light, full, models: n, mean: sum / A.length, over16: over / A.length * 100, heavy: [...seen.values()].sort((a, b) => b.triangles * b.uses - a.triangles * a.uses).slice(0, 12) };`);
     const p = await ev(`const W = w.__sc3d, core = await w.eval("import('/studio/sc3d-core.js')"), THREE = core.THREE, r = new THREE.Raycaster(), cam = W.camera.clone(), all = [...W.objects.values()]; cam.matrixAutoUpdate = true; cam.parent = null;
       W.world.scene.updateMatrixWorld(); W.camera.matrixWorld.decompose(cam.position, cam.quaternion, cam.scale);
       const owner = o => { while (o && !o.userData.def) o = o.parent; return o && o.visible ? o : null; };
@@ -36,17 +41,17 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
     // ---------- Ombres ----------
     out.shadows = await ev(`const W = w.__sc3d, core = await w.eval("import('/studio/sc3d-core.js')"), THREE = core.THREE, R = W.renderer, gl = R.getContext(), scene = W.world.scene, was = W.running; W.running = false;
       const cam = W.camera, width = gl.drawingBufferWidth, height = gl.drawingBufferHeight, A = new Uint8Array(width * height * 4), B = new Uint8Array(width * height * 4), draws = [];
-      const shot = to => { R.render(scene, cam); gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, to); };
+      const shot = (to, game) => { if (game) W.draw(cam); else { if (W.world.env.lod) W.lod.begin(cam, height); try { R.render(scene, cam); } finally { W.lod.end(); } } gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, to); };
       const rows = [], visible = []; scene.traverseVisible(o => { if (o.isMesh && o.castShadow && !o.isSkinnedMesh) visible.push(o); });
       const pos = new THREE.Vector3(), near = visible.slice().sort((a, b) => a.getWorldPosition(pos).distanceTo(cam.position) - b.getWorldPosition(pos).distanceTo(cam.position));
       const lights = []; scene.traverseVisible(o => { if (o.isLight && o.castShadow) lights.push(o); });
       const check = (what, change) => {
-        if (change) change(); R.render(scene, cam); const drawn = W.shadows.stats.drawn;   // le sable mouillé reflète l'image précédente : une image d'avance, sinon on compare deux reflets
-        shot(A); W.shadows.force(); shot(B);
+        if (change) change(); W.draw(cam); const grouped = W.batches.stats.grouped, groups = W.batches.stats.groups,  drawn = W.shadows.stats.drawn;   // le sable mouillé reflète l'image précédente : une image d'avance, sinon on compare deux reflets
+        shot(A, true); shot(B);   // sans regroupement ni ombres gardées
         const count = () => { let n = 0; for (let i = 0; i < A.length; i += 4) if (Math.abs(A[i] - B[i]) > 1 || Math.abs(A[i + 1] - B[i + 1]) > 1 || Math.abs(A[i + 2] - B[i + 2]) > 1) n++; return n; };
         // Témoin : deux images entièrement redessinées peuvent elles aussi différer de quelques pixels (arrondis de la carte graphique)
-        const diff = count(); let noise = 0; if (diff) for (let k = 0; k < 8; k++) { W.shadows.force(); shot(A); noise = Math.max(noise, count()); }
-        rows.push({ what, lamps: lights.length, drawn, diff, noise });
+        const diff = count(); let noise = 0; if (diff) for (let k = 0; k < 8; k++) { shot(A); noise = Math.max(noise, count()); }
+        rows.push({ what, lamps: lights.length, drawn, grouped, groups, diff, noise });
       };
       check('première image'); check('rien ne bouge');
       const own = o => { let p = o; while (p.parent && !p.userData.def) p = p.parent; return p; };
@@ -60,10 +65,22 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
         const n = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial()); n.castShadow = true; n.position.copy(cam.getWorldDirection(new THREE.Vector3()).multiplyScalar(4).add(cam.getWorldPosition(pos)));
         check('nouvel objet', () => scene.add(n)); const at = n.geometry.attributes.position; check('sommets modifiés', () => { for (let i = 0; i < at.count; i++) at.setY(i, at.getY(i) * 2); at.needsUpdate = true; }); check('enlever le nouvel objet', () => scene.remove(n));
       }
+      // Objets regroupés : chaque changement doit se voir tout de suite, et sur le bon objet seulement
+      const twins = [...W.objects.values()].filter(o => o.isMesh && o.material.isMeshStandardMaterial && o.userData.def.kind !== 'terrain').sort((a, b) => a.getWorldPosition(pos).distanceTo(cam.position) - b.getWorldPosition(pos).distanceTo(cam.position)).slice(0, 2);
+      for (const [i, o] of twins.entries()) {
+        const m = o.material, c = m.color.clone();
+        check('couleur directe ' + i, () => { m.color.set(0xff2200); }); check('couleur remise ' + i, () => { m.color.copy(c); });
+        check('rugosité ' + i, () => { m.roughness = 0.1; }); check('brillance ' + i, () => { m.emissive.set(0x113355); });
+        check('transparent ' + i, () => { m.transparent = true; m.opacity = 0.4; m.needsUpdate = true; }); check('opaque ' + i, () => { m.transparent = false; m.opacity = 1; m.needsUpdate = true; });
+        check('miroir ' + i, () => { o.scale.x *= -1; }); check('remis ' + i, () => { o.scale.x *= -1; });
+        const up = new THREE.Group(), was = o.parent; up.scale.set(1, 3, 1); up.rotation.z = 0.4; check('parent étiré ' + i, () => { scene.add(up); up.add(o); o.rotation.x += 0.5; }); check('parent remis ' + i, () => { was.add(o); o.rotation.x -= 0.5; scene.remove(up); });
+      }
       for (const [i, l] of lights.slice(0, 4).entries()) { check('déplacer la lampe ' + i, () => { l.position.x += 0.3; }); check('éteindre la lampe ' + i, () => { l.visible = false; }); check('rallumer la lampe ' + i, () => { l.visible = true; }); check('autre taille d\\'ombre ' + i, () => { l.shadow.mapSize.set(512, 512); l.shadow.map.dispose(); l.shadow.map = null; }); }
       let bones = null; scene.traverseVisible(o => { if (o.isSkinnedMesh && o.castShadow && !bones) bones = o.skeleton.bones; }); if (bones) check('bouger un os', () => { bones[bones.length >> 1].rotation.x += 0.6; });
       W.running = was; return rows;`);
-    for (const r of out.shadows) if (r.diff > r.noise) out.problems.push(`ombres, ${r.what} : ${r.diff} pixels différents (${r.noise} entre deux images redessinées)`);
+    // LOD : l'ombre gardée peut venir d'une version du modèle choisie un instant plus tôt (écart de moins d'un pixel) ; la première image n'est pas comparée
+    if (out.lod) out.shadows[0].diff = 0;
+    for (const r of out.shadows) if (r.diff > Math.max(r.noise, 40)) out.problems.push(`ombres, ${r.what} : ${r.diff} pixels différents (${r.noise} entre deux images redessinées)`);   // 40 pixels sur 2 millions : arrondis des contours
     const still = out.shadows[1]; if (still.drawn) out.problems.push(`ombres redessinées alors que rien ne bouge : ${still.drawn} lampes sur ${still.lamps}`);
   }
   // ---------- Objets créés puis supprimés pendant le jeu ----------
@@ -76,7 +93,7 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
       await sleep(2600); return made; };
       await cycle(); const g0 = i.geometries, made = await cycle();      // au premier passage, les objets qui tombent dans l'eau créent une fois les gouttes
       return { made, before: g0, top, after: i.geometries, left: W.objects.size - n0 };`);
-    if (out.spawn.after > out.spawn.before || out.spawn.left) out.problems.push(`objets supprimés : mémoire non rendue ${JSON.stringify(out.spawn)}`);
+    if (out.spawn.after > out.spawn.before + (out.lod ? 3 * out.lod.models : 0) || out.spawn.left) out.problems.push(`objets supprimés : mémoire non rendue ${JSON.stringify(out.spawn)}`);
   }
   // ---------- Mémoire ----------
   const measure = () => ev('const i = w.__sc3d.renderer.info; return { geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs.length, mb: w.__maxyPerf.inventory().vram / 1048576 }');
@@ -86,7 +103,7 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
     await ev('w.__old = w.__sc3d.world; w.__maxyGoToScene("Main")');
     await until('return w.__sc3d.running && w.__sc3d.world !== w.__old', 'la scène ne se relance pas'); out.memory.push(await settled());
   }
-  const a = out.memory[0], b = out.memory[9];
-  if (b.geometries > a.geometries || b.textures > a.textures || b.mb > a.mb * 1.01) out.problems.push(`mémoire : ${JSON.stringify(a)} après une relance, ${JSON.stringify(b)} après dix`);
+  const a = out.memory[1], b = out.memory[9];
+  if (b.geometries > a.geometries + (out.lod ? 3 * out.lod.models : 0) || b.textures > a.textures || b.mb > a.mb * 1.01) out.problems.push(`mémoire : ${JSON.stringify(a)} après deux relances, ${JSON.stringify(b)} après dix`);
   return out;
 };

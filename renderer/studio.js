@@ -664,6 +664,8 @@ function renderEnv(box) {
   html += comp('env', 'globe', 'Environnement', `${lbl('Ciel (haut)')}${color('skyTop', e.skyTop)}${lbl('Ciel (horizon)')}${color('skyBottom', e.skyBottom)}
     ${lbl('Lumière ambiante')}${range('ambient', e.ambient, 0, 2, 0.01)}${lbl('Soleil')}${color('sun.color', e.sun.color)}${lbl('Intensité')}${range('sun.intensity', e.sun.intensity, 0, 5, 0.05)}
     ${lbl('Direction')}${v3('sun.direction', e.sun.direction, 0.02)}${lbl('Ombres')}${check('sun.shadows', e.sun.shadows !== false, 'Activées')}
+    ${lbl('Ombres lointaines')}${check('sun.cascades', !!e.sun.cascades, 'Visibles à 120 m au lieu de 30')}
+    ${lbl('Modèles au loin')}${check('lod', !!e.lod, 'Allégés, sans différence de plus d\u2019un pixel')}
     ${lbl('Brouillard')}${check('fog.enabled', e.fog.enabled, 'Activé')}${lbl('Couleur')}${color('fog.color', e.fog.color)}${lbl('Début', 'fog.near', 0.5)}${num('fog.near', e.fog.near, 1)}${lbl('Fin', 'fog.far', 0.5)}${num('fog.far', e.fog.far, 1)}
     ${lbl('Gravité', 'gravity', 0.05)}${num('gravity', e.gravity, 0.1)}`);
   const n = e.nature = Object.assign(core.defaultNature(), e.nature || {});

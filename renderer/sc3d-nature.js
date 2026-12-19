@@ -1177,7 +1177,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
     if (alive) d.points.geometry.attributes.position.needsUpdate = true;
   }
   const N = world.nature;
-  if (!N) { seaLight(world, list); return; }
+  if (!N) { if (camera && world.sun && world.sun.castShadow && world.env && world.env.sun.cascades) { world.sun.position.copy(world.sunBase); followSun(world, camera); world.sun.updateMatrixWorld(); } seaLight(world, list); return; }
   const nat = N.nat, W = WEATHER[nat.weather] || WEATHER.clair;
   if (playing && +nat.daySpeed) N.clock = (N.clock + dt * (+nat.daySpeed) / 60) % 24; // daySpeed = heures par minute de jeu
   // Éclairs pendant l'orage
@@ -1193,17 +1193,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   if (camera && camera.isPerspectiveCamera) world.camFar = camera.far;
   updateSky(world);
   // Ombres du soleil autour de ce que regarde la caméra (la zone d'ombre suit le joueur), alignées sur les texels (pas de scintillement)
-  if (camera && world.sun && world.sun.castShadow) {
-    const c = camera.getWorldPosition(_shC), fw = camera.getWorldDirection(_shF);
-    fw.y = 0; if (fw.lengthSq() > 1e-6) c.addScaledVector(fw.normalize(), 16);
-    // par pas de 32 texels (un demi-mètre) : entre deux pas, l'ombre déjà dessinée reste bonne (sc3d-shadows.js)
-    const sc = world.sun.shadow.camera, texel = 32 * (sc.right - sc.left) / 4096;
-    c.x = Math.round(c.x / texel) * texel; c.z = Math.round(c.z / texel) * texel; c.y = 0;
-    world.sun.target.position.copy(c); world.sun.target.updateMatrixWorld();
-    world.sun.position.add(c);
-    if (world.sun.shadow.mapSize.x < 4096) { world.sun.shadow.mapSize.set(4096, 4096); if (world.sun.shadow.map) { world.sun.shadow.map.dispose(); world.sun.shadow.map = null; } }
-    world.sun.shadow.normalBias = 0.03;
-  }
+  if (camera && world.sun && world.sun.castShadow) followSun(world, camera);
   // Rafales : le vent varie doucement (arbres, pluie, neige)
   const tw = world.waterTime;
   N.gust = 1 + 0.32 * Math.sin(tw * 0.31) * Math.sin(tw * 1.7 + 1) + 0.12 * Math.sin(tw * 3.1);
@@ -1252,6 +1242,19 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
       if (old) old.dispose();
     }
   }
+}
+
+/** La zone d'ombre du soleil suit ce que regarde la caméra. */
+function followSun(world, camera) {
+  const c = camera.getWorldPosition(_shC), fw = camera.getWorldDirection(_shF);
+  fw.y = 0; if (fw.lengthSq() > 1e-6) c.addScaledVector(fw.normalize(), 16);
+  // par pas de 32 texels (un demi-mètre) : entre deux pas, l'ombre déjà dessinée reste bonne (sc3d-shadows.js)
+  const texel = 32 * 60 / 4096;
+  c.x = Math.round(c.x / texel) * texel; c.z = Math.round(c.z / texel) * texel; c.y = 0;
+  world.sun.target.position.copy(c); world.sun.target.updateMatrixWorld();
+  world.sun.position.add(c);
+  if (world.sun.shadow.mapSize.x < 4096) { world.sun.shadow.mapSize.set(4096, 4096); if (world.sun.shadow.map) { world.sun.shadow.map.dispose(); world.sun.shadow.map = null; } }
+  world.sun.shadow.normalBias = 0.03;
 }
 
 /** Lumière de l'eau et du sable : celle du soleil (ou de la lune) de la scène. */

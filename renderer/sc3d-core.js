@@ -11,10 +11,12 @@ import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial } from './sc3d-nature.js';
 import { buildRock, defaultRock, rockHalves, ROCK_STYLES } from './sc3d-rock.js';
-import { freeWorld, freeObjects, markShared } from './sc3d-free.js';
+import { freeWorld as freeAll, freeObjects, markShared } from './sc3d-free.js';
 export { pickObject, prepare as preparePick } from './sc3d-pick.js';
 export { cacheShadows } from './sc3d-shadows.js';
-export { freeWorld };
+export { batchScene } from './sc3d-batch.js';
+export { lodScene, lodReady } from './sc3d-lod.js';
+import { setCascades } from './sc3d-cascades.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
 export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb } from './sc3d-nature.js';
 
@@ -63,6 +65,11 @@ export function defaultObject(kind, name, extra = {}) {
 // Données communes à plusieurs objets : gardées quand un seul de ces objets est supprimé.
 const shared = new WeakSet();
 export const freeRemoved = (list, scene) => freeObjects(list, scene, shared);
+/** Monde fermé : ses formes répétées ne comptent plus. */
+export function freeWorld(world, keep) {
+  for (const o of world.byId.values()) if (o.userData.tileKey) { const t = o.geometry.userData.tile; if (t && --t.uses <= 0) tiles.delete(t.key); }
+  freeAll(world, keep);
+}
 // Fichiers chargés : gardés pour la scène affichée et la précédente, puis oubliés.
 let round = 0; const lastUse = new Map();
 const used = (kind, key) => lastUse.set(kind + key, round);
@@ -110,7 +117,15 @@ export function loadTexture(url, data = false) {
 // ---------------- Matières : répétition en mètres ----------------
 // mesh.tile = taille d'un motif en mètres (0 : l'image est étirée sur l'objet). Les coordonnées sont recalculées
 // selon l'échelle : un mur de 8 m et un mur de 2 m ont des briques de la même taille.
+// Deux murs de même taille partagent la même forme : elle est comptée, et rendue quand plus aucun objet ne s'en sert.
+const tiles = new Map();
 function tiledGeometry(shape, scale, tile) {
+  const key = `${shape}|${tile}|${scale.map(Math.abs).join()}`; let g = tiles.get(key);
+  if (!g) { tiles.set(key, g = makeTiled(shape, scale, tile)); g.userData.tile = { key, uses: 0 }; }
+  g.userData.tile.uses++; return g;
+}
+function dropTiled(g) { const t = g.userData.tile; if (!t || --t.uses > 0) return; if (tiles.get(t.key) === g) tiles.delete(t.key); g.dispose(); }
+function makeTiled(shape, scale, tile) {
   const src = geometryFor(shape), g = src.clone(), uv = g.attributes.uv, n = src.attributes.normal;
   const [sx, sy, sz] = scale.map(v => Math.max(0.001, Math.abs(v)) / tile);
   const round = (sx + sz) / 2;
@@ -130,7 +145,7 @@ function retile(obj, def) {
   if (!tile || !obj.isMesh) return;
   const key = tile + '|' + def.scale.join(',');
   if (obj.userData.tileKey === key) return;
-  if (obj.userData.tileKey) obj.geometry.dispose();
+  if (obj.userData.tileKey) dropTiled(obj.geometry);
   obj.geometry = tiledGeometry(def.kind, def.scale.map(Number), tile);
   obj.userData.tileKey = key;
 }
@@ -181,6 +196,7 @@ function applyHdri(world, env) {
     if (env.hdriSun !== false) {
       const clear = sun.lum > 60 && sun.dir.y > 0.02;
       if (clear) { world.sun.position.copy(sun.dir).applyAxisAngle(THREE.Object3D.DEFAULT_UP, rot).multiplyScalar(60); world.sun.color.setRGB(...sun.color); }
+      world.sunBase.copy(world.sun.position);
       world.sun.intensity = +env.sun.intensity * (clear ? 1.6 : 0.12);   // ciel couvert : presque pas d'ombres
     }
   };
@@ -331,6 +347,7 @@ export function applyEnvironment(world, env) {
   world.sun.color.set(env.sun.color);
   world.sun.intensity = +env.sun.intensity;
   world.sun.castShadow = env.sun.shadows !== false;
+  world.sunBase = world.sun.position.clone(); setCascades(world.sun, env.sun.cascades);
   scene.fog = env.fog && env.fog.enabled ? new THREE.Fog(env.fog.color, +env.fog.near, +env.fog.far) : null;
   world.env = env;
   // Nature réaliste (ciel physique, jour/nuit, météo) : remplace le ciel en dégradé quand elle est activée
