@@ -15,12 +15,12 @@ export function initPublish(host) {
   async function ensureAccount() {
     const a = await studio.publish.account();
     if (a.connected) return true;
-    const ok = await modal('Connecter ton compte MaxyGame', `<p class="in-note" style="font-size:13px">Pour publier, MaxyEngine a besoin de ton compte MaxyGame (Google ou Microsoft). Une page s'ouvre dans ton navigateur : connecte-toi, puis clique sur « Autoriser MaxyEngine ». C'est à faire une seule fois.</p>`, { ok: 'Ouvrir la page de connexion' });
+    const ok = await modal('Compte pour le jeu en ligne', `<p class="in-note" style="font-size:13px">Les salons multijoueurs demandent un compte (Google ou Microsoft). Une page s'ouvre dans ton navigateur : connecte-toi, puis clique sur « Autoriser MaxyEngine ». C'est à faire une seule fois.</p>`, { ok: 'Ouvrir la page de connexion' });
     if (ok === null) return false;
     status('En attente de la connexion dans ton navigateur…');
     toast('Termine la connexion dans ton navigateur, puis reviens ici.');
     await studio.publish.login();
-    toast('Compte MaxyGame connecté.');
+    toast('Compte connecté.');
     return true;
   }
 
@@ -130,9 +130,9 @@ export function initPublish(host) {
 
   async function accountMenu() {
     const a = await studio.publish.account();
-    if (!a.connected) { try { if (await ensureAccount()) status('Compte MaxyGame connecté'); } catch (e) { toast(host.cleanErr(e), true); } return; }
-    const ok = await modal('Compte MaxyGame', `<p class="in-note" style="font-size:13px">MaxyEngine publie avec le compte ${a.name ? `« ${esc(a.name)} »` : 'connecté'}.</p>`, { ok: 'Déconnecter ce compte', cancel: 'Fermer' });
-    if (ok !== null) { await studio.publish.logout(); toast('Compte MaxyGame déconnecté.'); }
+    if (!a.connected) { try { if (await ensureAccount()) status('Compte connecté'); } catch (e) { toast(host.cleanErr(e), true); } return; }
+    const ok = await modal('Compte pour le jeu en ligne', `<p class="in-note" style="font-size:13px">Compte connecté${a.name ? ` : « ${esc(a.name)} »` : ''}. Il sert aux salons multijoueurs quand tu testes ton jeu.</p>`, { ok: 'Déconnecter ce compte', cancel: 'Fermer' });
+    if (ok !== null) { await studio.publish.logout(); toast('Compte déconnecté.'); }
   }
 
   return { publish, accountMenu };

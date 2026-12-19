@@ -173,7 +173,7 @@ declare namespace Maxy {
     /** Gerbe d'eau projetée dans la direction (dx, dz), par exemple sous une planche qui tourne. */
     spray(x: number, y: number, z: number, dx?: number, dz?: number, amount?: number): boolean;
   };
-  /** Jeu en ligne, avec le compte MaxyGame du joueur. */
+  /** Jeu en ligne, avec le compte en ligne du joueur. */
   const net: {
     join(room: string): Promise<NetRoom>;
     room(name: string): NetRoom | null;

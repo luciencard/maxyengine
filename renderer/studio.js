@@ -2144,7 +2144,7 @@ const MENUS = {
     { label: 'Définir comme scène de départ', ic: 'flag', disabled: S.scenePath === (S.config.mainScene || 'scenes/Main.scene'), fn: setStartScene },
     '-',
     { label: 'Tout enregistrer', ic: 'save', key: 'Ctrl+S', fn: saveAll },
-    ...(publisher ? [{ label: 'Publier sur MaxyGame…', ic: 'rocket', fn: () => publisher.publish() }, { label: 'Compte MaxyGame…', ic: 'settings', fn: () => publisher.accountMenu() }] : []),
+    ...(publisher ? [{ label: 'Compte pour le jeu en ligne…', ic: 'settings', fn: () => publisher.accountMenu() }] : []),
     { label: 'Exporter le projet (.maxycode)…', ic: 'share', fn: exportProject },
     { label: 'Exporter le jeu…', ic: 'rocket', fn: () => exporter.open() },
     '-',
@@ -2202,7 +2202,7 @@ const MENUS = {
     '-',
     { label: 'Guide de syntaxe (MAXYCODE.md)', ic: 'book', fn: () => openScript(allFiles().includes('MAXYCODE.md') ? 'MAXYCODE.md' : 'SCRATCHCODE.md') },
     { label: 'Raccourcis clavier', ic: 'list', fn: shortcutsHelp },
-    { label: 'Site MaxyGame', ic: 'external', fn: () => window.open('https://maxygame.web.app') },
+    { label: 'Site de MaxyEngine', ic: 'external', fn: () => window.open('https://maxyengine.web.app') },
     '-',
     { label: 'À propos de MaxyEngine', ic: 'info', fn: async () => modal('MaxyEngine', `<p class="in-note" style="font-size:13px">Version ${esc(await studio.version())}<br>Moteur 2D : Scratch 3 (machine virtuelle TurboWarp, licence MPL-2.0). Moteur 3D : three.js.<br>Projets au format .maxycode.</p>`, { cancel: '' }) }
   ]
@@ -2226,9 +2226,8 @@ async function exportProject() {
   } catch (e) { toast(cleanErr(e), true); }
 }
 $('#exportBtn').onclick = () => exporter.open();
-// Publication sur MaxyGame (bouton Publier et menu Fichier)
+// Compte utilisé par le jeu en ligne (salons multijoueurs)
 const publisher = studio.publish ? initPublish({ $, esc, modal, toast, log, status, S, DIR, cleanErr, play: () => play(), stop: () => stop(), saveAll: () => saveAll(), activateTab: t => activateTab(t) }) : null;
-if ($('#publishBtn')) { if (publisher) $('#publishBtn').onclick = () => publisher.publish(); else $('#publishBtn').hidden = true; }
 $('#projBtn').onclick = async e => {
   const el = e.currentTarget;
   const recent = (await studio.recent()).filter(p => p.path !== DIR).slice(0, 8);

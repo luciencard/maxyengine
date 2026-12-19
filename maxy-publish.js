@@ -246,7 +246,7 @@ module.exports = function setupPublish({ app, ipcMain, shell, safeStorage, Brows
     }
     let s;
     try { s = await getSession(); }
-    catch (e) { return { error: e.code === 'login' ? 'Pour tester le jeu en ligne, connecte ton compte MaxyGame : Fichier > Compte MaxyGame.' : e.message, code: e.code || 'offline' }; }
+    catch (e) { return { error: e.code === 'login' ? 'Pour tester le jeu en ligne, connecte un compte : Fichier > Compte pour le jeu en ligne.' : e.message, code: e.code || 'offline' }; }
     try {
       const t = await post(`${SERVER}/net/ticket`, { idToken: s.idToken, game: `test-${cfg.netId}` });
       return { ...t, server: SERVER };

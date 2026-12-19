@@ -56,7 +56,7 @@ Les erreurs de ton plugin s'affichent dans la **Console**, précédées de son n
 ## 3. Partager un plugin
 
 Compresse le dossier en `.zip` et renomme-le en `.maxyplugin`. Les autres l'installent avec
-**Plugins → Ajouter un plugin… → Depuis un fichier .maxyplugin**. Tu peux aussi le proposer sur maxygame.web.app.
+**Plugins → Ajouter un plugin… → Depuis un fichier .maxyplugin**.
 
 Un plugin est un programme : il peut lire et modifier les projets. N'installe que des plugins de confiance, et
 n'écris jamais de plugin qui envoie des fichiers ou des données personnelles sans le dire clairement.
