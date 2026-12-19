@@ -165,70 +165,15 @@ export function initPlugins(host) {
     return [
       ...items,
       '-',
-      { label: 'Ajouter un plugin…', ic: 'plus', fn: () => manager('add') },
-      { label: 'Gérer les plugins…', ic: 'sliders', fn: () => manager('installed') },
+      { label: 'Magasin…', ic: 'download', fn: () => manager('tout') },
+      { label: 'Gérer les plugins…', ic: 'sliders', fn: () => manager('plugins') },
       { label: 'Ouvrir le dossier des plugins', ic: 'external', fn: () => studio.plugins.openFolder() },
       '-',
-      { label: 'Créer un plugin (guide)', ic: 'book', fn: () => studio.openExternal('https://maxygame.web.app/plugins/guide') }
+      { label: 'Créer un plugin (guide)', ic: 'book', fn: () => studio.openExternal('https://github.com/luciencard/maxyengine/blob/main/PLUGINS.md') }
     ];
   }
 
-  const WARNING = 'Un plugin est un programme : il peut lire et modifier tes projets. Installe seulement des plugins venant de personnes de confiance.';
-
-  async function manager(tab = 'installed') {
-    const draw = async (body, current) => {
-      const [installed, catalog] = await Promise.all([studio.plugins.list(), studio.plugins.catalog()]);
-      const tabs = `<div class="pl-tabs"><button data-tab="installed" class="${current === 'installed' ? 'on' : ''}">Installés (${installed.length})</button><button data-tab="add" class="${current === 'add' ? 'on' : ''}">Ajouter un plugin</button></div>`;
-      let html = '';
-      if (current === 'installed') {
-        html = installed.length ? installed.map(p => `
-          <div class="pl-item${p.broken ? ' broken' : ''}">
-            <div class="pl-ic">${icon(p.icon || 'plug', 18)}</div>
-            <div class="pl-txt"><b>${esc(p.name)}</b> <span class="pl-ver">${esc(p.version || '')}</span>${p.author ? ` <span class="pl-auth">par ${esc(p.author)}</span>` : ''}
-              <p>${esc(p.broken ? 'Plugin invalide : ' + p.broken : p.description || '')}</p></div>
-            <label class="in-check"><input type="checkbox" data-toggle="${esc(p.id)}"${p.enabled ? ' checked' : ''}${p.broken ? ' disabled' : ''}>Actif</label>
-            <button class="un-btn sm" data-remove="${esc(p.id)}">${icon('trash', 12)}Retirer</button>
-          </div>`).join('') : '<p class="in-note">Aucun plugin installé. Ouvre l\'onglet « Ajouter un plugin ».</p>';
-      } else {
-        html = `<p class="pl-warn">${icon('alertTri', 14)}${esc(WARNING)}</p>
-          <div class="pl-src"><button class="un-btn" data-from="file">${icon('download', 13)}Depuis un fichier .maxyplugin</button><button class="un-btn" data-from="folder">${icon('folderOpen', 13)}Depuis un dossier</button></div>
-          <h4 class="pl-h">Plugins fournis avec MaxyEngine</h4>
-          ${catalog.map(p => `
-          <div class="pl-item">
-            <div class="pl-ic">${icon(p.icon || 'plug', 18)}</div>
-            <div class="pl-txt"><b>${esc(p.name)}</b> <span class="pl-ver">${esc(p.version)}</span> <span class="pl-auth">par ${esc(p.author)}</span><p>${esc(p.description)}</p></div>
-            <button class="un-btn sm${p.installed ? '' : ' primary'}" data-install="${esc(p.id)}">${p.installed ? 'Réinstaller' : 'Installer'}</button>
-          </div>`).join('')}`;
-      }
-      body.innerHTML = tabs + `<div class="pl-list">${html}</div><p class="in-note pl-reload" hidden>Les changements s'appliquent après « Recharger ».</p>`;
-      const changed = () => { body.querySelector('.pl-reload').hidden = false; $('#modalOk').textContent = 'Recharger'; };
-      body.querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => draw(body, b.dataset.tab); });
-      body.querySelectorAll('[data-toggle]').forEach(c => { c.onchange = async () => { await studio.plugins.setEnabled(c.dataset.toggle, c.checked); changed(); }; });
-      body.querySelectorAll('[data-remove]').forEach(b => {
-        b.onclick = async () => { await studio.plugins.remove(b.dataset.remove); await draw(body, 'installed'); changed(); };
-      });
-      body.querySelectorAll('[data-install]').forEach(b => {
-        b.onclick = async () => {
-          try { const m = await studio.plugins.installCatalog(b.dataset.install); host.toast(`Plugin installé : ${m.name}`); await draw(body, 'add'); changed(); }
-          catch (e) { host.toast(host.cleanErr(e), true); }
-        };
-      });
-      body.querySelectorAll('[data-from]').forEach(b => {
-        b.onclick = async () => {
-          try {
-            const m = await studio.plugins.installFrom(b.dataset.from);
-            if (m) { host.toast(`Plugin installé : ${m.name}`); await draw(body, 'installed'); changed(); }
-          } catch (e) { host.toast(host.cleanErr(e), true); }
-        };
-      });
-    };
-    const p = host.modal('Plugins', '<p class="in-note">Chargement…</p>', { ok: 'Fermer', cancel: '' });
-    $('#modalBack .un-modal').classList.add('wide');
-    await draw($('#modalBody'), tab);
-    const r = await p;
-    $('#modalBack .un-modal').classList.remove('wide');
-    if (r && $('#modalOk').textContent === 'Recharger') location.reload();
-  }
+  const manager = tab => host.store.show(tab);
 
   return { loadAll, emit, beforeExport, menu, manager, get loaded() { return loaded.slice(); } };
 }

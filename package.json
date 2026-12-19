@@ -37,6 +37,8 @@
       "templates.js",
       "mcp-server.js",
       "maxy-tools.js",
+      "maxy-packs.js",
+      "packs.json",
       "maxy-publish.js",
       "export/**",
       "renderer/**",
@@ -152,5 +154,5 @@
       "artifactName": "MaxyEngine-linux-${arch}.${ext}"
     }
   },
-  "repository": "https://github.com/luciencard/maxystudio"
+  "repository": "https://github.com/luciencard/maxyengine"
 }

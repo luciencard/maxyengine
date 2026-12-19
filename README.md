@@ -18,7 +18,7 @@ MaxyEngine s'appelait MaxyStudio jusqu'à la version 2.35, et ScratchCode Studio
 
 ## Télécharger
 
-Les installateurs pour Windows, macOS et Linux sont sur la [page de téléchargement](https://maxyengine.web.app/telecharger) et dans les [Releases](https://github.com/luciencard/maxystudio/releases).
+Les installateurs pour Windows, macOS et Linux sont sur la [page de téléchargement](https://maxyengine.web.app/telecharger) et dans les [Releases](https://github.com/luciencard/maxyengine/releases).
 
 ## Raccourcis
 

@@ -117,9 +117,11 @@ const decDir = s => Buffer.from(s, 'base64url').toString('utf8');
 // Toutes les pages partagent l'origine app://studio pour que l'éditeur puisse piloter le moteur.
 // Bibliothèque d'assets intégrée (packs Kenney, licence CC0) : library/library.json + fichiers.
 const LIB_DIR = path.join(ROOT, 'library');
+const packs = require('./maxy-packs.js')({ dir: () => path.join(app.getPath('userData'), 'packs'), bundled: path.join(ROOT, 'packs.json') });
 
 function resolveAppPath(urlPath) {
   const p = decodeURIComponent(urlPath);
+  if (p.startsWith('/library/packs/')) return packs.resolve(p.slice('/library/'.length));
   if (p.startsWith('/library/')) return safeJoin(LIB_DIR, p.slice('/library/'.length));
   if (p.startsWith('/studio/')) return path.join(UI_DIR, p.slice('/studio/'.length));
   if (p.startsWith('/monaco/')) return path.join(MONACO_DIR, p.slice('/monaco/'.length));
@@ -634,12 +636,28 @@ ipcMain.handle('file:write', async (_e, dir, rel, content) => {
 let libIndex = null;
 ipcMain.handle('library:index', async () => {
   if (!libIndex) libIndex = JSON.parse(await fsp.readFile(path.join(LIB_DIR, 'library.json'), 'utf8'));
-  return libIndex;
+  const extra = await packs.items();
+  return { ...libIndex, packs: [...extra.packs, ...libIndex.packs], items: [...extra.items, ...libIndex.items] };
+});
+// ---------- Magasin de packs ----------
+ipcMain.handle('packs:catalog', () => packs.catalog());
+ipcMain.handle('packs:install', (_e, id) => packs.install(id, p => { for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('packs:progress', p); }));
+ipcMain.handle('packs:pause', (_e, id) => packs.pause(id));
+ipcMain.handle('packs:remove', (_e, id) => packs.remove(id));
+ipcMain.handle('packs:openFolder', async () => { await fsp.mkdir(packs.root(), { recursive: true }); return shell.openPath(packs.root()); });
+/** Projet d'exemple d'un pack : copié dans le dossier des projets, puis ouvert. */
+ipcMain.handle('packs:newProject', async (_e, rel) => {
+  const file = packs.resolve(rel);
+  if (!file || !/\.maxycode$/i.test(file) || !fs.existsSync(file)) throw new Error('Projet introuvable dans le pack.');
+  await fsp.mkdir(defaultLocation(), { recursive: true });
+  const dir = await importArchive(file, defaultLocation());
+  await openProjectWindow(dir);
+  return dir;
 });
 /** Copie un élément de la bibliothèque dans le projet (assets/bibliotheque/...), avec ses textures et fichiers liés. Renvoie son chemin. */
 ipcMain.handle('library:import', async (_e, dir, file) => {
   if (!openDirs.has(dir)) throw new Error('Projet non ouvert.');
-  return require('./maxy-tools.js').importLibraryFile(LIB_DIR, dir, file);
+  return require('./maxy-tools.js').importLibraryFile(LIB_DIR, dir, file, packs.resolve);
 });
 
 ipcMain.handle('file:writeBinary', async (_e, dir, rel, base64) => {

@@ -3,6 +3,7 @@ import * as core from './sc3d-core.js';
 import { SceneView3D } from './scene-view3d.js';
 import { SceneView2D } from './scene-view2d.js';
 import { initPlugins } from './plugins.js';
+import { initStore } from './store.js';
 import { initPublish } from './publish.js';
 import { initExport } from './export.js';
 import { UiEditor, UI_TYPES, UI_ICON, defaultUiElement } from './ui-editor.js';
@@ -33,7 +34,7 @@ const S = {
   logs: [], levels: { log: true, warn: true, error: true }, collapse: false, clearOnPlay: true, problems: {}
 };
 let view = null, monaco = null, editor = null;
-let plugins = null;
+let plugins, store = null;
 const ignoreDisk = new Map();
 const markOwnWrite = rel => ignoreDisk.set(rel, Date.now());
 
@@ -101,13 +102,14 @@ function kindOf(rel) {
   if (core.SOUND_EXT.includes(e)) return 'sound';
   if (e === 'mc' || e === 'sc' || e === 'js' || e === 'py' || e === 'rt') return 'sc';
   if (e === 'scene') return 'scene';
+  if (e === 'hdr') return 'sky';
   if (e === 'prefab') return 'prefab';
   if (e === 'anim') return 'anim';
   if (e === 'md') return 'md';
   if (e === 'json' || e === 'maxycode' || e === 'scratchcode') return 'json';
   return 'file';
 }
-const KIND_ICON = { model: 'box', image: 'image', sound: 'volume', sc: 'fileCode', scene: 'scene', prefab: 'copy', anim: 'clock', md: 'book', json: 'braces', file: 'file', dir: 'folder' };
+const KIND_ICON = { sky: 'sun', model: 'box', image: 'image', sound: 'volume', sc: 'fileCode', scene: 'scene', prefab: 'copy', anim: 'clock', md: 'book', json: 'braces', file: 'file', dir: 'folder' };
 async function refreshTree() {
   const p = await studio.readProject(DIR);
   S.config = p.config; S.tree = p.tree; S.base = p.assetBase;
@@ -321,7 +323,7 @@ function applyChange(target, path, value, how) {
   snapshot((target.id || 'env') + path);
   setPath(target, path, value);
   if (how === 'transform') view.setTransform(target);
-  else if (how === 'env') view.setEnvironment(S.scene.environment);
+  else if (how === 'env' || how === 'env+insp') view.setEnvironment(S.scene.environment);
   else if (how === 'rebuild' || how === 'rebuild+insp') view.updateObject(target);
   else if (how === 'name') { target.name = uniqueName(String(value).trim() || 'Objet', target.id); view.updateObject(target); renderHier(); }
   else if (how === 'draw') view.updateObject(target);
@@ -330,7 +332,7 @@ function applyChange(target, path, value, how) {
   else if (how === 'uiName') { target.name = uniqueUiName(String(value).trim() || 'Élément', target.id); uiEd.render(); }
   else if (how === 'terrainGen') { core.generateTerrain(target.terrain); view.updateObject(target); }
   else if (how === 'particlePreset') { Object.assign(target.particles, core.particlePreset(value)); view.updateObject(target); renderInsp(); }
-  if (how === 'rebuild+insp') renderInsp();
+  if (how === 'rebuild+insp' || how === 'env+insp') renderInsp();
   if (path === 'active' || path === 'visible') renderHier();
   saveScene();
 }
@@ -497,6 +499,9 @@ function renderObj3D(box, o) {
   if (o.mesh && core.SHAPES.includes(o.kind)) {
     html += comp('mesh', 'palette', 'Rendu', `${lbl('Forme')}${selectF('kind', o.kind, SHAPES_MENU)}${lbl('Couleur')}${color('mesh.color', o.mesh.color)}
       ${lbl('Texture')}${selectF('mesh.texture', o.mesh.texture || '', textures)}${lbl('Opacité')}${range('mesh.opacity', o.mesh.opacity ?? 1, 0, 1, 0.01)}
+      ${lbl('Relief')}${selectF('mesh.normalMap', o.mesh.normalMap || '', textures)}${o.mesh.normalMap ? lbl('Force du relief') + range('mesh.relief', o.mesh.relief ?? 1, 0, 3, 0.05) : ''}
+      ${lbl('Carte de rugosité')}${selectF('mesh.roughnessMap', o.mesh.roughnessMap || '', textures)}${o.mesh.metalnessMap ? lbl('Carte de métal') + selectF('mesh.metalnessMap', o.mesh.metalnessMap, textures) : ''}
+      ${lbl('Motif (m)', 'mesh.tile', 0.02)}${num('mesh.tile', o.mesh.tile || 0, 0.1)}
       ${lbl('Métal')}${range('mesh.metalness', o.mesh.metalness || 0, 0, 1, 0.01)}${lbl('Rugosité')}${range('mesh.roughness', o.mesh.roughness ?? 0.75, 0, 1, 0.01)}
       ${lbl('Ombres')}<div class="in-row2">${check('mesh.castShadow', o.mesh.castShadow !== false, 'Projette')}${check('mesh.receiveShadow', o.mesh.receiveShadow !== false, 'Reçoit')}</div>`);
   }
@@ -609,7 +614,7 @@ function renderObj3D(box, o) {
   if (o.script) html += scriptComp(o);
   html += `<div class="in-add"><button class="un-btn" data-act="addComp">${icon('plus', 13)}Ajouter un composant</button></div>`;
   box.innerHTML = html;
-  bindInsp(box, o, k => /^(position|rotation|scale)\./.test(k) ? 'transform' : k === 'name' ? 'name' : (k === 'kind' || k === 'light.type' || k === 'model') ? 'rebuild+insp'
+  bindInsp(box, o, k => /^(position|rotation|scale)\./.test(k) ? 'transform' : k === 'name' ? 'name' : (k === 'kind' || k === 'light.type' || k === 'model' || k === 'mesh.normalMap') ? 'rebuild+insp'
     : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'particles.preset' ? 'particlePreset' : 'rebuild');
   box.querySelectorAll('[data-sculpt]').forEach(b => b.onclick = () => setSculpt(S.sculpt.tool === b.dataset.sculpt ? null : b.dataset.sculpt));
   box.querySelectorAll('[data-brush]').forEach(r => r.oninput = () => {
@@ -662,6 +667,11 @@ function renderEnv(box) {
     ${lbl('Brouillard')}${check('fog.enabled', e.fog.enabled, 'Activé')}${lbl('Couleur')}${color('fog.color', e.fog.color)}${lbl('Début', 'fog.near', 0.5)}${num('fog.near', e.fog.near, 1)}${lbl('Fin', 'fog.far', 0.5)}${num('fog.far', e.fog.far, 1)}
     ${lbl('Gravité', 'gravity', 0.05)}${num('gravity', e.gravity, 0.1)}`);
   const n = e.nature = Object.assign(core.defaultNature(), e.nature || {});
+  const skies = [['', '(aucun)'], ...filesBy(['hdr']).map(f => [f, stem(f)])];
+  html += comp('hdri', 'image', 'Ciel photographique', `${lbl('Photo')}${selectF('hdri', e.hdri || '', skies)}
+    ${e.hdri ? `${lbl('Luminosité')}${range('hdriIntensity', e.hdriIntensity ?? 1, 0, 3, 0.05)}${lbl('Rotation (°)')}${range('hdriRotation', e.hdriRotation || 0, 0, 360, 1)}
+    ${lbl('Flou du fond')}${range('hdriBlur', e.hdriBlur || 0, 0, 1, 0.01)}${lbl('Soleil')}${check('hdriSun', e.hdriSun !== false, 'Placé comme sur la photo')}` : ''}
+    <div class="full in-note">${n.realistic ? 'Le ciel réaliste (Nature) est activé : il remplace la photo.' : skies.length > 1 ? 'La photo éclaire toute la scène et se voit dans les reflets.' : 'Installe un pack de ciels dans Plugins, Magasin, ou dépose un fichier .hdr dans le projet.'}</div>`);
   html += comp('nature', 'sun', 'Nature', `${lbl('Ciel réaliste')}${check('nature.realistic', !!n.realistic, 'Soleil, lune, étoiles et nuages réels')}
     ${lbl('Heure', 'nature.time', 0.02)}${range('nature.time', n.time, 0, 24, 0.1)}
     ${lbl('Jour/nuit qui avance', 'nature.daySpeed', 0.05)}${num('nature.daySpeed', n.daySpeed, 0.5)}
@@ -681,6 +691,7 @@ function renderEnv(box) {
   box.innerHTML = html;
   bindInsp(box, e, () => 'env', box.querySelector('[data-comp="env"]'));
   bindInsp(box, e, () => 'env', box.querySelector('[data-comp="nature"]'));
+  bindInsp(box, e, k => (k === 'hdri' ? 'env+insp' : 'env'), box.querySelector('[data-comp="hdri"]'));
   bindInsp(box.querySelector('[data-comp="worldScript"]'), S.scene, () => 'none');
   const act = (a, fn) => { const b = box.querySelector(`[data-act="${a}"]`); if (b) b.onclick = fn; };
   act('openWorld', () => openScript(S.scene.worldScript));
@@ -1018,12 +1029,30 @@ wrap.addEventListener('drop', async e => {
   afterImport(await studio.importPaths(DIR, importFolder(), paths));
 });
 
+/** Ciel photographique : le dégradé et le ciel « Nature » laissent la place à la photo. */
+function setSky(rel) {
+  snapshot();
+  const e = S.scene.environment;
+  e.hdri = rel; if (e.nature) e.nature.realistic = false;
+  view.setEnvironment(e); saveScene();
+  if (!S.sel) renderInsp();
+  status(`Ciel appliqué : ${stem(rel)}`);
+}
+/** Matière (relief, rugosité, métal) posée sur un objet. */
+function setMaterial(target, patch, name) {
+  snapshot();
+  const keep = { castShadow: target.mesh.castShadow, receiveShadow: target.mesh.receiveShadow };
+  target.mesh = { ...target.mesh, normalMap: '', roughnessMap: '', metalnessMap: '', aoMap: '', relief: 1, opacity: 1, color: '#ffffff', metalness: patch.metalnessMap ? 1 : 0, roughness: 1, ...patch, ...keep };
+  view.updateObject(target); saveScene(); renderInsp();
+  status(`Matière « ${name} » posée sur « ${target.name} »`);
+}
 // Dépôt d'un asset dans la vue Scène ou la hiérarchie
 async function dropAsset(rel, point, onId) {
   const k = kindOf(rel);
   if (k === 'prefab') return placePrefab(rel, point);
   const target = onId && findObj(onId);
   if (S.type === '3d') {
+    if (k === 'sky') return setSky(rel);
     if (k === 'model') return createObject('model', { name: stem(rel), model: rel, position: point ? point.map(v => Math.round(v * 100) / 100) : spawnPoint() }, null);
     if (k === 'image' && target && target.mesh) { applyChange(target, 'mesh.texture', rel, 'rebuild'); renderInsp(); return status(`Texture appliquée à « ${target.name} »`); }
     if (k === 'sc' && target) { snapshot(); target.script = rel; saveScene(); renderHier(); renderInsp(); return; }
@@ -1198,7 +1227,7 @@ function showBottom(tab) {
 
 // ---------------- Bibliothèque d'assets (packs Kenney, CC0) ----------------
 const LIB = { index: null, type: null, pack: '', q: '', sel: null, shown: 120, audio: null };
-const LIB_TYPES = [['modele', 'Modèles 3D'], ['son', 'Sons'], ['texture', 'Textures'], ['image', 'Interface']];
+const LIB_TYPES = [['modele', 'Modèles 3D'], ['matiere', 'Matières'], ['ciel', 'Ciels'], ['son', 'Sons'], ['texture', 'Textures'], ['image', 'Interface']];
 async function openLibrary() {
   if (!LIB.index) {
     try { LIB.index = await studio.library.index(); }
@@ -1208,9 +1237,16 @@ async function openLibrary() {
     $('#libTypes').querySelectorAll('[data-lt]').forEach(b => b.onclick = () => { LIB.type = b.dataset.lt; LIB.pack = ''; LIB.shown = 120; fillPacks(); renderLibrary(); });
     $('#libPack').onchange = () => { LIB.pack = $('#libPack').value; LIB.shown = 120; renderLibrary(); };
     $('#libSearch').oninput = () => { LIB.q = $('#libSearch').value.trim().toLowerCase(); LIB.shown = 120; renderLibrary(); };
+    $('#libStore').onclick = () => store.show(LIB.type === 'matiere' ? 'matieres' : LIB.type === 'ciel' ? 'ciels' : LIB.type === 'modele' ? 'modeles' : 'tout');
     fillPacks();
   }
   renderLibrary();
+}
+/** Un pack vient d'être installé ou retiré : la bibliothèque est relue. */
+async function reloadLibrary() {
+  if (!LIB.index) return;
+  LIB.index = await studio.library.index(); LIB.sel = null; LIB.pack = '';
+  fillPacks(); renderLibrary();
 }
 function fillPacks() {
   const packs = LIB.index.packs.filter(p => LIB.index.items.some(i => i.pack === p.id && i.type === LIB.type));
@@ -1222,10 +1258,15 @@ function libItems() {
   return LIB.index.items.filter(i => i.type === LIB.type && (!LIB.pack || i.pack === LIB.pack) &&
     words.every(w => (i.name + ' ' + i.packName + ' ' + i.pack + ' ' + i.file).toLowerCase().includes(w)));
 }
+function librarySource(list) {
+  const used = new Set(list.map(i => i.pack)), src = new Set(LIB.index.packs.filter(p => used.has(p.id)).map(p => p.source || 'Kenney (kenney.nl)'));
+  return src.size ? `${[...src].join(', ')}, licence CC0 : libres d'utilisation, même dans un jeu publié.` : '';
+}
 function renderLibrary() {
   if (!LIB.index) return;
   const list = libItems();
-  $('#libInfo').textContent = `${list.length} élément${list.length > 1 ? 's' : ''} · Kenney (kenney.nl), licence CC0 : libres d'utilisation, même dans un jeu publié.`;
+  $('#libInfo').textContent = `${list.length} élément${list.length > 1 ? 's' : ''} · ${librarySource(list)}`;
+  if (!list.length && !LIB.q && (LIB.type === 'matiere' || LIB.type === 'ciel')) { $('#libGrid').innerHTML = `<div class="lib-none">${LIB.type === 'matiere' ? 'Aucune matière installée. Les packs contiennent des surfaces photographiées : bois, pierre, métal, tissu…' : 'Aucun ciel installé. Les packs contiennent des ciels photographiés qui éclairent toute la scène.'}<button class="un-btn sm primary" id="libNone">Voir les packs</button></div>`; $('#libNone').onclick = () => $('#libStore').click(); return libActions(); }
   const shown = list.slice(0, LIB.shown);
   $('#libGrid').innerHTML = shown.map((it, i) => `<button class="lib-card${LIB.sel === it ? ' sel' : ''}" data-i="${i}" title="${esc(it.name)} (${esc(it.packName)})">
       ${it.thumb ? `<img src="/library/${esc(it.thumb)}" loading="lazy" alt="">` : `<span class="lib-ic">${icon(it.type === 'son' ? 'volume' : 'box', 26)}</span>`}
@@ -1242,9 +1283,10 @@ function renderLibrary() {
 function libActions() {
   const it = LIB.sel && LIB.sel.type === LIB.type ? LIB.sel : null;
   if (!it) { $('#libActions').innerHTML = '<span class="un-dim">Clique sur un élément, double-clique pour l\'ajouter.</span>'; return; }
+  const on = findObj(S.sel), place = it.type === 'ciel' ? 'Utiliser comme ciel' : it.type === 'matiere' && on && on.mesh && core.SHAPES.includes(on.kind) ? `Poser sur « ${on.name} »` : '';
   const toScene = (it.type === 'modele' && S.type === '3d') || ((it.type === 'image' || it.type === 'texture') && S.type !== '3d');
   $('#libActions').innerHTML = `<b>${esc(it.name)}</b>` + (it.type === 'son' ? `<button class="un-btn sm" id="libPlay">${icon('play', 12)}Écouter</button>` : '') +
-    `<button class="un-btn sm primary" id="libAdd">${icon('plus', 12)}${toScene ? 'Ajouter à la scène' : 'Ajouter au projet'}</button>`;
+    `<button class="un-btn sm primary" id="libAdd">${icon('plus', 12)}${esc(S.type === '3d' && place || (toScene ? 'Ajouter à la scène' : 'Ajouter au projet'))}</button>`;
   $('#libAdd').onclick = () => addLib(it);
   const p = $('#libPlay'); if (p) p.onclick = () => playLib(it);
 }
@@ -1257,7 +1299,11 @@ async function addLib(it) {
   try {
     const rel = await studio.library.import(DIR, it.file);
     await refreshTree();
-    if (it.type === 'modele' && S.type === '3d') { await createObject('model', { name: it.name, model: rel }); toast(`« ${it.name} » ajouté à la scène.`); }
+    const on = findObj(S.sel);
+    if (it.type === 'ciel' && S.type === '3d') setSky(rel);
+    else if (it.type === 'matiere' && S.type === '3d' && on && on.mesh && core.SHAPES.includes(on.kind)) setMaterial(on, { ...Object.fromEntries(Object.entries(it.maps).map(([k, f]) => [k, `${rel}/${f}`])), tile: it.tile || 1 }, it.name);
+    else if (it.type === 'matiere') toast(`Matière ajoutée au projet. Sélectionne un cube, un plan ou une autre forme pour la poser dessus.`);
+    else if (it.type === 'modele' && S.type === '3d') { await createObject('model', { name: it.name, model: rel }); toast(`« ${it.name} » ajouté à la scène.`); }
     else if ((it.type === 'image' || it.type === 'texture') && S.type !== '3d') { await createObject('sprite', { costume: rel }); toast(`Lutin « ${it.name} » ajouté.`); }
     else toast(`« ${it.name} » ajouté au projet : ${rel}`);
     log('ok', `Bibliothèque : ${rel}`);
@@ -2391,7 +2437,9 @@ function setupMonaco() {
     log('log', `Projet ouvert : ${DIR}`);
     setupMonaco();
     setMode('edit');
+    store = initStore({ $, esc, icon, log, toast, modal, cleanErr, onInstalled: () => reloadLibrary().catch(() => {}) });
     plugins = initPlugins({
+      store,
       $, esc, icon, S, DIR, log, toast, modal, ask, confirmBox, cleanErr,
       allFiles, writeText, refreshTree, openScript, findObj, descendants, select, createObject, snapshot,
       play, stop,

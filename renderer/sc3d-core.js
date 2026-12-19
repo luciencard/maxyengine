@@ -6,6 +6,7 @@ import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial } from './sc3d-nature.js';
@@ -74,15 +75,97 @@ export function geometryFor(shape) {
 
 const texLoader = new THREE.TextureLoader();
 const texCache = new Map();
-export function loadTexture(url) {
+/** data : image de données (relief, rugosité, métal), sans correction de couleur. */
+export function loadTexture(url, data = false) {
   if (!url) return null;
-  if (!texCache.has(url)) {
+  const key = (data ? 'd|' : '') + url;
+  if (!texCache.has(key)) {
     const t = texLoader.load(url);
-    t.colorSpace = THREE.SRGBColorSpace;
+    if (!data) t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    texCache.set(url, t);
+    t.anisotropy = 8;
+    texCache.set(key, t);
   }
-  return texCache.get(url);
+  return texCache.get(key);
+}
+
+// ---------------- Matières : répétition en mètres ----------------
+// mesh.tile = taille d'un motif en mètres (0 : l'image est étirée sur l'objet). Les coordonnées sont recalculées
+// selon l'échelle : un mur de 8 m et un mur de 2 m ont des briques de la même taille.
+function tiledGeometry(shape, scale, tile) {
+  const src = geometryFor(shape), g = src.clone(), uv = g.attributes.uv, n = src.attributes.normal;
+  const [sx, sy, sz] = scale.map(v => Math.max(0.001, Math.abs(v)) / tile);
+  const round = (sx + sz) / 2;
+  for (let i = 0; i < uv.count; i++) {
+    let u = sx, v = sy;
+    if (shape === 'plane') v = sz;
+    else if (shape === 'cube') { if (Math.abs(n.getY(i)) > 0.5) v = sz; else if (Math.abs(n.getX(i)) > 0.5) u = sz; }
+    else if (shape === 'torus') { u = round * Math.PI * 0.8; v = round * Math.PI * 0.3; }
+    else if (shape === 'cylinder' || shape === 'cone') { if (Math.abs(n.getY(i)) > 0.99) { u = sx; v = sz; } else u = Math.max(1, Math.round(round * Math.PI)); }
+    else { u = Math.max(1, Math.round(round * Math.PI)); v = shape === 'capsule' ? sy * 2 : sy * Math.PI / 2; }
+    uv.setXY(i, uv.getX(i) * u, uv.getY(i) * v);
+  }
+  return g;
+}
+function retile(obj, def) {
+  const tile = def.mesh && SHAPES.includes(def.kind) ? +def.mesh.tile || 0 : 0;
+  if (!tile || !obj.isMesh) return;
+  const key = tile + '|' + def.scale.join(',');
+  if (obj.userData.tileKey === key) return;
+  if (obj.userData.tileKey) obj.geometry.dispose();
+  obj.geometry = tiledGeometry(def.kind, def.scale.map(Number), tile);
+  obj.userData.tileKey = key;
+}
+
+// ---------------- Ciels photographiques (.hdr) ----------------
+const hdrCache = new Map();
+/** Charge un ciel, trouve son soleil (direction, couleur), puis limite l'éclat : la lumière du soleil vient de la lampe, qui fait les ombres. */
+export function loadSky(url) {
+  if (hdrCache.has(url)) return hdrCache.get(url);
+  const p = new Promise((resolve, reject) => new RGBELoader().load(url, tex => {
+    const { data, width, height } = tex.image, half = THREE.DataUtils.fromHalfFloat;
+    let best = 0, at = 0, sum = 0, cnt = 0;
+    const lum = i => half(data[i]) * 0.2126 + half(data[i + 1]) * 0.7152 + half(data[i + 2]) * 0.0722;
+    const step = Math.max(1, Math.round(width / 1024));
+    for (let y = 0; y < height / 2; y += step) for (let x = 0; x < width; x += step) { const i = (y * width + x) * 4, l = lum(i); sum += Math.min(l, 20); cnt++; if (l > best) { best = l; at = i; } }
+    const px = (at / 4) % width, py = Math.floor(at / 4 / width);
+    const el = (0.5 - (py + 0.5) / height) * Math.PI, az = ((px + 0.5) / width - 0.5) * Math.PI * 2;
+    const c = [half(data[at]), half(data[at + 1]), half(data[at + 2])], m = Math.max(...c, 1e-6);
+    tex.userData.sun = { dir: new THREE.Vector3(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az)), lum: best, mean: sum / Math.max(1, cnt), color: c.map(v => 0.35 + 0.65 * v / m) };
+    const max = THREE.DataUtils.toHalfFloat(16);
+    for (let i = 0; i < data.length; i++) if ((i & 3) !== 3 && data[i] > max) data[i] = max;
+    tex.mapping = THREE.EquirectangularReflectionMapping; tex.needsUpdate = true;
+    resolve(tex);
+  }, undefined, reject));
+  hdrCache.set(url, p);
+  p.catch(() => hdrCache.delete(url));
+  return p;
+}
+/** env.hdri : chemin du ciel. Il donne le fond, l'éclairage, les reflets et (sauf hdriSun = false) la place du soleil. */
+function applyHdri(world, env) {
+  const { scene } = world, want = env.hdri && !(env.nature && env.nature.realistic) ? env.hdri : '';
+  world.hdriWant = want;
+  if (!want) {
+    if (world.hdriOn) { scene.background = null; scene.environment = null; scene.environmentIntensity = 1; scene.backgroundBlurriness = 0; world.hdriOn = false; }
+    return;
+  }
+  const put = tex => {
+    if (world.hdriWant !== want) return;
+    const rot = THREE.MathUtils.degToRad(+env.hdriRotation || 0), power = env.hdriIntensity == null ? 1 : +env.hdriIntensity;
+    world.hdriOn = true; world.sky.visible = false;
+    scene.background = tex; scene.environment = tex;
+    scene.backgroundRotation.set(0, rot, 0); scene.environmentRotation.set(0, rot, 0);
+    scene.backgroundIntensity = power; scene.environmentIntensity = power;
+    scene.backgroundBlurriness = +env.hdriBlur || 0;
+    world.hemi.intensity = 0;
+    const sun = tex.userData.sun;
+    if (env.hdriSun !== false) {
+      const clear = sun.lum > 60 && sun.dir.y > 0.02;
+      if (clear) { world.sun.position.copy(sun.dir).applyAxisAngle(THREE.Object3D.DEFAULT_UP, rot).multiplyScalar(60); world.sun.color.setRGB(...sun.color); }
+      world.sun.intensity = +env.sun.intensity * (clear ? 1.6 : 0.12);   // ciel couvert : presque pas d'ombres
+    }
+  };
+  loadSky(world.resolveUrl ? world.resolveUrl(want) : want).then(put, e => world.onError && world.onError(`Ciel introuvable ou illisible : ${want} (${e.message || e})`));
 }
 
 // Les modèles sont chargés une fois puis clonés (SkeletonUtils garde les squelettes animés).
@@ -121,6 +204,10 @@ function makeMaterial(m, resolveUrl) {
     transparent: (m.opacity ?? 1) < 1, opacity: m.opacity ?? 1
   });
   if (m.texture) mat.map = loadTexture(resolveUrl(m.texture));
+  if (m.normalMap) { mat.normalMap = loadTexture(resolveUrl(m.normalMap), true); mat.normalScale.setScalar(m.relief == null ? 1 : +m.relief); }
+  if (m.roughnessMap) { mat.roughnessMap = loadTexture(resolveUrl(m.roughnessMap), true); if (m.roughness == null) mat.roughness = 1; }
+  if (m.metalnessMap) mat.metalnessMap = loadTexture(resolveUrl(m.metalnessMap), true);
+  if (m.aoMap) mat.aoMap = loadTexture(resolveUrl(m.aoMap), true);
   return mat;
 }
 
@@ -128,6 +215,7 @@ export function applyTransform(obj, def) {
   obj.position.fromArray(def.position.map(Number));
   obj.rotation.set(...def.rotation.map(d => THREE.MathUtils.degToRad(+d)));
   obj.scale.fromArray(def.scale.map(Number));
+  retile(obj, def);
 }
 
 // Crée l'objet three.js qui correspond à une définition de la scène.
@@ -227,12 +315,13 @@ export function applyEnvironment(world, env) {
   world.env = env;
   // Nature réaliste (ciel physique, jour/nuit, météo) : remplace le ciel en dégradé quand elle est activée
   applyNature(world, env);
+  applyHdri(world, env);
 }
 
 // Construit toute la scène. Retourne { scene, byId: Map(id -> Object3D), env }.
 export async function buildWorld(sceneDef, resolveUrl, opts = {}) {
   const scene = new THREE.Scene();
-  const world = { scene, byId: new Map(), env: null };
+  const world = { scene, byId: new Map(), env: null, resolveUrl, onError: opts.onError };
   applyEnvironment(world, sceneDef.environment);
   const defs = sceneDef.objects || [];
   const built = await Promise.all(defs.map(d => buildObject(d, resolveUrl, opts)));

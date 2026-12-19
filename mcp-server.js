@@ -48,10 +48,19 @@ function recentProjects() {
   const b = bridgeInfo();
   try { return JSON.parse(fs.readFileSync(b && b.recent, 'utf8')); } catch { return []; }
 }
+function packsDir() {
+  const b = bridgeInfo(); if (b && b.recent) return path.join(path.dirname(b.recent), 'packs');
+  const base = process.platform === 'win32' ? process.env.APPDATA || '' : process.platform === 'darwin' ? path.join(require('os').homedir(), 'Library', 'Application Support') : process.env.XDG_CONFIG_HOME || path.join(require('os').homedir(), '.config');
+  return ['MaxyStudio', 'MaxyEngine'].map(n => path.join(base, n, 'packs')).find(p => fs.existsSync(p)) || path.join(base, 'MaxyEngine', 'packs');
+}
+const PACKS = require('./maxy-packs.js')({ dir: packsDir, bundled: path.join(__dirname, 'packs.json') });
 const ctx = {
   rootDir: __dirname,
   libDir: path.join(__dirname, 'library'),
   bridge,
+  packs: {   // packs installés depuis le magasin (relus à chaque fois : un pack a pu être ajouté entre-temps)
+    items: () => { PACKS.reset(); return PACKS.items(); }, resolve: rel => PACKS.resolve(rel)
+  },
   async status() {
     let open;
     try { open = await bridge('status', {}, 4000); } catch (e) { open = { error: e.message }; }

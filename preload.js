@@ -47,6 +47,15 @@ contextBridge.exposeInMainWorld('studio', {
     index: () => ipcRenderer.invoke('library:index'),
     import: (dir, file) => ipcRenderer.invoke('library:import', dir, file)
   },
+  packs: {
+    catalog: () => ipcRenderer.invoke('packs:catalog'),
+    install: (id) => ipcRenderer.invoke('packs:install', id),
+    pause: (id) => ipcRenderer.invoke('packs:pause', id),
+    remove: (id) => ipcRenderer.invoke('packs:remove', id),
+    openFolder: () => ipcRenderer.invoke('packs:openFolder'),
+    newProject: (rel) => ipcRenderer.invoke('packs:newProject', rel),
+    onProgress: (fn) => ipcRenderer.on('packs:progress', (_e, p) => fn(p))
+  },
   plugins: {
     list: () => ipcRenderer.invoke('plugins:list'),
     catalog: () => ipcRenderer.invoke('plugins:catalog'),

@@ -114,8 +114,21 @@ function libIndex(libDir) {
   if (!libCache) libCache = readJson(path.join(libDir, 'library.json'));
   return libCache;
 }
+/** Élément d'un pack installé : « packs/<id>/<type>/<nom> ». Une matière est un dossier d'images, le reste un seul fichier. */
+async function importPackFile(dir, file, packPath) {
+  const src = packPath && packPath(file);
+  if (!src || !fs.existsSync(src) || !/^packs\/[^/]+\/(matieres|ciels|modeles|sons|images)\//.test(file)) throw new Error('Élément introuvable : son pack n\'est pas installé.');
+  const rel = 'assets/' + file.split('/').slice(2).join('/');
+  const copy = async (from, to) => { const dest = safe(dir, to); if (fs.existsSync(dest)) return; await fsp.mkdir(path.dirname(dest), { recursive: true }); await fsp.copyFile(from, dest); };
+  if (fs.statSync(src).isDirectory()) { for (const f of await fsp.readdir(src)) if (/\.(jpg|png)$/i.test(f)) await copy(path.join(src, f), `${rel}/${f}`); } else await copy(src, rel);
+  return rel;
+}
+/** Réglages « mesh » d'une matière importée dans le projet (dossier rel). */
+const materialPatch = (item, rel) => ({ ...Object.fromEntries(Object.entries(item.maps || {}).map(([k, f]) => [k, `${rel}/${f}`])), tile: item.tile || 1 });
+
 /** Copie un élément de la bibliothèque dans le projet (assets/bibliotheque/...), avec ses textures. */
-async function importLibraryFile(libDir, dir, file) {
+async function importLibraryFile(libDir, dir, file, packPath) {
+  if (file.startsWith('packs/')) return importPackFile(dir, file, packPath);
   const src = path.resolve(libDir, file);
   if (!src.startsWith(path.resolve(libDir) + path.sep) || !fs.existsSync(src) || !/^(modeles|sons|images)\//.test(file)) throw new Error('Élément introuvable dans la bibliothèque.');
   const rel = 'assets/bibliotheque/' + file;
@@ -158,7 +171,7 @@ const TOOLS = [
   { name: 'update_object', description: "Modifie un objet d'une scène : les champs donnés sont fusionnés (par exemple {\"position\": [0, 2, 0]}, {\"mesh\": {\"color\": \"#ff0000\"}}, {\"x\": 100, \"size\": 50}, {\"rigidbody\": {\"enabled\": true}}). Lis d'abord la scène pour connaître les champs.", schema: obj({ ...P, ...SC, name: { type: 'string' }, changes: { type: 'object', description: 'Champs à modifier' } }, ['name', 'changes']) },
   { name: 'remove_object', description: "Supprime un objet d'une scène (et ses enfants en 3D).", schema: obj({ ...P, ...SC, name: { type: 'string' } }, ['name']) },
   { name: 'create_scene', description: 'Crée une nouvelle scène (un niveau). En jeu, le bloc go to scene [Nom] (MaxyCode) ou Maxy.goToScene("Nom") (JavaScript) y mène.', schema: obj({ ...P, name: { type: 'string' } }, ['name']) },
-  { name: 'search_library', description: "Cherche dans la bibliothèque d'assets gratuits incluse (Kenney, CC0) : modèles 3D, sons, images. Renvoie les fichiers à passer à import_library_asset.", schema: obj({ query: { type: 'string', description: 'Mots en anglais ou en français (car, tree, coin…)' }, type: { type: 'string', enum: ['modele', 'son', 'image'] }, limit: { type: 'number' } }, ['query']) },
+  { name: 'search_library', description: "Cherche dans la bibliothèque d'assets gratuits (Kenney, CC0) et dans les packs installés par l'utilisateur (Poly Haven, ambientCG) : modèles 3D, matières réalistes, ciels photographiques, sons, images. Renvoie les fichiers à passer à import_library_asset.", schema: obj({ query: { type: 'string', description: 'Mots en anglais ou en français (car, tree, coin…)' }, type: { type: 'string', enum: ['modele', 'matiere', 'ciel', 'son', 'image', 'texture'] }, limit: { type: 'number' } }, ['query']) },
   { name: 'import_library_asset', description: 'Copie un asset de la bibliothèque dans le projet (avec ses textures) et renvoie son chemin, à utiliser dans add_object (model ou costume) ou un script.', schema: obj({ ...P, file: { type: 'string', description: 'Champ file renvoyé par search_library' } }, ['file']) },
   { name: 'run_game', description: 'Lance le jeu dans MaxyEngine (le projet doit y être ouvert), attend quelques secondes et renvoie la console (erreurs de compilation comprises, avec fichier et ligne).', schema: obj({ seconds: { type: 'number', description: '2 par défaut, 10 au plus' } }) },
   { name: 'stop_game', description: 'Arrête le jeu dans MaxyEngine.', schema: obj({}) },
@@ -323,7 +336,8 @@ async function callTool(ctx, name, a = {}) {
       return J(`Scène créée : ${rel}`);
     }
     case 'search_library': {
-      const idx = libIndex(ctx.libDir);
+      const base = libIndex(ctx.libDir), extra = ctx.packs ? await ctx.packs.items() : { items: [] };
+      const idx = { ...base, items: [...extra.items, ...base.items] };
       const words = String(a.query || '').toLowerCase().split(/\s+/).filter(Boolean);
       const max = Math.max(1, Math.min(60, +a.limit || 20));
       const hits = idx.items.filter(it => (!a.type || it.type === a.type) && words.every(w => `${it.name} ${it.pack} ${it.packName} ${it.file}`.toLowerCase().includes(w))).slice(0, max);
@@ -331,7 +345,10 @@ async function callTool(ctx, name, a = {}) {
     }
     case 'import_library_asset': {
       const dir = await ctx.project(a.project);
-      const rel = await importLibraryFile(ctx.libDir, dir, String(a.file || ''));
+      const file = String(a.file || ''), rel = await importLibraryFile(ctx.libDir, dir, file, ctx.packs && ctx.packs.resolve);
+      const it = ctx.packs && file.startsWith('packs/') ? (await ctx.packs.items()).items.find(i => i.file === file) : null;
+      if (it && it.type === 'matiere') return J(`Matière importée dans ${rel}. Pour la poser sur une forme (cube, plane, sphere...) : update_object avec {"mesh": ${JSON.stringify({ color: '#ffffff', roughness: 1, metalness: it.maps.metalnessMap ? 1 : 0, ...materialPatch(it, rel) })}}. « tile » est la taille du motif en mètres.`);
+      if (it && it.type === 'ciel') return J(`Ciel importé : ${rel}. Pour l'utiliser : dans la scène, "environment": {"hdri": "${rel}"} (et nature.realistic à false). Il éclaire la scène et place le soleil.`);
       return J(`Importé : ${rel}`);
     }
     case 'run_game': return J(await ctx.bridge('play', { seconds: Math.max(0.5, Math.min(10, +a.seconds || 2)) }));
@@ -342,4 +359,4 @@ async function callTool(ctx, name, a = {}) {
   }
 }
 
-module.exports = { TOOLS, callTool, importLibraryFile, safe, CFG };
+module.exports = { TOOLS, callTool, importLibraryFile, materialPatch, safe, CFG };

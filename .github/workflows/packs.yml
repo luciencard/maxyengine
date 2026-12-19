@@ -1,0 +1,69 @@
+# Fabrique les packs du magasin (matières, ciels, modèles, projets) et les publie dans la version « packs ».
+# À lancer à la main : « tous », ou les identifiants séparés par des espaces.
+name: Packs du magasin
+on:
+  workflow_dispatch:
+    inputs:
+      packs:
+        description: Packs à fabriquer
+        default: tous
+jobs:
+  choix:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.c.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        env:
+          CHOIX: ${{ inputs.packs }}
+        run: |
+          pip install -q pillow
+          python - <<'P' >> "$GITHUB_OUTPUT"
+          import os, sys, json
+          sys.path.insert(0, 'tools/packs')
+          from packs import PACKS
+          c = os.environ['CHOIX'].split()
+          print('liste=' + json.dumps([k for k in PACKS if c == ['tous'] and k != 'projets-realistes' or k in c]))
+          P
+  pack:
+    needs: choix
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        id: ${{ fromJson(needs.choix.outputs.liste) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python tools/packs/packs.py ${{ matrix.id }} sortie
+      - run: |
+          gh release view packs >/dev/null 2>&1 || gh release create packs --latest=false --title "Packs du magasin" --notes "Contenus à installer depuis MaxyEngine (Plugins, Magasin). Source : Poly Haven (polyhaven.com), licence CC0." || true
+          gh release upload packs sortie/${{ matrix.id }}.zip --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fiche-${{ matrix.id }}
+          path: sortie/${{ matrix.id }}.json
+  liste:
+    needs: pack
+    if: always() && needs.pack.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: fiches
+      - run: |
+          pip install -q pillow
+          gh release download packs --pattern packs.json --dir . --clobber || true
+          python tools/packs/packs.py --liste fiches packs.json
+          gh release upload packs packs.json --clobber
