@@ -260,6 +260,7 @@ async function createProject({ parentDir, name, type, template }) {
   };
   await fsp.writeFile(path.join(dir, CFG), JSON.stringify(config, null, 2));
   await fsp.writeFile(path.join(dir, 'MAXYCODE.md'), T.guide(tpl.type));
+  await fsp.writeFile(path.join(dir, 'CLAUDE.md'), T.assistant());
   return dir;
 }
 

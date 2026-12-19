@@ -6,7 +6,7 @@ const fsp = fs.promises;
 const path = require('path');
 
 const CFG = 'project.maxycode';
-const TEXT_EXT = /\.(mc|sc|js|py|json|scene|prefab|anim|md|txt|maxycode|ts|svg|css|html)$/i;
+const TEXT_EXT = /\.(mc|sc|js|py|rt|json|scene|prefab|anim|md|txt|maxycode|ts|svg|css|html)$/i;
 const JSON_EXT = /\.(json|scene|prefab|anim|maxycode)$/i;
 const SHAPES = ['cube', 'sphere', 'cylinder', 'cone', 'capsule', 'plane', 'torus'];
 const KINDS_3D = [...SHAPES, 'empty', 'light', 'camera', 'model', 'terrain', 'particles'];
@@ -95,6 +95,19 @@ return { MAXY_DTS, JSCONFIG, jsTemplate, pyTemplate };`)();
   return types;
 }
 
+// ---------- Scripts Rattle ----------
+let RT = null;
+function rattle(rootDir) {
+  if (!RT) RT = new Function(fs.readFileSync(path.join(rootDir, 'renderer', 'rattle.js'), 'utf8').replace(/^export (const|function|class) /gm, '$1 ') + '\nreturn { compileRattle, rtTemplate, rattleApi };')();
+  return RT;
+}
+/** Résultat de la vérification, écrit pour qu'une IA puisse corriger toute seule. */
+function rattleReport(rootDir, rel, src) {
+  const c = rattle(rootDir).compileRattle(src, rel), lines = String(src).split(/\r?\n/);
+  const show = e => `${rel}:${e.line}:${e.col || 1} : ${e.message}\n    ${(lines[e.line - 1] || '').trim()}`;
+  return [c.errors.length ? `${c.errors.length} erreur${c.errors.length > 1 ? 's' : ''} à corriger (le script ne se lancera pas) :\n${c.errors.map(show).join('\n')}` : 'Vérification Rattle : aucune erreur.', c.warnings.length ? `À savoir :\n${c.warnings.map(show).join('\n')}` : ''].filter(Boolean).join('\n');
+}
+
 // ---------- Bibliothèque d'assets (Kenney, CC0) ----------
 let libCache = null;
 function libIndex(libDir) {
@@ -134,12 +147,13 @@ const SC = { scene: { type: 'string', description: 'Scène (nom comme "Main" ou 
 const obj = (properties, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
 const TOOLS = [
   { name: 'maxystudio_status', description: 'Projets ouverts dans MaxyStudio et projets récents. À appeler en premier.', schema: obj({}) },
-  { name: 'get_guide', description: "Guide complet de MaxyStudio : syntaxe MaxyCode (blocs Scratch en texte), API JavaScript (classe Maxy.Script), blocs 3D, interface, animation, scènes. À lire avant d'écrire un script.", schema: obj({ type: { type: 'string', enum: ['2d', '3d', 'app'], description: 'Type de projet (par défaut celui du projet).' } }) },
+  { name: 'get_guide', description: "Guide complet de MaxyStudio : syntaxe MaxyCode (blocs Scratch en texte), API JavaScript (classe Maxy.Script), langage Rattle et toutes ses fonctions, blocs 3D, interface, animation, scènes. À lire avant d'écrire un script.", schema: obj({ type: { type: 'string', enum: ['2d', '3d', 'app'], description: 'Type de projet (par défaut celui du projet).' } }) },
   { name: 'get_project', description: 'Résumé du projet : nom, type (2d, 3d, app), scènes avec leurs objets (nom, type, script), interface, fichiers.', schema: obj({ ...P }) },
   { name: 'list_files', description: "Liste les fichiers du projet (ou d'un dossier).", schema: obj({ ...P, folder: { type: 'string', description: 'Dossier relatif, par exemple scripts' } }) },
-  { name: 'read_file', description: 'Lit un fichier texte du projet : script .mc (MaxyCode), .js (JavaScript) ou .py (Python 3, paquet maxycode : from maxycode import Script, maxy), scène .scene (JSON), prefab, clip .anim.', schema: obj({ ...P, path: { type: 'string', description: 'Chemin relatif, par exemple scripts/Joueur.mc' } }, ['path']) },
+  { name: 'read_file', description: 'Lit un fichier texte du projet : script .mc (MaxyCode), .js (JavaScript), .rt (Rattle) ou .py (Python 3, paquet maxycode : from maxycode import Script, maxy), scène .scene (JSON), prefab, clip .anim.', schema: obj({ ...P, path: { type: 'string', description: 'Chemin relatif, par exemple scripts/Joueur.mc' } }, ['path']) },
   { name: 'write_file', description: 'Crée ou remplace un fichier texte du projet (MaxyStudio recharge tout seul). Les fichiers JSON (.scene, .json, .anim, .prefab) sont vérifiés avant écriture. Pour un script, préfère create_script ; pour les objets, add_object et update_object.', schema: obj({ ...P, path: { type: 'string' }, content: { type: 'string' } }, ['path', 'content']), eager: true },
-  { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
+  { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) rattle (fichier .rt, proche de Rust : types et contrats vérifiés, les erreurs sont renvoyées aussitôt avec leur ligne ; recommandé pour une IA) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python', 'rattle'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
+  { name: 'check_script', description: "Vérifie un script Rattle (.rt) sans lancer le jeu : erreurs de type et de syntaxe avec leur ligne, contrats non contrôlés. À refaire après chaque modification jusqu'à zéro erreur.", schema: obj({ ...P, path: { type: 'string', description: 'Par exemple scripts/Joueur.rt' } }, ['path']) },
   { name: 'add_object', description: `Ajoute un objet à une scène. 2D : kind "sprite" (x, y en pixels, scène de 480 x 360 centrée en 0,0). 3D : kind parmi ${KINDS_3D.join(', ')} (position [x, y, z]). Pour un modèle 3D, donne model (chemin d'un .glb du projet, voir import_library_asset). Pour des particules, preset parmi ${PARTICLES.join(', ')}.`, schema: obj({ ...P, ...SC, kind: { type: 'string' }, name: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' }, position: { type: 'array', items: { type: 'number' }, description: '3D : [x, y, z]' }, costume: { type: 'string', description: "2D : image du projet (sinon le lutin par défaut)" }, model: { type: 'string' }, preset: { type: 'string' }, color: { type: 'string', description: '3D : couleur #rrggbb' }, physics: { type: 'boolean', description: '3D : active la physique (gravité, collisions)' } }, ['kind', 'name']) },
   { name: 'update_object', description: "Modifie un objet d'une scène : les champs donnés sont fusionnés (par exemple {\"position\": [0, 2, 0]}, {\"mesh\": {\"color\": \"#ff0000\"}}, {\"x\": 100, \"size\": 50}, {\"rigidbody\": {\"enabled\": true}}). Lis d'abord la scène pour connaître les champs.", schema: obj({ ...P, ...SC, name: { type: 'string' }, changes: { type: 'object', description: 'Champs à modifier' } }, ['name', 'changes']) },
   { name: 'remove_object', description: "Supprime un objet d'une scène (et ses enfants en 3D).", schema: obj({ ...P, ...SC, name: { type: 'string' } }, ['name']) },
@@ -200,17 +214,24 @@ async function callTool(ctx, name, a = {}) {
       if (ctx.before) ctx.before(dir, rel);
       fs.mkdirSync(path.dirname(full), { recursive: true });
       fs.writeFileSync(full, content, 'utf8');
-      return J(`Écrit : ${rel} (${Buffer.byteLength(content)} octets). MaxyStudio l'a rechargé.`);
+      return J(`Écrit : ${rel} (${Buffer.byteLength(content)} octets). MaxyStudio l'a rechargé.${/\.rt$/i.test(rel) ? '\n' + rattleReport(ctx.rootDir, rel, content) : ''}`);
+    }
+    case 'check_script': {
+      const dir = await ctx.project(a.project), full = safe(dir, a.path);
+      if (!/\.rt$/i.test(full)) throw new Error('check_script vérifie les scripts Rattle (.rt). Pour les autres langages, lance run_game et lis la console.');
+      if (!fs.existsSync(full)) throw new Error(`Fichier introuvable : ${a.path}`);
+      return J(rattleReport(ctx.rootDir, a.path, fs.readFileSync(full, 'utf8')));
     }
     case 'create_script': {
       const dir = await ctx.project(a.project);
       const { type } = projectInfo(dir);
-      const js = a.language === 'javascript', py = a.language === 'python';
-      const base = String(a.name || 'Script').replace(/[<>:"/\\|?*]/g, '').replace(/\.(sc|js|py)$/i, '').trim() || 'Script';
-      const rel = `scripts/${base}.${js ? 'js' : py ? 'py' : 'sc'}`;
+      const js = a.language === 'javascript', py = a.language === 'python', rt = a.language === 'rattle';
+      const base = String(a.name || 'Script').replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py|rt)$/i, '').trim() || 'Script';
+      const rel = `scripts/${base}.${js ? 'js' : py ? 'py' : rt ? 'rt' : 'mc'}`;
       let code = a.code;
       if (js) { const t = await ensureJsTypes(dir, ctx.rootDir); if (!code) code = t.jsTemplate(type, base); }
       else if (py) { if (!code) code = (await ensureJsTypes(dir, ctx.rootDir)).pyTemplate(type, base); }
+      else if (rt) { if (!code) code = rattle(ctx.rootDir).rtTemplate(type, base); }
       else if (!code) code = 'when app run\n';
       const full = safe(dir, rel);
       if (ctx.before) ctx.before(dir, rel);
@@ -226,7 +247,7 @@ async function callTool(ctx, name, a = {}) {
         } else { findObject(sc, a.attach_to).script = rel; attached = ` Attaché à « ${a.attach_to} » dans ${sc.rel}.`; }
         saveScene(sc);
       }
-      return J(`Script créé : ${rel}.${attached}`);
+      return J(`Script créé : ${rel}.${attached}${rt ? '\n' + rattleReport(ctx.rootDir, rel, code) : ''}`);
     }
     case 'add_object': {
       const dir = await ctx.project(a.project);

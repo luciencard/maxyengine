@@ -16,11 +16,11 @@ const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 // Nom affiché de chaque outil dans Claude, ChatGPT, Gemini (l'identifiant, lui, ne change pas).
 const TITLES = {
   maxystudio_status: 'Projets ouverts', get_guide: 'Guide MaxyStudio', get_project: 'Résumé du projet', list_files: 'Fichiers du projet',
-  read_file: 'Lire un fichier', write_file: 'Écrire un fichier', create_script: 'Créer un script', add_object: 'Ajouter un objet',
+  read_file: 'Lire un fichier', write_file: 'Écrire un fichier', create_script: 'Créer un script', check_script: 'Vérifier un script Rattle', add_object: 'Ajouter un objet',
   update_object: 'Modifier un objet', remove_object: 'Supprimer un objet', create_scene: 'Créer une scène', search_library: 'Chercher dans la bibliothèque',
   import_library_asset: 'Importer un asset', run_game: 'Lancer le jeu', stop_game: 'Arrêter le jeu', get_console: 'Lire la console', screenshot: 'Capture du jeu'
 };
-const READ_ONLY = new Set(['maxystudio_status', 'get_guide', 'get_project', 'list_files', 'read_file', 'search_library', 'get_console', 'screenshot']);
+const READ_ONLY = new Set(['check_script', 'maxystudio_status', 'get_guide', 'get_project', 'list_files', 'read_file', 'search_library', 'get_console', 'screenshot']);
 const ICONS = [{ src: 'https://maxygame.web.app/engine-favicon.svg', mimeType: 'image/svg+xml' }];
 
 // ---------- Pont vers MaxyStudio ouvert ----------
@@ -81,7 +81,7 @@ async function handle(msg) {
           protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: 'maxystudio', title: 'MaxyStudio', version: VERSION, websiteUrl: 'https://maxygame.web.app/telecharger/', icons: ICONS },
-          instructions: "MaxyStudio est un moteur de jeu 2D/3D (Windows, macOS, Linux). Commence par maxystudio_status puis get_guide. Les scripts sont en MaxyCode (.mc, blocs Scratch en texte), en JavaScript (.js, classe Maxy.Script) ou en Python 3 (.py, paquet maxycode déjà installé : from maxycode import Script, maxy). Utilise create_script, add_object et update_object plutôt que d'éditer les scènes à la main. Après une modification, lance run_game pour lire la console, puis screenshot pour voir le jeu."
+          instructions: "MaxyStudio est un moteur de jeu 2D/3D (Windows, macOS, Linux). Commence par maxystudio_status puis get_guide. Les scripts sont en MaxyCode (.mc, blocs Scratch en texte), en JavaScript (.js, classe Maxy.Script) ou en Python 3 (.py, paquet maxycode déjà installé : from maxycode import Script, maxy) ou en Rattle (.rt, proche de Rust : conseillé, car create_script et check_script renvoient les erreurs avec leur ligne avant le lancement). Utilise create_script, add_object et update_object plutôt que d'éditer les scènes à la main. Après une modification, lance run_game pour lire la console, puis screenshot pour voir le jeu."
         });
       }
       case 'ping': return ok(id, {});

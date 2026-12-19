@@ -269,7 +269,20 @@ const BLOCKS_UI = `
 - \`remove element [id]\`, \`clear interface\`, \`arrange elements in [row v]\`, \`set app background to [#f4f1ff]\`, \`show notification [Enregistré]\`
 `;
 
+/** Fonctions offertes aux scripts Rattle, lues dans le traducteur : le guide ne peut pas oublier une fonction. */
+const rattleApi = () => new Function(require('fs').readFileSync(require('path').join(__dirname, 'renderer', 'rattle.js'), 'utf8').replace(/^export (const|function|class) /gm, '$1 ') + '\nreturn rattleApi();')();
+/** Consignes lues automatiquement par Claude Code et les autres assistants qui ouvrent le dossier du projet. */
+const assistant = () => `# Consignes pour un assistant IA
+
+Ce dossier est un projet de jeu MaxyStudio. Lis MAXYCODE.md avant d'écrire du code : c'est le guide complet du moteur.
+
+- Langage conseillé : Rattle (scripts/*.rt), dont les erreurs sont renvoyées avec leur ligne avant le lancement.
+- Si le serveur MCP « maxystudio » est disponible : create_script, check_script jusqu'à zéro erreur, run_game pour lire la console, screenshot pour voir le résultat.
+- Les scènes (scenes/*.scene) sont du JSON : préfère add_object et update_object à une modification à la main.
+- Les fichiers modifiés sont rechargés tout seuls dans MaxyStudio.
+`;
 function guide(type) {
+  const api = rattleApi();
   return `# Projet MaxyStudio 2.0 (${type === '3d' ? '3D' : type === 'app' ? 'Application' : '2D'})
 
 Ce dossier est un projet **MaxyStudio** : des blocs Scratch écrits en texte, dans un moteur de jeu.
@@ -319,6 +332,49 @@ export default class Joueur extends Maxy.Script {
 - Monde : \`Maxy.vars\` (variables de la Scène, partagées avec MaxyCode), \`Maxy.key('ArrowUp')\`, \`Maxy.axis('vertical')\`, \`Maxy.mouse\`, \`Maxy.find('Ennemi')\`, \`Maxy.send('message', données)\`, \`Maxy.ui('Vie').value = 50\`, \`Maxy.goToScene('Niveau 2')\`, \`Maxy.random(1, 6)\`, \`await Maxy.wait(1)\`, \`Maxy.log()\`, \`Maxy.THREE\` (3D).
 - Pour lire en MaxyCode une variable créée par JavaScript, crée-la d'abord dans MaxyCode avec \`set [nom v] to (0)\`.
 
+## Rattle (types et contrats vérifiés, conseillé pour créer avec une IA)
+Le langage d'Anthropic, proche de Rust (https://github.com/anthropics/rattle). Fichier \`scripts/Nom.rt\`. Le moteur lit un sous-ensemble du « dialecte Rust » et le traduit lui-même, donc le script marche sur toutes les plateformes.
+Ce que le moteur vérifie : les types, les noms, les cas oubliés d'un match, avant le lancement ; les contrats, les indices, les divisions par zéro et les débordements, pendant le jeu. Ce ne sont pas des preuves mathématiques : elles demandent le vrai compilateur Rattle (Linux). Le moteur ne contrôle pas non plus les emprunts : deux \`&mut\` sur la même valeur ne sont pas signalés.
+\`\`\`rust
+#![dialect(Rust)]
+use maxy::*;
+
+#[derive(Clone, Copy, PartialEq)]
+enum Etat { Repos, Course(f32) }
+
+pub struct Joueur { etat: Etat, vie: i32 }
+
+impl Joueur {
+    fn blesse(&mut self, degats: i32)
+        requires { 0 ≤ degats }
+        ensures { self.new.vie ≤ self.old.vie }
+    { self.vie = (self.vie - degats).max(0); }
+}
+
+impl Script for Joueur {
+    fn new() -> Self { Joueur { etat: Etat::Repos, vie: 100 } }          // obligatoire
+    fn start(&mut self, me: &mut Object) { ui_text("Vie", "100"); }       // une fois
+    fn update(&mut self, me: &mut Object, dt: f32) {                      // à chaque image
+        let v = axis("vertical");
+        self.etat = if v == 0.0 { Etat::Repos } else { Etat::Course(v * 5.0) };
+        match self.etat {
+            Etat::Repos => {}
+            Etat::Course(vitesse) => ${type === '3d' ? 'me.move_forward(vitesse * dt)' : 'me.y += vitesse * 40.0 * dt'},
+        }
+        if me.touching("Ennemi") { self.blesse(1); ui_bar("Vie", self.vie as f32); }
+    }
+    fn on_click(&mut self, me: &mut Object) { println!("clic sur {}", me.name()); }
+    fn on_message(&mut self, me: &mut Object, message: &str) { if message == "soin" { self.vie = 100; } }
+}
+\`\`\`
+- Un fichier contient une seule struct reliée au jeu par \`impl Script for …\`. \`me\` est l'objet qui porte le script. Nombres à virgule : \`5.0\`, jamais \`5\`. Conversions : \`x as f32\`, \`x as usize\`.
+- Disponible : struct, enum, impl, trait, générique, match, if let, let else, \`?\`, boucles étiquetées, fermetures, Option, Result, Vec, HashMap, HashSet, String, itérateurs, \`format!\`, \`println!\`, \`assert!\`, \`matches!\`. Absent : unsafe, async, modules, threads, Rc, RefCell, fichiers.
+- Contrats : \`requires { … }\` (avant), \`ensures { … }\` (après, avec \`result\`, \`self.old\`, \`self.new\`), \`ghost nom: { … }\` dans une struct (toujours vrai). Symboles : \`≡ ≢ ≤ ≥ × ⊎\` (égal, différent, et, ou) ; dans l'éditeur, tape \`\\le\`, \`\\ge\`, \`\\eq\`.
+- Méthode conseillée à une IA : écris le script avec \`create_script\` (language: rattle), corrige les erreurs renvoyées jusqu'à zéro avec \`check_script\`, puis \`run_game\` et \`screenshot\`.
+- Fonctions de \`maxy\` : ${api.functions.map(f => '\`' + f.sig + '\`').join(', ')}.
+- Champs de \`me\` : ${api.fields.map(f => '\`' + f.name + ': ' + f.type + '\`').join(', ')} (\`z\` en 3D ; \`direction\` et \`size\` en 2D).
+- Méthodes de \`me\` et des objets trouvés par \`find("Nom")\` : ${api.methods.map(f => '\`' + f.sig.replace('&mut self, ', '').replace('&mut self', '') + '\`').join(', ')}.
+
 ## Exemple
 \`\`\`
 when app run
@@ -331,4 +387,4 @@ end
 `;
 }
 
-module.exports = { build, legacyScene, guide, SVG };
+module.exports = { build, legacyScene, guide, assistant, SVG };

@@ -11,6 +11,7 @@
 
 import { net } from './maxynet.js';
 import { pythonScript } from './maxypy.js';
+import { rattleScript } from './rattle.js';
 
 const D2R = Math.PI / 180;
 let session = 0;
@@ -138,6 +139,9 @@ for (const C of [Sprite2D, Object3D]) {
 const PY_PROPS = Object.entries(Object.getOwnPropertyDescriptors(Script.prototype)).filter(([, d]) => d.set).map(([k]) => k);
 Script.prototype.playClip = function (clip, once = false) { const a = window.__maxyAnim; if (a) return a.play(this.$.name, clip, once); };
 Script.prototype.stopClip = function () { const a = window.__maxyAnim; if (a) a.stop(this.$.name); };
+
+// Les objets trouvés par Maxy.find() jouent aussi des clips
+for (const C of [Sprite2D, Object3D]) C.prototype.playClip = function (clip, once = false) { const a = window.__maxyAnim; if (a) return a.play(this.name, clip, once); };
 
 // ---------- API globale Maxy ----------
 function stage() { return state.runtime.getTargetForStage(); }
@@ -299,9 +303,9 @@ export async function start({ runtime, project, base, bust = '' }) {
   state = { id, runtime, is3d, list: [], on: true, dt: 0, frame: 0, t0: performance.now(), last: performance.now() };
   const jobs = [];
   const stageRel = is3d ? sc.worldScript : sc.stage && sc.stage.script;
-  if (stageRel && /\.(js|py)$/i.test(stageRel)) jobs.push({ rel: stageRel, who: 'Scène', handle: () => new StageHandle(runtime.getTargetForStage()), target: runtime.getTargetForStage() });
+  if (stageRel && /\.(js|py|rt)$/i.test(stageRel)) jobs.push({ rel: stageRel, who: 'Scène', handle: () => new StageHandle(runtime.getTargetForStage()), target: runtime.getTargetForStage() });
   for (const o of sc.objects || []) {
-    if (!o.script || !/\.(js|py)$/i.test(o.script)) continue;
+    if (!o.script || !/\.(js|py|rt)$/i.test(o.script)) continue;
     jobs.push({
       rel: o.script, who: o.name,
       handle: () => {
@@ -322,7 +326,7 @@ export async function start({ runtime, project, base, bust = '' }) {
   }
   const modules = new Map();
   for (const j of jobs) {
-    if (/\.py$/i.test(j.rel)) continue;
+    if (/\.(py|rt)$/i.test(j.rel)) continue;
     if (!modules.has(j.rel)) {
       const url = base + j.rel.split('/').map(encodeURIComponent).join('/') + bust;
       modules.set(j.rel, import(url).catch(e => { print(`${j.rel} : ${e.message || e}`, 'error', j.who); return null; }));
@@ -330,8 +334,8 @@ export async function start({ runtime, project, base, bust = '' }) {
   }
   const pySrc = new Map();
   for (const j of jobs) {
-    if (/\.py$/i.test(j.rel)) {
-      // Script Python : la classe Python est reliée à un objet Script (mêmes raccourcis que JavaScript)
+    if (/\.(py|rt)$/i.test(j.rel)) {
+      // Script Python ou Rattle : il est relié à un objet Script (mêmes raccourcis que JavaScript)
       if (!pySrc.has(j.rel)) pySrc.set(j.rel, fetch(base + j.rel.split('/').map(encodeURIComponent).join('/') + bust).then(r => r.ok ? r.text() : Promise.reject(new Error('fichier introuvable'))));
       let inst;
       try {
@@ -339,7 +343,9 @@ export async function start({ runtime, project, base, bust = '' }) {
         if (id !== session) return;
         const h = j.handle();
         if (!h) { print(`${j.rel} : objet « ${j.who} » introuvable dans le jeu.`, 'error', j.who); continue; }
-        inst = await pythonScript({ src, rel: j.rel, name: j.who, base, print, sharedProps: PY_PROPS, makeBase: () => { const b = new Script(); Object.defineProperty(b, '$', { value: h, enumerable: false }); return b; } });
+        const makeBase = () => { const b = new Script(); Object.defineProperty(b, '$', { value: h, enumerable: false }); return b; };
+        inst = /\.rt$/i.test(j.rel) ? rattleScript({ src, rel: j.rel, maxy: Maxy, me: makeBase(), print: (t, level) => print(t, level, j.who) })
+          : await pythonScript({ src, rel: j.rel, name: j.who, base, print, sharedProps: PY_PROPS, makeBase });
       } catch (e) { print(`${j.rel} : ${e.message || e}`, 'error', j.who); continue; }
       if (id !== session) return;
       inst.__rel = j.rel; inst.__who = j.who; inst.__target = typeof j.target === 'function' ? j.target() : j.target;

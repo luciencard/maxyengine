@@ -246,7 +246,7 @@ export async function runGame(frame, id, archive, log = () => {}, step = () => {
   const ext = f => new URL(`/studio/${f}`, location.href).href;
   const sceneFiles = Object.keys(files).filter(r => r.endsWith('.scene'));
   let current = project.scenePath;
-  const scripts = () => Object.entries(files).filter(([r]) => /\.(mc|sc|js|py)$/i.test(r) && !/^types\//.test(r)).map(([, d]) => dec.decode(d)).join('\n');
+  const scripts = () => Object.entries(files).filter(([r]) => /\.(mc|sc|js|py|rt)$/i.test(r) && !/^types\//.test(r)).map(([, d]) => dec.decode(d)).join('\n');
   const tactile = project.type !== 'app' && (opts.tactile === 'oui' || (opts.tactile === 'auto' && win.navigator.maxTouchPoints > 0 && CLAVIER.test(scripts())));
 
   async function launch(scene, vars, name, first) {
@@ -266,7 +266,7 @@ export async function runGame(frame, id, archive, log = () => {}, step = () => {
     let errors = 0;
     if (first) step('Préparation des scripts…', 0.85);
     const compile = async (target, rel) => {
-      if (rel && /\.js$/i.test(rel)) return; // Script JavaScript : lancé par maxyjs.js
+      if (rel && /\.(js|py|rt)$/i.test(rel)) return; // Script JavaScript, Python ou Rattle : lancé par maxyjs.js
       const mc = compileMaxyCode(read(rel), { resolve: n => (files[n] ? read(n) : null) });
       const list = [...mc.errors, ...((await sc.setCode(target, mc.code)) || []).map(e => {
         const from = originOf(mc, e.line || 1);

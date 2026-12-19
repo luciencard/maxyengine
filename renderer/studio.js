@@ -7,6 +7,7 @@ import { initPublish } from './publish.js';
 import { initExport } from './export.js';
 import { UiEditor, UI_TYPES, UI_ICON, defaultUiElement } from './ui-editor.js';
 import { AnimEditor, newClip } from './anim-editor.js';
+import { compileRattle, rattleApi, rtTemplate } from './rattle.js';
 import { MAXY_DTS, JSCONFIG, jsTemplate, pyTemplate } from './maxyjs-types.js';
 import { openSoundStudio } from './sound-studio.js';
 import { compileMaxyCode, originalLine, originOf, findImports, STDLIB } from './maxycode.js';
@@ -98,7 +99,7 @@ function kindOf(rel) {
   if (core.MODEL_EXT.includes(e)) return 'model';
   if (core.IMAGE_EXT.includes(e)) return 'image';
   if (core.SOUND_EXT.includes(e)) return 'sound';
-  if (e === 'mc' || e === 'sc' || e === 'js' || e === 'py') return 'sc';
+  if (e === 'mc' || e === 'sc' || e === 'js' || e === 'py' || e === 'rt') return 'sc';
   if (e === 'scene') return 'scene';
   if (e === 'prefab') return 'prefab';
   if (e === 'anim') return 'anim';
@@ -465,7 +466,7 @@ const check = (k, v, text = '') => `<label class="in-check"><input type="checkbo
 const range = (k, v, min, max, step) => `<div class="in-row2"><input type="range" data-k="${k}" data-t="range" min="${min}" max="${max}" step="${step}" value="${+v}"><span class="in-l" style="width:34px;text-align:right" data-out="${k}">${fmt(v)}</span></div>`;
 const selectF = (k, v, options) => `<select class="f" data-k="${k}" data-t="select">${options.map(([val, text]) => `<option value="${esc(val)}"${String(val) === String(v) ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
 const isMc = rel => /\.(mc|sc)$/i.test(rel || '');
-const scriptOptions = () => [['', '(aucun)'], ...filesBy(['mc', 'sc', 'js', 'py']).map(f => [f, f])];
+const scriptOptions = () => [['', '(aucun)'], ...filesBy(['mc', 'sc', 'js', 'py', 'rt']).map(f => [f, f])];
 
 function renderInsp() {
   const box = $('#insp');
@@ -487,7 +488,7 @@ function scriptComp(target, key = 'script') {
   const cur = getPath(target, key) || '';
   return comp('script', 'fileCode', 'Script', `${lbl('Fichier')}${selectF(key, cur, scriptOptions())}
     <div class="full in-row2"><button class="un-btn sm" data-act="openScript"${cur ? '' : ' disabled'}>${icon('edit', 12)}Ouvrir</button>${cur && EDITORS.length ? `<button class="un-btn sm" data-act="openVsc" title="Ouvrir dans ${esc(EDITORS[0].label)}">${icon('code', 12)}${esc(EDITORS[0].label)}</button>` : ''}<button class="un-btn sm" data-act="newScript">${icon('plus', 12)}Nouveau script</button></div>
-    ${/\.js$/.test(cur) ? '<div class="full in-note">Script JavaScript : il s&#39;exécute tel quel dans le moteur, sans traduction.</div>' : ''}${/\.py$/.test(cur) ? '<div class="full in-note">Script Python 3 : le paquet maxycode est déjà installé (from maxycode import Script, maxy).</div>' : ''}`, { remove: cur ? 'script' : '' });
+    ${/\.js$/.test(cur) ? '<div class="full in-note">Script JavaScript : il s&#39;exécute tel quel dans le moteur, sans traduction.</div>' : ''}${/\.py$/.test(cur) ? '<div class="full in-note">Script Python 3 : le paquet maxycode est déjà installé (from maxycode import Script, maxy).</div>' : ''}${/\.rt$/.test(cur) ? '<div class="full in-note">Script Rattle : types vérifiés avant le lancement, contrats contrôlés pendant le jeu.</div>' : ''}`, { remove: cur ? 'script' : '' });
 }
 function renderObj3D(box, o) {
   const textures = [['', '(aucune)'], ...filesBy(core.IMAGE_EXT).map(f => [f, f])];
@@ -763,7 +764,7 @@ function bindInsp(root, target, howOf, scope) {
     { label: 'Physique', ic: 'physics', disabled: target.rigidbody && target.rigidbody.enabled, fn: () => { snapshot(); target.rigidbody = { enabled: true, gravity: 1, bounce: 0 }; if (!target.collider) target.collider = true; saveScene(); renderInsp(); } },
     { label: 'Animation', ic: 'clock', disabled: !!target.animator, fn: () => addAnimTo(target) },
     { label: 'Collision', ic: 'shield', disabled: !!target.collider, fn: () => { snapshot(); target.collider = true; saveScene(); renderInsp(); } },
-    { label: 'Script existant…', ic: 'fileCode', disabled: !!target.script || !filesBy(['mc', 'sc', 'js', 'py']).length, fn: () => { snapshot(); target.script = filesBy(['mc', 'sc', 'js', 'py'])[0]; saveScene(); renderInsp(); renderHier(); } },
+    { label: 'Script existant…', ic: 'fileCode', disabled: !!target.script || !filesBy(['mc', 'sc', 'js', 'py', 'rt']).length, fn: () => { snapshot(); target.script = filesBy(['mc', 'sc', 'js', 'py', 'rt'])[0]; saveScene(); renderInsp(); renderHier(); } },
     { label: 'Nouveau script', ic: 'plus', disabled: !!target.script, fn: () => newScriptFor(target) }
   ]));
 }
@@ -1038,18 +1039,19 @@ async function dropAsset(rel, point, onId) {
 // ---------------- Scripts (onglets de code) ----------------
 async function newScript(name, code) {
   let lang = 'mc';
-  try { lang = ['js', 'py'].includes(localStorage.getItem('studio.scriptLang')) ? localStorage.getItem('studio.scriptLang') : 'mc'; } catch { /* stockage indisponible */ }
+  try { lang = ['js', 'py', 'rt'].includes(localStorage.getItem('studio.scriptLang')) ? localStorage.getItem('studio.scriptLang') : 'mc'; } catch { /* stockage indisponible */ }
   const ok = await modal('Nouveau script', `<label class="m-l">Nom</label><input class="f" id="nsName" value="${esc(name)}" spellcheck="false">
-    <label class="m-l">Langage</label><select class="f" id="nsLang"><option value="mc"${lang === 'mc' ? ' selected' : ''}>MaxyCode (.mc, blocs en texte, simple)</option><option value="js"${lang === 'js' ? ' selected' : ''}>JavaScript (.js, le plus rapide, VS Code)</option><option value="py"${lang === 'py' ? ' selected' : ''}>Python (.py, Python 3, maxycode déjà installé)</option></select>
-    <p class="m-note">MaxyCode, JavaScript et Python peuvent être mélangés dans un même jeu : ils partagent les variables de la Scène, les messages et l'interface.</p>`, { ok: 'Créer', focus: '#nsName' });
+    <label class="m-l">Langage</label><select class="f" id="nsLang"><option value="mc"${lang === 'mc' ? ' selected' : ''}>MaxyCode (.mc, blocs en texte, simple)</option><option value="js"${lang === 'js' ? ' selected' : ''}>JavaScript (.js, le plus rapide, VS Code)</option><option value="py"${lang === 'py' ? ' selected' : ''}>Python (.py, Python 3, maxycode déjà installé)</option><option value="rt"${lang === 'rt' ? ' selected' : ''}>Rattle (.rt, types et contrats vérifiés, idéal avec une IA)</option></select>
+    <p class="m-note">MaxyCode, JavaScript, Python et Rattle peuvent être mélangés dans un même jeu : ils partagent les variables de la Scène, les messages et l'interface.</p>`, { ok: 'Créer', focus: '#nsName' });
   if (!ok) return null;
   const n = $('#modalBody #nsName').value.trim();
   lang = $('#modalBody #nsLang').value;
   if (!n) return null;
   try { localStorage.setItem('studio.scriptLang', lang); } catch { /* stockage indisponible */ }
-  let rel = `scripts/${n.replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py)$/, '')}.${lang}`;
+  let rel = `scripts/${n.replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py|rt)$/, '')}.${lang}`;
   if (lang === 'js') { code = jsTemplate(S.type, n); await ensureJsSetup(); }
   if (lang === 'py') code = pyTemplate(S.type, n);
+  if (lang === 'rt') code = rtTemplate(S.type, n);
   if (allFiles().includes(rel)) { toast('Un script porte déjà ce nom : il est réutilisé.'); }
   else await writeText(rel, code);
   await refreshTree();
@@ -1070,16 +1072,29 @@ async function openScript(rel, line) {
   if (!S.models.has(rel)) {
     let text;
     try { text = await studio.readFile(DIR, rel); } catch { return toast(`Fichier introuvable : ${rel}`, true); }
-    const lang = isMc(rel) ? 'scratchcode' : rel.endsWith('.js') ? 'javascript' : rel.endsWith('.py') ? 'python' : rel.endsWith('.md') ? 'markdown' : (rel.endsWith('.json') || rel.endsWith('.maxycode') || rel.endsWith('.scratchcode') || rel.endsWith('.scene')) ? 'json' : 'plaintext';
+    const lang = isMc(rel) ? 'scratchcode' : rel.endsWith('.js') ? 'javascript' : rel.endsWith('.py') ? 'python' : rel.endsWith('.rt') ? 'rattle' : rel.endsWith('.md') ? 'markdown' : (rel.endsWith('.json') || rel.endsWith('.maxycode') || rel.endsWith('.scratchcode') || rel.endsWith('.scene')) ? 'json' : 'plaintext';
     const model = monaco.editor.createModel(text, lang, monaco.Uri.parse('file:///' + encodeURI(rel)));
-    model.onDidChangeContent(() => renderTabs());
+    model.onDidChangeContent(() => { renderTabs(); if (isRt(rel)) checkRattleSoon(rel); });
     S.models.set(rel, model); S.saved.set(rel, text);
+    if (isRt(rel)) checkRattle(rel, text);
   }
   if (!S.tabs.includes(rel)) S.tabs.push(rel);
   activateTab(rel);
   applyMarkers(rel);
   if (line) { editor.revealLineInCenter(line); editor.setPosition({ lineNumber: line, column: 1 }); }
   editor.focus();
+}
+/** Script Rattle : les types sont revérifiés pendant l'écriture. */
+const isRt = rel => /\.rt$/i.test(rel || '');
+let rtTimer = 0;
+function checkRattle(rel, src) {
+  const c = compileRattle(src, rel);
+  S.problems[rel] = [...c.errors, ...c.warnings.map(w => ({ ...w, warning: true }))];
+  return c;
+}
+function checkRattleSoon(rel) {
+  clearTimeout(rtTimer);
+  rtTimer = setTimeout(() => { const m = S.models.get(rel); if (!m) return; checkRattle(rel, m.getValue()); applyMarkers(rel); updateInspection(); }, 250);
 }
 const isDirty = rel => S.models.has(rel) && S.models.get(rel).getValue() !== S.saved.get(rel);
 async function saveScript(rel) {
@@ -1278,6 +1293,11 @@ async function runScene(sc, scene, vars, name, debug = DBG.on) {
   S.problems = {};
   const compile = async (target, rel) => {
     if (rel && /\.(js|py)$/i.test(rel)) return; // Script JavaScript ou Python : lancé par maxyjs.js
+    if (isRt(rel)) { // Rattle : vérifié ici, lancé par maxyjs.js (qui affiche les erreurs)
+      if (S.problems[rel]) return;
+      errors += checkRattle(rel, await readScript(rel)).errors.length;
+      return;
+    }
     // MaxyCode (fonctions qui renvoient une valeur…) est d'abord traduit en blocs Scratch ; les erreurs gardent les lignes d'origine.
     const src = await readScript(rel);
     // Modules importés (scripts du projet) : lus d'avance, avec leurs propres imports
@@ -1557,6 +1577,31 @@ async function openInEditor(id, rel = null, line = 1) {
     await studio.editors.open(ed.id, DIR, file, line);
     status(`Ouvert dans ${ed.label}. Les changements enregistrés là-bas reviennent tout seuls ici.`);
   } catch (e) { toast(cleanErr(e), true); }
+}
+/** Couleurs et saisie assistée des scripts Rattle (.rt). */
+function setupRattleLanguage() {
+  const L = monaco.languages, K = L.CompletionItemKind;
+  const kw = 'as break const continue dyn else enum fn for if impl in let loop match mod move mut pub ref return self Self static struct trait true false type use where while'.split(' ');
+  L.register({ id: 'rattle', extensions: ['.rt'] });
+  L.setMonarchTokensProvider('rattle', { kw, tokenizer: { root: [
+    [/\/\/.*$/, 'comment'], [/\/\*/, 'comment', '@com'], [/#!?\[[^\]]*\]/, 'attr.rattle'],
+    [/\b(requires|ensures|ghost)(\s*)(\{)/, ['contract', '', { token: 'contract', next: '@contrat' }]],
+    [/\b[a-z_]\w*!/, 'macro.rattle'], [/\b[A-Z]\w*/, 'type.rattle'], [/\b(f32|f64|bool|char|str|[iu](8|16|32|64|size))\b/, 'type.rattle'],
+    [/[a-z_]\w*(?=\s*\()/, { cases: { '@kw': 'control', '@default': 'fn.rattle' } }], [/[A-Za-z_]\w*/, { cases: { '@kw': 'control', '@default': '' } }],
+    [/"([^"\\]|\\.)*"/, 'string'], [/'([^'\\]|\\.)'/, 'string'], [/\b\d[\d_]*(\.\d+)?\w*/, 'number']
+  ], com: [[/\*\//, 'comment', '@pop'], [/./, 'comment']], contrat: [[/\{/, 'contract', '@push'], [/\}/, 'contract', '@pop'], [/[^{}]+/, 'contract']] } });
+  L.setLanguageConfiguration('rattle', { comments: { lineComment: '//', blockComment: ['/*', '*/'] }, brackets: [['(', ')'], ['[', ']'], ['{', '}']], autoClosingPairs: [{ open: '(', close: ')' }, { open: '[', close: ']' }, { open: '{', close: '}' }, { open: '"', close: '"', notIn: ['string', 'comment'] }], indentationRules: { increaseIndentPattern: /^.*\{[^}"']*$/, decreaseIndentPattern: /^\s*\}/ } });
+  const api = rattleApi();
+  L.registerCompletionItemProvider('rattle', { triggerCharacters: ['.', '\\'], provideCompletionItems: (model, pos) => {
+    const w = model.getWordUntilPosition(pos), range = { startLineNumber: pos.lineNumber, endLineNumber: pos.lineNumber, startColumn: w.startColumn, endColumn: w.endColumn };
+    const before = model.getLineContent(pos.lineNumber).slice(0, w.startColumn - 1), snip = L.CompletionItemInsertTextRule.InsertAsSnippet;
+    const item = (f, kind) => ({ label: f.name, kind, detail: f.sig, insertText: /\((&mut self)?\)/.test(f.sig) ? f.name + '()' : f.name + '($0)', insertTextRules: snip, range });
+    // Symboles des contrats : \\le, \\ge, \\eq…
+    if (before.endsWith('\\')) return { suggestions: Object.entries({ le: '≤', ge: '≥', eq: '≡', ne: '≢', and: '×', or: '⊎' }).map(([k, v]) => ({ label: k + ' ' + v, filterText: k, kind: K.Operator, insertText: v, range: { ...range, startColumn: range.startColumn - 1 } })) };
+    if (/\.$/.test(before)) return { suggestions: /\bme\.$/.test(before) ? [...api.methods.map(f => item(f, K.Method)), ...api.fields.map(f => ({ label: f.name, kind: K.Field, detail: f.type, insertText: f.name, range }))] : [] };
+    const block = (label, text) => ({ label, kind: K.Snippet, insertText: text, insertTextRules: snip, range });
+    return { suggestions: [...api.functions.map(f => item(f, K.Function)), ...kw.map(k => ({ label: k, kind: K.Keyword, insertText: k, range })), block('update', 'fn update(&mut self, me: &mut Object, dt: f32) {\n\t$0\n}'), block('start', 'fn start(&mut self, me: &mut Object) {\n\t$0\n}'), block('on_click', 'fn on_click(&mut self, me: &mut Object) {\n\t$0\n}'), block('on_message', 'fn on_message(&mut self, me: &mut Object, message: &str) {\n\t$0\n}'), block('requires', 'requires { $0 }'), block('ensures', 'ensures { result ≡ $0 }'), block('println!', 'println!("{}", $0);')] };
+  } });
 }
 function setupJsLanguage() {
   const js = monaco.languages.typescript && monaco.languages.typescript.javascriptDefaults;
@@ -2017,17 +2062,17 @@ $('#muteBtn').onclick = e => {
 function applyMarkers(rel) {
   const m = S.models.get(rel); if (!m || !monaco) return;
   monaco.editor.setModelMarkers(m, 'scratchcode', (S.problems[rel] || []).map(e => ({
-    severity: monaco.MarkerSeverity.Error, message: e.message,
-    startLineNumber: e.line, endLineNumber: e.line, startColumn: 1, endColumn: m.getLineMaxColumn(Math.min(e.line, m.getLineCount()))
+    severity: e.warning ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error, message: e.message,
+    startLineNumber: e.line, endLineNumber: e.line, startColumn: e.col || 1, endColumn: m.getLineMaxColumn(Math.min(e.line, m.getLineCount()))
   })));
 }
 function updateInspection() {
   const el = $('#inspection');
-  if (!S.active || !isMc(S.active)) { el.innerHTML = ''; el.className = 'un-insp-badge'; return; }
-  const n = (S.problems[S.active] || []).length;
+  if (!S.active || !(isMc(S.active) || isRt(S.active))) { el.innerHTML = ''; el.className = 'un-insp-badge'; return; }
+  const n = (S.problems[S.active] || []).filter(e => !e.warning).length;
   el.className = 'un-insp-badge ' + (n ? 'err' : 'ok');
   el.innerHTML = n ? `${icon('alert', 12)}<span>${n}</span>` : icon('check', 13);
-  el.title = n ? `${n} erreur${n > 1 ? 's' : ''} au dernier lancement` : 'Aucune erreur au dernier lancement';
+  el.title = n ? `${n} erreur${n > 1 ? 's' : ''} ${isRt(S.active) ? '' : ' au dernier lancement'}` : isRt(S.active) ? 'Aucune erreur' : 'Aucune erreur au dernier lancement';
 }
 $('#inspection').onclick = () => showBottom('console');
 
@@ -2251,6 +2296,7 @@ function setupMonaco() {
   window.require(['vs/editor/editor.main'], () => {
     monaco = window.monaco;
     setupJsLanguage();
+    setupRattleLanguage();
     monaco.languages.register({ id: 'scratchcode', extensions: ['.mc', '.sc'] });
     monaco.languages.setMonarchTokensProvider('scratchcode', {
       tokenizer: { root: [
@@ -2281,7 +2327,7 @@ function setupMonaco() {
     } });
     monaco.editor.defineTheme('sc-dark', { base: 'vs-dark', inherit: true, rules: [
       { token: 'hat', foreground: 'e8b84a', fontStyle: 'bold' }, { token: 'control', foreground: 'e0a35c' }, { token: 'action', foreground: '6aa9ff' }, { token: 'engine', foreground: '5fd3b3' },
-      { token: 'string', foreground: '8fc78a' }, { token: 'number', foreground: '62c6d6' }, { token: 'comment', foreground: '7a7e85', fontStyle: 'italic' },
+      { token: 'string', foreground: '8fc78a' }, { token: 'number', foreground: '62c6d6' }, { token: 'contract', foreground: 'e8b84a' }, { token: 'type.rattle', foreground: '5fd3b3' }, { token: 'fn.rattle', foreground: '6aa9ff' }, { token: 'macro.rattle', foreground: 'c79bff' }, { token: 'attr.rattle', foreground: '9a9da5' }, { token: 'comment', foreground: '7a7e85', fontStyle: 'italic' },
       { token: 'boolean', foreground: 'c79bff' }, { token: 'paren', foreground: 'b1b3b8' }
     ], colors: {
       'editor.background': '#1f2023', 'editor.foreground': '#d6d7da', 'editorLineNumber.foreground': '#4f525a', 'editorLineNumber.activeForeground': '#a1a3ab',
