@@ -99,6 +99,7 @@ function kindOf(rel) {
   const e = ext(rel);
   if (core.MODEL_EXT.includes(e)) return 'model';
   if (core.IMAGE_EXT.includes(e)) return 'image';
+  if (e === 'ktx2') return 'texture';
   if (core.SOUND_EXT.includes(e)) return 'sound';
   if (e === 'mc' || e === 'sc' || e === 'js' || e === 'py' || e === 'rt') return 'sc';
   if (e === 'scene') return 'scene';
@@ -109,7 +110,7 @@ function kindOf(rel) {
   if (e === 'json' || e === 'maxycode' || e === 'scratchcode') return 'json';
   return 'file';
 }
-const KIND_ICON = { sky: 'sun', model: 'box', image: 'image', sound: 'volume', sc: 'fileCode', scene: 'scene', prefab: 'copy', anim: 'clock', md: 'book', json: 'braces', file: 'file', dir: 'folder' };
+const KIND_ICON = { sky: 'sun', model: 'box', image: 'image', texture: 'image', sound: 'volume', sc: 'fileCode', scene: 'scene', prefab: 'copy', anim: 'clock', md: 'book', json: 'braces', file: 'file', dir: 'folder' };
 async function refreshTree() {
   const p = await studio.readProject(DIR);
   S.config = p.config; S.tree = p.tree; S.base = p.assetBase;
@@ -493,7 +494,7 @@ function scriptComp(target, key = 'script') {
     ${/\.js$/.test(cur) ? '<div class="full in-note">Script JavaScript : il s&#39;exécute tel quel dans le moteur, sans traduction.</div>' : ''}${/\.py$/.test(cur) ? '<div class="full in-note">Script Python 3 : le paquet maxycode est déjà installé (from maxycode import Script, maxy).</div>' : ''}${/\.rt$/.test(cur) ? '<div class="full in-note">Script Rattle : types vérifiés avant le lancement, contrats contrôlés pendant le jeu.</div>' : ''}`, { remove: cur ? 'script' : '' });
 }
 function renderObj3D(box, o) {
-  const textures = [['', '(aucune)'], ...filesBy(core.IMAGE_EXT).map(f => [f, f])];
+  const textures = [['', '(aucune)'], ...filesBy(core.TEXTURE_EXT).map(f => [f, f])];
   let html = head(o, OBJ_ICON[o.kind] || 'box');
   html += comp('transform', 'move', 'Transformation', `${lbl('Position', `position.0`, 0.05)}${v3('position', o.position, 0.05)}${lbl('Rotation')}${v3('rotation', o.rotation, 1)}${lbl('Échelle')}${v3('scale', o.scale, 0.02)}`);
   if (o.mesh && core.SHAPES.includes(o.kind)) {
@@ -944,12 +945,42 @@ function renderAssets() {
   });
 }
 $('#assetSearch').oninput = renderAssets;
+// Version KTX2 d'une image : compressée aussi dans la mémoire de la carte graphique. L'image d'origine reste dans le projet.
+const TEX_SLOTS = ['texture', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap'];
+let ktx2 = null;
+function encodeKtx2(buffer, kind) {
+  if (!ktx2) {
+    const worker = new Worker(new URL('./ktx2/encoder.js', import.meta.url), { type: 'module' }), jobs = new Map(); let next = 0;
+    const stop = e => { for (const j of jobs.values()) j.no(new Error(e.message || 'encodeur arrêté')); jobs.clear(); worker.terminate(); ktx2 = null; };
+    worker.onerror = stop; worker.onmessage = ({ data }) => { const j = jobs.get(data.id); jobs.delete(data.id); if (data.error) j.no(new Error(data.error)); else j.ok(data); if (!jobs.size) ktx2.timer = setTimeout(() => { if (!jobs.size) { worker.terminate(); ktx2 = null; } }, 30000); };
+    ktx2 = { run: (b, k) => new Promise((ok, no) => { clearTimeout(ktx2.timer); jobs.set(++next, { ok, no }); worker.postMessage({ id: next, buffer: b, kind: k }, [b]); }) };
+  }
+  return ktx2.run(buffer, kind);
+}
+async function makeKtx2(rel) {
+  const dest = rel.replace(/\.[^.]+$/, '.ktx2'), uses = [];
+  for (const o of S.scene.objects || []) for (const k of TEX_SLOTS) if (o.mesh && o.mesh[k] === rel) uses.push(k);
+  const slot = uses[0] || (/nor(mal)?(_?gl)?[_.-]|normal|relief/i.test(base(rel)) ? 'normalMap' : /rough|metal|[_-](ao|arm|orm)[_.-]/i.test(base(rel)) ? 'roughnessMap' : 'texture');
+  toast(`Conversion de ${base(rel)} en KTX2\u2026`);
+  try {
+    const buffer = await (await fetch(resolveUrl(rel))).arrayBuffer(), size = buffer.byteLength;
+    const r = await encodeKtx2(buffer, slot === 'texture' ? 'couleur' : slot === 'normalMap' ? 'relief' : 'donnees');
+    let bin = ''; for (let i = 0; i < r.data.length; i += 32768) bin += String.fromCharCode.apply(null, r.data.subarray(i, i + 32768));
+    markOwnWrite(dest); await studio.writeBinary(DIR, dest, btoa(bin)); await refreshTree();
+    const changed = (S.scene.objects || []).filter(o => o.mesh && TEX_SLOTS.some(k => o.mesh[k] === rel));
+    if (changed.length) { snapshot(); for (const o of changed) { for (const k of TEX_SLOTS) if (o.mesh[k] === rel) o.mesh[k] = dest; view.updateObject(o); } saveScene(); renderInsp(); }
+    const mo = v => (v / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: 1 }), raw = r.from[0] * r.from[1] * 16 / 3, gpu = r.width * r.height * 4 / 3;
+    toast(`${base(dest)} : ${mo(gpu)} Mo sur la carte graphique au lieu de ${mo(raw)} (fichier : ${mo(r.data.length)} Mo au lieu de ${mo(size)})${r.width !== r.from[0] || r.height !== r.from[1] ? `, taille ajustée à ${r.width} × ${r.height}` : ''}. ${changed.length ? `Appliquée à ${changed.length} objet${changed.length > 1 ? 's' : ''} de la scène.` : 'Choisis-la dans « Texture ».'}`);
+    return { dest, changed: changed.length };
+  } catch (e) { toast(`${base(rel)} n’a pas pu être convertie : ${e.message}`, true); return { error: e.message }; }
+}
 function assetMenu(p, isDir) {
   const k = isDir ? 'dir' : kindOf(p);
   return [
     !isDir && (k === 'sc' || k === 'md' || k === 'json') && { label: 'Ouvrir', ic: 'edit', fn: () => openScript(p) },
     k === 'model' && S.type === '3d' && { label: 'Ajouter à la scène', ic: 'plus', fn: () => createObject('model', { name: stem(p), model: p }) },
     k === 'image' && S.type !== '3d' && { label: 'Nouveau lutin avec cette image', ic: 'sprite', fn: () => createObject('sprite', { costume: p }) },
+    k === 'image' && S.type === '3d' && studio.writeBinary && ['png', 'jpg', 'jpeg', 'webp'].includes(ext(p)) && { label: 'Créer une version KTX2', ic: 'image', fn: () => makeKtx2(p) },
     { label: 'Renommer…', ic: 'edit', fn: () => renameAsset(p) },
     { label: 'Supprimer', ic: 'trash', fn: () => deleteAsset(p) },
     '-',
@@ -1056,7 +1087,7 @@ async function dropAsset(rel, point, onId) {
   if (S.type === '3d') {
     if (k === 'sky') return setSky(rel);
     if (k === 'model') return createObject('model', { name: stem(rel), model: rel, position: point ? point.map(v => Math.round(v * 100) / 100) : spawnPoint() }, null);
-    if (k === 'image' && target && target.mesh) { applyChange(target, 'mesh.texture', rel, 'rebuild'); renderInsp(); return status(`Texture appliquée à « ${target.name} »`); }
+    if ((k === 'image' || k === 'texture') && target && target.mesh) { applyChange(target, 'mesh.texture', rel, 'rebuild'); renderInsp(); return status(`Texture appliquée à « ${target.name} »`); }
     if (k === 'sc' && target) { snapshot(); target.script = rel; saveScene(); renderHier(); renderInsp(); return; }
   } else {
     if (k === 'image' && target) { snapshot(); target.costumes.push(rel); view.updateObject(target); saveScene(); renderInsp(); return status(`Costume ajouté à « ${target.name} »`); }

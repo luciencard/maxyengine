@@ -17,6 +17,7 @@ export { cacheShadows } from './sc3d-shadows.js';
 export { batchScene } from './sc3d-batch.js';
 export { lodScene, lodReady } from './sc3d-lod.js';
 import { setCascades } from './sc3d-cascades.js';
+import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
 export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb } from './sc3d-nature.js';
 
@@ -24,6 +25,8 @@ export { THREE };
 
 export const MODEL_EXT = ['glb', 'gltf', 'obj', 'fbx', 'stl', 'ply', 'dae'];
 export const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'];
+/** Images utilisables sur un objet 3D : les KTX2 ne servent pas en 2D. */
+export const TEXTURE_EXT = [...IMAGE_EXT, 'ktx2'];
 export const SOUND_EXT = ['mp3', 'wav', 'ogg', 'm4a'];
 export const SHAPES = ['cube', 'sphere', 'cylinder', 'cone', 'capsule', 'plane', 'torus'];
 export const SHAPE_NAMES = { cube: 'Cube', sphere: 'Sphère', cylinder: 'Cylindre', cone: 'Cône', capsule: 'Capsule', plane: 'Plan', torus: 'Tore' };
@@ -105,7 +108,7 @@ export function loadTexture(url, data = false) {
   if (!url) return null;
   const key = (data ? 'd|' : '') + url; used('t', key);
   if (!texCache.has(key)) {
-    const t = texLoader.load(url);
+    const t = /\.ktx2(\?|$)/i.test(url) ? loadKtx2(url) : texLoader.load(url);
     if (!data) t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = 8;
@@ -211,7 +214,7 @@ function loadModelSource(url) {
   const ext = extOf(url.split('?')[0]);
   const p = new Promise((resolve, reject) => {
     const done = (root, animations = []) => { markShared(root, shared); resolve({ root, animations }); };
-    if (ext === 'glb' || ext === 'gltf') new GLTFLoader().load(url, g => done(g.scene, g.animations), undefined, reject);
+    if (ext === 'glb' || ext === 'gltf') new GLTFLoader().setKTX2Loader(ktx2ForModels).load(url, g => done(g.scene, g.animations), undefined, reject);
     else if (ext === 'fbx') new FBXLoader().load(url, o => { o.scale.multiplyScalar(0.01); done(o, o.animations || []); }, undefined, reject);
     else if (ext === 'obj') new OBJLoader().load(url, o => done(o), undefined, reject);
     else if (ext === 'dae') new ColladaLoader().load(url, c => done(c.scene, c.scene.animations || []), undefined, reject);
@@ -240,7 +243,7 @@ function makeMaterial(m, resolveUrl) {
     transparent: (m.opacity ?? 1) < 1, opacity: m.opacity ?? 1
   });
   if (m.texture) mat.map = loadTexture(resolveUrl(m.texture));
-  if (m.normalMap) { mat.normalMap = loadTexture(resolveUrl(m.normalMap), true); mat.normalScale.setScalar(m.relief == null ? 1 : +m.relief); }
+  if (m.normalMap) { mat.normalMap = loadTexture(resolveUrl(m.normalMap), true); const f = m.relief == null ? 1 : +m.relief; mat.normalScale.set(f, mat.normalMap.repeat.y < 0 ? -f : f); }   // KTX2 : image rangée de haut en bas
   if (m.roughnessMap) { mat.roughnessMap = loadTexture(resolveUrl(m.roughnessMap), true); if (m.roughness == null) mat.roughness = 1; }
   if (m.metalnessMap) mat.metalnessMap = loadTexture(resolveUrl(m.metalnessMap), true);
   if (m.aoMap) mat.aoMap = loadTexture(resolveUrl(m.aoMap), true);

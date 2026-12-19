@@ -601,9 +601,9 @@ ipcMain.handle('assets:import', async (e, dir, folder) => {
   const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), {
     title: 'Importer des assets', properties: ['openFile', 'multiSelections'],
     filters: [
-      { name: 'Tous les assets', extensions: ['glb', 'gltf', 'bin', 'obj', 'mtl', 'fbx', 'stl', 'ply', 'dae', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'mp3', 'wav', 'ogg', 'm4a', 'sc'] },
+      { name: 'Tous les assets', extensions: ['glb', 'gltf', 'bin', 'obj', 'mtl', 'fbx', 'stl', 'ply', 'dae', 'png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'ktx2', 'mp3', 'wav', 'ogg', 'm4a', 'sc'] },
       { name: 'Modèles 3D', extensions: ['glb', 'gltf', 'bin', 'obj', 'mtl', 'fbx', 'stl', 'ply', 'dae'] },
-      { name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg'] },
+      { name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'ktx2'] },
       { name: 'Sons', extensions: ['mp3', 'wav', 'ogg', 'm4a'] }
     ]
   });
