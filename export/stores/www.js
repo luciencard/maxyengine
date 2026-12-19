@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 // Tous les modules du moteur (sc3d-core importe sc3d-nature, maxyjs importe maxynet) : un oubli empêche le jeu de démarrer
-const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxynet.js'];
+const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-pick.js', 'sc3d-bvh-worker.js', 'sc3d-shadows.js', 'sc3d-free.js', 'sc3d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxynet.js'];
 const IGNORE = r => /\.sb3$/i.test(r) || /^(types\/|jsconfig\.json$|exports?\/)/.test(r) || /(^|\/)(\.|Thumbs\.db$)/.test(r);
 
 /**

@@ -89,11 +89,19 @@ export class SceneView3D {
   async load(sceneDef) {
     const world = await core.buildWorld(sceneDef, this.opts.resolveUrl, { onError: m => this.opts.onError && this.opts.onError(m) });
     if (this.world) this.world.scene.remove(this.helperRoot, this.gizmo.getHelper ? this.gizmo.getHelper() : this.gizmo);
+    if (this.world) (this.retired = this.retired || []).push(this.world);
     this.world = world;
     world.scene.add(this.helperRoot);
     world.scene.add(this.gizmo.getHelper ? this.gizmo.getHelper() : this.gizmo);
     for (const obj of world.byId.values()) this.decorate(obj);
     if (this.selected) this.select(this.selected.userData.id);
+  }
+
+  /** Objet remplacé ou supprimé : sa mémoire graphique est rendue un peu plus tard, en une fois. */
+  forget(obj) { if (!this.removed || !this.removed.length) { this.removed = []; this.removedAt = performance.now(); } this.removed.push(obj); }
+  freeMemory() {
+    if (this.retired && this.retired.length) { for (const w of this.retired.splice(0)) core.freeWorld(w, this.world); core.trimFiles(); this.removed = []; }
+    else if (this.removed && this.removed.length && performance.now() - this.removedAt > 2000) { const list = this.removed; this.removed = []; core.freeRemoved(list, this.world.scene); }
   }
 
   decorate(obj) {
@@ -125,7 +133,7 @@ export class SceneView3D {
     const parent = def.parent ? this.world.byId.get(def.parent) : this.world.scene;
     if (old) {
       for (const ch of [...old.children]) if (ch.userData.id) obj.add(ch);
-      old.parent && old.parent.remove(old);
+      old.parent && old.parent.remove(old); this.forget(old);
     }
     (parent || this.world.scene).add(obj);
     this.world.byId.set(def.id, obj);
@@ -141,7 +149,7 @@ export class SceneView3D {
     const o = this.objById(id);
     if (!o) return;
     if (this.selected === o) this.select(null);
-    o.parent && o.parent.remove(o);
+    o.parent && o.parent.remove(o); this.forget(o);
     this.world.byId.delete(id);
   }
   setEnvironment(env) { if (this.world) core.applyEnvironment(this.world, env); }
@@ -274,6 +282,7 @@ export class SceneView3D {
       [this.grid.visible, this.box.visible, gh.visible] = vis;
       icons.forEach(o => { o.visible = true; });
     }
+    this.freeMemory();
   }
 
   // Déplacement façon Unity : clic droit maintenu + ZQSD/WASD, A/E pour monter et descendre.

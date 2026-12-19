@@ -11,6 +11,10 @@ import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial } from './sc3d-nature.js';
 import { buildRock, defaultRock, rockHalves, ROCK_STYLES } from './sc3d-rock.js';
+import { freeWorld, freeObjects, markShared } from './sc3d-free.js';
+export { pickObject, prepare as preparePick } from './sc3d-pick.js';
+export { cacheShadows } from './sc3d-shadows.js';
+export { freeWorld };
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
 export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb } from './sc3d-nature.js';
 
@@ -56,6 +60,20 @@ export function defaultObject(kind, name, extra = {}) {
   return Object.assign(o, extra);
 }
 
+// Données communes à plusieurs objets : gardées quand un seul de ces objets est supprimé.
+const shared = new WeakSet();
+export const freeRemoved = (list, scene) => freeObjects(list, scene, shared);
+// Fichiers chargés : gardés pour la scène affichée et la précédente, puis oubliés.
+let round = 0; const lastUse = new Map();
+const used = (kind, key) => lastUse.set(kind + key, round);
+export function trimFiles() {
+  round++;
+  const old = (kind, key) => (lastUse.get(kind + key) ?? 0) < round - 1 && lastUse.delete(kind + key);
+  for (const [k, t] of texCache) if (old('t', k)) { texCache.delete(k); t.dispose(); }
+  for (const [k, p] of hdrCache) if (old('h', k)) { hdrCache.delete(k); p.then(t => t.dispose(), () => {}); }
+  for (const k of modelCache.keys()) if (old('m', k)) modelCache.delete(k);   // ses données sont rendues avec la scène qui l'affichait
+}
+
 const geoCache = new Map();
 export function geometryFor(shape) {
   if (geoCache.has(shape)) return geoCache.get(shape);
@@ -69,7 +87,7 @@ export function geometryFor(shape) {
     case 'torus': g = new THREE.TorusGeometry(0.4, 0.15, 16, 40); break;
     default: g = new THREE.BoxGeometry(1, 1, 1);
   }
-  geoCache.set(shape, g);
+  geoCache.set(shape, g); shared.add(g);
   return g;
 }
 
@@ -78,7 +96,7 @@ const texCache = new Map();
 /** data : image de données (relief, rugosité, métal), sans correction de couleur. */
 export function loadTexture(url, data = false) {
   if (!url) return null;
-  const key = (data ? 'd|' : '') + url;
+  const key = (data ? 'd|' : '') + url; used('t', key);
   if (!texCache.has(key)) {
     const t = texLoader.load(url);
     if (!data) t.colorSpace = THREE.SRGBColorSpace;
@@ -121,6 +139,7 @@ function retile(obj, def) {
 const hdrCache = new Map();
 /** Charge un ciel, trouve son soleil (direction, couleur), puis limite l'éclat : la lumière du soleil vient de la lampe, qui fait les ombres. */
 export function loadSky(url) {
+  used('h', url);
   if (hdrCache.has(url)) return hdrCache.get(url);
   const p = new Promise((resolve, reject) => new RGBELoader().load(url, tex => {
     const { data, width, height } = tex.image, half = THREE.DataUtils.fromHalfFloat;
@@ -171,10 +190,11 @@ function applyHdri(world, env) {
 // Les modèles sont chargés une fois puis clonés (SkeletonUtils garde les squelettes animés).
 const modelCache = new Map();
 function loadModelSource(url) {
+  used('m', url);
   if (modelCache.has(url)) return modelCache.get(url);
   const ext = extOf(url.split('?')[0]);
   const p = new Promise((resolve, reject) => {
-    const done = (root, animations = []) => resolve({ root, animations });
+    const done = (root, animations = []) => { markShared(root, shared); resolve({ root, animations }); };
     if (ext === 'glb' || ext === 'gltf') new GLTFLoader().load(url, g => done(g.scene, g.animations), undefined, reject);
     else if (ext === 'fbx') new FBXLoader().load(url, o => { o.scale.multiplyScalar(0.01); done(o, o.animations || []); }, undefined, reject);
     else if (ext === 'obj') new OBJLoader().load(url, o => done(o), undefined, reject);
@@ -252,7 +272,7 @@ export async function buildObject(def, resolveUrl, opts = {}) {
     obj = new THREE.Mesh(buildTerrainGeometry(def.terrain), terrainMaterial());
     obj.castShadow = true; obj.receiveShadow = true;
   } else if (def.kind === 'tree') {
-    obj = buildTree(def.tree || (def.tree = defaultTree()));
+    obj = buildTree(def.tree || (def.tree = defaultTree())); markShared(obj, shared);
   } else if (def.kind === 'rock') {
     obj = buildRock(def.rock || (def.rock = defaultRock()));
   } else if (def.kind === 'particles') {

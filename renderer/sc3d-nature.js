@@ -447,6 +447,7 @@ void mxSurface() {
     uniforms.uReflOn.value = 1;
     if (Math.abs(_lvl.y - uniforms.ocTide.value) < 1e-3) { MIRROR.uMir.value = refl.rt.texture; MIRROR.uMirMat.value.copy(refl.mat); MIRROR.uMirOn.value = 1; }   // le sable mouillé reflète la même image
   };
+  mesh.userData.freeGpu = () => { for (const k of ['rt', 'rf']) if (refl[k]) { refl[k].dispose(); refl[k].depthTexture.dispose(); refl[k] = null; } };
   setWaves(mesh, 1);
   return mesh;
 }
@@ -931,6 +932,7 @@ function makeVolClouds() {
     }
     uniforms.uCol.value = rt.textures[0]; uniforms.uDst.value = rt.textures[1]; uniforms.uRes.value.copy(size);
   };
+  m.userData.freeGpu = () => { for (const k in rts) { rts[k].dispose(); delete rts[k]; } };
   return m;
 }
 /** Pluie : traits plus clairs en bas qu'en haut (flou de mouvement), poussés par le vent ; neige : flocons qui ondulent. */
@@ -1194,7 +1196,8 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   if (camera && world.sun && world.sun.castShadow) {
     const c = camera.getWorldPosition(_shC), fw = camera.getWorldDirection(_shF);
     fw.y = 0; if (fw.lengthSq() > 1e-6) c.addScaledVector(fw.normalize(), 16);
-    const sc = world.sun.shadow.camera, texel = (sc.right - sc.left) / world.sun.shadow.mapSize.x;
+    // par pas de 32 texels (un demi-mètre) : entre deux pas, l'ombre déjà dessinée reste bonne (sc3d-shadows.js)
+    const sc = world.sun.shadow.camera, texel = 32 * (sc.right - sc.left) / 4096;
     c.x = Math.round(c.x / texel) * texel; c.z = Math.round(c.z / texel) * texel; c.y = 0;
     world.sun.target.position.copy(c); world.sun.target.updateMatrixWorld();
     world.sun.position.add(c);

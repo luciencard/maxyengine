@@ -20,9 +20,20 @@
   const W = {
     world: null, renderer: null, canvas: null, camera: null, defaultCam: null, objects: new Map(), bodies: new Map(), mixers: new Map(), terrains: new Set(),
     running: false, ready: Promise.resolve(), follow: null, fps: null, keys: new Set(), mdx: 0, mdy: 0, accX: 0, accY: 0, scriptDt: 1 / 30,
-    lastStep: 0, hud: null, sounds: [], underMouse: '', gravity: 9.81, project: null
+    lastStep: 0, hud: null, sounds: [], gravity: 9.81, project: null
   };
   window.__sc3d = W;
+  // « objet sous la souris » : calculé seulement quand un script le demande, une fois par mouvement
+  let pointer = null, hover = '';
+  Object.defineProperty(W, 'underMouse', {
+    get() {
+      if (!pointer) return hover;
+      const P = perf(), e = pointer; pointer = null; if (P) P.begin('souris');
+      try { const o = pick(e); hover = o ? o.name : ''; } finally { if (P) P.end(); }
+      return hover;
+    },
+    set(name) { pointer = null; hover = name; }
+  });
   // Profiler (maxy-perf.js) : absent des jeux exportés, et null quand il est fermé
   const perf = () => { const P = window.__maxyPerf; return P && P.on ? P : null; };
   if (prev && prev.canvas && prev.canvas.isConnected && prev.renderer) { W.canvas = prev.canvas; W.renderer = prev.renderer; }
@@ -161,11 +172,8 @@
     const THREE = core.THREE, ray = new THREE.Raycaster();
     ray.ray.origin.setFromMatrixPosition(c.matrixWorld);
     ray.ray.direction.set(0, 0, -1).applyMatrix4(new THREE.Matrix4().extractRotation(c.matrixWorld));
-    for (const h of ray.intersectObjects([...W.objects.values()], true)) {
-      let o = h.object;
-      while (o && !o.userData.def) o = o.parent;
-      if (o && o.visible) { W.underMouse = o.name; clickObject(o); return; }
-    }
+    const o = core.pickObject(ray, W.objects.values(), owner);
+    if (o) { W.underMouse = o.name; clickObject(o); }
   }
   async function enterVR() {
     if (!navigator.xr) { print('La VR demande un casque ou un navigateur compatible WebXR.', 'error'); return; }
@@ -243,6 +251,7 @@
     const THREE = core.THREE;
     W.canvas = document.createElement('canvas');
     W.canvas.className = 'sc3d-canvas';
+    W.canvas.addEventListener('webglcontextrestored', () => { if (W.shadows) W.shadows.force(); });
     Object.assign(W.canvas.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '1' });
     const box = stageBox();
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
@@ -256,33 +265,36 @@
     box.addEventListener('mousemove', onPointerMove, true);
     listening = true;
   }
+  // L'objet du jeu auquel appartient un maillage ; null s'il est caché
+  function owner(o) { while (o && !o.userData.def) o = o.parent; return o && o.visible ? o : null; }
   function pick(e) {
     if (!W.world) return null;
     const THREE = core.THREE;
     const r = W.canvas.getBoundingClientRect();
     // Souris capturée : on vise le centre de l'écran (le viseur)
-    const ndc = document.pointerLockElement ? new THREE.Vector2(0, 0)
+    const ndc = e.locked ? new THREE.Vector2(0, 0)
       : new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     const ray = new THREE.Raycaster();
     ray.setFromCamera(ndc, W.camera);
-    const hits = ray.intersectObjects([...W.objects.values()], true);
-    for (const h of hits) {
-      let o = h.object;
-      while (o && !o.userData.def) o = o.parent;
-      if (o && o.visible) return o;
-    }
-    return null;
+    return core.pickObject(ray, W.objects.values(), owner);
   }
   function onPointerDown(e) {
     if (!W.running || !alive()) return;
-    const o = pick(e);
+    const o = pick(at(e));
     if (o) clickObject(o);
   }
   function onPointerMove(e) {
     if (!W.running || !alive()) return;
-    const P = perf(); if (P) P.begin('souris');
-    try { const o = pick(e); W.underMouse = o ? o.name : ''; } finally { if (P) P.end(); }
+    pointer = at(e);
+    // Le jeu se sert de la souris : les gros modèles sont préparés, un par un, quand le navigateur a du temps
+    if (W.world && W.prepared !== W.world) {
+      const world = W.prepared = W.world, list = [...W.objects.values()];
+      const next = () => { W.preparing = W.world === world && list.length > 0; if (!W.preparing) return; core.preparePick([list.shift()]); requestIdleCallback(next); };
+      requestIdleCallback(next);
+    }
   }
+  const at = e => ({ clientX: e.clientX, clientY: e.clientY, locked: !!document.pointerLockElement });
+  const requestIdleCallback = window.requestIdleCallback ? f => window.requestIdleCallback(f, { timeout: 100 }) : f => setTimeout(f, 16);
 
   function register(obj) {
     W.objects.set(obj.userData.id, obj);
@@ -311,8 +323,12 @@
     ensureCanvas();
     W.canvas.style.display = 'block';
     const load = loadingScreen();
-    try { W.world = await core.buildWorld(p.scene || { objects: [] }, resolveUrl, { onError: m => print(m, 'error'), onProgress: load.set }); }
-    finally { load.end(); }
+    try {
+      const world = await core.buildWorld(p.scene || { objects: [] }, resolveUrl, { onError: m => print(m, 'error'), onProgress: load.set });
+      if (W.world) retired.push(W.world);
+      W.world = world;
+    } finally { load.end(); }
+    W.shadows = core.cacheShadows(W.world.scene);
     W.gravity = +(W.world.env.gravity ?? 9.81);
     for (const obj of W.world.byId.values()) {
       obj.traverse(o => { if (o.userData.def && o.userData.id) register(o); });
@@ -342,7 +358,23 @@
     if (W.touch.el) touchControls(false);
   }
 
-  W.dispose = () => { stopWorld(); W.world = null; };
+  // Mémoire graphique : l'ancienne scène est rendue après la première image de la nouvelle, pour garder ce qui sert aux deux
+  const retired = []; let removed = [], removedAt = 0;
+  function freeMemory() {
+    if (retired.length) {
+      for (const w of retired.splice(0)) core.freeWorld(w, W.world);
+      core.trimFiles(); removed = [];
+    } else if (removed.length && performance.now() - removedAt > 2000) { const list = removed; removed = []; core.freeRemoved(list, W.world.scene); }
+  }
+  /** Retire un objet du jeu. */
+  function removeObject(o) {
+    if (o.parent) o.parent.remove(o);
+    W.objects.delete(o.userData.id); W.bodies.delete(o); W.mixers.delete(o);
+    if (!removed.length) removedAt = performance.now();
+    removed.push(o);
+  }
+
+  W.dispose = () => { stopWorld(); if (W.world && core) core.freeWorld(W.world, null); W.world = null; };
   runtime.on('PROJECT_START', () => { if (alive()) W.ready = startWorld().catch(e => print('Erreur 3D : ' + (e.message || e), 'error')); });
   runtime.on('PROJECT_STOP_ALL', () => { if (!alive()) return; W.running = false; W.sounds.forEach(a => a.pause()); if (document.pointerLockElement) document.exitPointerLock(); });
 
@@ -442,7 +474,7 @@
     const halves = core.rockHalves(def.rock, d.toArray());
     const at = obj.position.clone(), rot = [obj.rotation.x, obj.rotation.y, obj.rotation.z].map(r => r * 180 / Math.PI);
     const size = (def.rock.size || 1.2) * (obj.scale.x || 1);
-    obj.parent && obj.parent.remove(obj); W.objects.delete(obj.userData.id); W.bodies.delete(obj);
+    removeObject(obj);
     const cut = new THREE.Vector3().fromArray(halves[0].cut).normalize();
     const group = core.newId();
     for (const [k, h] of halves.entries()) {
@@ -548,8 +580,7 @@
     core.updateNature(W.world, dt, { camera: W.camera, renderer: W.renderer, playing: true });
     for (const o of W.objects.values()) {
       if (o.userData.def.temp && o.userData.fx && o.userData.fx.done) {
-        o.parent && o.parent.remove(o);
-        W.objects.delete(o.userData.id);
+        removeObject(o);
       }
     }
     updateCamera(dt);
@@ -606,6 +637,7 @@
       if (W.running && !window.__scPaused) simulate(dt);
       if (P) P.begin('rendu');
       render();
+      freeMemory();
       if (P) P.end();
     } finally { if (P) P.frameEnd(W.renderer); }
   }
@@ -636,7 +668,7 @@
     touching: (o, name) => touching(o, name),
     physics: (o, on) => { if (!on) W.bodies.delete(o); else if (!W.bodies.has(o)) W.bodies.set(o, { v: new core.THREE.Vector3(), grounded: false, gravity: 1, bounce: 0 }); },
     playAnim: (o, name, once) => playAnim(o, name, once),
-    remove: o => { o.parent && o.parent.remove(o); W.objects.delete(o.userData.id); W.bodies.delete(o); W.mixers.delete(o); },
+    remove: o => removeObject(o),
     waterHeight: (x, z, swellOnly) => { const r = W.world && core.waterAt(W.world, +x, +z, !!swellOnly); return r ? r.height : null; },
     terrainHeight: (x, z) => groundAt(+x, +z, null),
     splash: (x, y, z, s) => !!(W.world && core.splash(W.world, +x, +y, +z, s)),
@@ -914,8 +946,7 @@
     }
     deleteObject(a, u) {
       return withObj(a.OBJ, u, o => {
-        o.parent && o.parent.remove(o);
-        W.objects.delete(o.userData.id); W.bodies.delete(o); W.mixers.delete(o);
+        removeObject(o);
       });
     }
     exists(a, u) { return !!target(a.OBJ, u); }

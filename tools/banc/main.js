@@ -3,6 +3,7 @@
 //   npm run banc                                  Salon, Ruelle et Canyon, 3 essais chacun
 //   npm run banc -- Salon Cubes-1500-0            scènes au choix ; Cubes-F-D : F cubes fixes et D cubes qui tombent
 //   npm run banc -- --contre=<commit>             compare le code actuel à un commit, en alternant les deux
+//   npm run banc -- --verifier Salon              souris, ombres et mémoire : rien ne doit changer ni monter (verifier.js)
 //
 // Autres options : --essais=3 --images=600 --projets=<dossier> --sortie=<fichier.json> --captures=<dossier>
 // Ne touche ni à la souris ni au clavier. Ferme les autres jeux avant : le résultat dépend de ce que fait l'ordinateur.
@@ -10,7 +11,7 @@
 const { app, BrowserWindow, protocol } = require('electron'), fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), args = process.argv.slice(app.isPackaged ? 1 : 2).filter(a => a !== '.' && path.resolve(a) !== __dirname);
 const opt = (name, d) => { const a = args.find(x => x.startsWith(`--${name}=`)); return a ? a.slice(name.length + 3) : d; };
-const TRIES = +opt('essais', 3), IMAGES = +opt('images', 600), VERSUS = opt('contre', ''), OUT = opt('sortie', ''), SHOTS = opt('captures', '');
+const TRIES = +opt('essais', 3), IMAGES = +opt('images', 600), VERSUS = opt('contre', ''), OUT = opt('sortie', ''), SHOTS = opt('captures', ''), CHECK = args.includes('--verifier');
 const PROJECTS = opt('projets', path.join(os.tmpdir(), 'maxy-projets', 'Projets'));
 const names = args.filter(a => !a.startsWith('--')), SCENES = names.length ? names : ['Salon', 'Ruelle', 'Canyon'];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'maxy-banc-'));
@@ -102,7 +103,7 @@ foreach ($i in ${pids.join(',')}) { $q = Get-Process -Id $i; $q.ProcessorAffinit
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 const wait = ms => new Promise(r => setTimeout(r, ms)), median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 let www = null;
-async function run(root, name, files, shot) {
+async function run(root, name, files, shot, version) {
   www = site(root, files, name);
   const win = new BrowserWindow({ width: 1920, height: 1080, useContentSize: true, frame: false, show: false, focusable: false, webPreferences: { backgroundThrottling: false } }), errors = [];
   win.webContents.on('console-message', (_e, level, text) => { if (level >= 3) errors.push(text.slice(0, 300)); });
@@ -117,6 +118,7 @@ async function run(root, name, files, shot) {
     let last = '', same = 0;
     while (same < 8) { const k = await ev('const i = w.__sc3d.renderer.info; return [i.programs.length, i.memory.textures, i.memory.geometries].join()'); same = k === last ? same + 1 : 0; last = k; await wait(250); }
     steady(app.getAppMetrics().map(p => p.pid));
+    if (CHECK) { const r = await require('./verifier.js')({ ev, until, wait, name, version }); if (errors.length) r.problems.push(...new Set(errors)); return r; }
     const r = await ev(`return w.__maxyPerf.measure({ images: ${IMAGES} })`);
     r.load = load; r.errors = errors; r.ram = app.getAppMetrics().reduce((n, p) => n + p.memory.workingSetSize, 0) / 1024;
     if (shot) { await wait(300); fs.mkdirSync(SHOTS, { recursive: true }); fs.writeFileSync(path.join(SHOTS, shot + '.png'), (await win.webContents.capturePage()).toPNG()); }
@@ -133,9 +135,10 @@ function merge(list) {
 app.on('window-all-closed', () => {});
 app.whenReady().then(async () => {
   protocol.handle('app', q => { const p = decodeURIComponent(new URL(q.url).pathname).slice(1) || 'jouer.html', d = www[p]; return d ? new Response(d, { headers: { 'content-type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream' } }) : new Response('', { status: 404 }); });
-  const all = {}; let card = '', size = '', failed = false;
+  const all = {}, checks = []; let card = '', size = '', failed = false;
   for (const name of SCENES) {
     const files = sceneFiles(name), got = Object.fromEntries(versions.map(v => [v.id, []]));
+    if (CHECK) { for (const v of versions) { const r = await run(v.root, name, files, '', v.id); checks.push(r); console.log(JSON.stringify({ ...r, shadows: r.shadows && [r.shadows.length + ' essais', ...r.shadows.filter(x => x.diff)], memory: [r.memory[0], r.memory[9]] })); if (v.id === 'actuel' && r.problems.length) failed = true; } continue; }
     for (let i = 0; i < TRIES; i++) for (const v of i % 2 ? versions.slice().reverse() : versions) {
       const r = await run(v.root, name, files, SHOTS && !i ? `${name}-${v.id}` : ''); got[v.id].push(r); card = r.renderer; size = r.size.join(' x ');
       if (r.errors.length) { failed = true; console.log(`  ERREURS ${name} ${v.id} : ${[...new Set(r.errors)].join(' | ')}`); }
@@ -143,6 +146,7 @@ app.whenReady().then(async () => {
     }
     all[name] = Object.fromEntries(versions.map(v => [v.id, merge(got[v.id])]));
   }
+  if (CHECK) { if (OUT) fs.writeFileSync(OUT, JSON.stringify(checks, null, 1) + '\n'); console.log(failed ? '\nDes différences ont été trouvées.' : '\nTout est identique.'); return finish(failed ? 1 : 0); }
   console.log(`\nCœurs utilisés : ${fast ? '0x' + BigInt(fast).toString(16) : 'tous'}`);
   console.log(`${card}\n${os.cpus()[0].model.trim()}, ${size}, ${IMAGES} images, ${TRIES} essais (médiane, écart entre essais)\n`);
   console.log('| Scène | Version | FPS | 1 % low | Processeur | Coût corrigé | Carte graphique | Draw calls | Triangles | VRAM estimée | Chargement |\n|---|---|---|---|---|---|---|---|---|---|---|');
