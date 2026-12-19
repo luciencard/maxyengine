@@ -41,7 +41,8 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
       const pos = new THREE.Vector3(), near = visible.slice().sort((a, b) => a.getWorldPosition(pos).distanceTo(cam.position) - b.getWorldPosition(pos).distanceTo(cam.position));
       const lights = []; scene.traverseVisible(o => { if (o.isLight && o.castShadow) lights.push(o); });
       const check = (what, change) => {
-        if (change) change(); shot(A); const drawn = W.shadows.stats.drawn; W.shadows.force(); shot(B);
+        if (change) change(); R.render(scene, cam); const drawn = W.shadows.stats.drawn;   // le sable mouillé reflète l'image précédente : une image d'avance, sinon on compare deux reflets
+        shot(A); W.shadows.force(); shot(B);
         const count = () => { let n = 0; for (let i = 0; i < A.length; i += 4) if (Math.abs(A[i] - B[i]) > 1 || Math.abs(A[i + 1] - B[i + 1]) > 1 || Math.abs(A[i + 2] - B[i + 2]) > 1) n++; return n; };
         // Témoin : deux images entièrement redessinées peuvent elles aussi différer de quelques pixels (arrondis de la carte graphique)
         const diff = count(); let noise = 0; if (diff) for (let k = 0; k < 8; k++) { W.shadows.force(); shot(A); noise = Math.max(noise, count()); }
@@ -67,12 +68,14 @@ module.exports = async function verify({ ev, until, wait, name, version }) {
   }
   // ---------- Objets créés puis supprimés pendant le jeu ----------
   if (own) {
-    out.spawn = await ev(`const W = w.__sc3d, x = w.__sc3dInstance.ext, i = W.renderer.info.memory, g0 = i.geometries, n0 = W.objects.size, src = [...W.objects.values()].filter(o => o.isMesh && o.userData.def.kind !== 'water' && o.userData.def.kind !== 'terrain').slice(0, 4);
-      const sleep = ms => new Promise(r => w.setTimeout(r, ms)); let top = g0;
-      for (let k = 0; k < 40; k++) for (const o of src) await x.cloneObject({ OBJ: o.name, NAME: 'copie' + k + o.userData.id }, { target: { getName: () => '' } });
+    out.spawn = await ev(`const W = w.__sc3d, x = w.__sc3dInstance.ext, i = W.renderer.info.memory, n0 = W.objects.size, src = [...W.objects.values()].filter(o => o.isMesh && o.userData.def.kind !== 'water' && o.userData.def.kind !== 'terrain').slice(0, 4);
+      const sleep = ms => new Promise(r => w.setTimeout(r, ms)); let top = 0;
+      const cycle = async () => { for (let k = 0; k < 40; k++) for (const o of src) await x.cloneObject({ OBJ: o.name, NAME: 'copie' + k + o.userData.id }, { target: { getName: () => '' } });
       await sleep(300); top = i.geometries; const made = W.objects.size - n0;
       for (const o of [...W.objects.values()]) if (o.name.startsWith('copie')) W.api.remove(o);
-      await sleep(2600); return { made, before: g0, top, after: i.geometries, left: W.objects.size - n0 };`);
+      await sleep(2600); return made; };
+      await cycle(); const g0 = i.geometries, made = await cycle();      // au premier passage, les objets qui tombent dans l'eau créent une fois les gouttes
+      return { made, before: g0, top, after: i.geometries, left: W.objects.size - n0 };`);
     if (out.spawn.after > out.spawn.before || out.spawn.left) out.problems.push(`objets supprimés : mémoire non rendue ${JSON.stringify(out.spawn)}`);
   }
   // ---------- Mémoire ----------

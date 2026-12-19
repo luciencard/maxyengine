@@ -12,6 +12,31 @@ i7-14650HX, RTX 5070 Laptop, 1920 x 1080, synchro verticale coupée, 600 images,
 | 1500 cubes | 77 | 28 | 13,2 ms | **244,9** | 0,4 ms | 1 988 | 24 804 | 111 Mo | 4,3 s |
 | 400 cubes + 60 qui tombent | 91 | 45 | 9,1 ms | **215,8** | 0,3 ms | 890 | 11 628 | 111 Mo | 3,9 s |
 
+## Phase 2a : souris, ombres, mémoire (19 décembre 2026, 9d35c88 contre 74be8b8)
+
+Les deux versions en alternance, 5 essais. Données complètes : [phase-2a.json](phase-2a.json).
+
+| Scène | Coût corrigé | Draw calls | Triangles | Carte graphique |
+|---|---|---|---|---|
+| Salon | 69,5 → **38,1** (−45 %) | 313 → 47 | 1 117 652 → 257 532 | 1,86 → 1,53 ms |
+| Ruelle | 47,1 → **40,5** (−14 %) | 145 → 70 | 764 783 → 361 924 | 1,72 → 1,05 ms |
+| Canyon | 67,2 → **56,4** (−16 %) | 339 → 177 | 6 979 232 → 3 361 207 | 3,29 → 2,35 ms |
+| 1500 cubes | 245,3 → **207,5** (−15 %) | 1 988 → 1 038 | 24 804 → 13 404 | 0,43 → 0,28 ms |
+| 400 cubes + 60 | 220,3 → **200,0** (−9 %) | 890 → 429 | 11 628 → 6 096 | trop variable |
+
+Le temps de la carte graphique varie beaucoup d'un essai à l'autre (jusqu'à 109 %) : il donne une tendance, pas une preuve.
+
+Souris et mémoire (`npm run banc -- --verifier … --contre=9d35c88`) :
+
+| Scène | Un mouvement de souris, quand un script lit l'objet visé | Mémoire graphique après 1 puis 10 relances |
+|---|---|---|
+| Salon | 0,7 → 0,3 ms (maximum 47 → 8,6) | avant 740 → 1 215 Mo, maintenant 735 → 735 |
+| Ruelle | 0,5 → 0,2 ms (maximum 23 → 6,1) | avant 1 103 → 1 391 Mo, maintenant 1 071 → 1 071 |
+| Canyon | 19 → 0,3 ms (maximum 170 → 6,3) | avant 620 → 908 Mo, maintenant 588 → 588 |
+| Plage | 11,6 → 0,1 ms (maximum 33 → 1,4) | avant 628 → 2 942 Mo, maintenant 371 → 371 |
+
+Si aucun script ne demande l'objet sous la souris, un mouvement ne coûte plus rien. Les captures des cinq scènes sont identiques (0 % de pixels changés).
+
 ## Quel chiffre comparer
 
 Le **coût corrigé** : temps processeur du jeu divisé par celui d'un calcul étalon fait au même moment (100 = autant que l'étalon). Sur un portable, la vitesse du processeur change sans arrêt, donc les FPS et les millisecondes ne se comparent pas d'un jour à l'autre.
@@ -42,4 +67,4 @@ Les scènes Salon, Ruelle et Canyon viennent du plugin « Projets réalistes » 
 - La VRAM est une estimation : le moteur additionne ce qu'il demande à la carte, le pilote peut en utiliser plus.
 - Les draw calls et les triangles diffèrent de ceux du plan de la Phase 0, car la caméra bouge maintenant pendant le test.
 - Le 1 % low reste instable d'un essai à l'autre.
-- Le coût de la souris n'est pas dans ce test : clavier et souris sont ignorés.
+- Le coût de la souris n'est pas dans ce test (clavier et souris sont ignorés) : il est mesuré par `--verifier`.
