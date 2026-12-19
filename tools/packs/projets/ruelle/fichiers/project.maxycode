@@ -1,0 +1,12 @@
+{
+ "format": "scratchcode",
+ "version": 2,
+ "engine": "2.36",
+ "name": "Ruelle",
+ "type": "3d",
+ "template": "ruelle",
+ "mainScene": "scenes/Main.scene",
+ "settings": {
+  "title": "Ruelle"
+ }
+}

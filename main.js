@@ -117,7 +117,7 @@ const decDir = s => Buffer.from(s, 'base64url').toString('utf8');
 // Toutes les pages partagent l'origine app://studio pour que l'éditeur puisse piloter le moteur.
 // Bibliothèque d'assets intégrée (packs Kenney, licence CC0) : library/library.json + fichiers.
 const LIB_DIR = path.join(ROOT, 'library');
-const packs = require('./maxy-packs.js')({ dir: () => path.join(app.getPath('userData'), 'packs'), bundled: path.join(ROOT, 'packs.json') });
+const packs = require('./maxy-packs.js')({ dir: () => path.join(app.getPath('userData'), 'packs'), bundled: path.join(ROOT, 'packs.json'), ...(!app.isPackaged && process.env.MAXY_PACKS ? { base: process.env.MAXY_PACKS } : {}) });
 
 function resolveAppPath(urlPath) {
   const p = decodeURIComponent(urlPath);

@@ -1,0 +1,1 @@
+{ "id": "maze", "name": "Labyrinthe", "version": "1.0.0", "author": "MaxyEngine Team", "description": "Construit un labyrinthe 3D qui a toujours une solution, avec un départ et une arrivée. Un numéro donne toujours le même labyrinthe.", "main": "plugin.js", "icon": "flag" }

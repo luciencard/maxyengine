@@ -1,0 +1,39 @@
+{
+ "name": "Ruelle",
+ "description": "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.",
+ "contenus": {
+  "matieres": {
+   "asphalt_02": "2k",
+   "concrete_pavement_02": "2k",
+   "factory_brick": "2k",
+   "damaged_plaster": "2k",
+   "red_brick_03": "2k",
+   "plastered_stone_wall": "2k"
+  },
+  "modeles": {
+   "covered_car": "1k",
+   "Barrel_01": "1k",
+   "Barrel_02": "1k",
+   "barrel_03": "1k",
+   "metal_trash_can": "1k",
+   "utility_box_02": "1k",
+   "utility_box_01": "1k",
+   "wooden_crate_02": "1k",
+   "wooden_crate_01": "1k",
+   "cardboard_box_01": "1k",
+   "old_tyre": "1k",
+   "fire_hydrant": "1k",
+   "water_manhole_cover": "1k",
+   "exterior_aircon_unit": "1k",
+   "rollershutter_window_01": "1k",
+   "rollershutter_window_02": "1k",
+   "modular_fire_escape": "1k",
+   "street_lamp_01": "1k",
+   "security_camera_01": "1k",
+   "concrete_road_barrier": "1k"
+  },
+  "ciels": {
+   "table_mountain_1_puresky": "2k"
+  }
+ }
+}

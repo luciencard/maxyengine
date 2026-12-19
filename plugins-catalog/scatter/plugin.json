@@ -1,0 +1,1 @@
+{ "id": "scatter", "name": "Disperser", "version": "1.0.0", "author": "MaxyEngine Team", "description": "Sème des copies de l'objet sélectionné sur une zone : rochers, plantes, caisses. Angle et taille au hasard, distance minimale respectée, posées sur le terrain s'il y en a un.", "main": "plugin.js", "icon": "grid" }

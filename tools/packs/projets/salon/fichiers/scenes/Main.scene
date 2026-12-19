@@ -1,0 +1,1483 @@
+{
+ "format": "scratchcode-scene",
+ "version": 1,
+ "type": "3d",
+ "environment": {
+  "skyTop": "#5d9fe8",
+  "skyBottom": "#dcecfb",
+  "ambient": 0.4,
+  "sun": {
+   "color": "#fff6e5",
+   "intensity": 2.8,
+   "direction": [
+    -0.6,
+    -1,
+    -0.4
+   ],
+   "shadows": true
+  },
+  "fog": {
+   "enabled": false,
+   "color": "#dcecfb",
+   "near": 40,
+   "far": 160
+  },
+  "gravity": 9.81,
+  "hdri": "assets/ciels/park_bench.hdr",
+  "hdriIntensity": 1.5,
+  "hdriRotation": 298,
+  "hdriBlur": 0
+ },
+ "worldScript": "scripts/Monde.mc",
+ "objects": [
+  {
+   "id": "p0001",
+   "name": "Parquet",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    -0.05,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8,
+    0.1,
+    6
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/laminate_floor_02/couleur.jpg",
+    "normalMap": "assets/matieres/laminate_floor_02/relief.jpg",
+    "roughnessMap": "assets/matieres/laminate_floor_02/rugosite.jpg",
+    "tile": 2.2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0002",
+   "name": "Plafond",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    2.95,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8,
+    0.1,
+    6
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#f4f1ea",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 0.95,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0003",
+   "name": "Toit",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    3.3,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    9,
+    0.8,
+    7
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#8a8580",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 0.8,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0004",
+   "name": "Façade de droite",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    4.35,
+    1.45,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    2.9,
+    7
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0005",
+   "name": "Façade avant",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    1.45,
+    3.35
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    9,
+    2.9,
+    0.5
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0006",
+   "name": "Façade du fond",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    1.45,
+    -3.35
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    9,
+    2.9,
+    0.5
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0007",
+   "name": "Mur du fond",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    1.45,
+    -3.05
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8.2,
+    2.9,
+    0.1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0008",
+   "name": "Mur de droite",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    4.05,
+    1.45,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.1,
+    2.9,
+    6
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p0009",
+   "name": "Mur avant",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    1.45,
+    3.05
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8.2,
+    2.9,
+    0.1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000a",
+   "name": "Allège",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.05,
+    0.2,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.1,
+    0.4,
+    6
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000b",
+   "name": "Linteau",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.05,
+    2.7,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.1,
+    0.5,
+    6
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000c",
+   "name": "Pan de mur",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.05,
+    1.45,
+    -2.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.1,
+    2.1,
+    0.4
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000d",
+   "name": "Pan de mur 2",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.05,
+    1.45,
+    2.8
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.1,
+    2.1,
+    0.4
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/beige_wall_001/couleur.jpg",
+    "normalMap": "assets/matieres/beige_wall_001/relief.jpg",
+    "roughnessMap": "assets/matieres/beige_wall_001/rugosite.jpg",
+    "tile": 2,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000e",
+   "name": "Montant",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.02,
+    1.42,
+    -2.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.06,
+    2.06,
+    0.05
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#24262a",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0.6,
+    "roughness": 0.5,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000f",
+   "name": "Montant 2",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.02,
+    1.42,
+    -1.3
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.06,
+    2.06,
+    0.05
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#24262a",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0.6,
+    "roughness": 0.5,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000g",
+   "name": "Montant 3",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.02,
+    1.42,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.06,
+    2.06,
+    0.05
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#24262a",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0.6,
+    "roughness": 0.5,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000h",
+   "name": "Montant 4",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.02,
+    1.42,
+    1.3
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.06,
+    2.06,
+    0.05
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#24262a",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0.6,
+    "roughness": 0.5,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000i",
+   "name": "Montant 5",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.02,
+    1.42,
+    2.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.06,
+    2.06,
+    0.05
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#24262a",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0.6,
+    "roughness": 0.5,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000j",
+   "name": "Traverse",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.02,
+    0.42,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.07,
+    0.05,
+    5.25
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#24262a",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0.6,
+    "roughness": 0.5,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000k",
+   "name": "Traverse 2",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -4.02,
+    2.44,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.07,
+    0.05,
+    5.25
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#24262a",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0.6,
+    "roughness": 0.5,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000l",
+   "name": "Plinthe",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    0,
+    0.05,
+    -2.985
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8,
+    0.1,
+    0.03
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#efece6",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 0.6,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000m",
+   "name": "Plinthe 2",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    3.985,
+    0.05,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.03,
+    0.1,
+    6
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#efece6",
+    "texture": "",
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 0.6,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000n",
+   "name": "Tapis",
+   "kind": "cube",
+   "parent": null,
+   "active": true,
+   "position": [
+    -0.6,
+    0.012,
+    -0.55
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    3.2,
+    0.024,
+    2.2
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "assets/matieres/poly_wool_herringbone/couleur.jpg",
+    "normalMap": "assets/matieres/poly_wool_herringbone/relief.jpg",
+    "roughnessMap": "assets/matieres/poly_wool_herringbone/rugosite.jpg",
+    "tile": 0.9,
+    "opacity": 1,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "p000o",
+   "name": "Canapé",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    -0.6,
+    0.02,
+    -2.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/sofa_03.glb"
+  },
+  {
+   "id": "p000p",
+   "name": "Fauteuil",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    1.75,
+    0.02,
+    -0.9
+   ],
+   "rotation": [
+    0,
+    -62,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/mid_century_lounge_chair.glb"
+  },
+  {
+   "id": "p000q",
+   "name": "Table basse",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    -0.6,
+    0.02,
+    -0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/coffee_table_round_01.glb"
+  },
+  {
+   "id": "p000r",
+   "name": "Vase",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    -0.75,
+    0.49,
+    -0.45
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/ceramic_vase_02.glb"
+  },
+  {
+   "id": "p000s",
+   "name": "Livres",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    2.95,
+    0.68,
+    -2.72
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/book_encyclopedia_set_01.glb"
+  },
+  {
+   "id": "p000t",
+   "name": "Plante",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    -3.3,
+    0,
+    -2.4
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/potted_plant_01.glb"
+  },
+  {
+   "id": "p000u",
+   "name": "Petite plante",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    3.45,
+    0,
+    -0.4
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/potted_plant_02.glb"
+  },
+  {
+   "id": "p000v",
+   "name": "Buffet",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    2.6,
+    0,
+    -2.68
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/modern_wooden_cabinet.glb"
+  },
+  {
+   "id": "p000w",
+   "name": "Cadre",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    -0.95,
+    1.72,
+    -2.985
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/fancy_picture_frame_01.glb"
+  },
+  {
+   "id": "p000x",
+   "name": "Petit cadre",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    0.2,
+    1.7,
+    -2.985
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/hanging_picture_frame_02.glb"
+  },
+  {
+   "id": "p000y",
+   "name": "Buste",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    2.1,
+    0.68,
+    -2.66
+   ],
+   "rotation": [
+    0,
+    15,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/marble_bust_01.glb"
+  },
+  {
+   "id": "p000z",
+   "name": "Suspension",
+   "kind": "model",
+   "parent": null,
+   "active": true,
+   "position": [
+    -0.6,
+    1.9,
+    -0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": true,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "model": "assets/modeles/modern_ceiling_lamp_01.glb"
+  },
+  {
+   "id": "p0010",
+   "name": "Lampe",
+   "kind": "light",
+   "parent": null,
+   "active": true,
+   "position": [
+    -0.6,
+    1.95,
+    -0.5
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": false,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "light": {
+    "type": "point",
+    "color": "#ffd9a8",
+    "intensity": 2.5,
+    "range": 6,
+    "shadows": true
+   }
+  },
+  {
+   "id": "p0011",
+   "name": "Lumière renvoyée par le sol",
+   "kind": "light",
+   "parent": null,
+   "active": true,
+   "position": [
+    -1.6,
+    0.35,
+    0.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": false,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "light": {
+    "type": "point",
+    "color": "#ffe6c8",
+    "intensity": 7,
+    "range": 12,
+    "shadows": false
+   }
+  },
+  {
+   "id": "p0012",
+   "name": "Lumière renvoyée par le mur",
+   "kind": "light",
+   "parent": null,
+   "active": true,
+   "position": [
+    2.6,
+    1.3,
+    1.2
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": false,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "light": {
+    "type": "point",
+    "color": "#ffe2c0",
+    "intensity": 4,
+    "range": 10,
+    "shadows": false
+   }
+  },
+  {
+   "id": "p0013",
+   "name": "Joueur",
+   "kind": "capsule",
+   "parent": null,
+   "active": true,
+   "position": [
+    2.9,
+    0.95,
+    2.1
+   ],
+   "rotation": [
+    0,
+    232,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.85,
+    0.5
+   ],
+   "script": "scripts/Joueur.mc",
+   "collider": true,
+   "rigidbody": {
+    "enabled": true,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "mesh": {
+    "color": "#ffffff",
+    "texture": "",
+    "opacity": 0,
+    "metalness": 0,
+    "roughness": 1,
+    "castShadow": false,
+    "receiveShadow": false
+   }
+  },
+  {
+   "id": "p0014",
+   "name": "Caméra",
+   "kind": "camera",
+   "parent": null,
+   "active": true,
+   "position": [
+    3.3,
+    1.55,
+    2.5
+   ],
+   "rotation": [
+    -6,
+    52,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "script": "",
+   "collider": false,
+   "rigidbody": {
+    "enabled": false,
+    "gravity": 1,
+    "bounce": 0
+   },
+   "camera": {
+    "fov": 62,
+    "main": true
+   }
+  }
+ ]
+}

@@ -324,7 +324,8 @@ export async function buildWorld(sceneDef, resolveUrl, opts = {}) {
   const world = { scene, byId: new Map(), env: null, resolveUrl, onError: opts.onError };
   applyEnvironment(world, sceneDef.environment);
   const defs = sceneDef.objects || [];
-  const built = await Promise.all(defs.map(d => buildObject(d, resolveUrl, opts)));
+  let ready = 0;
+  const built = await Promise.all(defs.map(d => buildObject(d, resolveUrl, opts).then(o => { ready++; if (opts.onProgress) opts.onProgress(ready, defs.length); return o; })));
   defs.forEach((d, i) => world.byId.set(d.id, built[i]));
   defs.forEach((d, i) => {
     const parent = d.parent && world.byId.get(d.parent);

@@ -285,6 +285,16 @@
     if (def.rigidbody && def.rigidbody.enabled) W.bodies.set(obj, { v: new core.THREE.Vector3(), grounded: false, gravity: +def.rigidbody.gravity || 1, bounce: +def.rigidbody.bounce || 0 });
   }
 
+  // Écran de chargement : une barre fine sur fond noir, pour les scènes qui mettent du temps à s'ouvrir
+  function loadingScreen() {
+    const el = document.createElement('div'), bar = document.createElement('div'), fill = document.createElement('div');
+    Object.assign(el.style, { position: 'absolute', inset: '0', zIndex: '3', background: '#0d0e11', display: 'flex', alignItems: 'flex-end', pointerEvents: 'none' });
+    Object.assign(bar.style, { width: '100%', height: '3px', background: '#23262d' });
+    Object.assign(fill.style, { width: '0%', height: '100%', background: '#e8eaee', transition: 'width .15s linear' });
+    bar.appendChild(fill); el.appendChild(bar); stageBox().appendChild(el);
+    return { set: (n, total) => { fill.style.width = `${Math.round(100 * n / Math.max(1, total))}%`; }, end: () => el.remove() };
+  }
+
   async function startWorld() {
     await coreReady;
     const THREE = core.THREE;
@@ -294,7 +304,9 @@
     if (p.type !== '3d') return;
     ensureCanvas();
     W.canvas.style.display = 'block';
-    W.world = await core.buildWorld(p.scene || { objects: [] }, resolveUrl, { onError: m => print(m, 'error') });
+    const load = loadingScreen();
+    try { W.world = await core.buildWorld(p.scene || { objects: [] }, resolveUrl, { onError: m => print(m, 'error'), onProgress: load.set }); }
+    finally { load.end(); }
     W.gravity = +(W.world.env.gravity ?? 9.81);
     for (const obj of W.world.byId.values()) {
       obj.traverse(o => { if (o.userData.def && o.userData.id) register(o); });

@@ -1,0 +1,28 @@
+{
+ "name": "Salon",
+ "description": "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.",
+ "contenus": {
+  "matieres": {
+   "laminate_floor_02": "2k",
+   "beige_wall_001": "2k",
+   "poly_wool_herringbone": "2k"
+  },
+  "modeles": {
+   "sofa_03": "1k",
+   "mid_century_lounge_chair": "1k",
+   "coffee_table_round_01": "1k",
+   "ceramic_vase_02": "1k",
+   "book_encyclopedia_set_01": "1k",
+   "potted_plant_01": "1k",
+   "potted_plant_02": "1k",
+   "modern_wooden_cabinet": "1k",
+   "fancy_picture_frame_01": "1k",
+   "hanging_picture_frame_02": "1k",
+   "marble_bust_01": "1k",
+   "modern_ceiling_lamp_01": "1k"
+  },
+  "ciels": {
+   "park_bench": "2k"
+  }
+ }
+}

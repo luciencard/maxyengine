@@ -1,0 +1,12 @@
+{
+ "format": "scratchcode",
+ "version": 2,
+ "engine": "2.36",
+ "name": "Canyon",
+ "type": "3d",
+ "template": "canyon",
+ "mainScene": "scenes/Main.scene",
+ "settings": {
+  "title": "Canyon"
+ }
+}

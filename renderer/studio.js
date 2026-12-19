@@ -1265,7 +1265,7 @@ function librarySource(list) {
 function renderLibrary() {
   if (!LIB.index) return;
   const list = libItems();
-  $('#libInfo').textContent = `${list.length} élément${list.length > 1 ? 's' : ''} · ${librarySource(list)}`;
+  $('#libInfo').textContent = `${list.length} élément${list.length > 1 ? 's' : ''}${list.length ? ` · ${librarySource(list)}` : ''}`;
   if (!list.length && !LIB.q && (LIB.type === 'matiere' || LIB.type === 'ciel')) { $('#libGrid').innerHTML = `<div class="lib-none">${LIB.type === 'matiere' ? 'Aucune matière installée. Les packs contiennent des surfaces photographiées : bois, pierre, métal, tissu…' : 'Aucun ciel installé. Les packs contiennent des ciels photographiés qui éclairent toute la scène.'}<button class="un-btn sm primary" id="libNone">Voir les packs</button></div>`; $('#libNone').onclick = () => $('#libStore').click(); return libActions(); }
   const shown = list.slice(0, LIB.shown);
   $('#libGrid').innerHTML = shown.map((it, i) => `<button class="lib-card${LIB.sel === it ? ' sel' : ''}" data-i="${i}" title="${esc(it.name)} (${esc(it.packName)})">

@@ -1,0 +1,28 @@
+{
+ "name": "Canyon",
+ "description": "Un passage entre des falaises scannées, au soleil de fin d'après-midi. Rochers, plantes grasses et arbres carquois.",
+ "contenus": {
+  "matieres": {
+   "rocky_trail": "2k"
+  },
+  "modeles": {
+   "namaqualand_cliff_02": "1k",
+   "namaqualand_cliff_01": "1k",
+   "namaqualand_boulder_03": "1k",
+   "namaqualand_boulder_02": "1k",
+   "namaqualand_boulder_04": "1k",
+   "namaqualand_boulder_05": "1k",
+   "namaqualand_boulder_06": "1k",
+   "boulder_01": "1k",
+   "dead_quiver_trunk": "1k",
+   "quiver_tree_02": "1k",
+   "quiver_tree_01": "1k",
+   "namaqualand_rocks_01": "1k",
+   "namaqualand_stones_01": "1k",
+   "cheiridopsis_succulent": "1k"
+  },
+  "ciels": {
+   "lonely_road_afternoon": "2k"
+  }
+ }
+}

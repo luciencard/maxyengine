@@ -400,3 +400,8 @@ body.un textarea.f:focus { border-color: var(--accent); }
 .st-menu button:hover { background: #2e436e; }
 .st-menu b { display: block; font-weight: 600; } .st-menu span { color: #a0a4ab; font-size: 11.5px; }
 .lib-none { grid-column: 1 / -1; display: grid; justify-items: center; gap: 10px; padding: 30px; color: #868a91; font-size: 12px; text-align: center; }
+
+.lib-types .un-chip { white-space: nowrap; }
+#libInfo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#libActions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+#libStore { flex: none; }

@@ -1,0 +1,12 @@
+{
+ "format": "scratchcode",
+ "version": 2,
+ "engine": "2.36",
+ "name": "Salon",
+ "type": "3d",
+ "template": "salon",
+ "mainScene": "scenes/Main.scene",
+ "settings": {
+  "title": "Salon"
+ }
+}

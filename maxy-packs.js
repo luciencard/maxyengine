@@ -6,12 +6,13 @@ const fs = require('fs'), fsp = fs.promises, path = require('path'), zlib = requ
 const { pipeline } = require('stream/promises');
 const { Transform, Readable } = require('stream');
 
-const BASE = 'https://github.com/luciencard/maxyengine/releases/download/';
-const LIST = BASE + 'packs/packs.json';
+const ONLINE = 'https://github.com/luciencard/maxyengine/releases/download/';
+
 const ID = /^[a-z0-9][a-z0-9-]{1,40}$/;
 const ALLOWED = /\.(json|txt|md|jpg|jpeg|png|webp|hdr|glb|gltf|bin|ogg|mp3|wav|maxycode)$/i;
 
-module.exports = function createPacks({ dir, bundled }) {
+module.exports = function createPacks({ dir, bundled, base: BASE = ONLINE }) {
+  const LIST = BASE + 'packs/packs.json';
   const root = () => dir();
   const listFile = () => path.join(root(), 'packs.json');
   const jobs = new Map();
@@ -86,7 +87,7 @@ module.exports = function createPacks({ dir, bundled }) {
     const job = { abort: new AbortController(), state: { step: 'download', ratio: 0 } };
     jobs.set(id, job);
     let last = 0;
-    const progress = (step, ratio, bytes) => { job.state = { step, ratio, bytes }; const now = Date.now(); if (now - last > 200 || ratio >= 1) { last = now; onProgress({ id, step, ratio, bytes }); } };
+    const progress = (step, ratio, bytes) => { const changed = step !== job.state.step; job.state = { step, ratio, bytes }; const now = Date.now(); if (changed || now - last > 200 || ratio >= 1) { last = now; onProgress({ id, step, ratio, bytes }); } };
     try {
       const pack = (await catalog()).packs.find(p => p.id === id);
       if (!pack) throw new Error('Pack introuvable dans le magasin.');
