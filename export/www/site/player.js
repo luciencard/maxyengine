@@ -1,4 +1,4 @@
-// Lecteur MaxyGame : fait tourner un jeu MaxyStudio (.maxycode, ou .scratchcode avant la 2.1) dans le navigateur.
+// Lecteur MaxyGame : fait tourner un jeu MaxyEngine (.maxycode, ou .scratchcode avant la 2.1) dans le navigateur.
 // 1. lit l'archive (zip) ; 2. dépose ses fichiers dans le cache servi par /sw.js ;
 // 3. construit le projet Scratch (lutins, costumes, sons) ; 4. charge les extensions interface et 3D ;
 // 5. compile chaque script et lance le jeu.
@@ -27,7 +27,7 @@ export async function unzip(bytes) {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let eocd = -1;
   for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) throw new Error("Ce fichier n'est pas un projet MaxyStudio (.maxycode).");
+  if (eocd < 0) throw new Error("Ce fichier n'est pas un projet MaxyEngine (.maxycode).");
   const count = dv.getUint16(eocd + 10, true);
   let p = dv.getUint32(eocd + 16, true);
   const out = {};
@@ -50,14 +50,14 @@ export async function unzip(bytes) {
   return out;
 }
 
-/** Vrai si l'archive est un projet MaxyStudio (format .maxycode ou ancien .scratchcode). */
+/** Vrai si l'archive est un projet MaxyEngine (format .maxycode ou ancien .scratchcode). */
 export const isMaxyProject = files => !!(files['project.maxycode'] || files['project.scratchcode']);
 
-/** Lit la configuration et la scène d'un projet MaxyStudio décompressé. */
+/** Lit la configuration et la scène d'un projet MaxyEngine décompressé. */
 export function readProject(files) {
   const dec = new TextDecoder();
   const cfg = files['project.maxycode'] || files['project.scratchcode'];
-  if (!cfg) throw new Error('Il manque project.maxycode : exporte le projet depuis MaxyStudio (Fichier > Exporter).');
+  if (!cfg) throw new Error('Il manque project.maxycode : exporte le projet depuis MaxyEngine (Fichier > Exporter).');
   const config = JSON.parse(dec.decode(cfg));
   const type = config.type === '3d' ? '3d' : config.type === 'app' ? 'app' : '2d';
   const scenePath = config.mainScene || 'scenes/Main.scene';
@@ -116,7 +116,7 @@ function imageSize(buf, ext) {
 
 const EMPTY_SVG = new TextEncoder().encode('<svg version="1.1" width="2" height="2" viewBox="0 0 2 2" xmlns="http://www.w3.org/2000/svg"></svg>');
 
-/** Même liste de lutins que l'onglet Jeu de MaxyStudio (playSpec). */
+/** Même liste de lutins que l'onglet Jeu de MaxyEngine (playSpec). */
 function playSpec(project, log) {
   const names = new Set(), sprites = [];
   for (const o of project.scene.objects) {
@@ -136,7 +136,7 @@ function playSpec(project, log) {
   return { stage: { costumes: backdrops }, sprites };
 }
 
-/** Projet Scratch (.sb3) construit dans le navigateur, comme buildPlayArchive dans MaxyStudio. */
+/** Projet Scratch (.sb3) construit dans le navigateur, comme buildPlayArchive dans MaxyEngine. */
 async function buildSb3(JSZip, files, spec) {
   const zip = new JSZip();
   zip.file('project.json', '');
@@ -177,7 +177,7 @@ async function buildSb3(JSZip, files, spec) {
   return zip.generateAsync({ type: 'uint8array' });
 }
 
-// MaxyCode : même traduction que dans MaxyStudio (fichier copié par maxygame/build.mjs).
+// MaxyCode : même traduction que dans MaxyEngine (fichier copié par maxygame/build.mjs).
 import { compileMaxyCode, originalLine, originOf } from '/studio/maxycode.js';
 
 /**

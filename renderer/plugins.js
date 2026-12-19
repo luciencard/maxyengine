@@ -1,4 +1,4 @@
-/* MaxyStudio 2.0 - plugins (dans l'esprit des plugins de Roblox Studio).
+/* MaxyEngine 2.0 - plugins (dans l'esprit des plugins de Roblox Studio).
    Un plugin est un dossier avec plugin.json et un module JavaScript qui exporte activate(api).
    Il ajoute des boutons à la barre Plugins, des éléments au menu Plugins, et agit sur la scène, les fichiers
    et le jeu avec l'API ci-dessous. La documentation complète est dans PLUGINS.md (menu Plugins > Créer un plugin). */
@@ -192,7 +192,7 @@ export function initPlugins(host) {
       } else {
         html = `<p class="pl-warn">${icon('alertTri', 14)}${esc(WARNING)}</p>
           <div class="pl-src"><button class="un-btn" data-from="file">${icon('download', 13)}Depuis un fichier .maxyplugin</button><button class="un-btn" data-from="folder">${icon('folderOpen', 13)}Depuis un dossier</button></div>
-          <h4 class="pl-h">Plugins fournis avec MaxyStudio</h4>
+          <h4 class="pl-h">Plugins fournis avec MaxyEngine</h4>
           ${catalog.map(p => `
           <div class="pl-item">
             <div class="pl-ic">${icon(p.icon || 'plug', 18)}</div>

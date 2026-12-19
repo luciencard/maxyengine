@@ -1,4 +1,4 @@
-// Studio son de MaxyStudio : composer des musiques (pistes, piano roll, instruments du monde entier) et fabriquer
+// Studio son de MaxyEngine : composer des musiques (pistes, piano roll, instruments du monde entier) et fabriquer
 // des effets sonores (pièce, saut, laser, explosion…). Tout est synthétisé (aucun échantillon enregistré) :
 // cordes pincées par Karplus-Strong, cloches et lames par FM, vents et cordes frottées par synthèse soustractive,
 // percussions par bruit et oscillateurs. Les sons sont enregistrés en WAV dans assets/sons du projet.

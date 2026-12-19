@@ -1,4 +1,4 @@
-// Pont universel MaxyStudio (fonctionne sous Electron preload ET sous le serveur natif C# / macOS / Linux)
+// Pont universel MaxyEngine (fonctionne sous Electron preload ET sous le serveur natif C# / macOS / Linux)
 (function () {
   if (window.studio) return;
 

@@ -1,4 +1,4 @@
-"""Construit la bibliothèque d'assets de MaxyStudio (studio-app/library) à partir des packs Kenney (CC0) téléchargés.
+"""Construit la bibliothèque d'assets de MaxyEngine (studio-app/library) à partir des packs Kenney (CC0) téléchargés.
 Usage : python -I tools/build-library.py <dossier des téléchargements kenney-dl> <studio-app/library> [<dossier des GLB convertis>]
 Les packs sans GLB (Espace, Meubles) sont convertis à part depuis leurs OBJ + MTL (video/convert_obj.py) ; leurs GLB remplacent les FBX.
 Chaque pack est lu dans son archive (rien n'est exécuté). On garde : modèles 3D (GLB, sinon glTF ou FBX) et leurs textures,

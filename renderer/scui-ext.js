@@ -7,7 +7,7 @@
   const project = () => window.__scProject || { base: '' };
   const resolveUrl = rel => /^(https?|app|data|blob):/.test(rel) ? rel : project().base + String(rel).split('/').map(encodeURIComponent).join('/');
 
-  // Changement de scène (et chaque lancement dans MaxyStudio) : le moteur recharge l'extension, mais il exécute toujours
+  // Changement de scène (et chaque lancement dans MaxyEngine) : le moteur recharge l'extension, mais il exécute toujours
   // les blocs avec la PREMIÈRE copie. On réutilise donc cette copie, sans rien ajouter : sinon l'interface serait
   // construite en double et les blocs parleraient à une copie vide.
   if (window.__scuiInstance && window.__scuiInstance.runtime === runtime) { Scratch.extensions.register(window.__scuiInstance.ext); return; }
@@ -58,7 +58,7 @@
     if (layer) { layer.className = 'scui-layer'; layer.style.background = ''; }
   }
 
-  // ---------- Interface dessinée dans l'éditeur (onglet Interface de MaxyStudio) ----------
+  // ---------- Interface dessinée dans l'éditeur (onglet Interface de MaxyEngine) ----------
   // Même mise en forme que ui-editor.js : positions en % de l'écran, textes pour un écran de 480 px de large.
   let hudLayer = null;
   const hud = new Map();
@@ -140,7 +140,7 @@
     return startHats.apply(this, arguments);
   };
 
-  // ---------- Clips d'animation (assets/animations/*.anim, éditeur d'animation de MaxyStudio) ----------
+  // ---------- Clips d'animation (assets/animations/*.anim, éditeur d'animation de MaxyEngine) ----------
   // Même calcul que anim-editor.js.
   const clips = new Map();
   const anims = new Map();
@@ -284,7 +284,7 @@
           // Scènes (tous les types de projets) : changer de niveau en gardant les variables de la Scène
           cmd('goToScene', 'go to scene [NAME]', { NAME: S('Niveau 2') }),
           { opcode: 'sceneName', blockType: Scratch.BlockType.REPORTER, text: 'scene name', disableMonitor: true },
-          // Débogueur de MaxyStudio : point de contrôle ajouté automatiquement avant chaque ligne en mode débogage
+          // Débogueur de MaxyEngine : point de contrôle ajouté automatiquement avant chaque ligne en mode débogage
           cmd('debugLine', 'debug line [ID]', { ID: S('') }),
           // Réseau : salons en temps réel (discussion, multijoueur), avec le compte MaxyGame du joueur
           { blockType: Scratch.BlockType.LABEL, text: 'Jeu en ligne' },

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Serveur MCP de MaxyStudio : connecte Claude Code (application ou CLI), Antigravity ou Gemini CLI à tes projets.
-// Lancé par l'assistant avec MaxyStudio.exe en mode Node (ELECTRON_RUN_AS_NODE=1), sur l'entrée/sortie standard.
-// - Les fichiers du projet sont lus et écrits directement (MaxyStudio recharge tout seul ce qui change sur le disque).
-// - Lancer le jeu, lire la console et faire une capture passent par MaxyStudio ouvert (pont local 127.0.0.1, jeton).
+// Serveur MCP de MaxyEngine : connecte Claude Code (application ou CLI), Antigravity ou Gemini CLI à tes projets.
+// Lancé par l'assistant avec MaxyEngine.exe en mode Node (ELECTRON_RUN_AS_NODE=1), sur l'entrée/sortie standard.
+// - Les fichiers du projet sont lus et écrits directement (MaxyEngine recharge tout seul ce qui change sur le disque).
+// - Lancer le jeu, lire la console et faire une capture passent par MaxyEngine ouvert (pont local 127.0.0.1, jeton).
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -15,19 +15,19 @@ const VERSION = (() => { try { return require('./package.json').version; } catch
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 // Nom affiché de chaque outil dans Claude, ChatGPT, Gemini (l'identifiant, lui, ne change pas).
 const TITLES = {
-  maxystudio_status: 'Projets ouverts', get_guide: 'Guide MaxyStudio', get_project: 'Résumé du projet', list_files: 'Fichiers du projet',
+  maxyengine_status: 'Projets ouverts', get_guide: 'Guide MaxyEngine', get_project: 'Résumé du projet', list_files: 'Fichiers du projet',
   read_file: 'Lire un fichier', write_file: 'Écrire un fichier', create_script: 'Créer un script', check_script: 'Vérifier un script Rattle', add_object: 'Ajouter un objet',
   update_object: 'Modifier un objet', remove_object: 'Supprimer un objet', create_scene: 'Créer une scène', search_library: 'Chercher dans la bibliothèque',
   import_library_asset: 'Importer un asset', run_game: 'Lancer le jeu', stop_game: 'Arrêter le jeu', get_console: 'Lire la console', screenshot: 'Capture du jeu'
 };
-const READ_ONLY = new Set(['check_script', 'maxystudio_status', 'get_guide', 'get_project', 'list_files', 'read_file', 'search_library', 'get_console', 'screenshot']);
-const ICONS = [{ src: 'https://maxygame.web.app/engine-favicon.svg', mimeType: 'image/svg+xml' }];
+const READ_ONLY = new Set(['check_script', 'maxyengine_status', 'get_guide', 'get_project', 'list_files', 'read_file', 'search_library', 'get_console', 'screenshot']);
+const ICONS = [{ src: 'https://maxyengine.web.app/logo.svg', mimeType: 'image/svg+xml' }];
 
-// ---------- Pont vers MaxyStudio ouvert ----------
+// ---------- Pont vers MaxyEngine ouvert ----------
 function bridgeInfo() { try { return JSON.parse(fs.readFileSync(BRIDGE, 'utf8')); } catch { return null; } }
 function bridge(method, params = {}, timeout = 30000) {
   const b = bridgeInfo();
-  const closed = "MaxyStudio n'est pas ouvert. Ouvre MaxyStudio et un projet, puis réessaie.";
+  const closed = "MaxyEngine n'est pas ouvert. Ouvre MaxyEngine et un projet, puis réessaie.";
   if (!b) return Promise.reject(new Error(closed));
   const body = JSON.stringify({ token: b.token, method, params });
   return new Promise((resolve, reject) => {
@@ -36,10 +36,10 @@ function bridge(method, params = {}, timeout = 30000) {
       res.on('data', c => { data += c; });
       res.on('end', () => {
         try { const r = JSON.parse(data); r.error ? reject(new Error(r.error)) : resolve(r.result); }
-        catch { reject(new Error('Réponse illisible de MaxyStudio.')); }
+        catch { reject(new Error('Réponse illisible de MaxyEngine.')); }
       });
     });
-    req.on('timeout', () => req.destroy(new Error('MaxyStudio ne répond pas.')));
+    req.on('timeout', () => req.destroy(new Error('MaxyEngine ne répond pas.')));
     req.on('error', () => reject(new Error(closed)));
     req.end(body);
   });
@@ -55,14 +55,14 @@ const ctx = {
   async status() {
     let open;
     try { open = await bridge('status', {}, 4000); } catch (e) { open = { error: e.message }; }
-    return { maxystudio: open, recent: recentProjects().slice(0, 15) };
+    return { maxyengine: open, recent: recentProjects().slice(0, 15) };
   },
   async project(given) {
     let dir = given;
-    if (!dir) { try { const st = await bridge('status', {}, 4000); dir = st.active || (st.open && st.open[0]); } catch { /* MaxyStudio fermé */ } }
-    if (!dir) throw new Error("Aucun projet indiqué et aucun projet ouvert dans MaxyStudio. Donne le chemin du projet (paramètre project) ou ouvre-le dans MaxyStudio.");
+    if (!dir) { try { const st = await bridge('status', {}, 4000); dir = st.active || (st.open && st.open[0]); } catch { /* MaxyEngine fermé */ } }
+    if (!dir) throw new Error("Aucun projet indiqué et aucun projet ouvert dans MaxyEngine. Donne le chemin du projet (paramètre project) ou ouvre-le dans MaxyEngine.");
     dir = path.resolve(dir);
-    if (!fs.existsSync(path.join(dir, CFG))) throw new Error(`Ce dossier n'est pas un projet MaxyStudio (pas de ${CFG}) : ${dir}`);
+    if (!fs.existsSync(path.join(dir, CFG))) throw new Error(`Ce dossier n'est pas un projet MaxyEngine (pas de ${CFG}) : ${dir}`);
     return dir;
   }
 };
@@ -80,8 +80,8 @@ async function handle(msg) {
         return ok(id, {
           protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'maxystudio', title: 'MaxyStudio', version: VERSION, websiteUrl: 'https://maxygame.web.app/telecharger/', icons: ICONS },
-          instructions: "MaxyStudio est un moteur de jeu 2D/3D (Windows, macOS, Linux). Commence par maxystudio_status puis get_guide. Les scripts sont en MaxyCode (.mc, blocs Scratch en texte), en JavaScript (.js, classe Maxy.Script) ou en Python 3 (.py, paquet maxycode déjà installé : from maxycode import Script, maxy) ou en Rattle (.rt, proche de Rust : conseillé, car create_script et check_script renvoient les erreurs avec leur ligne avant le lancement). Utilise create_script, add_object et update_object plutôt que d'éditer les scènes à la main. Après une modification, lance run_game pour lire la console, puis screenshot pour voir le jeu."
+          serverInfo: { name: 'maxyengine', title: 'MaxyEngine', version: VERSION, websiteUrl: 'https://maxyengine.web.app', icons: ICONS },
+          instructions: "MaxyEngine est un moteur de jeu 2D/3D (Windows, macOS, Linux). Commence par maxyengine_status puis get_guide. Les scripts sont en MaxyCode (.mc, blocs Scratch en texte), en JavaScript (.js, classe Maxy.Script) ou en Python 3 (.py, paquet maxycode déjà installé : from maxycode import Script, maxy) ou en Rattle (.rt, proche de Rust : conseillé, car create_script et check_script renvoient les erreurs avec leur ligne avant le lancement). Utilise create_script, add_object et update_object plutôt que d'éditer les scènes à la main. Après une modification, lance run_game pour lire la console, puis screenshot pour voir le jeu."
         });
       }
       case 'ping': return ok(id, {});

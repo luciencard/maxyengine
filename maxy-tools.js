@@ -1,4 +1,4 @@
-// Outils de MaxyStudio pour les assistants IA : utilisés par le serveur MCP (mcp-server.js)
+// Outils de MaxyEngine pour les assistants IA : utilisés par le serveur MCP (mcp-server.js)
 // Aucune dépendance externe.
 'use strict';
 const fs = require('fs');
@@ -142,16 +142,16 @@ async function importLibraryFile(libDir, dir, file) {
 }
 
 // ---------- Définition des outils ----------
-const P = { project: { type: 'string', description: 'Dossier du projet. Facultatif : par défaut, le projet ouvert dans MaxyStudio.' } };
+const P = { project: { type: 'string', description: 'Dossier du projet. Facultatif : par défaut, le projet ouvert dans MaxyEngine.' } };
 const SC = { scene: { type: 'string', description: 'Scène (nom comme "Main" ou chemin scenes/Main.scene). Par défaut : la scène de départ.' } };
 const obj = (properties, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
 const TOOLS = [
-  { name: 'maxystudio_status', description: 'Projets ouverts dans MaxyStudio et projets récents. À appeler en premier.', schema: obj({}) },
-  { name: 'get_guide', description: "Guide complet de MaxyStudio : syntaxe MaxyCode (blocs Scratch en texte), API JavaScript (classe Maxy.Script), langage Rattle et toutes ses fonctions, blocs 3D, interface, animation, scènes. À lire avant d'écrire un script.", schema: obj({ type: { type: 'string', enum: ['2d', '3d', 'app'], description: 'Type de projet (par défaut celui du projet).' } }) },
+  { name: 'maxyengine_status', description: 'Projets ouverts dans MaxyEngine et projets récents. À appeler en premier.', schema: obj({}) },
+  { name: 'get_guide', description: "Guide complet de MaxyEngine : syntaxe MaxyCode (blocs Scratch en texte), API JavaScript (classe Maxy.Script), langage Rattle et toutes ses fonctions, blocs 3D, interface, animation, scènes. À lire avant d'écrire un script.", schema: obj({ type: { type: 'string', enum: ['2d', '3d', 'app'], description: 'Type de projet (par défaut celui du projet).' } }) },
   { name: 'get_project', description: 'Résumé du projet : nom, type (2d, 3d, app), scènes avec leurs objets (nom, type, script), interface, fichiers.', schema: obj({ ...P }) },
   { name: 'list_files', description: "Liste les fichiers du projet (ou d'un dossier).", schema: obj({ ...P, folder: { type: 'string', description: 'Dossier relatif, par exemple scripts' } }) },
   { name: 'read_file', description: 'Lit un fichier texte du projet : script .mc (MaxyCode), .js (JavaScript), .rt (Rattle) ou .py (Python 3, paquet maxycode : from maxycode import Script, maxy), scène .scene (JSON), prefab, clip .anim.', schema: obj({ ...P, path: { type: 'string', description: 'Chemin relatif, par exemple scripts/Joueur.mc' } }, ['path']) },
-  { name: 'write_file', description: 'Crée ou remplace un fichier texte du projet (MaxyStudio recharge tout seul). Les fichiers JSON (.scene, .json, .anim, .prefab) sont vérifiés avant écriture. Pour un script, préfère create_script ; pour les objets, add_object et update_object.', schema: obj({ ...P, path: { type: 'string' }, content: { type: 'string' } }, ['path', 'content']), eager: true },
+  { name: 'write_file', description: 'Crée ou remplace un fichier texte du projet (MaxyEngine recharge tout seul). Les fichiers JSON (.scene, .json, .anim, .prefab) sont vérifiés avant écriture. Pour un script, préfère create_script ; pour les objets, add_object et update_object.', schema: obj({ ...P, path: { type: 'string' }, content: { type: 'string' } }, ['path', 'content']), eager: true },
   { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) rattle (fichier .rt, proche de Rust : types et contrats vérifiés, les erreurs sont renvoyées aussitôt avec leur ligne ; recommandé pour une IA) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python', 'rattle'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
   { name: 'check_script', description: "Vérifie un script Rattle (.rt) sans lancer le jeu : erreurs de type et de syntaxe avec leur ligne, contrats non contrôlés. À refaire après chaque modification jusqu'à zéro erreur.", schema: obj({ ...P, path: { type: 'string', description: 'Par exemple scripts/Joueur.rt' } }, ['path']) },
   { name: 'add_object', description: `Ajoute un objet à une scène. 2D : kind "sprite" (x, y en pixels, scène de 480 x 360 centrée en 0,0). 3D : kind parmi ${KINDS_3D.join(', ')} (position [x, y, z]). Pour un modèle 3D, donne model (chemin d'un .glb du projet, voir import_library_asset). Pour des particules, preset parmi ${PARTICLES.join(', ')}.`, schema: obj({ ...P, ...SC, kind: { type: 'string' }, name: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' }, position: { type: 'array', items: { type: 'number' }, description: '3D : [x, y, z]' }, costume: { type: 'string', description: "2D : image du projet (sinon le lutin par défaut)" }, model: { type: 'string' }, preset: { type: 'string' }, color: { type: 'string', description: '3D : couleur #rrggbb' }, physics: { type: 'boolean', description: '3D : active la physique (gravité, collisions)' } }, ['kind', 'name']) },
@@ -160,9 +160,9 @@ const TOOLS = [
   { name: 'create_scene', description: 'Crée une nouvelle scène (un niveau). En jeu, le bloc go to scene [Nom] (MaxyCode) ou Maxy.goToScene("Nom") (JavaScript) y mène.', schema: obj({ ...P, name: { type: 'string' } }, ['name']) },
   { name: 'search_library', description: "Cherche dans la bibliothèque d'assets gratuits incluse (Kenney, CC0) : modèles 3D, sons, images. Renvoie les fichiers à passer à import_library_asset.", schema: obj({ query: { type: 'string', description: 'Mots en anglais ou en français (car, tree, coin…)' }, type: { type: 'string', enum: ['modele', 'son', 'image'] }, limit: { type: 'number' } }, ['query']) },
   { name: 'import_library_asset', description: 'Copie un asset de la bibliothèque dans le projet (avec ses textures) et renvoie son chemin, à utiliser dans add_object (model ou costume) ou un script.', schema: obj({ ...P, file: { type: 'string', description: 'Champ file renvoyé par search_library' } }, ['file']) },
-  { name: 'run_game', description: 'Lance le jeu dans MaxyStudio (le projet doit y être ouvert), attend quelques secondes et renvoie la console (erreurs de compilation comprises, avec fichier et ligne).', schema: obj({ seconds: { type: 'number', description: '2 par défaut, 10 au plus' } }) },
-  { name: 'stop_game', description: 'Arrête le jeu dans MaxyStudio.', schema: obj({}) },
-  { name: 'get_console', description: 'Dernières lignes de la console de MaxyStudio.', schema: obj({ limit: { type: 'number', description: '50 par défaut' } }) },
+  { name: 'run_game', description: 'Lance le jeu dans MaxyEngine (le projet doit y être ouvert), attend quelques secondes et renvoie la console (erreurs de compilation comprises, avec fichier et ligne).', schema: obj({ seconds: { type: 'number', description: '2 par défaut, 10 au plus' } }) },
+  { name: 'stop_game', description: 'Arrête le jeu dans MaxyEngine.', schema: obj({}) },
+  { name: 'get_console', description: 'Dernières lignes de la console de MaxyEngine.', schema: obj({ limit: { type: 'number', description: '50 par défaut' } }) },
   { name: 'screenshot', description: "Capture d'écran de la vue Jeu (ou Scène si le jeu est arrêté) pour voir le résultat.", schema: obj({}) }
 ];
 
@@ -173,7 +173,7 @@ const TOOLS = [
 async function callTool(ctx, name, a = {}) {
   const J = v => ({ text: typeof v === 'string' ? v : JSON.stringify(v, null, 2) });
   switch (name) {
-    case 'maxystudio_status': return J(await ctx.status());
+    case 'maxyengine_status': case 'maxystudio_status': return J(await ctx.status());
     case 'get_guide': {
       let type = a.type;
       if (!type) { try { type = projectInfo(await ctx.project()).type; } catch { type = '2d'; } }
@@ -214,7 +214,7 @@ async function callTool(ctx, name, a = {}) {
       if (ctx.before) ctx.before(dir, rel);
       fs.mkdirSync(path.dirname(full), { recursive: true });
       fs.writeFileSync(full, content, 'utf8');
-      return J(`Écrit : ${rel} (${Buffer.byteLength(content)} octets). MaxyStudio l'a rechargé.${/\.rt$/i.test(rel) ? '\n' + rattleReport(ctx.rootDir, rel, content) : ''}`);
+      return J(`Écrit : ${rel} (${Buffer.byteLength(content)} octets). MaxyEngine l'a rechargé.${/\.rt$/i.test(rel) ? '\n' + rattleReport(ctx.rootDir, rel, content) : ''}`);
     }
     case 'check_script': {
       const dir = await ctx.project(a.project), full = safe(dir, a.path);

@@ -1,4 +1,4 @@
-// Bâtisseur d'arène : plugin fourni avec MaxyStudio (projets 3D).
+// Bâtisseur d'arène : plugin fourni avec MaxyEngine (projets 3D).
 // Construit en un clic une arène de jeu : sol, murs, caisses, piliers et rampes, regroupés sous un objet « Arène ».
 
 export function activate(api) {

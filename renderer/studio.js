@@ -1,4 +1,4 @@
-/* MaxyStudio 2.0 - éditeur de scènes (Hiérarchie, Scène, Jeu, Inspecteur, Projet, Console) */
+/* MaxyEngine 2.0 - éditeur de scènes (Hiérarchie, Scène, Jeu, Inspecteur, Projet, Console) */
 import * as core from './sc3d-core.js';
 import { SceneView3D } from './scene-view3d.js';
 import { SceneView2D } from './scene-view2d.js';
@@ -116,7 +116,7 @@ async function refreshTree() {
 async function writeText(rel, text) { markOwnWrite(rel); await studio.writeFile(DIR, rel, text); }
 // Studio son : musiques et effets sonores enregistrés en WAV dans assets/sons
 function soundStudio() {
-  if (!studio.writeBinary) return toast('Le Studio son est disponible dans l\u2019application MaxyStudio pour ordinateur.', true);
+  if (!studio.writeBinary) return toast('Le Studio son est disponible dans l\u2019application MaxyEngine pour ordinateur.', true);
   openSoundStudio({
     writeBinary: async (rel, b64) => { markOwnWrite(rel); await studio.mkdir(DIR, rel.split('/').slice(0, -1).join('/')).catch(() => {}); await studio.writeBinary(DIR, rel, b64); },
     writeText: (rel, text) => writeText(rel, text),
@@ -1279,7 +1279,7 @@ async function runScene(sc, scene, vars, name, debug = DBG.on) {
   frame.contentWindow.__scProject = { type: S.type, scene: JSON.parse(JSON.stringify(scene)), base: S.base };
   frame.contentWindow.__maxySceneName = name;
   frame.contentWindow.__maxyGoToScene = goToScene;
-  // Jeu en ligne : ticket réseau donné par MaxyStudio (compte MaxyGame connecté), jamais le compte lui-même
+  // Jeu en ligne : ticket réseau donné par MaxyEngine (compte MaxyGame connecté), jamais le compte lui-même
   frame.contentWindow.__maxyNetTicket = studio.net ? async () => {
     const t = await studio.net.ticket(DIR);
     if (t && t.code === 'login') toast(t.error, true);
@@ -1504,7 +1504,7 @@ async function syncFromDisk() {
     try { const disk = await studio.readFile(DIR, S.scenePath); if (disk !== JSON.stringify(S.scene, null, 2)) await loadScene(); } catch { /* scène illisible */ }
   }
 }
-// Claude Desktop, Codex (ChatGPT) et Antigravity (Gemini) pilotent MaxyStudio par mcp-server.js.
+// Claude Desktop, Codex (ChatGPT) et Antigravity (Gemini) pilotent MaxyEngine par mcp-server.js.
 const fmtLog = l => `[${l.level}]${l.who ? ' ' + l.who + ' :' : ''} ${l.text}${l.loc ? ` (${l.loc.rel}, ligne ${l.loc.line})` : ''}`;
 if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
   try {
@@ -1534,15 +1534,15 @@ if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
   } catch (e) { studio.ai.reply(id, false, cleanErr(e)); }
 });
 async function aiDialog() {
-  if (!studio.ai) return toast('Disponible dans l\u2019application MaxyStudio pour ordinateur.', true);
+  if (!studio.ai) return toast('Disponible dans l\u2019application MaxyEngine pour ordinateur.', true);
   const list = await studio.ai.list();
-  const row = a => `<div class="ai-row"><div><b>${esc(a.label)}</b><span>${!a.installed ? 'Pas installé sur cet ordinateur' : a.connected ? 'Connecté à MaxyStudio' : 'Installé, pas encore connecté'}</span></div>
+  const row = a => `<div class="ai-row"><div><b>${esc(a.label)}</b><span>${!a.installed ? 'Pas installé sur cet ordinateur' : a.connected ? 'Connecté à MaxyEngine' : 'Installé, pas encore connecté'}</span></div>
     ${a.installed ? (a.connected ? `<button class="un-btn sm" data-aioff="${a.id}">Déconnecter</button>` : `<button class="un-btn sm primary" data-aion="${a.id}">Connecter</button>`) : ''}</div>`;
   const groups = [...new Set(list.map(a => a.group))];
-  const p = modal('Serveur MCP de MaxyStudio', `<p class="m-note" style="margin-top:0">Connecte un assistant IA à MaxyStudio : il pourra lire et modifier tes scripts et tes scènes, ajouter des objets, importer des assets de la bibliothèque, lancer le jeu, lire la console et voir une capture du jeu. Il utilise ton propre compte ; MaxyStudio n'envoie rien ailleurs.</p>
+  const p = modal('Serveur MCP de MaxyEngine', `<p class="m-note" style="margin-top:0">Connecte un assistant IA à MaxyEngine : il pourra lire et modifier tes scripts et tes scènes, ajouter des objets, importer des assets de la bibliothèque, lancer le jeu, lire la console et voir une capture du jeu. Il utilise ton propre compte ; MaxyEngine n'envoie rien ailleurs.</p>
     ${groups.map(g => `<div class="ai-group">${esc(g)}</div><div class="ai-list">${list.filter(a => a.group === g).map(row).join('')}</div>`).join('')}
     <p class="m-note">Claude Code (application et CLI) partagent le même réglage, Codex (application et CLI) aussi : en connecter un connecte les deux.</p>
-    <p class="m-note">Après « Connecter », ouvre une nouvelle session de l'assistant, puis demande-lui par exemple : « Dans MaxyStudio, ajoute un ennemi qui suit le joueur ». MaxyStudio doit rester ouvert pour lancer le jeu et faire des captures.</p>
+    <p class="m-note">Après « Connecter », ouvre une nouvelle session de l'assistant, puis demande-lui par exemple : « Dans MaxyEngine, ajoute un ennemi qui suit le joueur ». MaxyEngine doit rester ouvert pour lancer le jeu et faire des captures.</p>
     <p class="m-note">Autre outil compatible MCP : <a href="#" id="aiCopy">copier la configuration</a>.</p>`, { ok: 'Fermer', cancel: '' });
   const body = $('#modalBody');
   body.querySelectorAll('[data-aion]').forEach(b => b.onclick = async () => {
@@ -2158,7 +2158,7 @@ const MENUS = {
     { label: 'Raccourcis clavier', ic: 'list', fn: shortcutsHelp },
     { label: 'Site MaxyGame', ic: 'external', fn: () => window.open('https://maxygame.web.app') },
     '-',
-    { label: 'À propos de MaxyStudio', ic: 'info', fn: async () => modal('MaxyStudio', `<p class="in-note" style="font-size:13px">Version ${esc(await studio.version())}<br>Moteur 2D : Scratch 3 (machine virtuelle TurboWarp, licence MPL-2.0). Moteur 3D : three.js.<br>Projets au format .maxycode.</p>`, { cancel: '' }) }
+    { label: 'À propos de MaxyEngine', ic: 'info', fn: async () => modal('MaxyEngine', `<p class="in-note" style="font-size:13px">Version ${esc(await studio.version())}<br>Moteur 2D : Scratch 3 (machine virtuelle TurboWarp, licence MPL-2.0). Moteur 3D : three.js.<br>Projets au format .maxycode.</p>`, { cancel: '' }) }
   ]
 };
 document.querySelectorAll('.un-menu').forEach(b => {
@@ -2355,7 +2355,7 @@ function setupMonaco() {
     S.config = p.config; S.tree = p.tree; S.base = p.assetBase;
     S.type = p.config.type === '3d' ? '3d' : p.config.type === 'app' ? 'app' : '2d';
     S.scenePath = p.config.mainScene || 'scenes/Main.scene';
-    document.title = `${S.config.name} - MaxyStudio`;
+    document.title = `${S.config.name} - MaxyEngine`;
     $('#projName').textContent = S.config.name;
     $('#projType').textContent = S.type === '3d' ? '3D' : S.type === 'app' ? 'APP' : '2D';
     $('#projType').className = 'un-type' + (S.type === '3d' ? ' t3d' : S.type === 'app' ? ' tapp' : '');

@@ -1,4 +1,4 @@
-// Export du jeu depuis MaxyStudio : Windows, Microsoft Store, Linux, Steam, Android, iPhone (Xcode) et macOS.
+// Export du jeu depuis MaxyEngine : Windows, Microsoft Store, Linux, Steam, Android, iPhone (Xcode) et macOS.
 // Les paquets eux-mêmes sont fabriqués par export/stores, qui ne dépend pas d'Electron.
 'use strict';
 const path = require('path'), fs = require('fs'), fsp = fs.promises, crypto = require('crypto');
@@ -22,7 +22,7 @@ module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage,
     const id = e.id || 'com.mesjeux.' + (X.asciiName(name).replace(/-/g, '') || 'jeu').replace(/^(\d)/, 'jeu$1');
     return {
       name, exe: safeName(name), type: cfg.type, id, idApple: e.idApple || id.replace(/_/g, '-'), version: e.version || '1.0.0', code: +e.code || 1, orientation: e.orientation || 'paysage',
-      plein: e.plein !== false, fullscreen: !!e.fullscreen, tactile: e.tactile || 'auto', author: e.auteur || '', madeWith: `MaxyStudio ${app.getVersion()}`, equipe: e.equipe || '',
+      plein: e.plein !== false, fullscreen: !!e.fullscreen, tactile: e.tactile || 'auto', author: e.auteur || '', madeWith: `MaxyEngine ${app.getVersion()}`, equipe: e.equipe || '',
       steam: e.steam || '', steamSys: e.steamSys, ms: { identite: e.msIdentite || '', editeur: e.msEditeur || '', nomEditeur: e.msNom || '' }
     };
   }
@@ -43,7 +43,7 @@ module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage,
     const body = Buffer.concat(parts), head = Buffer.alloc(8); head.write('icns', 0, 'latin1'); head.writeUInt32BE(body.length + 8, 4); return Buffer.concat([head, body]);
   }
 
-  // ---------- macOS : le moteur de MaxyStudio est copié, puis l'application est signée pour cet ordinateur ----------
+  // ---------- macOS : le moteur de MaxyEngine est copié, puis l'application est signée pour cet ordinateur ----------
   async function macApp(folder, game, files, icon, steam) {
     const bundle = path.resolve(process.execPath, '..', '..', '..'), out = path.join(folder, `${game.exe}.app`), I = X.iconSet(icon);
     await fsp.mkdir(folder, { recursive: true });

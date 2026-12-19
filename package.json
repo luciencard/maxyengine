@@ -1,12 +1,12 @@
 {
-  "name": "maxystudio",
-  "productName": "MaxyStudio",
-  "version": "2.35.1",
-  "description": "MaxyStudio : un moteur de jeu 2D, 3D et d'applications où le code s'écrit en ScratchCode (blocs Scratch en texte).",
+  "name": "maxyengine",
+  "productName": "MaxyEngine",
+  "version": "2.36.0",
+  "description": "MaxyEngine : moteur de jeu 2D et 3D. Scripts MaxyCode, JavaScript, Python et Rattle, export vers Windows, macOS, Linux, Android et iPhone.",
   "main": "main.js",
-  "author": "ScratchCode",
+  "author": "MaxyEngine",
   "license": "MIT",
-  "homepage": "https://scratchcode.web.app",
+  "homepage": "https://maxyengine.web.app",
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win",
@@ -25,8 +25,8 @@
   },
   "build": {
     "appId": "app.web.scratchcode.studio",
-    "productName": "MaxyStudio",
-    "artifactName": "MaxyStudio-${os}-${arch}.${ext}",
+    "productName": "MaxyEngine",
+    "artifactName": "MaxyEngine-${os}-${arch}.${ext}",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -61,12 +61,12 @@
     "fileAssociations": [
       {
         "ext": "maxycode",
-        "name": "Projet MaxyStudio",
+        "name": "Projet MaxyEngine",
         "role": "Editor"
       },
       {
         "ext": "scratchcode",
-        "name": "Ancien projet MaxyStudio",
+        "name": "Ancien projet MaxyEngine",
         "role": "Editor"
       }
     ],
@@ -92,17 +92,17 @@
           ]
         }
       ],
-      "artifactName": "MaxyStudio-win-${arch}.${ext}"
+      "artifactName": "MaxyEngine-win-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "MaxyStudio",
-      "artifactName": "MaxyStudio-Setup.${ext}"
+      "shortcutName": "MaxyEngine",
+      "artifactName": "MaxyEngine-Setup.${ext}"
     },
     "msi": {
-      "artifactName": "MaxyStudio.${ext}"
+      "artifactName": "MaxyEngine.${ext}"
     },
     "mac": {
       "icon": "build/icon.png",
@@ -123,12 +123,12 @@
         }
       ],
       "identity": "-",
-      "artifactName": "MaxyStudio-mac-${arch}.${ext}"
+      "artifactName": "MaxyEngine-mac-${arch}.${ext}"
     },
     "linux": {
       "icon": "build/icon.png",
       "category": "Development",
-      "maintainer": "ScratchCode <contact@scratchcode.web.app>",
+      "maintainer": "MaxyEngine <contact@maxyengine.web.app>",
       "target": [
         {
           "target": "AppImage",
@@ -149,7 +149,7 @@
           ]
         }
       ],
-      "artifactName": "MaxyStudio-linux-${arch}.${ext}"
+      "artifactName": "MaxyEngine-linux-${arch}.${ext}"
     }
   },
   "repository": "https://github.com/luciencard/maxystudio"

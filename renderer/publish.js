@@ -1,4 +1,4 @@
-// Publier sur MaxyGame depuis MaxyStudio : une fiche courte, des captures prises automatiquement, et le jeu est en ligne.
+// Publier sur MaxyGame depuis MaxyEngine : une fiche courte, des captures prises automatiquement, et le jeu est en ligne.
 // La fiche est gardée pour le projet : la fois suivante, « Publier » met le jeu à jour en un clic.
 import { AGE_QUESTIONS, AGE_TEXT, CATEGORIES, DEVICES, AI_USE, computeAge, hasUrl } from './maxy-catalog.js';
 
@@ -15,7 +15,7 @@ export function initPublish(host) {
   async function ensureAccount() {
     const a = await studio.publish.account();
     if (a.connected) return true;
-    const ok = await modal('Connecter ton compte MaxyGame', `<p class="in-note" style="font-size:13px">Pour publier, MaxyStudio a besoin de ton compte MaxyGame (Google ou Microsoft). Une page s'ouvre dans ton navigateur : connecte-toi, puis clique sur « Autoriser MaxyStudio ». C'est à faire une seule fois.</p>`, { ok: 'Ouvrir la page de connexion' });
+    const ok = await modal('Connecter ton compte MaxyGame', `<p class="in-note" style="font-size:13px">Pour publier, MaxyEngine a besoin de ton compte MaxyGame (Google ou Microsoft). Une page s'ouvre dans ton navigateur : connecte-toi, puis clique sur « Autoriser MaxyEngine ». C'est à faire une seule fois.</p>`, { ok: 'Ouvrir la page de connexion' });
     if (ok === null) return false;
     status('En attente de la connexion dans ton navigateur…');
     toast('Termine la connexion dans ton navigateur, puis reviens ici.');
@@ -43,7 +43,7 @@ export function initPublish(host) {
       ${row('Crédits (musiques, images, modèles)', `<input class="f" style="width:100%;box-sizing:border-box" id="pubCredits" maxlength="1000" value="${esc(f.credits || '')}">`)}
       <p class="in-note" style="margin:14px 0 8px;font-weight:700">Questionnaire d'âge : réponds d'après le vrai contenu du jeu.</p>
       ${AGE_QUESTIONS.map(q => row(esc(q.q), sel('pubAge-' + q.id, q.a.map((a, i) => [i, a.t]), answers[q.id] ?? '', 'Choisir…'))).join('')}
-      <p class="in-note" style="margin:10px 0 0">MaxyStudio lance ton jeu quelques secondes pour prendre les captures d'écran. Le jeu est en ligne juste après.</p>
+      <p class="in-note" style="margin:10px 0 0">MaxyEngine lance ton jeu quelques secondes pour prendre les captures d'écran. Le jeu est en ligne juste après.</p>
     </div>`;
   }
 
@@ -131,7 +131,7 @@ export function initPublish(host) {
   async function accountMenu() {
     const a = await studio.publish.account();
     if (!a.connected) { try { if (await ensureAccount()) status('Compte MaxyGame connecté'); } catch (e) { toast(host.cleanErr(e), true); } return; }
-    const ok = await modal('Compte MaxyGame', `<p class="in-note" style="font-size:13px">MaxyStudio publie avec le compte ${a.name ? `« ${esc(a.name)} »` : 'connecté'}.</p>`, { ok: 'Déconnecter ce compte', cancel: 'Fermer' });
+    const ok = await modal('Compte MaxyGame', `<p class="in-note" style="font-size:13px">MaxyEngine publie avec le compte ${a.name ? `« ${esc(a.name)} »` : 'connecté'}.</p>`, { ok: 'Déconnecter ce compte', cancel: 'Fermer' });
     if (ok !== null) { await studio.publish.logout(); toast('Compte MaxyGame déconnecté.'); }
   }
 

@@ -1,6 +1,6 @@
-// Construit le modèle Android livré avec MaxyStudio (export/android/modele.apk et modele.aab) à partir de export/android-src.
+// Construit le modèle Android livré avec MaxyEngine (export/android/modele.apk et modele.aab) à partir de export/android-src.
 // À relancer seulement quand android-src change : node tools/modele-android.js   (SDK Android, JDK 17 et bundletool nécessaires)
-// Les utilisateurs de MaxyStudio n'ont rien à installer : l'export complète ce modèle (export/stores/android.js).
+// Les utilisateurs de MaxyEngine n'ont rien à installer : l'export complète ce modèle (export/stores/android.js).
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync } = require('child_process');
 const SDK = process.env.ANDROID_HOME || path.join(process.env.LOCALAPPDATA || '', 'Android', 'Sdk');

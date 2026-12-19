@@ -1,4 +1,4 @@
-// Vérificateur de build : plugin fourni avec MaxyStudio.
+// Vérificateur de build : plugin fourni avec MaxyEngine.
 // Il cherche ce qui empêche un projet de marcher une fois exporté, et corrige ce qui peut l'être automatiquement.
 
 export function activate(api) {

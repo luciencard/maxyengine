@@ -36,7 +36,7 @@ async function deb(app, game, exe, icon512) {
   const root = `./opt/${exe}/`, size = Math.ceil(app.reduce((s, f) => s + f.data.length, 0) / 1024);
   const data = [...app.map(f => ({ ...f, name: root + f.name })), { name: `./usr/share/applications/${exe}.desktop`, data: desktop(game, exe, `/opt/${exe}/${exe}`, exe) },
     { name: `./usr/share/icons/hicolor/512x512/apps/${exe}.png`, data: icon512 }, { name: `./usr/bin/${exe}`, link: `/opt/${exe}/${exe}` }];
-  const control = `Package: ${exe}\nVersion: ${game.version}\nSection: games\nPriority: optional\nArchitecture: amd64\nMaintainer: ${game.author || game.name} <noreply@example.com>\nInstalled-Size: ${size}\nDepends: libgtk-3-0 | libgtk-3-0t64, libnss3, libxss1, libxtst6, libgbm1, libasound2 | libasound2t64, xdg-utils\nDescription: ${game.name.replace(/[\r\n]/g, ' ')}\n Jeu fait avec MaxyStudio.\n`;
+  const control = `Package: ${exe}\nVersion: ${game.version}\nSection: games\nPriority: optional\nArchitecture: amd64\nMaintainer: ${game.author || game.name} <noreply@example.com>\nInstalled-Size: ${size}\nDepends: libgtk-3-0 | libgtk-3-0t64, libnss3, libxss1, libxtst6, libgbm1, libasound2 | libasound2t64, xdg-utils\nDescription: ${game.name.replace(/[\r\n]/g, ' ')}\n Jeu fait avec MaxyEngine.\n`;
   const post = `#!/bin/sh\nset -e\nchown root:root /opt/${exe}/chrome-sandbox || true\nchmod 4755 /opt/${exe}/chrome-sandbox || true\nupdate-desktop-database -q /usr/share/applications 2>/dev/null || true\nexit 0\n`;
   return ar([['debian-binary', Buffer.from('2.0\n')], ['control.tar.gz', await tgz([{ name: './control', data: Buffer.from(control) }, { name: './postinst', data: Buffer.from(post), mode: 0o755 }])], ['data.tar.gz', await tgz(data)]]);
 }

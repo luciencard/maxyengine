@@ -1,4 +1,4 @@
-// Publication sur MaxyGame depuis MaxyStudio : connexion au compte MaxyGame (dans le navigateur, une seule fois),
+// Publication sur MaxyGame depuis MaxyEngine : connexion au compte MaxyGame (dans le navigateur, une seule fois),
 // captures du jeu, puis envoi du jeu, de sa fiche et de ses images. Le jeu est en ligne tout de suite.
 // Les écritures se font avec la session du membre : les règles de MaxyGame s'appliquent comme sur le Dev Portal
 // (5 jeux par jour, questionnaire d'âge, pas d'adresse web dans les textes).
@@ -55,7 +55,7 @@ module.exports = function setupPublish({ app, ipcMain, shell, safeStorage, Brows
     const verifier = b64url(crypto.randomBytes(32));
     const challenge = b64url(crypto.createHash('sha256').update(verifier).digest());
     let redirect = '', clientId = '';
-    const page = (title, text) => `<!doctype html><html lang="fr"><meta charset="utf-8"><title>MaxyStudio</title><body style="font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;background:#f4f6fb;color:#1f2430"><main style="background:#fff;border-radius:16px;padding:32px 36px;max-width:420px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08)"><h1 style="font-size:22px;margin:0 0 10px">${title}</h1><p style="margin:0">${text}</p></main></body></html>`;
+    const page = (title, text) => `<!doctype html><html lang="fr"><meta charset="utf-8"><title>MaxyEngine</title><body style="font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;background:#f4f6fb;color:#1f2430"><main style="background:#fff;border-radius:16px;padding:32px 36px;max-width:420px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08)"><h1 style="font-size:22px;margin:0 0 10px">${title}</h1><p style="margin:0">${text}</p></main></body></html>`;
     const server = http.createServer(async (req, res) => {
       const u = new URL(req.url, 'http://127.0.0.1');
       if (u.pathname !== '/retour') { res.writeHead(404); return res.end(); }
@@ -67,7 +67,7 @@ module.exports = function setupPublish({ app, ipcMain, shell, safeStorage, Brows
         const s = await post(`${SERVER}/session`, null, { Authorization: `Bearer ${t.access_token}` });
         save({ rt: t.refresh_token, name: s.name || '' });
         session = s;
-        html('Compte connecté', 'Tu peux fermer cet onglet et retourner dans MaxyStudio.');
+        html('Compte connecté', 'Tu peux fermer cet onglet et retourner dans MaxyEngine.');
         done(null, { name: s.name || '' });
       } catch (e) {
         html('Connexion impossible', String(e.message || e).replace(/[<&]/g, ''));
@@ -85,7 +85,7 @@ module.exports = function setupPublish({ app, ipcMain, shell, safeStorage, Brows
     server.listen(0, '127.0.0.1', async () => {
       try {
         redirect = `http://127.0.0.1:${server.address().port}/retour`;
-        const c = await post(`${SERVER}/register`, { client_name: 'MaxyStudio', redirect_uris: [redirect] });
+        const c = await post(`${SERVER}/register`, { client_name: 'MaxyEngine', redirect_uris: [redirect] });
         clientId = c.client_id;
         const q = new URLSearchParams({ response_type: 'code', client_id: clientId, redirect_uri: redirect, state, code_challenge: challenge, code_challenge_method: 'S256' });
         const url = `${SERVER}/authorize?${q}`;
@@ -234,7 +234,7 @@ module.exports = function setupPublish({ app, ipcMain, shell, safeStorage, Brows
     return { id, url: `${SITE}/jeu/?id=${encodeURIComponent(id)}`, updated: !!updating, size: archive.length };
   }
 
-  // ---------- Jeu en ligne dans MaxyStudio ----------
+  // ---------- Jeu en ligne dans MaxyEngine ----------
   // Le jeu testé dans l'éditeur reçoit un ticket réseau valable seulement pour ses salons de test
   // (identifiant réseau gardé dans project.maxycode : un ami qui ouvre le même projet rejoint les mêmes salons).
   async function netTicket(dir) {

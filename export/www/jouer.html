@@ -28,10 +28,10 @@
       <div id="step">Préparation du jeu…</div>
       <div class="bar"><i id="fill"></i></div>
     </div>
-    <div id="made">Fait avec MaxyStudio · F11 : plein écran</div>
+    <div id="made">Fait avec MaxyEngine · F11 : plein écran</div>
   </div>
   <script type="module">
-    // Lanceur d'un jeu exporté par MaxyStudio : le jeu (game.maxycode) est à côté de cette page.
+    // Lanceur d'un jeu exporté par MaxyEngine : le jeu (game.maxycode) est à côté de cette page.
     import { runGame } from '/site/player.js';
     const $ = id => document.getElementById(id);
     let shown = 0;
@@ -46,7 +46,7 @@
       status('Ouverture du jeu…', 5);
       let archive;
       if (info.natif) {
-        if (info.mobile) $('made').textContent = 'Fait avec MaxyStudio';
+        if (info.mobile) $('made').textContent = 'Fait avec MaxyEngine';
         archive = {}; const reste = info.files.slice(); let n = 0;
         await Promise.all(Array.from({ length: 6 }, async () => {
           for (let f; (f = reste.pop());) {

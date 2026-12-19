@@ -1,4 +1,4 @@
-// Nature réaliste de MaxyStudio : ciel physique (soleil, lune, étoiles, nuages), cycle jour/nuit, météo,
+// Nature réaliste de MaxyEngine : ciel physique (soleil, lune, étoiles, nuages), cycle jour/nuit, météo,
 // et océan côtier (sc3d-ocean.js) qui fait flotter les objets et réagit aux impacts.
 // Utilisé par l'éditeur (vue Scène) et par le moteur de jeu, pour que les deux montrent exactement la même chose.
 import * as THREE from 'three';

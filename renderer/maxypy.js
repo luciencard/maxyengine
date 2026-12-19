@@ -1,4 +1,4 @@
-// Scripts Python de MaxyStudio : Python 3 complet (Pyodide, WebAssembly, hors ligne) dans le moteur.
+// Scripts Python de MaxyEngine : Python 3 complet (Pyodide, WebAssembly, hors ligne) dans le moteur.
 // Le paquet « maxycode » est déjà installé : pas besoin de « pip install maxycode ».
 //
 //   from maxycode import Script, maxy
@@ -12,7 +12,7 @@
 // Les méthodes et propriétés de l'objet (x, y, rotate, move_forward…) s'écrivent en Python
 // (snake_case) ou comme en JavaScript (camelCase).
 
-export const MAXYCODE_PY = `"""maxycode : le moteur MaxyStudio en Python (déjà installé dans l'éditeur et dans les jeux exportés)."""
+export const MAXYCODE_PY = `"""maxycode : le moteur MaxyEngine en Python (déjà installé dans l'éditeur et dans les jeux exportés)."""
 import js
 from pyodide.ffi import to_js, JsProxy
 
@@ -128,8 +128,8 @@ export function loadPython(print) {
     py.FS.mkdirTree(site + '/maxycode');
     py.FS.writeFile(site + '/maxycode/__init__.py', MAXYCODE_PY);
     py.FS.mkdirTree(site + '/maxycode-1.0.0.dist-info');
-    py.FS.writeFile(site + '/maxycode-1.0.0.dist-info/METADATA', 'Metadata-Version: 2.1\nName: maxycode\nVersion: 1.0.0\nSummary: Le moteur MaxyStudio en Python\n');
-    py.FS.writeFile(site + '/maxycode-1.0.0.dist-info/INSTALLER', 'maxystudio\n');
+    py.FS.writeFile(site + '/maxycode-1.0.0.dist-info/METADATA', 'Metadata-Version: 2.1\nName: maxycode\nVersion: 1.0.0\nSummary: Le moteur MaxyEngine en Python\n');
+    py.FS.writeFile(site + '/maxycode-1.0.0.dist-info/INSTALLER', 'maxyengine\n');
     py.FS.writeFile(site + '/maxycode-1.0.0.dist-info/RECORD', '');
     py.runPython('import importlib; importlib.invalidate_caches(); import maxycode');
     return py;

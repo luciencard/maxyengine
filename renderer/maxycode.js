@@ -1,4 +1,4 @@
-// MaxyCode : ce qu'ajoute MaxyStudio au code Scratch écrit en texte, traduit en blocs Scratch ordinaires avant la compilation.
+// MaxyCode : ce qu'ajoute MaxyEngine au code Scratch écrit en texte, traduit en blocs Scratch ordinaires avant la compilation.
 //
 // 1. « when app run » et « when app starts » : le drapeau vert.
 // 2. Fonctions qui renvoient une valeur :

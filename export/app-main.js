@@ -1,4 +1,4 @@
-// Programme principal d'un jeu exporté par MaxyStudio (Windows, macOS, Linux).
+// Programme principal d'un jeu exporté par MaxyEngine (Windows, macOS, Linux).
 // Donne au moteur les fichiers du jeu, livrés à côté, et ouvre une fenêtre.
 'use strict';
 const { app, BrowserWindow, Menu, protocol, shell } = require('electron');

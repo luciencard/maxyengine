@@ -1,4 +1,4 @@
-// Réseau des jeux MaxyStudio : salons en temps réel (discussion, multijoueur).
+// Réseau des jeux MaxyEngine : salons en temps réel (discussion, multijoueur).
 // Utilisé par les scripts JavaScript (Maxy.net) et par les blocs MaxyCode (extension Interface).
 //
 //   const salon = await Maxy.net.join('general');
@@ -23,7 +23,7 @@ function netError(message, code) { const e = new Error(message); e.code = code; 
 async function ticket(force = false) {
   if (!force && ticketP && Date.now() < ticketExp) return ticketP;
   const get = window.__maxyNetTicket;
-  if (typeof get !== 'function') throw netError('Le jeu en ligne n\'est pas disponible ici. Il marche dans MaxyStudio et sur MaxyGame.', 'unavailable');
+  if (typeof get !== 'function') throw netError('Le jeu en ligne n\'est pas disponible ici. Il marche dans MaxyEngine et sur MaxyGame.', 'unavailable');
   ticketP = Promise.resolve(get()).then(t => {
     if (!t || !t.ticket) throw netError((t && t.error) || 'Connexion au jeu en ligne impossible.', t && t.code);
     ticketExp = Date.now() + Math.max(60, (t.expiresIn || 3600) - 300) * 1000;

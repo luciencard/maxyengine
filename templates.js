@@ -1,4 +1,4 @@
-// Modèles de projets de MaxyStudio 2.0 (2D, 3D et Application) et guide de syntaxe.
+// Modèles de projets de MaxyEngine 2.0 (2D, 3D et Application) et guide de syntaxe.
 const crypto = require('crypto');
 const id = () => crypto.randomBytes(4).toString('hex');
 const json = o => JSON.stringify(o, null, 2);
@@ -274,18 +274,18 @@ const rattleApi = () => new Function(require('fs').readFileSync(require('path').
 /** Consignes lues automatiquement par Claude Code et les autres assistants qui ouvrent le dossier du projet. */
 const assistant = () => `# Consignes pour un assistant IA
 
-Ce dossier est un projet de jeu MaxyStudio. Lis MAXYCODE.md avant d'écrire du code : c'est le guide complet du moteur.
+Ce dossier est un projet de jeu MaxyEngine. Lis MAXYCODE.md avant d'écrire du code : c'est le guide complet du moteur.
 
 - Langage conseillé : Rattle (scripts/*.rt), dont les erreurs sont renvoyées avec leur ligne avant le lancement.
-- Si le serveur MCP « maxystudio » est disponible : create_script, check_script jusqu'à zéro erreur, run_game pour lire la console, screenshot pour voir le résultat.
+- Si le serveur MCP « maxyengine » est disponible : create_script, check_script jusqu'à zéro erreur, run_game pour lire la console, screenshot pour voir le résultat.
 - Les scènes (scenes/*.scene) sont du JSON : préfère add_object et update_object à une modification à la main.
-- Les fichiers modifiés sont rechargés tout seuls dans MaxyStudio.
+- Les fichiers modifiés sont rechargés tout seuls dans MaxyEngine.
 `;
 function guide(type) {
   const api = rattleApi();
-  return `# Projet MaxyStudio 2.0 (${type === '3d' ? '3D' : type === 'app' ? 'Application' : '2D'})
+  return `# Projet MaxyEngine 2.0 (${type === '3d' ? '3D' : type === 'app' ? 'Application' : '2D'})
 
-Ce dossier est un projet **MaxyStudio** : des blocs Scratch écrits en texte, dans un moteur de jeu.
+Ce dossier est un projet **MaxyEngine** : des blocs Scratch écrits en texte, dans un moteur de jeu.
 
 ## Structure
 - \`project.maxycode\` : configuration du projet (JSON)
@@ -293,7 +293,7 @@ Ce dossier est un projet **MaxyStudio** : des blocs Scratch écrits en texte, da
 - \`scripts/<Nom>.mc\` : le code d'un objet. Plusieurs objets peuvent partager le même script.
 - \`assets/\` : modèles 3D (.glb, .gltf, .obj, .fbx, .stl, .ply, .dae), images et sons importés
 
-MaxyStudio surveille ce dossier : une modification faite par un autre outil (éditeur, assistant IA) est rechargée automatiquement.
+MaxyEngine surveille ce dossier : une modification faite par un autre outil (éditeur, assistant IA) est rechargée automatiquement.
 Pour partager le projet, utilise Fichier > Exporter : tout le dossier devient un seul fichier \`.maxycode\`.
 
 ## Syntaxe
@@ -305,7 +305,7 @@ Pour partager le projet, utilise Fichier > Exporter : tout le dossier devient un
 - Fonctions qui renvoient une valeur (MaxyCode) : dans un \`define\`, \`return (valeur)\` renvoie un résultat. On appelle la fonction dans une expression : \`set [aire v] to (carre (5))\`, \`say (salut [Maxy])\`, \`if <(fib (6)) = (8)> then\`. La récursion marche (une fonction peut s'appeler elle-même). Une fonction qui renvoie une valeur s'exécute d'un coup : pas de \`wait\` dedans, et pas d'appel dans \`repeat until\` ou \`wait until\` (range d'abord le résultat dans une variable). Une fonction n'existe que dans le script où elle est définie.
   Exemple : \`define carre (n)\` puis, à la ligne suivante, \`return ((n) * (n))\`. Une condition renvoie 1 (vrai) ou 0 (faux) : \`if <(est pair (4)) = (1)> then\`.
 - Modules (MaxyCode) : \`import [scripts/outils.mc]\`, en haut d'un script, ajoute les fonctions (\`define\`) d'un autre script du projet ; ses \`when\` sont ignorés. Une fonction déjà définie dans le script est gardée. Un module peut en importer un autre.
-- Jeu en ligne (discussion, multijoueur), avec le compte MaxyGame du joueur : \`join room [general]\` entre dans un salon (même nom = même salon pour tous les joueurs du jeu), \`send [Salut !] to room [general]\` envoie un message gardé (100 derniers), \`send instant [x:10] to room [general]\` envoie un message non gardé (positions), \`when message received in room [general]\` se lance à chaque message, avec \`(last message)\`, \`(last message author)\`, \`(last message author id)\` et \`<last message instant?>\`. Aussi \`(my player name)\`, \`(my player id)\`, \`(players in room [general])\`, \`<connected to room [general]?>\`, \`(new private room code)\` (salon privé à partager) et \`leave room [general]\`. En JavaScript : \`const salon = await Maxy.net.join('general')\`, \`salon.on('message', m => ...)\`, \`salon.send(texte)\`, \`salon.live(données)\`. Limites : 2 000 caractères par message, 8 messages gardés toutes les 10 secondes, 40 messages instantanés par seconde ; les gros mots sont masqués. Le jeu en ligne marche dans MaxyStudio (compte MaxyGame connecté) et sur MaxyGame, pas encore dans les applications exportées.
+- Jeu en ligne (discussion, multijoueur), avec le compte MaxyGame du joueur : \`join room [general]\` entre dans un salon (même nom = même salon pour tous les joueurs du jeu), \`send [Salut !] to room [general]\` envoie un message gardé (100 derniers), \`send instant [x:10] to room [general]\` envoie un message non gardé (positions), \`when message received in room [general]\` se lance à chaque message, avec \`(last message)\`, \`(last message author)\`, \`(last message author id)\` et \`<last message instant?>\`. Aussi \`(my player name)\`, \`(my player id)\`, \`(players in room [general])\`, \`<connected to room [general]?>\`, \`(new private room code)\` (salon privé à partager) et \`leave room [general]\`. En JavaScript : \`const salon = await Maxy.net.join('general')\`, \`salon.on('message', m => ...)\`, \`salon.send(texte)\`, \`salon.live(données)\`. Limites : 2 000 caractères par message, 8 messages gardés toutes les 10 secondes, 40 messages instantanés par seconde ; les gros mots sont masqués. Le jeu en ligne marche dans MaxyEngine (compte MaxyGame connecté) et sur MaxyGame, pas encore dans les applications exportées.
 - Scènes (niveaux) : Fichier > Nouvelle scène crée un niveau (scenes/Niveau 2.scene). En jeu, \`go to scene [Niveau 2]\` charge cette scène ; \`(scene name)\` donne le nom de la scène en cours. Les variables de la Scène (score, vies…) gardent leur valeur d'un niveau à l'autre : ne les remets à zéro que dans la scène de départ (Fichier > Définir comme scène de départ).
 - Prefabs : clic droit sur un objet > Créer un prefab (assets/prefabs/Nom.prefab, avec ses enfants et son script). Double-clique sur le prefab, ou glisse-le dans la scène, pour en placer une instance. Dans l'Inspecteur : Appliquer au prefab, puis Mettre à jour les instances.
 - Interface (tous les projets) : onglet Interface. Ajoute textes, boutons, images, barres et panneaux par-dessus le jeu ; le nom de l'élément sert dans les blocs : \`set text of [Score] to (join [Score : ] (score))\`, \`when button [Jouer] clicked\`, \`set bar [Vie] to (50) %\`, \`set image of [Icone] to [assets/coeur.png]\`, \`show element [Menu]\`, \`hide element [Menu]\`.
@@ -315,7 +315,7 @@ Pour partager le projet, utilise Fichier > Exporter : tout le dossier devient un
 - Commentaires : \`// comme ceci\`
 ${type === '3d' ? BLOCKS_3D : type === 'app' ? BLOCKS_UI : ''}
 ## JavaScript (le langage rapide)
-Comme Blueprint et C++ dans Unreal : MaxyCode pour aller vite, JavaScript pour la puissance. À la création d'un script, choisis « JavaScript » : le fichier \`scripts/Nom.js\` s'exécute tel quel dans le moteur, sans traduction. Fichier > Ouvrir dans VS Code (ou VS Code Insiders, Visual Studio 2022) ouvre le projet avec l'autocomplétion (\`types/maxy.d.ts\`) ; ce que tu enregistres là-bas revient tout seul dans MaxyStudio.
+Comme Blueprint et C++ dans Unreal : MaxyCode pour aller vite, JavaScript pour la puissance. À la création d'un script, choisis « JavaScript » : le fichier \`scripts/Nom.js\` s'exécute tel quel dans le moteur, sans traduction. Fichier > Ouvrir dans VS Code (ou VS Code Insiders, Visual Studio 2022) ouvre le projet avec l'autocomplétion (\`types/maxy.d.ts\`) ; ce que tu enregistres là-bas revient tout seul dans MaxyEngine.
 \`\`\`js
 export default class Joueur extends Maxy.Script {
   start() { this.speed = 240; }            // une fois, au lancement

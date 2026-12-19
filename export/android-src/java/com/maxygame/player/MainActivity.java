@@ -26,7 +26,7 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Jeu MaxyStudio sur Android : une page plein écran qui lit les fichiers du jeu livrés dans l'application (assets/www). */
+/** Jeu MaxyEngine sur Android : une page plein écran qui lit les fichiers du jeu livrés dans l'application (assets/www). */
 public class MainActivity extends Activity {
   // Adresse réservée par Google aux fichiers d'une application : rien ne part sur Internet
   private static final String HOTE = "appassets.androidplatform.net";

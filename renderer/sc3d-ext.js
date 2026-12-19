@@ -1,4 +1,4 @@
-// Extension « MaxyCode 3D » : les blocs 3D des projets de MaxyStudio.
+// Extension « MaxyCode 3D » : les blocs 3D des projets de MaxyEngine.
 // Chaque objet de la scène qui a un script est un lutin du même nom : « this object » désigne cet objet.
 (function (Scratch) {
   'use strict';
@@ -9,7 +9,7 @@
   let core = null;
   const coreReady = Scratch.external.importModule(BASE + 'sc3d-core.js').then(m => (core = m));
 
-  // Changement de scène (et chaque lancement dans MaxyStudio) : le moteur recharge l'extension, mais il exécute toujours
+  // Changement de scène (et chaque lancement dans MaxyEngine) : le moteur recharge l'extension, mais il exécute toujours
   // les blocs avec la PREMIÈRE copie. On réutilise donc cette copie : sinon deux mondes 3D seraient simulés et dessinés.
   if (window.__sc3dInstance && window.__sc3dInstance.runtime === runtime) { Scratch.extensions.register(window.__sc3dInstance.ext); return; }
   const GEN = window.__sc3dGen = (window.__sc3dGen || 0) + 1;

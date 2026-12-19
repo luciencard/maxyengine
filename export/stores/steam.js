@@ -10,7 +10,7 @@ function steamFiles(game, appid, depots) {
   out['LISEZ-MOI.txt'] = [`${game.name} ${game.version} pour Steam (application ${appid})`, '',
     '1. Dans Steamworks, page de ton application > SteamPipe > Dépôts : crée ces dépôts s\'ils n\'existent pas.', ...depots.map(d => `   - ${d.id} : ${{ windows: 'Windows', linux: 'Linux + SteamOS', macos: 'macOS' }[d.os]}`),
     '2. Installation > Général > Options de lancement : indique le programme de chaque système.', ...depots.map(d => `   - ${{ windows: 'Windows', linux: 'Linux', macos: 'macOS' }[d.os]} : ${d.exe}`),
-    '3. Publie ces changements dans Steamworks.', '4. Lance Envoyer.bat (Windows) ou envoyer.sh (macOS, Linux). SteamCMD demande ton mot de passe et ton code Steam Guard : ils ne passent jamais par MaxyStudio.',
+    '3. Publie ces changements dans Steamworks.', '4. Lance Envoyer.bat (Windows) ou envoyer.sh (macOS, Linux). SteamCMD demande ton mot de passe et ton code Steam Guard : ils ne passent jamais par MaxyEngine.',
     '5. Dans Steamworks > Builds, choisis la version envoyée et mets-la sur la branche « default » quand tu es prêt.', ''].join('\r\n');
   return out;
 }

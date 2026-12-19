@@ -1,6 +1,6 @@
-# Créer un plugin pour MaxyStudio
+# Créer un plugin pour MaxyEngine
 
-Un plugin ajoute des outils à MaxyStudio : un bouton dans la barre **Plugins**, un élément dans le menu **Plugins**,
+Un plugin ajoute des outils à MaxyEngine : un bouton dans la barre **Plugins**, un élément dans le menu **Plugins**,
 une fenêtre de réglages… Il peut lire et modifier la scène, les fichiers du projet, lancer le jeu, et vérifier le
 projet avant chaque export. C'est le même principe que les plugins de Roblox Studio.
 
@@ -29,9 +29,9 @@ mon-plugin/
 ```
 
 - `id` : minuscules, chiffres et tirets seulement (2 à 41 caractères). Deux plugins ne peuvent pas avoir le même `id`.
-- `icon` : un nom d'icône de MaxyStudio (`plug`, `wrench`, `hammer`, `box`, `rocket`, `gamepad`, `code`…).
+- `icon` : un nom d'icône de MaxyEngine (`plug`, `wrench`, `hammer`, `box`, `rocket`, `gamepad`, `code`…).
 
-`plugin.js` est un module JavaScript qui exporte une fonction `activate`. MaxyStudio l'appelle à l'ouverture
+`plugin.js` est un module JavaScript qui exporte une fonction `activate`. MaxyEngine l'appelle à l'ouverture
 d'un projet, avec l'objet `api` :
 
 ```js
@@ -111,7 +111,7 @@ Un objet 3D ressemble à ceci :
 
 ## 5. Exemples fournis
 
-Deux plugins sont fournis avec MaxyStudio (menu **Plugins → Ajouter un plugin…**). Leur code est un bon point de départ :
+Deux plugins sont fournis avec MaxyEngine (menu **Plugins → Ajouter un plugin…**). Leur code est un bon point de départ :
 
 - **Vérificateur de build** : fichiers manquants, noms en double, scripts vides ou jamais utilisés, avec réparation
   automatique et vérification avant l'export (`api.on('beforeExport')`, `api.scene.update`).

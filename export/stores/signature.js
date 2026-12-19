@@ -14,7 +14,7 @@ const read = (b, p = 0) => { let l = b[p + 1], h = 2; if (l & 128) { const n = l
 /** Nouvelle clé RSA et son certificat (valable 30 ans, comme le demande Google Play). Renvoie { key, cert } en PEM. */
 function newKey(name) {
   const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
-  const cn = seq(set(seq(oid('2.5.4.3'), tlv(0x0c, Buffer.from(String(name || 'Jeu MaxyStudio').slice(0, 60))))));
+  const cn = seq(set(seq(oid('2.5.4.3'), tlv(0x0c, Buffer.from(String(name || 'Jeu MaxyEngine').slice(0, 60))))));
   const time = d => { const s = d.toISOString().replace(/[-:T]/g, '').slice(0, 14) + 'Z'; return d.getUTCFullYear() < 2050 ? tlv(0x17, Buffer.from(s.slice(2))) : tlv(0x18, Buffer.from(s)); };
   const now = new Date(Date.now() - 864e5), end = new Date(now); end.setUTCFullYear(end.getUTCFullYear() + 30);
   const serial = crypto.randomBytes(12); serial[0] = (serial[0] & 0x7f) | 1;
@@ -29,12 +29,12 @@ const wrap = l => { const b = Buffer.from(l); if (b.length <= 70) return l + '\r
 const line = l => { const w = wrap(l); return Buffer.isBuffer(w) ? w : Buffer.from(w); };
 const b64 = b => crypto.createHash('sha256').update(b).digest('base64');
 function signJar(entries, { key, cert }) {
-  const mf = [Buffer.from('Manifest-Version: 1.0\r\nCreated-By: MaxyStudio\r\n\r\n')], sf = [];
+  const mf = [Buffer.from('Manifest-Version: 1.0\r\nCreated-By: MaxyEngine\r\n\r\n')], sf = [];
   for (const [n, v] of Object.entries(entries)) {
     const s = Buffer.concat([line('Name: ' + n), line('SHA-256-Digest: ' + b64(v.data || v)), Buffer.from('\r\n')]);
     mf.push(s); sf.push(line('Name: ' + n), line('SHA-256-Digest: ' + b64(s)), Buffer.from('\r\n'));
   }
-  const M = Buffer.concat(mf), S = Buffer.concat([Buffer.from(`Signature-Version: 1.0\r\nCreated-By: MaxyStudio\r\nSHA-256-Digest-Manifest: ${b64(M)}\r\n\r\n`), ...sf]);
+  const M = Buffer.concat(mf), S = Buffer.concat([Buffer.from(`Signature-Version: 1.0\r\nCreated-By: MaxyEngine\r\nSHA-256-Digest-Manifest: ${b64(M)}\r\n\r\n`), ...sf]);
   // PKCS#7 détaché : certificat + signature du fichier .SF
   const der = certDer(cert), tbs = read(der, read(der).start); let p = tbs.start; const f = []; while (p < tbs.end) { const e = read(der, p); f.push(e); p = e.end; }
   const serial = f[1].all, issuer = f[3].all;

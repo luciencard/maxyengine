@@ -1,10 +1,10 @@
 // Listes communes au Dev Portal et aux pages de jeu : moteur, catégories, appareils, questionnaire d'âge.
 
-/** Moteur accepté : MaxyStudio seulement. */
+/** Moteur accepté : MaxyEngine seulement. */
 export const ENGINES = {
   maxystudio: {
-    name: 'MaxyStudio', file: '.maxycode', accept: '.maxycode,.scratchcode',
-    how: 'Dans MaxyStudio : Fichier, puis Exporter le projet. Tu obtiens un fichier .maxycode.'
+    name: 'MaxyEngine', file: '.maxycode', accept: '.maxycode,.scratchcode',
+    how: 'Dans MaxyEngine : Fichier, puis Exporter le projet. Tu obtiens un fichier .maxycode.'
   }
 };
 
@@ -160,5 +160,5 @@ export const PLAYTIME = { court: 'Moins de 5 minutes', moyen: '5 à 15 minutes',
 export const AI_USE = { non: 'Non', aide: 'Oui, pour m\'aider (idées, code, textes)', contenu: 'Oui, pour des images, des sons ou des musiques du jeu' };
 /** Un texte de la fiche ne doit pas contenir d'adresse web : les liens vont dans la partie Liens. */
 export const hasUrl = t => /https?:\/\/|www\./i.test(t || '');
-/** Types de fichiers acceptés dans un projet MaxyStudio publié. */
+/** Types de fichiers acceptés dans un projet MaxyEngine publié. */
 export const ALLOWED_FILES = /\.(maxycode|scratchcode|scene|mc|sc|js|ts|prefab|anim|md|json|txt|ttf|otf|woff2?|png|jpe?g|gif|webp|svg|wav|mp3|ogg|m4a|glb|gltf|bin|obj|mtl|fbx|stl|ply|dae)$/i;

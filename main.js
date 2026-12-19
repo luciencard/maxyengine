@@ -1,4 +1,4 @@
-// MaxyStudio 2.0 - processus principal Electron
+// MaxyEngine 2.0 - processus principal Electron
 // Un projet est un vrai dossier sur le disque :
 //   MonJeu/
 //     project.maxycode      configuration (type 2d, 3d ou app, scène principale...) ; project.scratchcode avant la 2.1
@@ -15,6 +15,11 @@ app.commandLine.appendSwitch('force_high_performance_gpu');
 app.commandLine.appendSwitch('ignore-gpu-blocklist');
 const path = require('path');
 const fs = require('fs');
+// MaxyEngine s'appelait MaxyStudio : les données déjà sur l'ordinateur (projets récents, plugins, compte, clés Android chiffrées) restent où elles sont
+if (!app.commandLine.hasSwitch('user-data-dir')) {
+  const old = path.join(app.getPath('appData'), 'MaxyStudio');
+  app.setPath('userData', fs.existsSync(old) ? old : path.join(app.getPath('appData'), 'MaxyEngine'));
+}
 const fsp = fs.promises;
 const zlib = require('zlib');
 const crypto = require('crypto');
@@ -157,7 +162,7 @@ function registerProtocol() {
 
 // ---------- Projets récents ----------
 const recentFile = () => path.join(app.getPath('userData'), 'recent-projects.json');
-// ScratchCode Studio s'appelle maintenant MaxyStudio : son dossier de données change, on reprend la liste des projets récents.
+// Encore avant, il s'appelait ScratchCode Studio : son dossier de données change, on reprend la liste des projets récents.
 async function migrateFromScratchCodeStudio() {
   const old = path.join(app.getPath('appData'), 'ScratchCode Studio', 'recent-projects.json');
   if (fs.existsSync(recentFile()) || !fs.existsSync(old)) return;
@@ -301,7 +306,7 @@ async function migrate(dir, config) {
   return next;
 }
 
-// Format des projets : project.maxycode depuis MaxyStudio 2.1 (project.scratchcode avant).
+// Format des projets : project.maxycode depuis MaxyEngine 2.1 (project.scratchcode avant).
 const CFG = 'project.maxycode', OLD_CFG = 'project.scratchcode';
 const isProjectDir = dir => fs.existsSync(path.join(dir, CFG)) || fs.existsSync(path.join(dir, OLD_CFG));
 /** Chemin du fichier de configuration ; un ancien project.scratchcode est renommé en project.maxycode. */
@@ -350,7 +355,7 @@ async function migrateScriptsToMc(dir) {
 
 async function readProject(dir) {
   const cfgPath = await configFile(dir);
-  if (!fs.existsSync(cfgPath)) throw new Error('Ce dossier ne contient pas de projet MaxyStudio (project.maxycode).');
+  if (!fs.existsSync(cfgPath)) throw new Error('Ce dossier ne contient pas de projet MaxyEngine (project.maxycode).');
   let config = JSON.parse(await fsp.readFile(cfgPath, 'utf8'));
   config = await migrate(dir, config);
   await migrateScriptsToMc(dir).catch(e => console.warn('migration .mc', e));
@@ -455,7 +460,7 @@ async function buildPlayArchive(dir, spec) {
       direction: sp.direction == null ? 90 : +sp.direction, draggable: !!sp.draggable, rotationStyle: sp.rotationStyle || 'all around'
     });
   }
-  files['project.json'] = JSON.stringify({ targets, monitors: [], extensions: [], meta: { semver: '3.0.0', vm: '0.2.0', agent: 'MaxyStudio 2.0' } });
+  files['project.json'] = JSON.stringify({ targets, monitors: [], extensions: [], meta: { semver: '3.0.0', vm: '0.2.0', agent: 'MaxyEngine 2.0' } });
   return createZipBuffer(files).toString('base64');
 }
 
@@ -468,7 +473,7 @@ let lastProjectWin = null;
 function createHub() {
   if (hubWin && !hubWin.isDestroyed()) { hubWin.focus(); return; }
   hubWin = new BrowserWindow({
-    width: 980, height: 660, minWidth: 800, minHeight: 540, title: 'MaxyStudio',
+    width: 980, height: 660, minWidth: 800, minHeight: 540, title: 'MaxyEngine',
     backgroundColor: '#1e1f22', icon: path.join(ROOT, 'build', 'icon.png'),
     webPreferences: { preload: path.join(ROOT, 'preload.js'), contextIsolation: true }
   });
@@ -480,7 +485,7 @@ async function openProjectWindow(dir) {
   const project = await readProject(dir);
   await addRecent(dir, project.config.name, project.config.type);
   const win = new BrowserWindow({
-    width: 1500, height: 920, minWidth: 1080, minHeight: 680, title: `${project.config.name} - MaxyStudio`,
+    width: 1500, height: 920, minWidth: 1080, minHeight: 680, title: `${project.config.name} - MaxyEngine`,
     backgroundColor: '#1e1f22', icon: path.join(ROOT, 'build', 'icon.png'),
     webPreferences: { preload: path.join(ROOT, 'preload.js'), contextIsolation: true }
   });
@@ -508,7 +513,7 @@ async function openProjectWindow(dir) {
 async function importArchive(file, parentDir) {
   const entries = readZipBuffer(await fsp.readFile(file));
   const cfgName = Object.keys(entries).find(k => [CFG, OLD_CFG].some(c => k === c || k.endsWith('/' + c)));
-  if (!cfgName) throw new Error("Cette archive ne contient pas de projet MaxyStudio (project.maxycode manquant).");
+  if (!cfgName) throw new Error("Cette archive ne contient pas de projet MaxyEngine (project.maxycode manquant).");
   const prefix = cfgName.slice(0, cfgName.lastIndexOf('project.'));
   let cfg = {};
   try { cfg = JSON.parse(entries[cfgName].toString('utf8')); } catch { /* nom par défaut */ }
@@ -530,7 +535,7 @@ async function openPathArg(p) {
   if (st.isDirectory()) { await openProjectWindow(p); return true; }
   if ([CFG, OLD_CFG].includes(path.basename(p))) { await openProjectWindow(path.dirname(p)); return true; }
   if (/\.(maxycode|scratchcode)$/i.test(p)) {
-    const dir = await importArchive(p, path.join(app.getPath('documents'), 'MaxyStudio Projects'));
+    const dir = await importArchive(p, defaultLocation());
     await openProjectWindow(dir);
     return true;
   }
@@ -538,7 +543,8 @@ async function openPathArg(p) {
 }
 
 // ---------- IPC ----------
-const defaultLocation = () => path.join(app.getPath('documents'), 'MaxyStudio Projects');
+// Le dossier d'avant le changement de nom reste utilisé s'il existe : les projets ne bougent pas
+const defaultLocation = () => { const d = app.getPath('documents'), old = path.join(d, 'MaxyStudio Projects'); return fs.existsSync(old) ? old : path.join(d, 'MaxyEngine Projects'); };
 ipcMain.handle('recent:list', async () => (await readRecent()).filter(p => isProjectDir(p.path)));
 ipcMain.handle('recent:remove', async (_e, dir) => {
   const list = (await readRecent()).filter(p => p.path !== dir);
@@ -560,8 +566,8 @@ ipcMain.handle('project:create', async (_e, opts) => {
 ipcMain.handle('project:open', async (_e, dir) => { await openProjectWindow(dir); return true; });
 ipcMain.handle('project:openAny', async (e) => {
   const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), {
-    title: 'Ouvrir un projet MaxyStudio', properties: ['openFile'],
-    filters: [{ name: 'Projet MaxyStudio (.maxycode)', extensions: ['maxycode', 'scratchcode'] }]
+    title: 'Ouvrir un projet MaxyEngine', properties: ['openFile'],
+    filters: [{ name: 'Projet MaxyEngine (.maxycode)', extensions: ['maxycode', 'scratchcode'] }]
   });
   if (r.canceled || !r.filePaths[0]) return false;
   return openPathArg(r.filePaths[0]);
@@ -570,7 +576,7 @@ ipcMain.handle('project:read', (_e, dir) => readProject(dir));
 ipcMain.handle('project:export', async (e, dir, name) => {
   const r = await dialog.showSaveDialog(BrowserWindow.fromWebContents(e.sender), {
     title: 'Exporter le projet', defaultPath: path.join(app.getPath('documents'), `${safeName(name)}.maxycode`),
-    filters: [{ name: 'Projet MaxyStudio (.maxycode)', extensions: ['maxycode'] }]
+    filters: [{ name: 'Projet MaxyEngine (.maxycode)', extensions: ['maxycode'] }]
   });
   if (r.canceled || !r.filePath) return null;
   await fsp.writeFile(r.filePath, await projectArchive(dir));
@@ -671,7 +677,7 @@ ipcMain.handle('plugins:installFrom', async (e, kind) => {
     const r = await dialog.showOpenDialog(win, { title: 'Dossier du plugin (avec plugin.json)', properties: ['openDirectory'] });
     return r.canceled ? null : installPluginDir(r.filePaths[0]);
   }
-  const r = await dialog.showOpenDialog(win, { title: 'Ajouter un plugin', properties: ['openFile'], filters: [{ name: 'Plugin MaxyStudio', extensions: ['maxyplugin', 'zip'] }] });
+  const r = await dialog.showOpenDialog(win, { title: 'Ajouter un plugin', properties: ['openFile'], filters: [{ name: 'Plugin MaxyEngine', extensions: ['maxyplugin', 'zip'] }] });
   return r.canceled ? null : installPluginArchive(r.filePaths[0]);
 });
 ipcMain.handle('plugins:remove', async (_e, id) => {
@@ -689,7 +695,7 @@ ipcMain.handle('shell:openExternal', (_e, url) => /^https:\/\//.test(url) ? shel
 
 
 // ---------- Assistants IA (MCP) : Claude Desktop, Codex (ChatGPT), Antigravity (Gemini) ----------
-// mcp-server.js est lancé par l'assistant ; il parle à MaxyStudio par ce pont local (127.0.0.1 + jeton aléatoire).
+// mcp-server.js est lancé par l'assistant ; il parle à MaxyEngine par ce pont local (127.0.0.1 + jeton aléatoire).
 const bridgeFile = () => path.join(app.getPath('userData'), 'mcp-bridge.json');
 const mcpWaits = new Map();
 let mcpSeq = 0;
@@ -701,7 +707,7 @@ function activeProjectWin() {
 function askRenderer(win, method, params, timeout = 25000) {
   return new Promise((resolve, reject) => {
     const id = ++mcpSeq;
-    const t = setTimeout(() => { mcpWaits.delete(id); reject(new Error('MaxyStudio ne répond pas.')); }, timeout);
+    const t = setTimeout(() => { mcpWaits.delete(id); reject(new Error('MaxyEngine ne répond pas.')); }, timeout);
     mcpWaits.set(id, { resolve: v => { clearTimeout(t); resolve(v); }, reject: e => { clearTimeout(t); reject(e); } });
     win.webContents.send('mcp:req', id, method, params);
   });
@@ -738,7 +744,7 @@ function startBridge() {
           return reply(200, { result: { active: win ? projectWins.get(win.id) || null : null, open: [...projectWins.values()], version: app.getVersion() } });
         }
         const win = activeProjectWin();
-        if (!win) throw new Error("Aucun projet n'est ouvert dans MaxyStudio.");
+        if (!win) throw new Error("Aucun projet n'est ouvert dans MaxyEngine.");
         reply(200, { result: await bridgeCall(win, msg.method, msg.params || {}) });
       } catch (e) { reply(200, { error: e.message || String(e) }); }
     });
@@ -749,7 +755,7 @@ function startBridge() {
   });
   app.on('will-quit', () => { try { const b = JSON.parse(fs.readFileSync(bridgeFile(), 'utf8')); if (b.pid === process.pid) fs.unlinkSync(bridgeFile()); } catch { /* déjà supprimé */ } });
 }
-// Commande que l'assistant lance : MaxyStudio lui-même en mode Node, avec mcp-server.js
+// Commande que l'assistant lance : MaxyEngine lui-même en mode Node, avec mcp-server.js
 function mcpCommand() {
   const script = path.join(ROOT, 'mcp-server.js');
   const args = app.isPackaged ? [script] : [script];
@@ -774,25 +780,25 @@ function codexAppInstalled() {
   if (process.platform !== 'win32') return process.platform === 'darwin' && fs.existsSync('/Applications/Codex.app');
   try { return fs.readdirSync(path.join(process.env.LOCALAPPDATA || '', 'Packages')).some(n => /^OpenAI\.Codex_/i.test(n)); } catch { return false; }
 }
-/** Codex (application et CLI) : bloc [mcp_servers.maxystudio] dans ~/.codex/config.toml, le reste du fichier est gardé tel quel. */
+/** Codex (application et CLI) : bloc [mcp_servers.maxyengine] dans ~/.codex/config.toml, le reste du fichier est gardé tel quel. */
 function tomlSansMaxy(txt) {
   const out = []; let skip = false;
   for (const line of txt.split(/\r?\n/)) {
     const h = line.match(/^\s*\[([^\]]+)\]\s*(#.*)?$/);
-    if (h) skip = /^mcp_servers\.("maxystudio"|maxystudio)(\.|$)/.test(h[1].trim());
+    if (h) skip = /^mcp_servers\."?(maxystudio|maxyengine)"?(\.|$)/.test(h[1].trim());
     if (!skip) out.push(line);
   }
   return out.join('\n');
 }
 function editToml(file, cmd) {
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (old) fs.writeFileSync(file + '.avant-maxystudio.bak', old);
+  if (old) fs.writeFileSync(file + '.avant-maxyengine.bak', old);
   let txt = tomlSansMaxy(old).replace(/\s*$/, '');
   if (cmd) {
     const q = v => JSON.stringify(String(v));
-    txt += (txt ? '\n\n' : '') + '[mcp_servers.maxystudio]\ncommand = ' + q(cmd.command) + '\nargs = [' + cmd.args.map(q).join(', ') + ']\n';
+    txt += (txt ? '\n\n' : '') + '[mcp_servers.maxyengine]\ncommand = ' + q(cmd.command) + '\nargs = [' + cmd.args.map(q).join(', ') + ']\n';
     const env = Object.entries(cmd.env || {});
-    if (env.length) txt += '\n[mcp_servers.maxystudio.env]\n' + env.map(([k, v]) => k + ' = ' + q(v)).join('\n') + '\n';
+    if (env.length) txt += '\n[mcp_servers.maxyengine.env]\n' + env.map(([k, v]) => k + ' = ' + q(v)).join('\n') + '\n';
   } else txt += '\n';
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, txt);
@@ -806,24 +812,24 @@ function aiTargets() {
   const codexFile = path.join(home, '.codex', 'config.toml');
   const claudeFile = path.join(home, '.claude.json');
   return [
-    { id: 'claude-code', group: 'Claude', label: 'Claude Code (application)', installed: claudeAppInstalled() || fs.existsSync(claudeFile), file: claudeFile, kind: 'claude', cli: claudeCli, note: 'Ouvre une nouvelle session Claude Code : les outils maxystudio y sont.' },
-    { id: 'claude-cli', group: 'Claude', label: 'Claude Code CLI', installed: !!claudeCli, file: claudeFile, kind: 'claude', cli: claudeCli, note: 'Relance claude dans ton terminal : les outils maxystudio y sont (/mcp pour vérifier).' },
-    { id: 'antigravity', group: 'Gemini', label: 'Antigravity', installed: fs.existsSync(path.join(home, '.gemini', 'antigravity')) || fs.existsSync(path.join(home, '.gemini', 'config')), file: path.join(home, '.gemini', 'config', 'mcp_config.json'), kind: 'json', note: 'Redémarre Antigravity pour voir les outils maxystudio.' },
-    { id: 'gemini-cli', group: 'Gemini', label: 'Gemini CLI', installed: !!geminiCli, file: path.join(home, '.gemini', 'settings.json'), kind: 'json', note: 'Relance gemini dans ton terminal : les outils maxystudio y sont (/mcp pour vérifier).' },
-    { id: 'codex-app', group: 'ChatGPT', label: 'Codex (application)', installed: codexAppInstalled() || fs.existsSync(path.join(home, '.codex')), file: codexFile, kind: 'toml', note: 'Ouvre une nouvelle conversation dans Codex : les outils maxystudio y sont.' },
-    { id: 'codex-cli', group: 'ChatGPT', label: 'Codex CLI', installed: !!codexCli, file: codexFile, kind: 'toml', note: 'Relance codex dans ton terminal : les outils maxystudio y sont (/mcp pour vérifier).' }
+    { id: 'claude-code', group: 'Claude', label: 'Claude Code (application)', installed: claudeAppInstalled() || fs.existsSync(claudeFile), file: claudeFile, kind: 'claude', cli: claudeCli, note: 'Ouvre une nouvelle session Claude Code : les outils maxyengine y sont.' },
+    { id: 'claude-cli', group: 'Claude', label: 'Claude Code CLI', installed: !!claudeCli, file: claudeFile, kind: 'claude', cli: claudeCli, note: 'Relance claude dans ton terminal : les outils maxyengine y sont (/mcp pour vérifier).' },
+    { id: 'antigravity', group: 'Gemini', label: 'Antigravity', installed: fs.existsSync(path.join(home, '.gemini', 'antigravity')) || fs.existsSync(path.join(home, '.gemini', 'config')), file: path.join(home, '.gemini', 'config', 'mcp_config.json'), kind: 'json', note: 'Redémarre Antigravity pour voir les outils maxyengine.' },
+    { id: 'gemini-cli', group: 'Gemini', label: 'Gemini CLI', installed: !!geminiCli, file: path.join(home, '.gemini', 'settings.json'), kind: 'json', note: 'Relance gemini dans ton terminal : les outils maxyengine y sont (/mcp pour vérifier).' },
+    { id: 'codex-app', group: 'ChatGPT', label: 'Codex (application)', installed: codexAppInstalled() || fs.existsSync(path.join(home, '.codex')), file: codexFile, kind: 'toml', note: 'Ouvre une nouvelle conversation dans Codex : les outils maxyengine y sont.' },
+    { id: 'codex-cli', group: 'ChatGPT', label: 'Codex CLI', installed: !!codexCli, file: codexFile, kind: 'toml', note: 'Relance codex dans ton terminal : les outils maxyengine y sont (/mcp pour vérifier).' }
   ];
 }
 function aiConnected(t) {
   if (!fs.existsSync(t.file)) return false;
-  if (t.kind === 'toml') { try { return /^\s*\[mcp_servers\.("maxystudio"|maxystudio)\]/m.test(fs.readFileSync(t.file, 'utf8')); } catch { return false; } }
-  try { return !!(JSON.parse(fs.readFileSync(t.file, 'utf8')).mcpServers || {}).maxystudio; } catch { return false; }
+  if (t.kind === 'toml') { try { return /^\s*\[mcp_servers\."?(maxystudio|maxyengine)"?\]/m.test(fs.readFileSync(t.file, 'utf8')); } catch { return false; } }
+  try { const m = JSON.parse(fs.readFileSync(t.file, 'utf8')).mcpServers || {}; return !!(m.maxyengine || m.maxystudio); } catch { return false; }
 }
 function editJson(file, fn) {
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   let cfg = {};
   if (old.trim()) { try { cfg = JSON.parse(old); } catch { throw new Error(`Ce fichier de configuration n'est pas un JSON valide, rien n'a été modifié : ${file}`); } }
-  if (old) fs.writeFileSync(file + '.avant-maxystudio.bak', old);
+  if (old) fs.writeFileSync(file + '.avant-maxyengine.bak', old);
   fn(cfg);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(cfg, null, 2));
@@ -844,13 +850,14 @@ function connectAi(id) {
   const cmd = mcpCommand();
   if (t.kind === 'toml') { editToml(t.file, cmd); return { ok: true, label: t.label, file: t.file, note: t.note }; }
   if (t.kind === 'claude' && t.cli) {
-    claudeCliRun(t.cli, ['mcp', 'remove', '-s', 'user', 'maxystudio']);
-    const args = ['mcp', 'add', '-s', 'user', ...Object.entries(cmd.env).flatMap(([k, v]) => ['-e', `${k}=${v}`]), 'maxystudio', '--', cmd.command, ...cmd.args];
+    for (const n of ['maxystudio', 'maxyengine']) claudeCliRun(t.cli, ['mcp', 'remove', '-s', 'user', n]);
+    const args = ['mcp', 'add', '-s', 'user', ...Object.entries(cmd.env).flatMap(([k, v]) => ['-e', `${k}=${v}`]), 'maxyengine', '--', cmd.command, ...cmd.args];
     if (claudeCliRun(t.cli, args) && aiConnected(t)) return { ok: true, label: t.label, file: t.file, note: t.note };
   }
   editJson(t.file, cfg => {
     cfg.mcpServers = cfg.mcpServers || {};
-    cfg.mcpServers.maxystudio = t.kind === 'claude' ? { type: 'stdio', command: cmd.command, args: cmd.args, env: cmd.env } : { command: cmd.command, args: cmd.args, env: cmd.env };
+    delete cfg.mcpServers.maxystudio;
+    cfg.mcpServers.maxyengine = t.kind === 'claude' ? { type: 'stdio', command: cmd.command, args: cmd.args, env: cmd.env } : { command: cmd.command, args: cmd.args, env: cmd.env };
   });
   return { ok: true, label: t.label, file: t.file, note: t.note };
 }
@@ -858,15 +865,29 @@ function disconnectAi(id) {
   const t = aiTargets().find(x => x.id === id);
   if (!t || !fs.existsSync(t.file)) return { ok: true };
   if (t.kind === 'toml') { editToml(t.file, null); return { ok: true }; }
-  if (t.kind === 'claude' && t.cli && claudeCliRun(t.cli, ['mcp', 'remove', '-s', 'user', 'maxystudio']) && !aiConnected(t)) return { ok: true };
-  editJson(t.file, cfg => { if (cfg.mcpServers) delete cfg.mcpServers.maxystudio; });
+  if (t.kind === 'claude' && t.cli) { for (const n of ['maxystudio', 'maxyengine']) claudeCliRun(t.cli, ['mcp', 'remove', '-s', 'user', n]); if (!aiConnected(t)) return { ok: true }; }
+  editJson(t.file, cfg => { if (cfg.mcpServers) { delete cfg.mcpServers.maxystudio; delete cfg.mcpServers.maxyengine; } });
   return { ok: true };
+}
+/** Après le changement de nom (MaxyStudio.exe n'existe plus), les assistants déjà connectés sont reliés au nouveau programme. */
+function repairAi() {
+  if (!app.isPackaged) return;
+  const done = new Set();
+  for (const t of aiTargets()) {
+    if (done.has(t.file) || !t.installed) continue;
+    done.add(t.file);
+    try {
+      const txt = fs.readFileSync(t.file, 'utf8');
+      const old = t.kind === 'toml' ? /^\s*\[mcp_servers\."?maxystudio"?\]/m.test(txt) : !!(JSON.parse(txt).mcpServers || {}).maxystudio;
+      if (old) connectAi(t.id);
+    } catch { /* assistant jamais configuré, ou fichier illisible : on n'y touche pas */ }
+  }
 }
 require('./maxy-publish.js')({ app, ipcMain, shell, safeStorage, BrowserWindow, nativeImage, buildArchive: projectArchive });
 ipcMain.handle('ai:list', () => aiTargets().map(t => ({ id: t.id, group: t.group, label: t.label, installed: t.installed, connected: aiConnected(t), file: t.file })));
 ipcMain.handle('ai:connect', (_e, id) => connectAi(id));
 ipcMain.handle('ai:disconnect', (_e, id) => disconnectAi(id));
-ipcMain.handle('ai:config', () => { const c = mcpCommand(); return JSON.stringify({ mcpServers: { maxystudio: c } }, null, 2); });
+ipcMain.handle('ai:config', () => { const c = mcpCommand(); return JSON.stringify({ mcpServers: { maxyengine: c } }, null, 2); });
 
 // ---------- Éditeurs de code externes (VS Code, VS Code Insiders, Visual Studio 2022) ----------
 function findEditors() {
@@ -915,6 +936,7 @@ app.whenReady().then(async () => {
   startBridge();
   const arg = process.argv.slice(1).find(a => /\.(maxycode|scratchcode)$/i.test(a));
   if (!(arg && await openPathArg(arg).catch(() => false))) createHub();
+  setTimeout(repairAi, 6000);
   app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createHub(); });
 });
 app.on('open-file', (e, p) => { e.preventDefault(); app.whenReady().then(() => openPathArg(p).catch(() => createHub())); });

@@ -1,4 +1,4 @@
-// Scripts JavaScript de MaxyStudio : un objet peut avoir un script .js à la place d'un script MaxyCode.
+// Scripts JavaScript de MaxyEngine : un objet peut avoir un script .js à la place d'un script MaxyCode.
 // Le script exporte une classe qui étend Maxy.Script :
 //
 //   export default class extends Maxy.Script {
@@ -6,7 +6,7 @@
 //     update(dt) { this.x += Maxy.axis('horizontal') * this.speed; }
 //   }
 //
-// Le code s'exécute tel quel dans le moteur (pas de traduction) : c'est le langage le plus rapide de MaxyStudio.
+// Le code s'exécute tel quel dans le moteur (pas de traduction) : c'est le langage le plus rapide de MaxyEngine.
 // Variables de la Scène, messages, interface et clips sont partagés avec MaxyCode.
 
 import { net } from './maxynet.js';
@@ -70,7 +70,7 @@ class Sprite2D {
   distanceTo(name) { const o = Maxy.find(name); return o ? Math.hypot(o.x - this.x, o.y - this.y) : Infinity; }
 }
 
-/** Objet 3D : un objet three.js du monde de MaxyStudio. */
+/** Objet 3D : un objet three.js du monde de MaxyEngine. */
 class Object3D {
   constructor(obj) { this.o = obj; }
   get W() { return window.__sc3d; }

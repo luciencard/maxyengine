@@ -1,4 +1,4 @@
-// Export d'un jeu MaxyStudio vers chaque plateforme. Ce module ne dépend pas d'Electron : l'application et les tests l'utilisent pareil.
+// Export d'un jeu MaxyEngine vers chaque plateforme. Ce module ne dépend pas d'Electron : l'application et les tests l'utilisent pareil.
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { buildWww } = require('./www'), { buildAndroid } = require('./android'), { newKey, certDer } = require('./signature'), { pngRGBA, pngRGB } = require('./png');

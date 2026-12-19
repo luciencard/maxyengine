@@ -1,4 +1,4 @@
-// Nature : plugin fourni avec MaxyStudio (projets 3D).
+// Nature : plugin fourni avec MaxyEngine (projets 3D).
 // 1. Terrain réaliste : relief déformé, crêtes, puis érosion par la pluie (des milliers de gouttes creusent les vallées
 //    et déposent le sable en bas). 2. Forêt : arbres de l'objet « Arbre », choisis selon l'altitude et la pente.
 

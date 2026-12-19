@@ -6,7 +6,7 @@ const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-rock.js', 'sc3d-ocean.j
 const IGNORE = r => /\.sb3$/i.test(r) || /^(types\/|jsconfig\.json$|exports?\/)/.test(r) || /(^|\/)(\.|Thumbs\.db$)/.test(r);
 
 /**
- * ctx : dossiers de MaxyStudio { root, ui, three, pyodide } ; files : { chemin: Buffer } du projet ; game : { name, type, ... }.
+ * ctx : dossiers de MaxyEngine { root, ui, three, pyodide } ; files : { chemin: Buffer } du projet ; game : { name, type, ... }.
  * Les fichiers du jeu sont livrés un par un : c'est l'application (PC ou téléphone) qui les donne au moteur.
  */
 function buildWww(ctx, files, game) {

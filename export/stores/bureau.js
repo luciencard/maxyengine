@@ -17,7 +17,7 @@ async function moteur(ctx, key, send) {
   const b = Buffer.concat(parts); if (!ok(b)) throw new Error('Le moteur téléchargé est abîmé. Relance l\'export.');
   fs.mkdirSync(ctx.cache, { recursive: true }); fs.writeFileSync(file, b); return b;
 }
-/** Fichiers du moteur : copie de celui de MaxyStudio si c'est le même système, sinon l'archive officielle. */
+/** Fichiers du moteur : copie de celui de MaxyEngine si c'est le même système, sinon l'archive officielle. */
 async function engineFiles(ctx, plat, send) {
   const out = {};
   if (ctx.platform === plat && ctx.execPath && !ctx.forcerTelechargement) {

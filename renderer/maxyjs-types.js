@@ -1,7 +1,7 @@
-// Types des scripts JavaScript de MaxyStudio : autocomplétion dans l'éditeur intégré et dans VS Code
+// Types des scripts JavaScript de MaxyEngine : autocomplétion dans l'éditeur intégré et dans VS Code
 // (fichier types/maxy.d.ts + jsconfig.json écrits dans le projet).
 
-export const MAXY_DTS = `// Types de l'API JavaScript de MaxyStudio (autocomplétion). Ne pas modifier : MaxyStudio réécrit ce fichier.
+export const MAXY_DTS = `// Types de l'API JavaScript de MaxyEngine (autocomplétion). Ne pas modifier : MaxyEngine réécrit ce fichier.
 interface Window { [key: string]: any }
 declare namespace Maxy {
   /** Objet 2D (lutin). */
@@ -202,7 +202,7 @@ export const JSCONFIG = JSON.stringify({ compilerOptions: { target: 'ES2022', mo
 export function pyTemplate(type, name) {
   const cls = String(name || 'Script').replace(/[^A-Za-z0-9_]/g, '') || 'Script';
   const c = /^[A-Za-z_]/.test(cls) ? cls : 'S' + cls;
-  if (type === '3d') return `# Script Python de « ${name} » (MaxyStudio). Le paquet maxycode est déjà installé.
+  if (type === '3d') return `# Script Python de « ${name} » (MaxyEngine). Le paquet maxycode est déjà installé.
 from maxycode import Script, maxy
 
 
@@ -220,7 +220,7 @@ class ${c}(Script):
     def on_click(self):
         print("Cliqué !")
 `;
-  return `# Script Python de « ${name} » (MaxyStudio). Le paquet maxycode est déjà installé.
+  return `# Script Python de « ${name} » (MaxyEngine). Le paquet maxycode est déjà installé.
 from maxycode import Script, maxy
 
 
@@ -238,7 +238,7 @@ class ${c}(Script):
 }
 export function jsTemplate(type, name) {
   const cls = String(name || 'Script').replace(/[^A-Za-z0-9_]/g, '') || 'Script';
-  if (type === '3d') return `// Script JavaScript de « ${name} » (MaxyStudio). Aide : Aide > Guide MaxyCode et JavaScript.
+  if (type === '3d') return `// Script JavaScript de « ${name} » (MaxyEngine). Aide : Aide > Guide MaxyCode et JavaScript.
 export default class ${/^[A-Za-z_]/.test(cls) ? cls : 'S' + cls} extends Maxy.Script {
   start() {
     this.speed = 5;
@@ -256,7 +256,7 @@ export default class ${/^[A-Za-z_]/.test(cls) ? cls : 'S' + cls} extends Maxy.Sc
   }
 }
 `;
-  return `// Script JavaScript de « ${name} » (MaxyStudio). Aide : Aide > Guide MaxyCode et JavaScript.
+  return `// Script JavaScript de « ${name} » (MaxyEngine). Aide : Aide > Guide MaxyCode et JavaScript.
 export default class ${/^[A-Za-z_]/.test(cls) ? cls : 'S' + cls} extends Maxy.Script {
   start() {
     this.speed = 240; // pixels par seconde

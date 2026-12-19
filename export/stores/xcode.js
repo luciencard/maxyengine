@@ -197,7 +197,7 @@ const INFO = '"info" : { "author" : "xcode", "version" : 1 }';
 function xcodeProject(g, www, icon1024) {
   const out = {
     'Jeu.xcodeproj/project.pbxproj': pbx(g), 'Jeu.xcodeproj/xcshareddata/xcschemes/Jeu.xcscheme': SCHEME, 'Jeu/Jeu.swift': SWIFT, 'Jeu/Info.plist': plist(g),
-    // UserDefaults et dates de fichiers ne sont pas lus par l'application ; aucune donnée n'est collectée par MaxyStudio
+    // UserDefaults et dates de fichiers ne sont pas lus par l'application ; aucune donnée n'est collectée par MaxyEngine
     'Jeu/PrivacyInfo.xcprivacy': `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>NSPrivacyTracking</key><false/><key>NSPrivacyTrackingDomains</key><array/><key>NSPrivacyCollectedDataTypes</key><array/><key>NSPrivacyAccessedAPITypes</key><array/></dict></plist>\n`,
     'Jeu/Assets.xcassets/Contents.json': `{ ${INFO} }\n`,
     'Jeu/Assets.xcassets/AppIcon.appiconset/Contents.json': `{ "images" : [ { "filename" : "icone.png", "idiom" : "universal", "platform" : "ios", "size" : "1024x1024" } ], ${INFO} }\n`,

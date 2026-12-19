@@ -128,7 +128,7 @@ export class AnimEditor {
     this.tools.querySelector('#animKey').onclick = () => this.addKey();
     this.tools.querySelector('#animDel').onclick = () => this.deleteKey();
     if (!this.clip) {
-      this.view.innerHTML = `<div class="an-empty"><b>Aucun clip ouvert.</b> Sélectionne un objet, puis clique sur « Nouveau clip ». Place le curseur du temps, déplace l'objet dans la vue Scène et clique sur « Image clé » (K) : MaxyStudio fait la transition entre les poses.</div>`;
+      this.view.innerHTML = `<div class="an-empty"><b>Aucun clip ouvert.</b> Sélectionne un objet, puis clique sur « Nouveau clip ». Place le curseur du temps, déplace l'objet dans la vue Scène et clique sur « Image clé » (K) : MaxyEngine fait la transition entre les poses.</div>`;
       return;
     }
     const c = this.clip, L = c.length;
