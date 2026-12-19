@@ -405,3 +405,4 @@ body.un textarea.f:focus { border-color: var(--accent); }
 #libInfo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #libActions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 #libStore { flex: none; }
+.st .un-btn { white-space: nowrap; flex: none; }

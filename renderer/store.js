@@ -38,10 +38,17 @@ export function initStore(host) {
     return `${size(j.bytes || 0)} sur ${size(pack ? pack.size : 0)}${v > 1000 ? ` · ${(v / 1e6).toFixed(1).replace('.', ',')} Mo/s` : ''}${time}`;
   }
 
+  let loading = false;
   async function refresh() {
-    const [c, p, mine] = await Promise.all([studio.packs.catalog(), studio.plugins.catalog(), studio.plugins.list()]);
-    data = c;
+    loading = true;
+    const online = studio.packs.catalog();
+    online.catch(() => {});
+    // Les plugins sont sur l'ordinateur : affichés tout de suite, sans attendre la liste des packs
+    const [p, mine] = await Promise.all([studio.plugins.catalog(), studio.plugins.list()]);
     plugins = [...p, ...mine.filter(m => !p.some(x => x.id === m.id)).map(m => ({ ...m, own: true, installed: m.version || '1' }))].map(x => ({ ...x, enabled: (mine.find(m => m.id === x.id) || {}).enabled }));
+    if (open) render();
+    let c;
+    try { c = data = await online; } finally { loading = false; }
     for (const x of c.packs) if (x.job && !jobs.has(x.id)) jobs.set(x.id, { id: x.id, ...x.job });
     if (open) render();
   }
@@ -72,9 +79,9 @@ export function initStore(host) {
     const plugs = kind === 'tout' || kind === 'plugins' ? plugins : kind === 'installes' ? plugins.filter(p => p.installed) : [];
     body.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('on', b.dataset.kind === kind));
     const total = data.packs.filter(p => p.installed).reduce((a, p) => a + (p.unpacked || p.size), 0);
-    $('#stInfo').textContent = (data.online ? '' : 'Pas de connexion : liste enregistrée. ') + (total ? `Packs installés : ${size(total)}` : 'Aucun pack installé');
+    $('#stInfo').textContent = (data.online || loading ? '' : 'Pas de connexion : liste enregistrée. ') + (total ? `Packs installés : ${size(total)}` : 'Aucun pack installé');
     list.innerHTML = (kind === 'plugins' ? `<div class="st-note">Un plugin est un programme : il peut lire et modifier tes projets. N'installe que ceux de personnes de confiance.<span class="grow"></span><button class="un-btn sm" data-from="file">Fichier .maxyplugin…</button><button class="un-btn sm" data-from="folder">Dossier…</button></div>` : '') +
-      (packs.map(rowPack).join('') + plugs.map(rowPlugin).join('') || `<div class="st-empty">${kind === 'installes' ? 'Rien d\'installé pour le moment.' : 'Rien à afficher ici. Vérifie ta connexion puis clique sur Actualiser.'}</div>`);
+      (packs.map(rowPack).join('') + plugs.map(rowPlugin).join('') || `<div class="st-empty">${loading ? 'Lecture du magasin…' : kind === 'installes' ? 'Rien d\'installé pour le moment.' : 'Rien à afficher ici. Vérifie ta connexion puis clique sur Actualiser.'}</div>`);
     list.scrollTop = top;
     if (needReload) $('#modalOk').textContent = 'Recharger l\'éditeur';
   }
