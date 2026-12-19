@@ -42,6 +42,7 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: bash essai.sh
+      - run: node tools/image-jeu.js apk.png aab.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android, path: "*.png" }
@@ -62,6 +63,7 @@ jobs:
           }
           jouer /usr/bin/demo-ete deb && echo DEB_OK
           jouer "$PWD/t/demo-ete/demo-ete" tar && echo TAR_OK
+          node tools/image-jeu.js deb.png tar.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: linux, path: "*.png" }
@@ -85,6 +87,7 @@ jobs:
           sleep 5; xcrun simctl io "$ID" screenshot "$GITHUB_WORKSPACE/ios.png"
           xcrun simctl spawn "$ID" launchctl list | grep haydar && echo IOS_VIVANT
           grep -q MAXY_PRET ios.log && echo IOS_PRET
+          node "$GITHUB_WORKSPACE/tools/image-jeu.js" "$GITHUB_WORKSPACE/ios.png"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios, path: "*.png" }
@@ -109,6 +112,7 @@ jobs:
           Get-Process | Where-Object { $_.Path -like '*Maxy.Demo*' } | Select-Object ProcessName, MainWindowTitle | Format-Table
           if (-not (Get-Process | Where-Object { $_.Path -like '*Maxy.Demo*' -and $_.MainWindowTitle })) { exit 1 }; echo MSIX_LANCE
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing; $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i = New-Object System.Drawing.Bitmap $b.Width, $b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0, 0, 0, 0, $i.Size); $i.Save("$PWD\msix.png")
+          node tools/image-jeu.js msix.png; if ($LASTEXITCODE) { exit 1 }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: windows, path: "*.png" }

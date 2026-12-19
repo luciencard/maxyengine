@@ -58,9 +58,10 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
   override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .all }
 
   func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-    guard let u = action.request.url, u.scheme == "https" else { return decisionHandler(.allow) }
-    UIApplication.shared.open(u)
-    decisionHandler(.cancel)
+    guard let u = action.request.url, u.scheme == "https" || u.scheme == "http" else { return decisionHandler(.allow) }
+    // Safari seulement pour un lien touché par le joueur ; les pages internes du jeu (connexion…) se chargent sans le quitter
+    if action.navigationType == .linkActivated || action.targetFrame == nil { UIApplication.shared.open(u); return decisionHandler(.cancel) }
+    decisionHandler(action.targetFrame!.isMainFrame ? .cancel : .allow)
   }
   // Mémoire pleine : le jeu redémarre au lieu de rester sur un écran vide
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }

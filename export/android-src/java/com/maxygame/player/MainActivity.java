@@ -77,6 +77,8 @@ public class MainActivity extends Activity {
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
         if (HOTE.equals(u.getHost())) return false;
+        // Navigateur seulement pour un lien touché par le joueur ; les pages internes du jeu (connexion…) se chargent sans le quitter
+        if (!r.hasGesture()) return r.isForMainFrame();
         if ("https".equals(u.getScheme())) { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { /* aucun navigateur */ } }
         return true;
       }
