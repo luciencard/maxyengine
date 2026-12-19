@@ -21,6 +21,8 @@ const MIME = {
 // Version Steam : l'interface de Steam (Maj+Tab) se dessine par-dessus le jeu seulement avec ces réglages
 if (GAME.steam) { app.commandLine.appendSwitch('in-process-gpu'); app.commandLine.appendSwitch('disable-direct-composition'); }
 app.setName(GAME.name || 'Jeu');
+// Le nom du jeu entre dans l'identité du navigateur, qui n'accepte pas les accents : sans ceci, « Été » ne démarre pas
+app.userAgentFallback = app.userAgentFallback.replace(/[^\x20-\x7e]/g, '');
 // Le jeu a une adresse fixe (app://jeu/) : ses sauvegardes restent d'un lancement à l'autre, et aucun port n'est ouvert sur l'ordinateur
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true, codeCache: true } }]);
 async function serve(req) {
@@ -60,6 +62,8 @@ function start() {
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('app://jeu/')) e.preventDefault(); });
   if (GAME.fullscreen) win.setFullScreen(true);
+  // Sauvegardes écrites sur le disque régulièrement : une coupure de courant ne fait pas perdre la partie
+  setInterval(() => { if (win && !win.isDestroyed()) win.webContents.session.flushStorageData(); }, 5000);
 }
 // Jeu déjà ouvert : sa fenêtre revient devant, et ce deuxième lancement s'arrête
 if (!app.requestSingleInstanceLock()) app.exit(0);
