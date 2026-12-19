@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('studio', {
   platform: process.platform,
   version: () => ipcRenderer.invoke('app:version'),
+  memory: async () => { const m = await process.getProcessMemoryInfo(); return { process: m.residentSet || m.private }; },
   recent: () => ipcRenderer.invoke('recent:list'),
   removeRecent: (dir) => ipcRenderer.invoke('recent:remove', dir),
   pickFolder: (title) => ipcRenderer.invoke('dialog:pickFolder', title),

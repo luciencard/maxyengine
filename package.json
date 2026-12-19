@@ -9,6 +9,7 @@
   "homepage": "https://maxyengine.web.app",
   "scripts": {
     "start": "electron .",
+    "banc": "electron tools/banc",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
     "dist:linux": "electron-builder --linux"

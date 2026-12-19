@@ -277,17 +277,20 @@ function fail(inst, what, e) {
 }
 function call(inst, fn, ...a) {
   if (inst.__dead || typeof inst[fn] !== 'function') return;
+  const P = window.__maxyPerf, on = P && P.on;   // Profiler : temps par langage (js, py, rt)
+  if (on) P.begin(String(inst.__rel).slice(-2).toLowerCase());
   try {
     const r = inst[fn](...a);
     if (r && typeof r.then === 'function') r.catch(e => fail(inst, fn + '()', e));
   } catch (e) { fail(inst, fn + '()', e); }
+  finally { if (on) P.end(); }
 }
 /** Avance les scripts d'une image (enregistrement vidéo image par image, jeu en pause). */
 window.__maxyStep = dt => { if (!state) return; state.dt = dt; state.frame++; for (const i of state.list) call(i, 'update', dt); pressed.clear(); };
 function tick(now) {
   if (!state || state.id !== session) return;
   requestAnimationFrame(tick);
-  const dt = Math.min(0.1, (now - state.last) / 1000);
+  const P = window.__maxyPerf, dt = P && P.banc ? P.banc.dt : Math.min(0.1, (now - state.last) / 1000);
   state.last = now;
   if (!state.on || window.__scPaused) return;
   state.dt = dt; state.frame++;

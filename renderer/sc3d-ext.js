@@ -23,6 +23,8 @@
     lastStep: 0, hud: null, sounds: [], underMouse: '', gravity: 9.81, project: null
   };
   window.__sc3d = W;
+  // Profiler (maxy-perf.js) : absent des jeux exportés, et null quand il est fermé
+  const perf = () => { const P = window.__maxyPerf; return P && P.on ? P : null; };
   if (prev && prev.canvas && prev.canvas.isConnected && prev.renderer) { W.canvas = prev.canvas; W.renderer = prev.renderer; }
   let listening = false;
 
@@ -276,7 +278,11 @@
     const o = pick(e);
     if (o) clickObject(o);
   }
-  function onPointerMove(e) { if (W.running && alive()) { const o = pick(e); W.underMouse = o ? o.name : ''; } }
+  function onPointerMove(e) {
+    if (!W.running || !alive()) return;
+    const P = perf(); if (P) P.begin('souris');
+    try { const o = pick(e); W.underMouse = o ? o.name : ''; } finally { if (P) P.end(); }
+  }
 
   function register(obj) {
     W.objects.set(obj.userData.id, obj);
@@ -514,7 +520,8 @@
   }
   function simulate(dt) {
     boxes.clear();
-    const THREE = core.THREE;
+    const THREE = core.THREE, P = perf();
+    if (P) P.begin('physique');
     for (const [obj, body] of W.bodies) {
       if (!obj.parent) continue;
       body.v.y -= W.gravity * body.gravity * dt;
@@ -535,6 +542,7 @@
     // les terrains creusés sont recalculés une fois par image
     for (const t of dirtyTerrains) { core.refreshTerrainGeometry(t.geometry, t.userData.def.terrain); }
     dirtyTerrains.clear();
+    if (P) { P.end(); P.begin('effets'); }
     for (const m of W.mixers.values()) m.mixer.update(dt);
     core.updateEffects(W.world.scene, dt, false);
     core.updateNature(W.world, dt, { camera: W.camera, renderer: W.renderer, playing: true });
@@ -545,6 +553,7 @@
       }
     }
     updateCamera(dt);
+    if (P) P.end();
   }
   function crosshair(show) {
     if (!W.cross) {
@@ -557,7 +566,8 @@
     W.cross.style.display = show ? 'block' : 'none';
   }
   function updateCamera(dt) {
-    const THREE = core.THREE;
+    const THREE = core.THREE, P = perf();
+    if (P && P.banc) { W.camera = P.banc.view(); return; }   // mesure : trajet de caméra toujours identique
     if (W.vr.session) { placeRig(false, dt); W.camera = W.vr.cam; return; }
     crosshair(!!(W.fps && W.running && document.pointerLockElement));
     if (W.fps && W.fps.obj.parent) {
@@ -588,10 +598,16 @@
     if (!alive()) return;
     if (!xr) { if (W.vr.session) return; requestAnimationFrame(frame); }
     if (!W.world || !W.renderer) return;
-    const dt = Math.max(0, Math.min(0.05, (now - (W.last || now)) / 1000));   // jamais négatif (horloges différentes, pause)
+    const P = perf();
+    const dt = P && P.banc ? P.banc.dt : Math.max(0, Math.min(0.05, (now - (W.last || now)) / 1000));   // jamais négatif (horloges différentes, pause)
     W.last = now;
-    if (W.running && !window.__scPaused) simulate(dt);
-    render();
+    if (P) P.frameStart(W.renderer);
+    try {
+      if (W.running && !window.__scPaused) simulate(dt);
+      if (P) P.begin('rendu');
+      render();
+      if (P) P.end();
+    } finally { if (P) P.frameEnd(W.renderer); }
   }
   function render() {
     if (W.vr.session) { W.renderer.render(W.world.scene, W.vr.cam); return; }

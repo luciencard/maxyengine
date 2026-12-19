@@ -1994,6 +1994,11 @@ async function onEngineFrameLoad(doc) {
   doc.addEventListener('keydown', e => {
     if ([' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key) && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable) e.preventDefault();
   });
+  // Profiler : chargé ici et pas dans les jeux exportés
+  const perf = doc.createElement('script'); perf.src = new URL('maxy-perf.js', location.href).href;
+  perf.onload = () => { const P = frame.contentWindow.__maxyPerf; if (P && studio.memory) P.memory = studio.memory; };
+  doc.head.appendChild(perf);
+  doc.addEventListener('keydown', e => { if (e.key === 'F3') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) toggleProfiler(); } }, true);
   doc.addEventListener('scroll', () => { if (doc.scrollingElement && doc.scrollingElement.scrollTop) doc.scrollingElement.scrollTop = 0; }, true);
   try {
     const sc = await waitEngine();
@@ -2105,6 +2110,29 @@ $('#muteBtn').onclick = e => {
   try { sc.vm.runtime.audioEngine.inputNode.gain.value = on ? 0 : 1; } catch { /* moteur audio absent */ }
   e.currentTarget.textContent = on ? 'Muet' : 'Son';
 };
+// ---------------- Profiler (maxy-perf.js) ----------------
+const perfTool = () => frame.contentWindow && frame.contentWindow.__maxyPerf;
+function toggleProfiler() {
+  const P = perfTool(); if (!P) { toast('Le moteur de jeu se charge encore.'); return; }
+  $('#perfBtn').classList.toggle('on', P.toggle());
+  if (P.visible()) activateTab('game');
+}
+/** Mesure identique à chaque fois : 600 images, même trajet de caméra, clavier et souris ignorés. */
+async function measurePerf() {
+  const P = perfTool(); if (!P || P.banc) return;
+  if (S.mode === 'edit') await play();
+  if (S.mode === 'edit') return;
+  if (S.paused) pause();
+  const b = $('#measureBtn'); b.disabled = true; b.textContent = 'Mesure en cours…'; status('Mesure des performances…');
+  try {
+    if (S.type === '3d') for (let i = 0; i < 300 && !(frame.contentWindow.__sc3d && frame.contentWindow.__sc3d.running); i++) await new Promise(r => setTimeout(r, 100));
+    for (const line of P.report(await P.measure())) log('log', line);
+    showBottom('console');
+  } catch (e) { log('error', 'Mesure impossible : ' + cleanErr(e)); }
+  finally { b.disabled = false; b.textContent = 'Mesurer'; setMode(S.mode); }
+}
+$('#perfBtn').onclick = toggleProfiler;
+$('#measureBtn').onclick = measurePerf;
 function applyMarkers(rel) {
   const m = S.models.get(rel); if (!m || !monaco) return;
   monaco.editor.setModelMarkers(m, 'scratchcode', (S.problems[rel] || []).map(e => ({
@@ -2193,6 +2221,7 @@ const MENUS = {
     { label: 'Projet', ic: 'folder', key: 'Ctrl+5', fn: () => showBottom('project') },
     { label: 'Console', ic: 'terminal', key: 'Ctrl+Maj+C', fn: () => showBottom('console') },
     { label: 'Studio son', ic: 'music', key: 'Ctrl+Maj+M', fn: soundStudio },
+    { label: 'Profiler', ic: 'sliders', key: 'F3', fn: toggleProfiler },
     '-',
     { label: 'Disposition par défaut', ic: 'grid', fn: () => { const m = $('#main'); m.style.removeProperty('--hier-w'); m.style.removeProperty('--insp-w'); m.style.removeProperty('--bottom-h'); localStorage.removeItem('studio.layout'); } }
   ],
@@ -2212,7 +2241,7 @@ document.querySelectorAll('.un-menu').forEach(b => {
   b.onmouseenter = () => { if (document.querySelector('.un-menu.open') && !b.classList.contains('open')) b.click(); };
 });
 function shortcutsHelp() {
-  const rows = [['Lancer / arrêter', 'Ctrl+P'], ['Pause', 'Ctrl+Maj+P'], ['Image suivante', 'Ctrl+Alt+P'], ['Tout enregistrer', 'Ctrl+S'], ['Annuler / rétablir', 'Ctrl+Z / Ctrl+Y'],
+  const rows = [['Lancer / arrêter', 'Ctrl+P'], ['Pause', 'Ctrl+Maj+P'], ['Image suivante', 'Ctrl+Alt+P'], ['Profiler du jeu', 'F3'], ['Tout enregistrer', 'Ctrl+S'], ['Annuler / rétablir', 'Ctrl+Z / Ctrl+Y'],
     ['Dupliquer', 'Ctrl+D'], ['Supprimer', 'Suppr'], ['Renommer', 'F2'], ['Cadrer la sélection', 'F'], ['Outils Main / Déplacer / Pivoter / Redimensionner', 'Q / W / E / R'],
     ['Tourner la caméra de la scène', 'Clic droit'], ['Se déplacer dans la scène', 'Clic droit + ZQSD/WASD'], ['Panoramique', 'Clic molette'], ['Aimantation pendant un déplacement', 'Ctrl'], ['Nouvel objet vide', 'Ctrl+Maj+N']];
   modal('Raccourcis clavier', `<div class="kb">${rows.map(([a, k]) => `<span>${esc(a)}</span><kbd>${esc(k)}</kbd>`).join('')}</div>`, { cancel: '' });
@@ -2240,6 +2269,7 @@ const typing = e => { const t = e.target; return t && (t.tagName === 'INPUT' || 
 window.addEventListener('keydown', e => {
   if ($('#modalBack').classList.contains('show')) return;
   if (e.key === 'Escape' && S.sculpt.tool) { e.preventDefault(); setSculpt(null); return; }
+  if (e.key === 'F3' && !typing(e)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) toggleProfiler(); return; }
   if (e.key === 'F5' && !e.ctrlKey) { e.preventDefault(); e.stopPropagation(); if (S.mode === 'edit') play(true); return; }
   if (e.key === 'F8' && DBG.resume) { e.preventDefault(); e.stopPropagation(); debugContinue(false); return; }
   if (e.key === 'F10' && DBG.resume) { e.preventDefault(); e.stopPropagation(); debugContinue(true); return; }
