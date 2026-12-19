@@ -29,9 +29,15 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     super.viewDidLoad()
     view.backgroundColor = Self.fond
     let c = WKWebViewConfiguration()
-    c.setURLSchemeHandler(fichiers, forURLScheme: "jeu")
+    c.setURLSchemeHandler(fichiers, forURLScheme: "app")
     c.allowsInlineMediaPlayback = true
     c.mediaTypesRequiringUserActionForPlayback = []
+    #if DEBUG
+    // Pendant les essais, les messages du jeu s'affichent dans la console de Xcode
+    let js = "for (const k of ['log', 'warn', 'error']) { const f = console[k]; console[k] = (...a) => { f.apply(console, a); try { webkit.messageHandlers.console.postMessage(k + ' : ' + a.map(String).join(' ')); } catch {} }; }"
+    c.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+    c.userContentController.add(Journal(), name: "console")
+    #endif
     web = WKWebView(frame: view.bounds, configuration: c)
     web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     web.isOpaque = false
@@ -45,7 +51,7 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
     if #available(iOS 16.4, *) { web.isInspectable = true }
     #endif
     view.addSubview(web)
-    web.load(URLRequest(url: URL(string: "jeu://app/jouer.html")!))
+    web.load(URLRequest(url: URL(string: "app://jeu/jouer.html")!))
   }
   override var prefersStatusBarHidden: Bool { true }
   override var prefersHomeIndicatorAutoHidden: Bool { true }
@@ -60,7 +66,13 @@ final class GameController: UIViewController, WKNavigationDelegate, WKUIDelegate
   func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
 }
 
-/// Répond à jeu://app/... avec les fichiers du dossier www de l'application.
+#if DEBUG
+final class Journal: NSObject, WKScriptMessageHandler {
+  func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage) { NSLog("[jeu] %@", String(describing: message.body)) }
+}
+#endif
+
+/// Répond à app://jeu/... avec les fichiers du dossier www de l'application.
 final class GameFiles: NSObject, WKURLSchemeHandler {
   private let root = Bundle.main.bundleURL.appendingPathComponent("www", isDirectory: true).standardizedFileURL
   private var enCours = Set<ObjectIdentifier>()

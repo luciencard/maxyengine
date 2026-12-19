@@ -46,7 +46,7 @@
       status('Ouverture du jeu…', 5);
       let archive;
       if (info.natif) {
-        $('made').textContent = 'Fait avec MaxyStudio';
+        if (info.mobile) $('made').textContent = 'Fait avec MaxyStudio';
         archive = {}; const reste = info.files.slice(); let n = 0;
         await Promise.all(Array.from({ length: 6 }, async () => {
           for (let f; (f = reste.pop());) {
@@ -59,7 +59,7 @@
       const frame = document.createElement('iframe');
       frame.allow = 'fullscreen; autoplay; gamepad';
       document.body.appendChild(frame);
-      await runGame(frame, 'jeu', archive, (level, text) => console[level === 'error' ? 'error' : 'log'](text), (text, f) => status(text, 5 + f * 95), { plein: info.plein !== false, tactile: info.tactile || (info.natif ? 'auto' : 'non') });
+      await runGame(frame, 'jeu', archive, (level, text) => console[level === 'error' ? 'error' : 'log'](text), (text, f) => status(text, 5 + f * 95), { plein: info.plein !== false, tactile: info.tactile || (info.mobile ? 'auto' : 'non') });
       console.log('MAXY_PRET');
       frame.classList.add('ready');
       frame.focus();

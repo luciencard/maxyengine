@@ -62,7 +62,7 @@ async function exportTo(ctx, target, { files, game, icon, keys, out, send = () =
   const I = iconSet(icon), safe = game.exe, pub = { name: game.name, type: game.type, version: game.version, madeWith: game.madeWith, plein: game.plein !== false, tactile: game.tactile || 'auto', fullscreen: !!game.fullscreen };
   send('Préparation du jeu…', 3);
   if (target === 'apk' || target === 'aab' || target === 'ios') {
-    const www = buildWww(ctx, files, pub, { natif: true });
+    const www = buildWww(ctx, files, { ...pub, mobile: true });
     if (target === 'ios') {
       const dir = freshDir(path.join(out, `${safe} (Xcode)`), 'Jeu.xcodeproj'); send('Écriture du projet Xcode…', 50);
       await writeTree(dir, xcodeProject(game, www, I.apple())); return { folder: dir, main: path.join(dir, 'Jeu.xcodeproj') };

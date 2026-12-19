@@ -57,7 +57,7 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq xvfb imagemagick ./sortie/*.deb
           mkdir t && tar xzf sortie/*.tar.gz -C t
           jouer() {
-            xvfb-run -a -s "-screen 0 1280x900x24" bash -c "\"$1\" --enable-logging=stderr > $2.log 2>&1 & p=\$!; for i in \$(seq 1 90); do grep -q MAXY_PRET $2.log && break; sleep 1; done; sleep 4; import -window root $2.png; kill \$p"
+            xvfb-run -a -s "-screen 0 1280x900x24" bash -c "\"$1\" --enable-logging=stderr > $2.log 2>&1 & p=\$!; for i in \$(seq 1 90); do grep -q MAXY_PRET $2.log && break; sleep 1; done; sleep 4; import -window root $2.png; pkill -9 moteur; sleep 1"
             tail -15 $2.log; grep -q MAXY_PRET $2.log
           }
           jouer /usr/bin/demo-ete deb && echo DEB_OK
@@ -80,9 +80,11 @@ jobs:
           ID=$(xcrun simctl list devices available | grep -m1 -E "iPhone (16|17)" | grep -oE "[0-9A-F-]{36}")
           xcrun simctl bootstatus "$ID" -b | tail -2
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Jeu.app
-          xcrun simctl launch "$ID" com.haydar.demo
-          for i in 1 2 3 4 5 6; do sleep 15; xcrun simctl io "$ID" screenshot "$GITHUB_WORKSPACE/ios$i.png"; done
+          xcrun simctl launch --console "$ID" com.haydar.demo > ios.log 2>&1 &
+          for i in $(seq 1 90); do grep -q MAXY_PRET ios.log && break; sleep 2; done; grep "\[jeu\]" ios.log | tail -20
+          sleep 5; xcrun simctl io "$ID" screenshot "$GITHUB_WORKSPACE/ios.png"
           xcrun simctl spawn "$ID" launchctl list | grep haydar && echo IOS_VIVANT
+          grep -q MAXY_PRET ios.log && echo IOS_PRET
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios, path: "*.png" }
