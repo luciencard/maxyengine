@@ -73,6 +73,21 @@ Avant = commit `a60c73c`, 2 essais courts (`phase-3.json`). La mesure de référ
 - **Rapier** (au choix) : 30 corps pendant 4 s donnent la même trajectoire, au bit près, à 30, 60, 144, 240 images par seconde et avec des images irrégulières (`tools/test-rapier.mjs`, 34 essais). 60 corps et 460 obstacles : environ 1,5 ms par pas.
 - Rapier ajoute 4,4 Mo à un jeu exporté, seulement si une scène l'utilise.
 
+## Phase 2c : WebGPU, essayé et laissé désactivé
+
+Même scène avec WebGL2 puis WebGPU (three.js 0.169, Electron 33), 1280 × 720, matériaux standard et une ombre. Médiane de 3 essais, dans `phase-2c-webgpu.json`.
+
+| Scène | Processeur, WebGL2 → WebGPU | Image finie, WebGL2 → WebGPU |
+|---|---|---|
+| 500 objets séparés | 3,1 → 9,6 ms | 9,0 → 24,2 ms |
+| 2000 objets séparés | 8,7 → 23,7 ms | 18,6 → 54,3 ms |
+| 20 000 cubes en un seul dessin | 0,8 → 1,8 ms | 13,9 → 15,3 ms |
+
+- WebGPU est plus lent dans les trois cas. Le moteur ne le propose donc pas, et aucune étiquette ne l'annonce.
+- Ses images ont en plus un grain sur les objets qui reçoivent une ombre, et un fond plus clair.
+- « Image finie » attend la carte graphique à chaque image : ce temps sert à comparer les deux, il ne donne pas les FPS d'un jeu.
+- Ces chiffres valent pour ce PC et cette version de three.js. À refaire après une mise à jour : `node_modules/electron/dist/electron.exe tools/webgpu`.
+
 ## Quel chiffre comparer
 
 Le **coût corrigé** : temps processeur du jeu divisé par celui d'un calcul étalon fait au même moment (100 = autant que l'étalon). Sur un portable, la vitesse du processeur change sans arrêt, donc les FPS et les millisecondes ne se comparent pas d'un jour à l'autre.

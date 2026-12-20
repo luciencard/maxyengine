@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Mesure</title><style>html,body{margin:0;overflow:hidden;background:#000}canvas{display:block}</style>
+<script type="module">
+const q = new URLSearchParams(location.search), gpu = q.get('api') === 'webgpu', [kind, n] = q.get('scene').split('-');
+window.mesure = (async () => {
+  const T = await import(gpu ? '/node_modules/three/build/three.webgpu.js' : '/node_modules/three/build/three.module.js');
+  const r = gpu ? new T.WebGPURenderer({ antialias: true, powerPreference: 'high-performance' }) : new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  if (gpu) await r.init();
+  // three.js revient tout seul à WebGL2 si WebGPU manque : dans ce cas la mesure ne vaudrait rien
+  if (gpu && !r.backend.isWebGPUBackend) throw new Error('WebGPU absent, three.js est revenu à WebGL2');
+  r.setPixelRatio(1); r.setSize(1280, 720); r.shadowMap.enabled = true; r.toneMapping = T.ACESFilmicToneMapping; document.body.append(r.domElement);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(55, 1280 / 720, 0.1, 300); scene.background = new T.Color('#88aacc'); cam.position.set(0, 28, 46); cam.lookAt(0, 0, 0);
+  const sun = new T.DirectionalLight('#fff', 3); sun.position.set(30, 50, 20); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, far: 150 });
+  scene.add(sun, new T.HemisphereLight('#bcd', '#654', 1));
+  const ground = new T.Mesh(new T.PlaneGeometry(100, 100).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#667755', roughness: 0.9 })); ground.receiveShadow = true; scene.add(ground);
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const geo = kind === 'objets' ? new T.IcosahedronGeometry(0.5, 2) : new T.BoxGeometry(0.35, 0.35, 0.35), count = +n, moving = [];
+  if (kind === 'objets') {
+    const mats = Array.from({ length: 20 }, (_, i) => new T.MeshStandardMaterial({ color: new T.Color().setHSL(i / 20, 0.6, 0.5), roughness: 0.2 + i / 30, metalness: i % 3 ? 0 : 0.8 }));
+    for (let i = 0; i < count; i++) { const m = new T.Mesh(geo, mats[i % 20]); m.position.set(rnd() * 70 - 35, 0.5 + rnd() * 5, rnd() * 70 - 35); m.castShadow = m.receiveShadow = true; scene.add(m); moving.push(m); }
+  } else {
+    const m = new T.InstancedMesh(geo, new T.MeshStandardMaterial({ color: '#cc8855', roughness: 0.6 }), count), x = new T.Matrix4();
+    for (let i = 0; i < count; i++) m.setMatrixAt(i, x.makeTranslation(rnd() * 70 - 35, 0.2 + rnd() * 6, rnd() * 70 - 35)); m.castShadow = m.receiveShadow = true; scene.add(m);
+  }
+  const gl = gpu ? null : r.getContext(), px = new Uint8Array(4), cpu = [], total = [], frame = () => new Promise(requestAnimationFrame);
+  const done = () => (gpu ? r.backend.device.queue.onSubmittedWorkDone() : gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px));
+  for (let f = 0; f < 240; f++) {
+    await frame(); const a = performance.now();
+    for (let i = 0; i < moving.length; i++) moving[i].rotation.y = f * 0.02 + i;
+    r.render(scene, cam); const b = performance.now(); await done(); const c = performance.now();
+    if (f >= 90) { cpu.push(b - a); total.push(c - a); }      // les premières images préparent les shaders
+  }
+  const med = l => l.sort((x, y) => x - y)[l.length >> 1];
+  return { backend: gpu ? 'WebGPU' : 'WebGL2', cpu: med(cpu), total: med(total) };
+})();
+window.mesure.catch(() => {});
+</script>

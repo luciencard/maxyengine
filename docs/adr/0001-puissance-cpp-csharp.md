@@ -98,7 +98,7 @@ Maxy.cs ── dotnet ─> script.dll ─ .NET WASM ┘
 | 4b | C++ | Erreur, crash et boucle sans fin n'arrêtent pas l'éditeur |
 | 4c | C# | Mêmes critères |
 | 4d | MCP, exports, modèles, coloration | Les essais automatiques d'export passent |
-| 2c | WebGPU expérimental | Mesuré, sinon il reste désactivé |
+| 2c | WebGPU expérimental | Mesuré le 20 décembre 2026 : plus lent que WebGL2 dans les 3 scènes, il reste désactivé |
 | 5 | Scène à 6 langages, tableau avant/après, documentation | Tous les tests passent |
 
 La seule différence avec ta liste : WebGPU passe après C++ et C#. Chaque lot est un commit séparé. Rien n'est publié avant la fin d'un lot testé.
