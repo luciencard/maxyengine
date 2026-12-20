@@ -66,6 +66,12 @@ declare namespace Maxy {
     start?(): void | Promise<void>;
     /** Appelé à chaque image ; dt = secondes depuis l'image précédente. */
     update?(dt: number): void;
+    /** Appelé 60 fois par seconde de jeu, quelle que soit la vitesse de l'ordinateur : idéal pour la physique. */
+    fixedUpdate?(dt: number): void;
+    /** Cet objet vient d'en toucher un autre (other.name). */
+    onCollision?(other: Sprite2D & Object3D): void;
+    /** L'objet est supprimé, ou le jeu s'arrête. */
+    onDestroy?(): void;
     /** Clic sur cet objet. */
     onClick?(): void;
     /** Message envoyé par Maxy.send() ou par MaxyCode (broadcast). */

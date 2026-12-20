@@ -145,6 +145,7 @@ function resolveAppPath(urlPath) {
   return path.join(ENGINE_DIR, p === '/' ? 'index.html' : p.slice(1));
 }
 
+const { guardLoops } = require('./maxy-guard.js');
 function registerProtocol() {
   protocol.handle('app', async (request) => {
     const url = new URL(request.url);
@@ -154,7 +155,8 @@ function registerProtocol() {
     try {
       const stat = await fsp.stat(file).catch(() => null);
       if (stat && stat.isDirectory()) file = path.join(file, 'index.html');
-      const data = await fsp.readFile(file);
+      let data = await fsp.readFile(file);
+      if (url.pathname.startsWith('/project/') && /\.m?js$/i.test(file)) data = guardLoops(data.toString('utf8'));
       return new Response(data, { headers: { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-cache' } });
     } catch {
       return new Response('Not found', { status: 404 });

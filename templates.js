@@ -314,6 +314,8 @@ Pour partager le projet, utilise Fichier > Exporter : tout le dossier devient un
 - Animation : onglet Animation en bas. Sélectionne un objet, « Nouveau clip », place le curseur du temps, déplace l'objet puis « Image clé » (K). Le clip (assets/animations/Nom.anim) joue au démarrage si l'objet a le composant Animation. Blocs : \`play clip [Porte]\`, \`play clip [Porte] once\`, \`stop clip\`, \`<clip playing?>\`.
 - Débogueur : clique dans la marge d'un script (à gauche des numéros de ligne) pour poser un point d'arrêt, puis lance avec Déboguer (F5). Le jeu s'arrête sur cette ligne : l'onglet Débogueur montre les variables (double-clic pour changer une valeur) et les lignes les plus exécutées. F10 passe à la ligne suivante, F8 continue.
 - Bibliothèque standard : \`import [maths]\` donne \`(max (a) (b))\`, \`(min (a) (b))\`, \`(borne (x) (bas) (haut))\`, \`(distance (x1) (y1) (x2) (y2))\`, \`(interpoler (a) (b) (t))\`, \`(signe (x))\`, \`(arrondir (x) (chiffres))\`, \`(pourcentage (part) (total))\`. \`import [texte]\` donne \`(repeter [ab] (3))\`, \`(inverser [texte])\`. \`import [hasard]\` donne \`(pile ou face)\` (0 ou 1) et \`(chance (30))\` (1 dans 30 % des cas).
+- Moments de vie, les mêmes dans tous les langages : \`when physics step\` (60 fois par seconde de jeu, sur tous les ordinateurs), \`when this object collides with [anything]\` (une fois par contact ; \`(object hit)\` donne le nom de l'autre), \`when this object is deleted\` (projets 3D). En JavaScript : fixedUpdate, onCollision, onDestroy ; en Python et Rattle : fixed_update, on_collision, on_destroy.
+- Boucle sans fin : dans l'éditeur, un script qui bloque le jeu plus de 5 secondes est arrêté, avec sa ligne dans la console. Les autres continuent.
 - Commentaires : \`// comme ceci\`
 ${type === '3d' ? BLOCKS_3D : type === 'app' ? BLOCKS_UI : ''}
 ## JavaScript (le langage rapide)
@@ -328,6 +330,9 @@ export default class Joueur extends Maxy.Script {
   }
   onClick() { this.say('Bonjour !', 1.5); }
   onMessage(message, data) { }             // messages de Maxy.send() et de MaxyCode (broadcast)
+  fixedUpdate(dt) { }                      // 60 fois par seconde de jeu, sur tous les ordinateurs : idéal pour la physique
+  onCollision(other) { this.log('touche', other.name); }   // au moment où l'objet en touche un autre
+  onDestroy() { }                          // l'objet est supprimé, ou le jeu s'arrête
 }
 \`\`\`
 - Objet : \`this.x\`, \`this.y\`, \`this.direction\`, \`this.size\`, \`this.costume\`, \`this.move()\`, \`this.say()\`, \`this.touching('Mur')\` ; en 3D \`this.position\`, \`this.rotation\`, \`this.moveForward()\`, \`this.rotate(x, y, z)\`, \`this.jump()\`, \`this.velocity\`, \`this.onGround\`, \`this.playAnimation()\`.

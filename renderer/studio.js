@@ -1404,6 +1404,8 @@ async function runScene(sc, scene, vars, name, debug = DBG.on) {
     for (const e of errs) { errors++; log('error', e.message, { loc: { rel, line: e.line } }); }
   };
   const stageRel = S.type === '3d' ? scene.worldScript : scene.stage.script;
+  // dans l'éditeur, une boucle sans fin dans un define! rend la main au lieu de tout bloquer
+  try { vm.setCompilerOptions({ warpTimer: true }); } catch { /* ancien moteur */ }
   await compile(vm.runtime.getTargetForStage(), stageRel);
   const byName = new Map(vm.runtime.targets.filter(t => t.isOriginal && !t.isStage).map(t => [t.getName(), t]));
   for (const o of scene.objects) {

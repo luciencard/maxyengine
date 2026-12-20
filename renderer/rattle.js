@@ -349,7 +349,7 @@ const STATIC = { 'Vec3::new': 'Vec3,f32,f32,f32|$.v3($0,$1,$2)', 'mem::swap': '(
 const CONSTS = { PI: Math.PI, TAU: Math.PI * 2, E: Math.E, FRAC_PI_2: Math.PI / 2, FRAC_PI_4: Math.PI / 4, SQRT_2: Math.SQRT2 };
 const RANGES = { i8: [-128, 127], i16: [-32768, 32767], i32: [-2147483648, 2147483647], i64: [-9007199254740991, 9007199254740991], isize: [-9007199254740991, 9007199254740991], u8: [0, 255], u16: [0, 65535], u32: [0, 4294967295], u64: [0, 9007199254740991], usize: [0, 9007199254740991] };
 const FIELDS = { Object: { x: F32, y: F32, z: F32, direction: F32, size: F32, visible: BOOL }, Vec3: { x: F32, y: F32, z: F32 }, Mouse: { x: F32, y: F32, down: BOOL } };
-const SCRIPT = { start: 0, update: 1, on_click: 0, on_message: 1 };
+const SCRIPT = { start: 0, update: 1, fixed_update: 1, on_collision: 1, on_click: 0, on_message: 1, on_destroy: 0 };
 const JSKW = new Set('arguments await break case catch class const continue debugger default delete do else enum eval export extends false finally for function if implements import in instanceof interface let new null package private protected public return static super switch this throw true try typeof var void while with yield undefined NaN Infinity M $ self'.split(' '));
 const sigCache = new Map();
 /** « iter<A>,fn(E)->A|code » devient { ret, args, js }. */
@@ -396,9 +396,9 @@ class Compiler {
   allConsts() { return [...this.consts.values(), ...[...this.adts.values()].flatMap(a => (a.c ? [...a.c.values()].map(c => ((c.adt = a), c)) : []))]; }
   guard(f) { try { f(); } catch (e) { if (!(e instanceof RattleError)) throw e; if (this.errors.length < 20) this.errors.push({ message: e.message, line: e.line, col: e.col }); } }
   checkHook(f) {
-    if (f.name === 'new' || f.name === 'default') return; if (!(f.name in SCRIPT)) err(`Script n'a pas de méthode « ${f.name} ». Méthodes : new, start, update, on_click, on_message. Mets les autres dans « impl ${this.selfT.n} ».`, f);
-    const want = { start: 'fn start(&mut self, me: &mut Object)', update: 'fn update(&mut self, me: &mut Object, dt: f32)', on_click: 'fn on_click(&mut self, me: &mut Object)', on_message: 'fn on_message(&mut self, me: &mut Object, message: &str)' }[f.name];
-    const ok = f.self && f.params.length === 1 + SCRIPT[f.name] && unify(f.pt[0], OBJ) && (!SCRIPT[f.name] || R(f.pt[1]).k === (f.name === 'update' ? 'float' : 'str')); if (!ok) err(`Signature attendue : ${want}`, f);
+    if (f.name === 'new' || f.name === 'default') return; if (!(f.name in SCRIPT)) err(`Script n'a pas de méthode « ${f.name} ». Méthodes : new, start, update, fixed_update, on_collision, on_click, on_message, on_destroy. Mets les autres dans « impl ${this.selfT.n} ».`, f);
+    const want = { start: 'fn start(&mut self, me: &mut Object)', update: 'fn update(&mut self, me: &mut Object, dt: f32)', on_click: 'fn on_click(&mut self, me: &mut Object)', on_message: 'fn on_message(&mut self, me: &mut Object, message: &str)', fixed_update: 'fn fixed_update(&mut self, me: &mut Object, dt: f32)', on_collision: 'fn on_collision(&mut self, me: &mut Object, other: &mut Object)', on_destroy: 'fn on_destroy(&mut self, me: &mut Object)' }[f.name];
+    const ok = f.self && f.params.length === 1 + SCRIPT[f.name] && unify(f.pt[0], OBJ) && (!SCRIPT[f.name] || (f.name === 'on_collision' ? unify(f.pt[1], OBJ) : R(f.pt[1]).k === (f.name === 'on_message' ? 'str' : 'float'))); if (!ok) err(`Signature attendue : ${want}`, f);
   }
   sigFn(f) { f.pt = f.params.map(p => this.ty(p.t)); f.rt = this.ty(f.ret); }
   ty(t) {
@@ -865,7 +865,8 @@ export function rattleScript({ src, rel, maxy, me, print }) {
   const where = e => { const l = c.map[stackLine(e, url) - off - 1]; return l ? `ligne ${l} : ` : ''; };
   const safe = f => (...a) => { ticks = 0; io = { print: s => print(s, 'log'), warn: s => print(s, 'warn') }; try { return f(...a); } catch (e) { throw Object.assign(new Error(where(e) + (e instanceof RangeError ? 'trop d\'appels imbriqués (récursion sans fin ?)' : e.message)), { py: true }); } };
   const s = safe(() => P.make())(), has = h => P.hooks.includes(h), o = { state: s };
-  if (has('start')) o.start = safe(() => s.m_start(me)); if (has('update')) o.update = safe(dt => s.m_update(me, dt)); if (has('on_click')) o.onClick = safe(() => s.m_on_click(me)); if (has('on_message')) o.onMessage = safe(m => s.m_on_message(me, String(m))); return o;
+  if (has('start')) o.start = safe(() => s.m_start(me)); if (has('update')) o.update = safe(dt => s.m_update(me, dt)); if (has('on_click')) o.onClick = safe(() => s.m_on_click(me)); if (has('on_message')) o.onMessage = safe(m => s.m_on_message(me, String(m)));
+  if (has('fixed_update')) o.fixedUpdate = safe(dt => s.m_fixed_update(me, dt)); if (has('on_collision')) o.onCollision = safe(x => s.m_on_collision(me, x)); if (has('on_destroy')) o.onDestroy = safe(() => s.m_on_destroy(me)); return o;
 }
 
 /** Tout ce que le moteur offre à un script Rattle, en signatures Rust : sert au guide, à la saisie assistée et aux IA. */

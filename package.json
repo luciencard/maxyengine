@@ -39,6 +39,7 @@
       "mcp-server.js",
       "maxy-tools.js",
       "maxy-packs.js",
+      "maxy-guard.js",
       "packs.json",
       "maxy-publish.js",
       "export/**",

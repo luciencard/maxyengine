@@ -113,6 +113,9 @@ def _find(ns):
 `;
 
 let PY = null;
+let isStuck = () => false, told = 0;
+/** Une interruption par seconde au plus : Python doit pouvoir écrire son message d'erreur. */
+const interrupt = () => { if (!isStuck() || performance.now() - told < 1000) return 0; told = performance.now(); return 2; };
 let who = 'Python';
 
 /** Charge Python (une seule fois par page) et installe le paquet maxycode. */
@@ -123,6 +126,8 @@ export function loadPython(print) {
     const { loadPyodide } = await import(base + 'pyodide.mjs');
     const py = await loadPyodide({ indexURL: base });
     py.setStdout({ batched: s => print(s, 'log', who) });
+    // Boucle sans fin : Python lit ce « tampon » pendant qu'il tourne ; 2 = interruption (comme Ctrl+C)
+    try { py.setInterruptBuffer({ get 0() { return interrupt(); }, set 0(_v) { /* toujours recalculé */ } }); } catch (e) { print('Garde des boucles Python indisponible : ' + (e.message || e), 'warn', who); }
     py.setStderr({ batched: s => print(s, 'warn', who) });
     const site = py.runPython('import site; site.getsitepackages()[0]');
     py.FS.mkdirTree(site + '/maxycode');
@@ -142,7 +147,8 @@ export function loadPython(print) {
 export function pyMessage(e, rel) {
   const s = String(e && e.message || e);
   const lines = s.trim().split('\n');
-  const last = lines[lines.length - 1];
+  let last = lines[lines.length - 1];
+  if (/^KeyboardInterrupt/.test(last)) last = 'boucle sans fin : le script a bloqué le jeu pendant 5 secondes. Vérifie la condition de sortie';
   const esc = rel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const all = [...s.matchAll(new RegExp(`File "${esc}", line (\\d+)`, 'g'))];
   return (all.length ? `ligne ${all[all.length - 1][1]} : ` : '') + last;
@@ -152,8 +158,10 @@ export function pyMessage(e, rel) {
  * Crée l'instance d'un script Python : renvoie un objet JavaScript (start, update, onMessage, onClick)
  * relié à la classe Python, ou lève une erreur lisible.
  */
-export async function pythonScript({ src, rel, name, base, print, makeBase, sharedProps }) {
+export async function pythonScript({ src, rel, name, base, print, makeBase, sharedProps, stuck, wake = () => {} }) {
   const py = await loadPython(print);
+  if (stuck) isStuck = stuck;
+  wake();
   who = name;
   const mod = 'maxy_' + rel.replace(/\.py$/i, '').replace(/[^A-Za-z0-9_]/g, '_');
   const ns = py.toPy({ __name__: mod, __file__: rel });
@@ -164,7 +172,7 @@ export async function pythonScript({ src, rel, name, base, print, makeBase, shar
   const cls = mc._find(ns);
   if (!cls) { ns.destroy(); throw new Error('le script doit définir une classe qui hérite de Script (from maxycode import Script).'); }
   const j = makeBase();
-  let inst;
+  let inst; wake();
   try { inst = mc._make(cls, j, py.toPy(sharedProps)); } catch (e) { throw new Error(pyMessage(e, rel)); }
   const has = n => py.runPython(`lambda o, n: callable(getattr(type(o), n, None))`)(inst, n);
   const wrap = (js, ...names) => {
@@ -178,6 +186,9 @@ export async function pythonScript({ src, rel, name, base, print, makeBase, shar
   };
   wrap('start', 'start');
   wrap('update', 'update');
+  wrap('fixedUpdate', 'fixed_update', 'fixedUpdate');
+  wrap('onCollision', 'on_collision', 'onCollision');
+  wrap('onDestroy', 'on_destroy', 'onDestroy');
   wrap('onMessage', 'on_message', 'onMessage');
   wrap('onClick', 'on_click', 'onClick');
   j.__py = inst;

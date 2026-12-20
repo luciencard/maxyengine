@@ -347,7 +347,7 @@
     W.defaultCam.position.set(0, 4, 9);
     W.defaultCam.lookAt(0, 0, 0);
     W.camera = camObj || W.defaultCam;
-    startRapier(R);
+    readHats(); startRapier(R);
     W.running = true;
     W.last = performance.now();
   }
@@ -381,6 +381,7 @@
     W.objects.delete(o.userData.id); W.bodies.delete(o); W.mixers.delete(o);
     if (!removed.length) removedAt = performance.now();
     removed.push(o);
+    if (W.running && !o.userData.def.temp) gone.push(o);
   }
 
   W.dispose = () => { stopWorld(); if (W.batches) W.batches.dispose(); if (W.lod) W.lod.dispose(); if (W.world && core) core.freeWorld(W.world, null); W.world = null; };
@@ -391,12 +392,47 @@
   // Deux moteurs au choix (environment.physics) : « classique » (boîtes droites, sc3d-grid.js) et « rapier » (sc3d-rapier.js).
   let grid = null;
   coreReady.then(() => { grid = core.collisionGrid(core.worldBox); for (const [id, o] of W.objects) grid.objects.set(id, o); W.objects = grid.objects; });
+  // ---------- Pas fixe, collisions et destruction : annoncés aux scripts (W.life, maxyjs.js) et aux blocs MaxyCode ----------
+  // Les contacts sont notés pendant le calcul et annoncés après : un script peut alors supprimer un objet sans danger.
+  const contacts = new Map(); let hits = [], late = [], gone = [], beat = 0, rest = 0, mc = {};
+  const spriteOf = o => runtime.targets.find(x => x.isOriginal && !x.isStage && x.getName() === o.name);
+  /** Blocs MaxyCode utilisés par ce jeu : on ne calcule rien pour ceux qui n'y sont pas. */
+  function readHats() {
+    mc = window.__maxyPlus ? window.__maxyPlus.life.used() : {};
+    contacts.clear(); late = []; W.life = null; hits = []; gone = []; rest = 0;
+  }
+  function fixedStep(dt) {
+    if (W.life) W.life.fixed(dt);
+    if (mc.Step) window.__maxyPlus.life.step();
+  }
+  function hit(a, b) {
+    const x = a.userData.id, y = b.userData.id, k = x < y ? x + '|' + y : y + '|' + x, c = contacts.get(k);
+    if (c && beat - c.n <= 3) { c.n = beat; return; }      // toujours en contact : déjà annoncé
+    contacts.set(k, { a, b, n: beat }); if (W.life || mc.Collide) hits.push([a, b]);
+  }
+  /** Les scripts sont prêts (Python met quelques secondes) : ils apprennent aussi les contacts déjà en cours. */
+  W.listen = life => {
+    W.life = life; late = [];
+    if (W.rapier) W.rapier.contacts((a, b) => late.push([a, b])); else for (const c of contacts.values()) if (beat - c.n <= 3) late.push([c.a, c.b]);
+  };
+  function announce() {
+    beat++;
+    if (beat % 600 === 0) for (const [k, c] of contacts) if (beat - c.n > 3) contacts.delete(k);
+    const list = hits, del = gone, old = late; hits = []; gone = []; late = [];
+    if (W.life) for (const [a, b] of old) if (a.parent && b.parent && !list.some(([x, y]) => (x === a && y === b) || (x === b && y === a))) W.life.hit(a, b);
+    for (const [a, b] of list) {
+      if (!a.parent || !b.parent) continue;
+      if (W.life) W.life.hit(a, b);
+      if (mc.Collide) for (const [me, o] of [[a, b], [b, a]]) window.__maxyPlus.life.collide(spriteOf(me), o.name);
+    }
+    for (const o of del) { if (W.life) W.life.removed(o); if (mc.Deleted) window.__maxyPlus.life.deleted(spriteOf(o)); }
+  }
   // Déplace un objet axe par axe et le repousse hors des collisions. Retourne les axes bloqués.
   function moveWithCollision(obj, delta, body) {
     const blocked = { x: false, y: false, z: false };
     if (!obj.userData.def.collider) obj.position.add(delta);
     else if (W.rapier) W.rapier.slide(obj, delta, blocked, body);
-    else { grid.slide(obj, delta, blocked, body); groundOnTerrain(obj, body, blocked); }
+    else { grid.slide(obj, delta, blocked, body, o => hit(obj, o)); groundOnTerrain(obj, body, blocked); }
     return blocked;
   }
   /** Prépare Rapier si la scène le demande. S'il ne se charge pas, la physique classique prend le relais et la console le dit. */
@@ -408,7 +444,7 @@
     W.rapier = R && core.rapierWorld(R, {
       objects: W.objects, bodies: W.bodies, gravity: () => W.gravity,
       terrain: o => { const t = o.userData.def.terrain, heights = core.terrainHeights(t); return { res: Math.round(Math.sqrt(heights.length)) - 1, size: +t.size || 60, heights }; },
-      float: (o, body, dt) => floatOnWater(o, body, dt)
+      float: (o, body, dt) => floatOnWater(o, body, dt), fixed: fixedStep, hit
     });
   }
   // ---------- Sable qui se déforme (terrain « déformable ») ----------
@@ -507,6 +543,7 @@
       obj.position.y += h - me.min.y;
       blocked.y = true;
       if (body) body.grounded = true;
+      if (W.life || mc.Collide) { const g = terrainUnder(cx, cz); if (g) hit(obj, g.t); }
     } else if (body && me.min.y - h < 0.03 && body.v.y <= 0) body.grounded = true;
   }
   // Eau : poussée vers le haut selon la part de l'objet sous la surface, freinage dans l'eau,
@@ -541,7 +578,10 @@
     if (W.rapier) {
       W.rapier.step(dt);
       if (W.terrains.size) for (const [obj, body] of W.bodies) if (obj.parent) imprint(obj, body);
-    } else grid.reset();
+    } else {
+      for (rest = Math.min(rest + dt, 8 / 60); rest >= 1 / 60 - 1e-9; rest -= 1 / 60) fixedStep(1 / 60);
+      grid.reset();
+    }
     if (!W.rapier) for (const [obj, body] of W.bodies) {
       if (!obj.parent) continue;
       body.v.y -= W.gravity * body.gravity * dt;
@@ -559,6 +599,7 @@
         if (sp > 0.05) { obj.rotateOnWorldAxis(new THREE.Vector3(body.v.z, 0, -body.v.x).normalize(), sp * dt / rad); }
       }
     }
+    announce();
     // les terrains creusés sont recalculés une fois par image
     for (const t of dirtyTerrains) { core.refreshTerrainGeometry(t.geometry, t.userData.def.terrain); if (W.rapier) W.rapier.terrainChanged(t); }
     dirtyTerrains.clear();
@@ -666,6 +707,7 @@
     vibrate: ms => MaxyCode3D.prototype.vibrate({ MS: ms }),
     move: (o, v, body) => moveWithCollision(o, v, body),
     touching: (o, name) => touching(o, name),
+    listen: life => W.listen(life),
     physics: (o, on) => { if (!on) W.bodies.delete(o); else if (!W.bodies.has(o)) W.bodies.set(o, { v: new core.THREE.Vector3(), grounded: false, gravity: 1, bounce: 0 }); },
     playAnim: (o, name, once) => playAnim(o, name, once),
     remove: o => removeObject(o),

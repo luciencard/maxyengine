@@ -214,6 +214,14 @@ export function rapierWorld(R, game) {
       for (const x of ra.colliders) for (const y of rb.colliders) if (x.contactCollider(y, margin)) return true;
       return false;
     },
+    /** Les contacts en cours : f(a, b). */
+    contacts(f) {
+      const seen = new Set();
+      for (const r of recs.values()) if (r.dynamic) for (const c of r.colliders) world.contactPairsWith(c, o => {
+        const b = byCollider.get(o.handle), k = Math.min(c.handle, o.handle) + '|' + Math.max(c.handle, o.handle); if (!b || b === r.obj || seen.has(k)) return; seen.add(k);
+        world.contactPair(c, o, m => { for (let i = 0; i < m.numContacts(); i++) if (m.contactDist(i) < 0.01) { f(r.obj, b); return; } });
+      });
+    },
     /** Terrain creusé : sa forme est refaite au plus dix fois par seconde. */
     terrainChanged(obj) { const r = recs.get(obj); if (r && !r.dirty) r.dirty = ticks + 6; },
     dispose() { ctrl.free && ctrl.free(); queue.free(); world.free(); recs.clear(); byCollider.clear(); }

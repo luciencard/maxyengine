@@ -48,11 +48,44 @@
   let msgData = '';
   const listOf = (util, name) => util.target.lookupVariableByNameAndType(str(name), 'list') || runtime.getTargetForStage().lookupVariableByNameAndType(str(name), 'list');
 
+  // ---------- Pas fixe, collisions, destruction : mêmes moments de vie que les autres langages ----------
+  // En 3D, le monde (sc3d-ext.js) les annonce ; en 2D, ils sont calculés ici.
+  const STEP = 1 / 60; let hitName = '', used = {}, rest = 0, last = 0; const touching = new Map();
+  function runHat(name, t) { if (t) for (const th of runtime.startHats('maxyplus_when' + name, null, t) || []) if (th.status === 0) runtime.sequencer.stepThread(th); }
+  const life = {
+    /** Les blocs vraiment utilisés par ce jeu : rien n'est calculé pour les autres. */
+    used() {
+      used = {}; for (const t of runtime.targets) for (const b of Object.values(t.blocks._blocks || {})) { const m = /^maxyplus_when(Step|Collide|Deleted)$/.exec(b.opcode); if (m) used[m[1]] = true; }
+      rest = 0; last = 0; touching.clear(); return used;
+    },
+    step() { for (const t of runtime.targets.slice()) runHat('Step', t); },
+    collide(t, name) { hitName = name; runHat('Collide', t); },
+    deleted(t) { runHat('Deleted', t); }
+  };
+  const flat = () => (window.__scProject || {}).type !== '3d';
+  runtime.on('PROJECT_START', () => { if (flat()) life.used(); });
+  runtime.on('PROJECT_STOP_ALL', () => { if (flat()) used = {}; });
+  runtime.on('BEFORE_EXECUTE', () => {
+    if (!flat() || !(used.Step || used.Collide) || window.__scPaused) { last = 0; return; }
+    const now = performance.now(), dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now;
+    if (used.Step) for (rest = Math.min(rest + dt, 8 * STEP); rest >= STEP - 1e-9; rest -= STEP) life.step();
+    if (used.Collide) for (const t of runtime.targets.slice()) {
+      if (t.isStage || !Object.values(t.blocks._blocks).some(b => b.opcode === 'maxyplus_whenCollide')) continue;
+      const was = touching.get(t.id) || new Set(), is = new Set();
+      for (const o of runtime.targets) if (o !== t && o.isOriginal && !o.isStage && o.visible && t.visible && t.isTouchingSprite(o.getName())) is.add(o.getName());
+      touching.set(t.id, is); for (const n of is) if (!was.has(n)) life.collide(t, n);
+    }
+  });
+
   class MaxyPlus {
     getInfo() {
       return {
         id: 'maxyplus', name: 'MaxyCode+', color1: '#2f9e8f', color2: '#26857a', color3: '#1d6a61',
         blocks: [
+          { opcode: 'whenStep', blockType: Scratch.BlockType.HAT, isEdgeActivated: false, text: 'when physics step' },
+          { opcode: 'whenCollide', blockType: Scratch.BlockType.HAT, isEdgeActivated: false, text: 'when this object collides with [OBJ]', arguments: { OBJ: S('anything') } },
+          rep('otherObject', 'object hit'),
+          { opcode: 'whenDeleted', blockType: Scratch.BlockType.HAT, isEdgeActivated: false, text: 'when this object is deleted' },
           '---',
           rep('clamp', 'clamp [V] between [A] and [B]', { V: N(15), A: N(0), B: N(10) }),
           rep('lerp', 'lerp from [A] to [B] by [T]', { A: N(0), B: N(100), T: N(0.5) }),
@@ -151,6 +184,11 @@
       return 'text';
     }
 
+    whenStep() { return true; }
+    whenDeleted() { return true; }
+    whenCollide(a) { const n = str(a.OBJ).trim().toLowerCase(); return n === 'anything' || n === 'any' || n === hitName.toLowerCase(); }
+    otherObject() { return hitName; }
+
     jsonGet(a) { return out(jget(a.J, a.KEY)); }
     jsonSet(a) { return jset(a.J, a.KEY, a.V); }
     jsonKeys(a) { const o = parse(a.J); return o && typeof o === 'object' ? JSON.stringify(Object.keys(o)) : '[]'; }
@@ -189,6 +227,6 @@
     printErr(a) { print(str(a.TEXT), 'error'); }
   }
   const ext = new MaxyPlus();
-  window.__maxyPlus = { runtime, ext };
+  window.__maxyPlus = { runtime, ext, life };
   Scratch.extensions.register(ext);
 })(Scratch);
