@@ -1,17 +1,54 @@
 // MaxyEngine en C++. Un script = une classe qui hérite de maxy::Script, et MAXY_SCRIPT(Classe) à la fin.
+// Ce fichier n'utilise pas <string> ni <vector> : ils multiplient par dix le temps de compilation. Text et List les remplacent.
+// Tu peux quand même écrire #include <vector> dans ton script.
 #pragma once
 #include "maxy_abi.h"
-#include <cmath>
-#include <cstddef>
-#include <cstdlib>
-#include <string>
-#include <string_view>
-#include <type_traits>
-#include <vector>
+#include <math.h>
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
 
+// Sans lignes de débogage, le code d'ici recopié dans un script porte la ligne du script : une erreur montre ton code, pas celui-ci.
+#pragma clang attribute push(__attribute__((nodebug)), apply_to = hasType(functionType))
 namespace maxy {
 
-using text = std::string_view;
+/// Un texte prêté : accepte "un texte", un Text ou un std::string.
+struct TextRef {
+  const char *p = ""; int n = 0;
+  constexpr TextRef() = default;
+  constexpr TextRef(const char *t) : p(t ? t : ""), n(t ? (int)__builtin_strlen(t) : 0) {}
+  constexpr TextRef(const char *t, int len) : p(t), n(len) {}
+  template <class S> requires requires(const S &s) { s.data(); s.size(); } constexpr TextRef(const S &s) : p(s.data()), n(s.size()) {}
+};
+inline bool same(TextRef a, TextRef b) { return a.n == b.n && !memcmp(a.p, b.p, (size_t)a.n); }
+
+/// Un texte (UTF-8) : Text nom = "Zoé"; nom += " gagne"; if (nom == "…")
+class Text {
+  char *p_ = nullptr; int n_ = 0, cap_ = 0;
+  void room(int n) { if (n + 1 <= cap_) return; cap_ = n + 1 < 2 * cap_ ? 2 * cap_ : n + 16; char *q = (char *)realloc(p_, (size_t)cap_); if (!q) abort(); p_ = q; }
+public:
+  Text() = default;
+  Text(TextRef t) { *this += t; }
+  Text(const char *t) : Text(TextRef(t)) {}
+  Text(const Text &o) : Text(TextRef(o.data(), o.n_)) {}
+  Text(Text &&o) : p_(o.p_), n_(o.n_), cap_(o.cap_) { o.p_ = nullptr; o.n_ = o.cap_ = 0; }
+  template <class S> requires requires(const S &s) { s.data(); s.size(); s.substr(); } Text(const S &s) : Text(TextRef(s)) {}
+  ~Text() { free(p_); }
+  Text &operator=(Text o) { char *p = p_; int n = n_, c = cap_; p_ = o.p_; n_ = o.n_; cap_ = o.cap_; o.p_ = p; o.n_ = n; o.cap_ = c; return *this; }
+  Text &operator+=(TextRef t) { if (t.n > 0) { const ptrdiff_t own = p_ && t.p >= p_ && t.p <= p_ + n_ ? t.p - p_ : -1; room(n_ + t.n); memcpy(p_ + n_, own >= 0 ? p_ + own : t.p, (size_t)t.n); n_ += t.n; p_[n_] = 0; } return *this; }
+  const char *data() const { return p_ ? p_ : ""; }
+  const char *c_str() const { return data(); }
+  /// Longueur en octets (une lettre accentuée en compte deux).
+  int size() const { return n_; }
+  bool empty() const { return !n_; }
+  bool contains(TextRef t) const { for (int i = 0; i + t.n <= n_; i++) if (!memcmp(data() + i, t.p, (size_t)t.n)) return true; return false; }
+  bool starts_with(TextRef t) const { return t.n <= n_ && !memcmp(data(), t.p, (size_t)t.n); }
+  /// Texte de n octets à remplir (utilisé par le moteur).
+  char *resize(int n) { room(n); p_[n] = 0; n_ = n; return p_; }
+  friend bool operator==(const Text &a, const Text &b) { return same(a, b); }
+  friend bool operator==(const Text &a, const char *b) { return same(a, b); }
+  friend Text operator+(Text a, TextRef b) { a += b; return a; }
+};
 
 struct Vec3 {
   float x = 0, y = 0, z = 0;
@@ -25,11 +62,12 @@ struct Vec3 {
   Vec3 &operator*=(float k) { return *this = *this * k; }
   constexpr float dot(Vec3 o) const { return x * o.x + y * o.y + z * o.z; }
   constexpr Vec3 cross(Vec3 o) const { return {y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x}; }
-  float length() const { return std::sqrt(dot(*this)); }
+  float length() const { return ::sqrtf(dot(*this)); }
   Vec3 normalized() const { const float l = length(); return l > 0 ? *this / l : Vec3{}; }
 };
 
 namespace detail {
+  struct Here {};
   /** Un nombre qui se lit et s'écrit dans le moteur : me.x += 1 */
   struct Prop {
     int id, p;
@@ -42,35 +80,81 @@ namespace detail {
     Prop &operator/=(double v) { return *this = maxy_object_get(id, p) / v; }
   };
 }
+}  // namespace maxy
+inline void *operator new(size_t, void *p, maxy::detail::Here) noexcept { return p; }
+inline void operator delete(void *, void *, maxy::detail::Here) noexcept {}
+namespace maxy {
 
 // ---------- Textes ----------
-inline std::string to_text(text t) { return std::string(t); }
-inline std::string to_text(const char *t) { return t ? t : ""; }
-inline std::string to_text(const std::string &t) { return t; }
-inline std::string to_text(char c) { return std::string(1, c); }
-inline std::string to_text(bool b) { return b ? "true" : "false"; }
-template <class T> requires std::is_integral_v<T> std::string to_text(T v) { return std::to_string(v); }
-template <class T> requires std::is_floating_point_v<T> std::string to_text(T v) {
-  if (std::isnan(v)) return "NaN";
-  if (std::isinf(v)) return v < 0 ? "-inf" : "inf";
-  std::string s = std::to_string((double)v);      // 6 décimales au plus, sans zéros inutiles
-  while (s.back() == '0') s.pop_back();
-  if (s.back() == '.') s.pop_back();
-  return s == "-0" ? "0" : s;
+inline Text to_text(TextRef t) { return Text(t); }
+inline Text to_text(const char *t) { return Text(t); }
+inline Text to_text(const Text &t) { return t; }
+inline Text to_text(char c) { return Text(TextRef(&c, 1)); }
+inline Text to_text(bool b) { return b ? "true" : "false"; }
+inline Text to_text(unsigned long long v) { char b[24]; int i = 24; do b[--i] = (char)('0' + v % 10); while (v /= 10); return TextRef(b + i, 24 - i); }
+inline Text to_text(long long v) { Text t; if (v < 0) t += "-"; t += to_text(v < 0 ? 0ull - (unsigned long long)v : (unsigned long long)v); return t; }
+inline Text to_text(int v) { return to_text((long long)v); }
+inline Text to_text(long v) { return to_text((long long)v); }
+inline Text to_text(unsigned v) { return to_text((unsigned long long)v); }
+inline Text to_text(unsigned long v) { return to_text((unsigned long long)v); }
+/// 6 décimales au plus, sans zéros inutiles ; 1.5e20 pour les très grands nombres.
+inline Text to_text(double v) {
+  if (v != v) return "NaN";
+  Text t; if (v < 0) { v = -v; if (v >= 0.0000005) t += "-"; }
+  if (v > 1.7976931348623157e308) { t += "inf"; return t; }
+  int e = 0; if (v >= 1e15) while (v >= 10) { v /= 10; e++; }
+  unsigned long long whole = (unsigned long long)v, part = (unsigned long long)((v - (double)whole) * 1e6 + 0.5); if (part >= 1000000) { whole++; part = 0; }
+  t += to_text(whole);
+  if (part) { char d[7] = {'.'}; int n = 7; for (int i = 6; i > 0; i--, part /= 10) d[i] = (char)('0' + part % 10); while (d[n - 1] == '0') n--; t += TextRef(d, n); }
+  if (e) { t += "e"; t += to_text(e); }
+  return t;
 }
-inline std::string to_text(Vec3 v) { return "(" + to_text(v.x) + ", " + to_text(v.y) + ", " + to_text(v.z) + ")"; }
-inline std::string to_text(const detail::Prop &p) { return to_text((float)p); }
+inline Text to_text(float v) {      // un float n'a que 7 chiffres justes : 0.1f s'écrit 0.1
+  const double a = v < 0 ? -(double)v : (double)v; double unit = 1e6; for (double x = a; x >= 1 && unit > 1; x /= 10) unit /= 10;
+  return a < 1e7 ? to_text(round((double)v * unit) / unit) : to_text((double)v);
+}
+inline Text to_text(Vec3 v) { return Text("(") + to_text(v.x) + ", " + to_text(v.y) + ", " + to_text(v.z) + ")"; }
+inline Text to_text(const detail::Prop &p) { return to_text((float)p); }
 class Object;
 class Var;
-std::string to_text(const Object &o);
-std::string to_text(const Var &v);
-template <class... A> std::string join(const A &...a) { std::string s; ((s += to_text(a)), ...); return s; }
+Text to_text(const Object &o);
+Text to_text(const Var &v);
+template <class... A> Text join(const A &...a) { Text s; ((s += to_text(a)), ...); return s; }
 
 /// Écrit dans la console : log("Score : ", score)
-template <class... A> void log(const A &...a) { const std::string s = join(a...); maxy_log(0, s.data(), (int)s.size()); }
-template <class... A> void warn(const A &...a) { const std::string s = join(a...); maxy_log(1, s.data(), (int)s.size()); }
+template <class... A> void log(const A &...a) { const Text s = join(a...); maxy_log(0, s.data(), s.size()); }
+template <class... A> void warn(const A &...a) { const Text s = join(a...); maxy_log(1, s.data(), s.size()); }
 /// Arrête ce script avec un message.
-template <class... A> [[noreturn]] void panic(const A &...a) { const std::string s = join(a...); maxy_panic(s.data(), (int)s.size()); }
+template <class... A> [[noreturn]] void panic(const A &...a) { const Text s = join(a...); maxy_panic(s.data(), s.size()); }
+
+/// Une liste : List<int> notes; notes.add(12); for (int n : notes) … Lire hors de la liste arrête le script avec un message.
+template <class T> class List {
+  T *p_ = nullptr; int n_ = 0, cap_ = 0;
+  void check(int i) const { if (i < 0 || i >= n_) panic("case ", i, " demandée, mais la liste a ", n_, n_ > 1 ? " éléments (0 à " : " élément (0 à ", n_ - 1, ")"); }
+public:
+  List() = default;
+  List(const List &o) { for (const T &v : o) add(v); }
+  List(List &&o) : p_(o.p_), n_(o.n_), cap_(o.cap_) { o.p_ = nullptr; o.n_ = o.cap_ = 0; }
+  template <class... A> requires(sizeof...(A) > 0 && (__is_convertible(A, T) && ...)) List(A... a) { (add(T(a)), ...); }
+  ~List() { clear(); ::operator delete(p_); }
+  List &operator=(List o) { T *p = p_; int n = n_, c = cap_; p_ = o.p_; n_ = o.n_; cap_ = o.cap_; o.p_ = p; o.n_ = n; o.cap_ = c; return *this; }
+  void add(T v) {
+    if (n_ == cap_) {
+      const int c = cap_ ? cap_ * 2 : 8; T *q = (T *)::operator new((size_t)c * sizeof(T));
+      for (int i = 0; i < n_; i++) { ::new ((void *)(q + i), detail::Here{}) T(static_cast<T &&>(p_[i])); p_[i].~T(); }
+      ::operator delete(p_); p_ = q; cap_ = c;
+    }
+    ::new ((void *)(p_ + n_), detail::Here{}) T(static_cast<T &&>(v)); n_++;
+  }
+  void remove_at(int i) { check(i); for (; i + 1 < n_; i++) p_[i] = static_cast<T &&>(p_[i + 1]); p_[--n_].~T(); }
+  void clear() { while (n_) p_[--n_].~T(); }
+  int size() const { return n_; }
+  bool empty() const { return !n_; }
+  T &operator[](int i) { check(i); return p_[i]; }
+  const T &operator[](int i) const { check(i); return p_[i]; }
+  T *begin() { return p_; } T *end() { return p_ + n_; }
+  const T *begin() const { return p_; } const T *end() const { return p_ + n_; }
+};
 
 /// Un objet du jeu. Copier un Object ne copie pas l'objet : les deux désignent le même.
 class Object {
@@ -78,7 +162,7 @@ class Object {
   double get(int p) const { return maxy_object_get(id_, p); }
   void set(int p, double v) const { maxy_object_set(id_, p, v); }
   void call(int a, double p = 0, double q = 0, double r = 0) const { maxy_object_call(id_, a, p, q, r); }
-  double with(int a, text t, double n = 0) const { return maxy_object_text(id_, a, t.data(), (int)t.size(), n); }
+  double with(int a, TextRef t, double n = 0) const { return maxy_object_text(id_, a, t.p, t.n, n); }
 public:
   detail::Prop x, y, z;
   explicit Object(int id = 0) : id_(id), x{id, MAXY_X}, y{id, MAXY_Y}, z{id, MAXY_Z} {}
@@ -89,10 +173,7 @@ public:
   /// Faux si l'objet n'existe pas ou plus : if (auto porte = find("Porte")) …
   explicit operator bool() const { return id_ && get(MAXY_EXISTS) != 0; }
 
-  std::string name() const {
-    char b[128]; const int n = maxy_object_name(id_, b, sizeof b); if (n <= (int)sizeof b) return {b, (size_t)n};
-    std::string s((size_t)n, 0); maxy_object_name(id_, s.data(), n); return s;
-  }
+  Text name() const { Text t; const int n = maxy_object_name(id_, t.resize(64), 64); t.resize(n); if (n > 64) maxy_object_name(id_, t.resize(n), n); return t; }
   Vec3 position() const { return {(float)get(MAXY_X), (float)get(MAXY_Y), (float)get(MAXY_Z)}; }
   void set_position(Vec3 p) const { set(MAXY_X, p.x); set(MAXY_Y, p.y); set(MAXY_Z, p.z); }
   void set_position(float px, float py, float pz) const { set_position(Vec3{px, py, pz}); }
@@ -118,70 +199,66 @@ public:
   void move_forward(float d) const { call(MAXY_FORWARD, d); }
   void rotate(float rx, float ry, float rz) const { call(MAXY_ROTATE, rx, ry, rz); }
   void look_at(Vec3 p) const { call(MAXY_LOOK_AT, p.x, p.y, p.z); }
-  void look_at(text objet) const { with(MAXY_LOOK_AT_OBJECT, objet); }
+  void look_at(TextRef objet) const { with(MAXY_LOOK_AT_OBJECT, objet); }
   void physics(bool on) const { call(MAXY_PHYSICS, on); }
   void jump(float force = 6) const { call(MAXY_JUMP, force); }
   void destroy() const { call(MAXY_DESTROY); }
   void go_to(float px, float py) const { call(MAXY_GO_TO, px, py); }
   void turn(float degres) const { call(MAXY_TURN, degres); }
-  bool touching(text nom = "anything") const { return with(MAXY_TOUCHING, nom) != 0; }
-  float distance_to(text nom) const { return (float)with(MAXY_DISTANCE, nom); }
+  bool touching(TextRef nom = "anything") const { return with(MAXY_TOUCHING, nom) != 0; }
+  float distance_to(TextRef nom) const { return (float)with(MAXY_DISTANCE, nom); }
   template <class T> void say(const T &t, float secondes = 0) const { with(MAXY_SAY, join(t), secondes); }
-  void set_color(text couleur) const { with(MAXY_COLOR, couleur); }
-  void play_animation(text nom, bool une_fois = false) const { with(MAXY_ANIMATION, nom, une_fois); }
-  void play_clip(text nom, bool une_fois = false) const { with(MAXY_CLIP, nom, une_fois); }
+  void set_color(TextRef couleur) const { with(MAXY_COLOR, couleur); }
+  void play_animation(TextRef nom, bool une_fois = false) const { with(MAXY_ANIMATION, nom, une_fois); }
+  void play_clip(TextRef nom, bool une_fois = false) const { with(MAXY_CLIP, nom, une_fois); }
 };
-inline std::string to_text(const Object &o) { return o.name(); }
+inline Text to_text(const Object &o) { return o.name(); }
 
 // ---------- Le jeu ----------
-inline Object find(text nom) { return Object(maxy_object_find(nom.data(), (int)nom.size())); }
+inline Object find(TextRef nom) { return Object(maxy_object_find(nom.p, nom.n)); }
 inline float time() { return (float)maxy_world(MAXY_TIME); }
 /// "horizontal" ou "vertical" : flèches, ZQSD, manette, de -1 à 1.
-inline float axis(text a) { return (float)maxy_world(a == "vertical" ? MAXY_AXIS_V : MAXY_AXIS_H); }
-inline bool key(text k) { return maxy_key(k.data(), (int)k.size(), 0) != 0; }
-inline bool key_pressed(text k) { return maxy_key(k.data(), (int)k.size(), 1) != 0; }
+inline float axis(TextRef a) { return (float)maxy_world(same(a, "vertical") ? MAXY_AXIS_V : MAXY_AXIS_H); }
+inline bool key(TextRef k) { return maxy_key(k.p, k.n, 0) != 0; }
+inline bool key_pressed(TextRef k) { return maxy_key(k.p, k.n, 1) != 0; }
 struct Mouse { float x, y; bool down; };
 inline Mouse mouse() { return {(float)maxy_world(MAXY_MOUSE_X), (float)maxy_world(MAXY_MOUSE_Y), maxy_world(MAXY_MOUSE_DOWN) != 0}; }
 inline float random(float a = 0, float b = 1) { return (float)maxy_random(a, b); }
-inline void send(text message) { maxy_send(message.data(), (int)message.size()); }
-inline void go_to_scene(text nom) { maxy_go_to_scene(nom.data(), (int)nom.size()); }
+inline void send(TextRef message) { maxy_send(message.p, message.n); }
+inline void go_to_scene(TextRef nom) { maxy_go_to_scene(nom.p, nom.n); }
 /// Hauteur du sol ou de l'eau ; « sinon » s'il n'y en a pas à cet endroit.
 inline float terrain_height(float x, float z, float sinon = 0) { double h; return maxy_height(0, x, z, &h) ? (float)h : sinon; }
 inline float water_height(float x, float z, float sinon = 0) { double h; return maxy_height(1, x, z, &h) ? (float)h : sinon; }
 
 /// Variables de la Scène, partagées avec tous les langages : vars["score"] += 10;
 class Var {
-  std::string k_;
+  Text k_;
 public:
-  explicit Var(text k) : k_(k) {}
+  explicit Var(TextRef k) : k_(k) {}
   Var(const Var &) = default;
-  operator double() const { return maxy_var_get(k_.data(), (int)k_.size()); }
-  std::string str() const {
-    char b[256]; const int n = maxy_var_text(k_.data(), (int)k_.size(), b, sizeof b); if (n <= (int)sizeof b) return {b, (size_t)n};
-    std::string s((size_t)n, 0); maxy_var_text(k_.data(), (int)k_.size(), s.data(), n); return s;
-  }
-  template <class T> requires std::is_arithmetic_v<T> Var &operator=(T v) { maxy_var_set(k_.data(), (int)k_.size(), (double)v); return *this; }
-  Var &operator=(text v) { maxy_var_set_text(k_.data(), (int)k_.size(), v.data(), (int)v.size()); return *this; }
-  Var &operator=(const std::string &v) { return *this = text(v); }
-  Var &operator=(const char *v) { return *this = text(v); }
-  Var &operator=(const Var &o) { return *this = (double)o; }
+  operator double() const { return maxy_var_get(k_.data(), k_.size()); }
+  Text str() const { Text t; const int n = maxy_var_text(k_.data(), k_.size(), t.resize(64), 64); t.resize(n); if (n > 64) maxy_var_text(k_.data(), k_.size(), t.resize(n), n); return t; }
+  template <class T> requires(__is_arithmetic(T)) Var &operator=(T v) { maxy_var_set(k_.data(), k_.size(), (double)v); return *this; }
+  Var &operator=(TextRef v) { maxy_var_set_text(k_.data(), k_.size(), v.p, v.n); return *this; }
+  Var &operator=(const char *v) { return *this = TextRef(v); }
+  Var &operator=(const Var &o) { const Text t = o.str(); maxy_var_set_text(k_.data(), k_.size(), t.data(), t.size()); return *this; }
   Var &operator+=(double v) { return *this = (double)*this + v; }
   Var &operator-=(double v) { return *this = (double)*this - v; }
   Var &operator*=(double v) { return *this = (double)*this * v; }
 };
-inline std::string to_text(const Var &v) { return v.str(); }
-struct Vars { Var operator[](text k) const { return Var(k); } };
+inline Text to_text(const Var &v) { return v.str(); }
+struct Vars { Var operator[](TextRef k) const { return Var(k); } };
 inline constexpr Vars vars{};
 
 /// Élément de l'onglet Interface : ui("Score").set_text("Score : ", 10);
 struct Ui {
-  std::string n;
-  template <class... A> void set_text(const A &...a) const { const std::string s = join(a...); maxy_ui_text(n.data(), (int)n.size(), s.data(), (int)s.size()); }
-  void set_value(double pourcent) const { maxy_ui_value(n.data(), (int)n.size(), pourcent); }
-  void show() const { maxy_ui_show(n.data(), (int)n.size(), 1); }
-  void hide() const { maxy_ui_show(n.data(), (int)n.size(), 0); }
+  Text n;
+  template <class... A> void set_text(const A &...a) const { const Text s = join(a...); maxy_ui_text(n.data(), n.size(), s.data(), s.size()); }
+  void set_value(double pourcent) const { maxy_ui_value(n.data(), n.size(), pourcent); }
+  void show() const { maxy_ui_show(n.data(), n.size(), 1); }
+  void hide() const { maxy_ui_show(n.data(), n.size(), 0); }
 };
-inline Ui ui(text nom) { return {std::string(nom)}; }
+inline Ui ui(TextRef nom) { return {Text(nom)}; }
 
 /// L'objet du script en cours, déjà prêt dans le constructeur de la classe.
 inline Object self_object;
@@ -189,6 +266,11 @@ inline Object self_object;
 /// Classe de base d'un script. Écris seulement les méthodes dont tu as besoin.
 class Script {
 public:
+  template <class... A> static void log(const A &...a) { maxy::log(a...); }
+  template <class... A> static void warn(const A &...a) { maxy::warn(a...); }
+  template <class... A> [[noreturn]] static void panic(const A &...a) { maxy::panic(a...); }
+  static float time() { return maxy::time(); }
+  static float random(float a = 0, float b = 1) { return maxy::random(a, b); }
   /// L'objet qui porte ce script.
   Object me = self_object;
   virtual ~Script() = default;
@@ -196,26 +278,27 @@ public:
   virtual void update(float) { unused_ = true; }
   virtual void fixed_update(float) { unused_ = true; }
   virtual void on_collision(Object) { unused_ = true; }
-  virtual void on_message(text) { unused_ = true; }
+  virtual void on_message(Text) { unused_ = true; }
   virtual void on_click() { unused_ = true; }
   virtual void on_destroy() { unused_ = true; }
   bool unused_ = false;
 };
 
 }  // namespace maxy
+#pragma clang attribute pop
 
 #define MAXY_SCRIPT(Classe)                                                                                              \
-  static_assert(std::is_base_of_v<maxy::Script, Classe>, "la classe donnée à MAXY_SCRIPT doit hériter de maxy::Script"); \
+  static_assert(__is_base_of(maxy::Script, Classe), "la classe donnée à MAXY_SCRIPT doit hériter de maxy::Script"); \
   static maxy::Script *maxy_s_ = nullptr;                                                                                \
-  static std::string maxy_in_;                                                                                           \
+  static maxy::Text maxy_in_;                                                                                           \
   static int32_t maxy_end_() { const bool u = maxy_s_->unused_; maxy_s_->unused_ = false; return u; }                    \
   MAXY_EXPORT(maxy_abi) int32_t maxy_abi_() { return MAXY_ABI_VERSION; }                                                 \
   MAXY_EXPORT(maxy_create) void maxy_create_(int32_t o) { maxy_tick(); maxy::self_object = maxy::Object(o); maxy_s_ = new Classe(); } \
-  MAXY_EXPORT(maxy_text) char *maxy_text_(int32_t n) { maxy_in_.resize((size_t)n); return maxy_in_.data(); }             \
+  MAXY_EXPORT(maxy_text) char *maxy_text_(int32_t n) { return maxy_in_.resize(n); }             \
   MAXY_EXPORT(maxy_start) int32_t maxy_start_() { maxy_s_->start(); return maxy_end_(); }                                \
   MAXY_EXPORT(maxy_update) int32_t maxy_update_(double dt) { maxy_s_->update((float)dt); return maxy_end_(); }           \
   MAXY_EXPORT(maxy_fixed_update) int32_t maxy_fixed_(double dt) { maxy_s_->fixed_update((float)dt); return maxy_end_(); } \
   MAXY_EXPORT(maxy_collision) int32_t maxy_collision_(int32_t o) { maxy_s_->on_collision(maxy::Object(o)); return maxy_end_(); } \
-  MAXY_EXPORT(maxy_message) int32_t maxy_message_(int32_t n) { const std::string m = maxy_in_.substr(0, (size_t)n); maxy_s_->on_message(m); return maxy_end_(); } \
+  MAXY_EXPORT(maxy_message) int32_t maxy_message_(int32_t n) { maxy_s_->on_message(n ? maxy_in_ : maxy::Text()); return maxy_end_(); } \
   MAXY_EXPORT(maxy_click) int32_t maxy_click_() { maxy_s_->on_click(); return maxy_end_(); }                             \
   MAXY_EXPORT(maxy_destroy) int32_t maxy_destroy_() { maxy_s_->on_destroy(); return maxy_end_(); }

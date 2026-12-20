@@ -85,6 +85,10 @@ test('après la garde, une erreur retrouve sa ligne', () => {
   const at = parseInt(/wasm-function\[\d+\]:0x([0-9a-f]+)/.exec(e.stack)[1], 16) - (codeStart(g.bytes) - codeStart(small));
   eq(lineAt({ ...map, at: map.at.map(a => a - (codeStart(g.bytes) - codeStart(small))) }, at), { file: '/src/scripts/A.cpp', line: 12 });
 });
+test('une erreur dans le code du moteur recopié donne la ligne du script, sans sortir de la fonction', () => {
+  const map = { files: ['a.cpp'], at: [10, 20, 30, 40, 50, 60], line: [4, 5, 0, 0, 0, 9], file: [0, 0, -1, -2, -1, 0] };
+  eq([lineAt(map, 5), lineAt(map, 25).line, lineAt(map, 35).line, lineAt(map, 45), lineAt(map, 55), lineAt(map, 60).line], [null, 5, 5, null, null, 9]);
+});
 function codeStart(b) { let i = 8; const rd = () => { let r = 0, k = 0, x; do { x = b[i++]; r |= (x & 127) << k; k += 7; } while (x & 128); return r; }; for (;;) { const id = b[i++], n = rd(); if (id === 10) return i; i += n; } }
 
 console.log('Chargeur');
@@ -99,7 +103,7 @@ const script = (over = {}, abi = 1) => wasm({
 function world(over, abi) {
   const said = [], porte = { o: { parent: {}, rotation: {}, scale: {} }, name: 'Porte', x: 5 }, me = { o: { parent: {}, rotation: { x: 0, y: 0, z: 0 }, scale: { x: 1, y: 1, z: 1 } }, name: 'Héros', x: 1, y: 2, z: 3, velocity: null, touching: t => t === 'Porte' };
   const maxy = { vars: {}, find: n => (n === 'Porte' ? porte : null), time: 0 }; let blocked = false;
-  const build = () => wasmScript({ module: compile(guard(script(over, abi), 1000).bytes), lines: null, rel: 'scripts/A.cpp', me, maxy, say: (t, l) => said.push([l, t]), stuck: () => blocked });
+  const build = () => wasmScript({ module: compile(guard(script(over, abi), 1000).bytes), rel: 'scripts/A.cpp', me, maxy, say: (t, l) => said.push([l, t]), stuck: () => blocked });
   return { said, me, porte, maxy, build, block: () => { blocked = true; } };
 }
 const me = [0x23, 0];

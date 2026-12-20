@@ -12,6 +12,7 @@
 import { net } from './maxynet.js';
 import { pythonScript } from './maxypy.js';
 import { rattleScript } from './rattle.js';
+import { wasmScript } from './maxywasm.js';
 
 const D2R = Math.PI / 180;
 let session = 0;
@@ -266,6 +267,7 @@ window.Maxy = Maxy;
 
 // ---------- Cycle de vie ----------
 function where(e, rel) {
+  if (e && e.wasm) return e.line ? `, ligne ${e.line}` : '';
   const s = String(e && e.stack || '');
   const file = encodeURI(rel).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const m = s.match(new RegExp(file + '[^:\\s]*:(\\d+):(\\d+)'));
@@ -291,7 +293,7 @@ function call(inst, fn, ...a) {
   if (inst.__dead || typeof inst[fn] !== 'function') return;
   if (!depth++) beat = performance.now();
   const P = window.__maxyPerf, on = P && P.on;   // Profiler : temps par langage (js, py, rt)
-  if (on) P.begin(String(inst.__rel).slice(-2).toLowerCase());
+  if (on) P.begin(String(inst.__rel).split('.').pop().toLowerCase());
   try {
     const r = inst[fn](...a);
     if (r && typeof r.then === 'function') r.catch(e => fail(inst, fn + '()', e));
@@ -346,9 +348,9 @@ export async function start({ runtime, project, base, bust = '' }) {
   state = { id, runtime, is3d, list: [], on: true, ended: false, rest: 0, dt: 0, frame: 0, t0: performance.now(), last: performance.now() };
   const jobs = [];
   const stageRel = is3d ? sc.worldScript : sc.stage && sc.stage.script;
-  if (stageRel && /\.(js|py|rt)$/i.test(stageRel)) jobs.push({ rel: stageRel, who: 'Scène', handle: () => new StageHandle(runtime.getTargetForStage()), target: runtime.getTargetForStage() });
+  if (stageRel && /\.(js|py|rt|cpp)$/i.test(stageRel)) jobs.push({ rel: stageRel, who: 'Scène', handle: () => new StageHandle(runtime.getTargetForStage()), target: runtime.getTargetForStage() });
   for (const o of sc.objects || []) {
-    if (!o.script || !/\.(js|py|rt)$/i.test(o.script)) continue;
+    if (!o.script || !/\.(js|py|rt|cpp)$/i.test(o.script)) continue;
     jobs.push({
       rel: o.script, who: o.name,
       handle: () => {
@@ -369,14 +371,34 @@ export async function start({ runtime, project, base, bust = '' }) {
   }
   const modules = new Map();
   for (const j of jobs) {
-    if (/\.(py|rt)$/i.test(j.rel)) continue;
+    if (/\.(py|rt|cpp)$/i.test(j.rel)) continue;
     if (!modules.has(j.rel)) {
       const url = base + j.rel.split('/').map(encodeURIComponent).join('/') + bust;
       modules.set(j.rel, import(url).catch(e => { print(`${j.rel} : ${e.message || e}`, 'error', j.who); return null; }));
     }
   }
-  const pySrc = new Map();
+  const pySrc = new Map(), built = new Map();
+  /** Script compilé : l'éditeur le compile à la demande, un jeu exporté contient déjà le .wasm. */
+  const wasm = rel => fetch(base + rel.split('/').map(encodeURIComponent).join('/') + '.wasm' + bust).then(async r => {
+    if (r.status === 422) throw Object.assign(new Error('compilation'), { list: await r.json() });
+    if (!r.ok) throw new Error('fichier compilé introuvable'); return WebAssembly.compile(await r.arrayBuffer());
+  });
+  for (const j of jobs) if (/\.cpp$/i.test(j.rel) && !built.has(j.rel)) { const p = wasm(j.rel); p.catch(() => { /* dit plus bas */ }); built.set(j.rel, p); }
   for (const j of jobs) {
+    if (/\.cpp$/i.test(j.rel)) {
+      let inst, h;
+      try {
+        const module = await built.get(j.rel); if (id !== session) return;
+        h = j.handle(); if (!h) { print(`${j.rel} : objet « ${j.who} » introuvable dans le jeu.`, 'error', j.who); continue; }
+        wake(); inst = wasmScript({ module, rel: j.rel, me: h, maxy: Maxy, say: (t, level) => print(t, level, j.who), stuck });
+      } catch (e) {
+        if (id !== session) return;
+        if (e.list) { if (!built.said) built.said = new Set(); if (!built.said.has(j.rel)) { built.said.add(j.rel); for (const x of e.list) print(`${x.file}, ligne ${x.line} : ${x.message}`, 'error', j.who); } } else print(`${j.rel}${where(e, j.rel)} : ${e.message || e}`, 'error', j.who);
+        continue;
+      }
+      inst.__rel = j.rel; inst.__who = j.who; inst.__obj = h.o || null; inst.__target = typeof j.target === 'function' ? j.target() : j.target;
+      state.list.push(inst); continue;
+    }
     if (/\.(py|rt)$/i.test(j.rel)) {
       // Script Python ou Rattle : il est relié à un objet Script (mêmes raccourcis que JavaScript)
       if (!pySrc.has(j.rel)) pySrc.set(j.rel, fetch(base + j.rel.split('/').map(encodeURIComponent).join('/') + bust).then(r => r.ok ? r.text() : Promise.reject(new Error('fichier introuvable'))));

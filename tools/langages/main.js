@@ -1,6 +1,7 @@
 // Le même test pour tous les langages, en 2D et en 3D, dans le vrai moteur :
 //   npx electron tools/langages                 tous les tests
 // Chaque objet compte ses moments de vie (lancement, image, pas fixe, collision, message, clic, destruction) ; tous doivent donner pareil.
+// C++ : il faut Clang (27 Mo). MAXY_TOOLS=<dossier des outils>, par défaut celui de MaxyEngine ; sans lui, ces essais sont sautés et c'est dit.
 // Puis un jeu dont les scripts ont une boucle sans fin, une erreur ou un crash : les autres doivent continuer.
 const { app, BrowserWindow, protocol } = require('electron'), fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..'), { guardLoops } = require(path.join(ROOT, 'maxy-guard.js'));
@@ -10,11 +11,16 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: t
 const L = require('./scripts.js'), MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' };
 let ok = 0, bad = 0; const check = (n, good, more = '') => { good ? ok++ : bad++; console.log(`${good ? 'ok  ' : 'RATÉ'} ${n}${more ? ' : ' + more : ''}`); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-let www = {};
+const { CppCompiler, isCpp } = require(path.join(ROOT, 'compilers', 'cpp.js')), cpp = new CppCompiler({ tools: process.env.MAXY_TOOLS || path.join(app.getPath('appData'), require(path.join(ROOT, 'package.json')).name, 'outils'), cache: path.join(os.tmpdir(), 'maxy-langages', 'cpp') });
+if (!cpp.installed()) { console.log('C++ non testé : Clang est absent de ' + cpp.dir()); delete L.life.cpp; delete L.crash.cpp; }
+let www = {}, refused = {};
 
 async function play(files, type, code, until, limit = 40000) {
   const { buildWww } = require(path.join(ROOT, 'export', 'stores', 'www.js')), ctx = { root: ROOT, ui: path.join(ROOT, 'renderer'), three: path.join(ROOT, 'node_modules', 'three'), pyodide: path.join(ROOT, 'node_modules', 'pyodide') };
-  www = buildWww(ctx, Object.fromEntries(Object.entries(files).map(([k, v]) => [k, Buffer.from(v)])), { name: 'Langages', type });
+  const proj = Object.fromEntries(Object.entries(files).map(([k, v]) => [k, Buffer.from(v)])); refused = {};
+  const src = path.join(os.tmpdir(), 'maxy-langages', 'projet');
+  for (const rel of Object.keys(files).filter(isCpp)) { const r = await cpp.compile(src, rel, files[rel]); if (r.ok) proj[rel + '.wasm'] = r.wasm; else { refused['jeux-cache/jeu/' + rel + '.wasm'] = JSON.stringify(r.errors); delete proj[rel]; } }
+  www = buildWww(ctx, proj, { name: 'Langages', type });
   for (const k in www) if (/^jeux-cache\/jeu\/.*\.js$/.test(k)) www[k] = Buffer.from(guardLoops(www[k].toString('utf8')));      // comme dans l'éditeur
   const w = new BrowserWindow({ width: 640, height: 480, show: false, focusable: false, webPreferences: { backgroundThrottling: false } }), err = [];
   w.webContents.on('console-message', (_e, l, m) => { if (l >= 3) err.push(m); });
@@ -50,7 +56,7 @@ async function crashes() {
 }
 
 app.whenReady().then(async () => {
-  protocol.handle('app', q => { const p = decodeURIComponent(new URL(q.url).pathname).slice(1), d = www[p]; return d ? new Response(d, { headers: { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' } }) : new Response('', { status: 404 }); });
+  protocol.handle('app', q => { const p = decodeURIComponent(new URL(q.url).pathname).slice(1), d = www[p]; return refused[p] ? new Response(refused[p], { status: 422 }) : d ? new Response(d, { headers: { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' } }) : new Response('', { status: 404 }); });
   app.on('window-all-closed', () => { /* la fenêtre suivante arrive */ });
   const only = process.argv.find(a => a.startsWith('--seul=')), do1 = k => !only || only.includes(k);
   try {
@@ -59,5 +65,5 @@ app.whenReady().then(async () => {
     if (do1('2d')) await sameLife('2D', '2d', '');
     if (do1('crash')) await crashes();
   } catch (e) { check('essai', false, e.stack); }
-  console.log(`${ok} réussis, ${bad} ratés`); app.exit(bad ? 1 : 0);
+  console.log(`${ok} réussis, ${bad} ratés`); cpp.stop(); app.exit(bad ? 1 : 0);
 });

@@ -123,7 +123,7 @@
   let jsMod = null;
   const hasJs = () => {
     const sc = project().scene || {};
-    return [sc.worldScript, sc.stage && sc.stage.script, ...(sc.objects || []).map(o => o.script)].some(r => r && /\.(js|py|rt)$/i.test(r));
+    return [sc.worldScript, sc.stage && sc.stage.script, ...(sc.objects || []).map(o => o.script)].some(r => r && /\.(js|py|rt|cpp)$/i.test(r));
   };
   function startJs() {
     if (!hasJs()) { if (jsMod) jsMod.stop(); return; }

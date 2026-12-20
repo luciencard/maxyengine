@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 #define MAXY_IMPORT(nom) __attribute__((import_module("maxy"), import_name(#nom)))
-#define MAXY_EXPORT(nom) extern "C" __attribute__((export_name(#nom), used, visibility("default")))
+#define MAXY_EXPORT(nom) extern "C" __attribute__((export_name(#nom), used, nodebug, visibility("default")))
 
 /* Propriétés d'un objet : maxy_object_get / maxy_object_set */
 enum {

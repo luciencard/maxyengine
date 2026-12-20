@@ -6,8 +6,8 @@
 // Script classique et non module : un module chargé avant la table d'imports de three.js empêcherait la 3D de démarrer.
 (function () {
 'use strict';
-const CATS = { rendu: 'Rendu', physique: 'Physique', mc: 'MaxyCode', js: 'JavaScript', py: 'Python', rt: 'Rattle', souris: 'Visée souris', effets: 'Eau, météo, effets', autres: 'Autres' };
-const SCRIPTS = ['mc', 'js', 'py', 'rt'];
+const CATS = { rendu: 'Rendu', physique: 'Physique', mc: 'MaxyCode', js: 'JavaScript', py: 'Python', rt: 'Rattle', cpp: 'C++', souris: 'Visée souris', effets: 'Eau, météo, effets', autres: 'Autres' };
+const SCRIPTS = ['mc', 'js', 'py', 'rt', 'cpp'];
 const now = () => performance.now();
 const avg = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
 const median = a => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };

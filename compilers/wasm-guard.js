@@ -147,7 +147,7 @@ function lines(b) {
 function strip(b) { return concat([b.subarray(0, 8), ...sections(b).filter(s => s.id !== 0).map(s => b.subarray(s.at, s.end))]); }
 
 /**
- * Table compacte pour le jeu : { files, at: [adresses], line: [lignes], file: [fichiers, -1 = code du moteur] }, dans les adresses du fichier gardé.
+ * Table compacte pour le jeu : { files, at: [adresses], line: [lignes], file: [fichiers, -1 = code du moteur, -2 = fin d'une fonction] }, dans les adresses du fichier gardé.
  * Les adresses DWARF comptent depuis le début de la section de code ; celles des erreurs du navigateur, depuis le début du fichier.
  */
 function lineMap(original, moved, keepFile) {
@@ -155,10 +155,12 @@ function lineMap(original, moved, keepFile) {
   for (const [a, f, l] of table) {
     while (k + 1 < spans.length && spans[k + 1][1] <= a) k++;
     const s = spans[k]; if (!s || a < s[1] || a > s[1] + s[2]) continue;
-    let id = -1; if (f >= 0 && keepFile(files[f])) { if (!ids.has(f)) { ids.set(f, used.length); used.push(files[f]); } id = ids.get(f); }
+    let id = f < 0 ? -2 : -1; if (f >= 0 && l && keepFile(files[f])) { if (!ids.has(f)) { ids.set(f, used.length); used.push(files[f]); } id = ids.get(f); }
     const x = s[0] + (a - s[1]), n = at.length;
     if (n && at[n - 1] === x) { line[n - 1] = id < 0 ? 0 : l; file[n - 1] = id; } else if (!n || file[n - 1] !== id || (id >= 0 && line[n - 1] !== l)) { at.push(x); line.push(id < 0 ? 0 : l); file.push(id); }
   }
   return { files: used, at, line, file };
 }
-module.exports = { guard, lines, strip, lineMap, sections };
+/** Ajoute une section de données à la fin du fichier : les adresses du code ne changent pas. */
+function attach(b, name, text) { const n = Buffer.from(name), t = Buffer.from(text), body = concat([Uint8Array.from(leb(n.length)), n, t]); return concat([b, Uint8Array.from([0, ...leb(body.length)]), body]); }
+module.exports = { guard, lines, strip, lineMap, sections, attach };

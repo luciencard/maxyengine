@@ -21,6 +21,7 @@ export function lineAt(map, addr) {
   if (!map || !map.at.length) return null;
   let a = 0, b = map.at.length - 1, k = -1;
   while (a <= b) { const m = (a + b) >> 1; if (map.at[m] <= addr) { k = m; a = m + 1; } else b = m - 1; }
+  while (k >= 0 && map.file[k] === -1) k--;      // code de maxy.hpp recopié dans la fonction : la ligne du script est juste avant
   return k >= 0 && map.file[k] >= 0 ? { file: map.files[map.file[k]], line: map.line[k] } : null;
 }
 /** Première ligne du script trouvée dans la pile d'appels (les fonctions du moteur et de la bibliothèque sont passées). */
@@ -30,11 +31,12 @@ export function whereWasm(stack, map) {
 }
 
 /**
- * module : WebAssembly.Module ; me : objet du script (Sprite2D, Object3D ou StageHandle) ; maxy : API Maxy ;
- * wrap(x) : objet donné à onCollision ; say(texte, niveau) : console ; stuck() : vrai si le script bloque la page.
+ * module : WebAssembly.Module (sa section « maxy.lines » donne les lignes) ; me : objet du script (Sprite2D, Object3D ou StageHandle) ; maxy : API Maxy ;
+ * say(texte, niveau) : console ; stuck() : vrai si le script bloque la page.
  * Renvoie un script avec les mêmes méthodes que JavaScript (start, update, onCollision…).
  */
-export function wasmScript({ module, lines, rel, me, maxy, say, stuck }) {
+export function wasmScript({ module, rel, me, maxy, say, stuck }) {
+  let lines = null; const info = WebAssembly.Module.customSections(module, 'maxy.lines')[0]; if (info) try { lines = JSON.parse(dec.decode(info)); } catch { /* sans lignes */ }
   const objects = [null], ids = new Map(); let ex = null, pending = '';
   const keyOf = w => w && (w.o || w.t || w);
   const idOf = w => { if (!w) return 0; const k = keyOf(w); let i = ids.get(k); if (!i) { i = objects.push(w) - 1; ids.set(k, i); } return i; };
