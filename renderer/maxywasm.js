@@ -42,6 +42,7 @@ export function gameBridge({ maxy, say }) {
 
   const get = (i, p) => {
     if (p === 16) return objects[i] && alive(objects[i]) ? 1 : 0;
+    if (p === 17) { const w = object(i); if (!('walking' in w)) throw stop(`walking() n'existe pas pour « ${w.name} » (objets 3D seulement)`); return +!!w.walking; }
     const w = object(i);
     if (p < 3) return num(w[AXES[p]]);
     if (w.o) {
@@ -73,7 +74,12 @@ export function gameBridge({ maxy, say }) {
     else if (a === 6) method(w, 'destroy');
     else if (a === 7) w.o ? (w.x = x, w.y = y) : method(w, 'goTo', x, y);
     else if (a === 8) w.o ? w.rotate(0, x, 0) : method(w, 'turn', x);
+    else if (a === 9) { const v = speed.get(w) ?? 3; speed.delete(w); method(w, 'walkTo', x, y, z, v); }
+    else if (a === 10) method(w, 'stopWalking');
+    else if (a === 11) method(w, 'detach');
+    else if (a === 12) speed.set(w, x > 0 ? x : 3);
   };
+  const speed = new WeakMap(), JOINTS = ['fixe', 'rotule', 'corde', 'ressort', 'charnière x', 'charnière y', 'charnière z'];
   const withText = (i, a, t, v) => {
     const w = object(i);
     if (a === 0) return +!!method(w, 'touching', t);
@@ -81,6 +87,10 @@ export function gameBridge({ maxy, say }) {
     if (a === 2) { if (typeof w.say === 'function') w.say(t, v || undefined); else say(t, 'log'); } else if (a === 3) method(w, 'setColor', t);
     else if (a === 4) method(w, 'playAnimation', t, v !== 0); else if (a === 5) method(w, 'playClip', t, v !== 0);
     else if (a === 6) { const o = maxy.find(t); if (o) w.t ? w.pointTowards(o.x, o.y) : method(w, 'lookAt', t); }
+    else if (a === 7) method(w, 'walkTo', t, v > 0 ? v : 3);
+    else if (a === 8) return +!!method(w, 'canSee', t, v > 0 ? v : undefined);
+    else if (a === 9) return +!!method(w, 'attach', t, JOINTS[v | 0] || 'fixe');
+    else if (a === 10) return num(method(w, 'pathLength', t));
     return 0;
   };
   const world = k => (k === 0 ? maxy.time : k === 1 ? maxy.axis('horizontal') : k === 2 ? maxy.axis('vertical') : k === 3 ? maxy.mouse.x : k === 4 ? maxy.mouse.y : k === 5 ? +!!maxy.mouse.down : k === 6 ? +!!maxy.is3D : 0);

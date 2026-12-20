@@ -722,7 +722,7 @@
     W.last = now;
     if (P) P.frameStart(W.renderer);
     try {
-      if (W.running && !window.__scPaused) simulate(dt);
+      if (W.running && !window.__scPaused && !(W.hold > 0)) simulate(dt);      // hold : les scripts .js, .py, .cpp, .cs se chargent encore
       if (P) P.begin('rendu');
       render();
       freeMemory();

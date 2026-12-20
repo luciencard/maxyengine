@@ -156,6 +156,9 @@ public:
   const T *begin() const { return p_; } const T *end() const { return p_ + n_; }
 };
 
+/// Liaisons de attach() : fixe, rotule, corde, ressort, charnières autour de x, y ou z.
+enum class Joint { Fixed, Ball, Rope, Spring, HingeX, HingeY, HingeZ };
+
 /// Un objet du jeu. Copier un Object ne copie pas l'objet : les deux désignent le même.
 class Object {
   int id_ = 0;
@@ -211,6 +214,20 @@ public:
   void set_color(TextRef couleur) const { with(MAXY_COLOR, couleur); }
   void play_animation(TextRef nom, bool une_fois = false) const { with(MAXY_ANIMATION, nom, une_fois); }
   void play_clip(TextRef nom, bool une_fois = false) const { with(MAXY_CLIP, nom, une_fois); }
+
+  /// 3D : marche vers un objet ou un point en contournant les obstacles (vitesse en mètres par seconde).
+  void walk_to(TextRef objet, float vitesse = 3) const { with(MAXY_WALK_TO_OBJECT, objet, vitesse); }
+  void walk_to(Vec3 p, float vitesse = 3) const { call(MAXY_WALK_SPEED, vitesse); call(MAXY_WALK_TO, p.x, p.y, p.z); }
+  void walk_to(float px, float py, float pz, float vitesse = 3) const { walk_to(Vec3{px, py, pz}, vitesse); }
+  void stop_walking() const { call(MAXY_STOP_WALKING); }
+  bool walking() const { return get(MAXY_WALKING) != 0; }
+  /// Longueur du chemin jusqu'à l'objet, ou -1 s'il est inaccessible.
+  float path_length(TextRef objet) const { return (float)with(MAXY_PATH_LENGTH, objet); }
+  /// Vrai si l'objet est devant, sans mur entre les deux, à max mètres au plus (0 : sans limite).
+  bool can_see(TextRef objet, float max = 0) const { return with(MAXY_CAN_SEE, objet, max) != 0; }
+  /// 3D, physique Rapier : relie cet objet à un autre. Faux si c'est impossible (voir la console).
+  bool attach(TextRef objet, Joint type = Joint::Fixed) const { return with(MAXY_ATTACH, objet, (double)(int)type) != 0; }
+  void detach() const { call(MAXY_DETACH); }
 };
 inline Text to_text(const Object &o) { return o.name(); }
 

@@ -384,7 +384,7 @@ function tick(now, id) {
 
 /** Lance les scripts .js de la scène (appelé par l'extension Interface au démarrage du jeu). */
 export async function start({ runtime, project, base, bust = '' }) {
-  finish();
+  release(); finish();
   const id = ++session;
   const sc = project.scene || {};
   const is3d = project.type === '3d';
@@ -410,6 +410,9 @@ export async function start({ runtime, project, base, bust = '' }) {
     await new Promise(r => setTimeout(r, 0));
     const W = window.__sc3d;
     if (W) await W.ready;
+    // La physique attend que les scripts aient démarré (Python et .NET mettent quelques secondes à se charger) :
+    // sinon une lampe tombe avant que son script l'accroche. 20 s au plus, même si un chargement reste bloqué.
+    if (W && id === session) { W.hold = (W.hold || 0) + 1; let done = false; const free = () => { if (!done) { done = true; W.hold = Math.max(0, W.hold - 1); } }; holdFree = free; setTimeout(free, 20000); }
     try { Maxy.THREE = (await import(new URL('/studio/sc3d-core.js', location.href).href)).THREE; } catch { /* sans 3D */ }
   }
   const modules = new Map();
@@ -498,9 +501,12 @@ export async function start({ runtime, project, base, bust = '' }) {
   }
   if (is3d && window.__sc3d && window.__sc3d.api.listen) window.__sc3d.api.listen(life3d);
   for (const i of state.list) begin(i);
+  release();
   requestAnimationFrame(t => { if (state && state.id === id) { state.last = t; tick(t, id); } });
 }
-export function stop() { finish(); net.closeAll(); }
+let holdFree = null;
+function release() { const f = holdFree; holdFree = null; if (f) f(); }
+export function stop() { release(); finish(); net.closeAll(); }
 /** Clic sur un objet ou message envoyé par MaxyCode : prévient les scripts .js concernés. */
 export function hat(opcode, fields, target) {
   if (!state || !state.on) return;

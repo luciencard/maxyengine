@@ -17,11 +17,14 @@ extern "C" {
 enum {
   MAXY_X = 0, MAXY_Y, MAXY_Z, MAXY_ROT_X, MAXY_ROT_Y, MAXY_ROT_Z,   /* rotations en degrés */
   MAXY_SCALE_X, MAXY_SCALE_Y, MAXY_SCALE_Z, MAXY_VEL_X, MAXY_VEL_Y, MAXY_VEL_Z,
-  MAXY_VISIBLE, MAXY_ON_GROUND, MAXY_DIRECTION, MAXY_SIZE, MAXY_EXISTS
+  MAXY_VISIBLE, MAXY_ON_GROUND, MAXY_DIRECTION, MAXY_SIZE, MAXY_EXISTS,
+  MAXY_WALKING                                                       /* 2.39 : marche en cours (lecture seule) */
 };
 /* Actions : maxy_object_call (nombres) et maxy_object_text (texte) */
-enum { MAXY_MOVE = 0, MAXY_FORWARD, MAXY_ROTATE, MAXY_LOOK_AT, MAXY_PHYSICS, MAXY_JUMP, MAXY_DESTROY, MAXY_GO_TO, MAXY_TURN };
-enum { MAXY_TOUCHING = 0, MAXY_DISTANCE, MAXY_SAY, MAXY_COLOR, MAXY_ANIMATION, MAXY_CLIP, MAXY_LOOK_AT_OBJECT };
+enum { MAXY_MOVE = 0, MAXY_FORWARD, MAXY_ROTATE, MAXY_LOOK_AT, MAXY_PHYSICS, MAXY_JUMP, MAXY_DESTROY, MAXY_GO_TO, MAXY_TURN,
+       MAXY_WALK_TO, MAXY_STOP_WALKING, MAXY_DETACH, MAXY_WALK_SPEED };          /* 2.39 : marcher (point), s'arrêter, détacher, vitesse de la marche suivante */
+enum { MAXY_TOUCHING = 0, MAXY_DISTANCE, MAXY_SAY, MAXY_COLOR, MAXY_ANIMATION, MAXY_CLIP, MAXY_LOOK_AT_OBJECT,
+       MAXY_WALK_TO_OBJECT, MAXY_CAN_SEE, MAXY_ATTACH, MAXY_PATH_LENGTH };        /* 2.39 : marcher vers un objet, le voir, s'y attacher, longueur du chemin */
 /* Valeurs du monde : maxy_world */
 enum { MAXY_TIME = 0, MAXY_AXIS_H, MAXY_AXIS_V, MAXY_MOUSE_X, MAXY_MOUSE_Y, MAXY_MOUSE_DOWN, MAXY_IS_3D };
 

@@ -54,8 +54,25 @@ namespace Maxy
         public void SetColor(string couleur) => Bridge.With(Id, 3, couleur, 0);
         public void PlayAnimation(string nom, bool uneFois = false) => Bridge.With(Id, 4, nom, uneFois ? 1 : 0);
         public void PlayClip(string nom, bool uneFois = false) => Bridge.With(Id, 5, nom, uneFois ? 1 : 0);
+
+        /// <summary>3D : marche vers un objet en contournant les obstacles (vitesse en mètres par seconde).</summary>
+        public void WalkTo(string objet, float vitesse = 3) => Bridge.With(Id, 7, objet, vitesse);
+        /// <summary>3D : marche vers un point en contournant les obstacles.</summary>
+        public void WalkTo(Vector3 point, float vitesse = 3) { Bridge.Call(Id, 12, vitesse, 0, 0); Bridge.Call(Id, 9, point.X, point.Y, point.Z); }
+        public void StopWalking() => Bridge.Call(Id, 10, 0, 0, 0);
+        public bool Walking => Get(17) != 0;
+        /// <summary>Longueur du chemin jusqu'à l'objet, ou -1 s'il est inaccessible.</summary>
+        public float PathLength(string objet) => (float)Bridge.With(Id, 10, objet, 0);
+        /// <summary>Vrai si l'objet est devant, sans mur entre les deux, à max mètres au plus (0 : sans limite).</summary>
+        public bool CanSee(string objet, float max = 0) => Bridge.With(Id, 8, objet, max) != 0;
+        /// <summary>3D, physique Rapier : relie cet objet à un autre. Faux si c'est impossible (voir la console).</summary>
+        public bool Attach(string objet, Joint type = Joint.Fixed) => Bridge.With(Id, 9, objet, (int)type) != 0;
+        public void Detach() => Bridge.Call(Id, 11, 0, 0, 0);
         public override string ToString() => Name;
     }
+
+    /// <summary>Liaisons de Attach() : fixe, rotule, corde, ressort, charnières autour de x, y ou z.</summary>
+    public enum Joint { Fixed, Ball, Rope, Spring, HingeX, HingeY, HingeZ }
 
     /// <summary>Une variable de la Scène, partagée avec tous les langages : Vars["score"] += 10;</summary>
     public readonly struct Var : IEquatable<Var>

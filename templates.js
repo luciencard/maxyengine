@@ -554,6 +554,7 @@ MAXY_SCRIPT(Joueur)
 - Autres fichiers : \`#include "outils.hpp"\`, à côté du script. Un objet introuvable se teste avec \`if (Object o = find("Porte"))\`.
 - Fonctions : ${cpp.functions.map(f => '\`' + f.sig + '\`').join(', ')}. Variables de la Scène : \`vars["score"] += 1\`, texte avec \`vars["nom"].str()\`. Interface : \`ui("Nom").set_text(…)\`, \`.set_value(50)\`, \`.show()\`, \`.hide()\`.
 - \`me\` et les objets trouvés : \`x\`, \`y\`, \`z\`, ${cpp.methods.map(f => '\`' + f.sig + '\`').join(', ')}.
+- Marcher, voir, attacher (3D) : \`me.walk_to("Joueur", 5)\`, \`me.walking()\`, \`me.can_see("Joueur", 20)\`, \`me.attach("Crochet", Joint::Rope)\` (\`Joint::Fixed\`, \`Ball\`, \`Rope\`, \`Spring\`, \`HingeX\`, \`HingeY\`, \`HingeZ\` ; physique Rapier).
 - Quand s'en servir : de longs calculs sur des nombres à virgule rangés dans des tableaux (foules, particules, simulation), mesurés ici 2,6 fois plus rapides qu'en JavaScript. Sur des entiers, c'est pareil. Un script qui fait surtout bouger des objets va plus vite en JavaScript : chaque appel au moteur coûte environ 1,4 fois plus cher en C++.
 - Une faute, un accès mémoire interdit ou une boucle sans fin arrête seulement ce script, avec la ligne dans la console.
 
@@ -582,6 +583,7 @@ public class Joueur : Script
 - \`Find("Porte")\` renvoie \`null\` si l'objet n'existe pas : \`if (Find("Porte") is GameObject porte)\`. Pour arrêter le script : \`throw new Exception("message")\`. Pour attendre : \`await Task.Delay(500)\` dans une méthode \`async void\` (avec \`using System.Threading.Tasks;\`).
 - Fonctions : ${cs.functions.map(f => '\`' + f.sig + '\`').join(', ')}. Interface : \`Ui("Nom").SetText(…)\`, \`.SetValue(50)\`, \`.Show()\`, \`.Hide()\`.
 - \`Me\` et les objets trouvés : ${cs.methods.map(f => '\`' + f.sig + '\`').join(', ')}.
+- Marcher, voir, attacher (3D) : \`Me.WalkTo("Joueur", 5)\`, \`Me.Walking\`, \`Me.CanSee("Joueur", 20)\`, \`Me.Attach("Crochet", Joint.Rope)\` (\`Joint.Fixed\`, \`Ball\`, \`Rope\`, \`Spring\`, \`HingeX\`, \`HingeY\`, \`HingeZ\` ; physique Rapier).
 - Absent : threads, fichiers, code \`unsafe\`, et les API de Unity (\`MonoBehaviour\`, \`transform\`, \`Input\`). Un script Unity doit être adapté.
 - Vitesse : le C# est interprété. Mesuré ici, un long calcul prend 2 à 5 fois le temps de JavaScript, et chaque appel au moteur environ 12 fois. Pour quelques dizaines d'objets, ça ne se voit pas ; pour des milliers, prends JavaScript, ou C++ pour les calculs.
 - Sur iPhone, un jeu avec du C# demande iOS 16.4 au minimum.
