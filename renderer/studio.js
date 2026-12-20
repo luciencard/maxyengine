@@ -2335,6 +2335,7 @@ const MENUS = {
     { label: 'Serveur MCP (Claude Code, Codex, Gemini)…', ic: 'plug', fn: aiDialog },
     '-',
     { label: 'Guide de syntaxe (MAXYCODE.md)', ic: 'book', fn: () => openScript(allFiles().includes('MAXYCODE.md') ? 'MAXYCODE.md' : 'SCRATCHCODE.md') },
+    { label: 'Langue…', ic: 'globe', fn: languageDialog },
     { label: 'Raccourcis clavier', ic: 'list', fn: shortcutsHelp },
     { label: 'Site de MaxyEngine', ic: 'external', fn: () => window.open('https://maxyengine.web.app') },
     '-',
@@ -2345,6 +2346,17 @@ document.querySelectorAll('.un-menu').forEach(b => {
   b.onclick = () => { closeMenu(); b.classList.add('open'); menuAt(b, MENUS[b.dataset.menu]()); };
   b.onmouseenter = () => { if (document.querySelector('.un-menu.open') && !b.classList.contains('open')) b.click(); };
 });
+/** Choix de la langue : l'éditeur se recharge, donc tout est enregistré avant. */
+async function languageDialog() {
+  const L = window.maxyLangue; await L.ready;
+  const chosen = modal('Langue de MaxyEngine', `<select id="mLang" class="field notranslate">${L.list.map(l => `<option value="${esc(l.code)}"${l.code === L.code ? ' selected' : ''}>${esc(l.nom)}</option>`).join('')}</select>
+    <p class="in-note">L'anglais est traduit en entier, sauf quelques messages d'erreur. Les autres langues couvrent les menus, les objets et les réglages courants ; le reste s'affiche en anglais.</p>
+    <div class="in-row2"><button class="un-btn sm" id="mLangAdd">Ajouter une langue…</button><button class="un-btn sm" id="mLangModel">Créer un modèle à traduire…</button></div>`);
+  $('#mLangAdd').onclick = async () => { try { await saveAll(); await L.add(); } catch (e) { toast(e.message, true); } };
+  $('#mLangModel').onclick = () => L.model();
+  if (!await chosen) return;
+  const c = $('#mLang').value; if (c !== L.code) { await saveAll(); L.set(c); }
+}
 function shortcutsHelp() {
   const rows = [['Lancer / arrêter', 'Ctrl+P'], ['Pause', 'Ctrl+Maj+P'], ['Image suivante', 'Ctrl+Alt+P'], ['Profiler du jeu', 'F3'], ['Tout enregistrer', 'Ctrl+S'], ['Annuler / rétablir', 'Ctrl+Z / Ctrl+Y'],
     ['Dupliquer', 'Ctrl+D'], ['Supprimer', 'Suppr'], ['Renommer', 'F2'], ['Cadrer la sélection', 'F'], ['Outils Main / Déplacer / Pivoter / Redimensionner', 'Q / W / E / R'],
