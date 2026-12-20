@@ -70,11 +70,14 @@ jobs:
   ios:
     runs-on: macos-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { jeu: [demo, langages] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm ci --ignore-scripts && node tools/essai-export.js langages sortie ios
+      - run: npm ci --ignore-scripts && node tools/essai-export.js ${{ matrix.jeu }} sortie ios
       - run: |
           set -o pipefail; cd sortie/*Xcode*; xcodebuild -version
           xcodebuild -project Jeu.xcodeproj -scheme Jeu -configuration Debug -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -15
@@ -83,14 +86,15 @@ jobs:
           xcrun simctl bootstatus "$ID" -b | tail -2
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Jeu.app
           xcrun simctl launch --console "$ID" com.haydar.demo > ios.log 2>&1 &
-          for i in $(seq 1 120); do grep -q RELAIS_OK ios.log && break; sleep 2; done; grep "\[jeu\]" ios.log | tail -20
+          ATTENDU=${{ matrix.jeu == 'langages' && 'RELAIS_OK' || 'MAXY_PRET' }}; for i in $(seq 1 120); do grep -q $ATTENDU ios.log && break; sleep 2; done; tail -40 ios.log | cut -c1-600
           sleep 5; xcrun simctl io "$ID" screenshot "$GITHUB_WORKSPACE/ios.png"
-          xcrun simctl spawn "$ID" launchctl list | grep haydar && echo IOS_VIVANT
-          grep -q MAXY_PRET ios.log && grep -q RELAIS_OK ios.log && echo IOS_PRET
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports/Jeu*.ips 2>/dev/null | head -1); do echo PLANTAGE; head -c 6000 "$f"; done
+          xcrun simctl spawn "$ID" launchctl list | grep haydar && echo IOS_VIVANT || echo IOS_ARRETE
+          grep -q MAXY_PRET ios.log && grep -q $ATTENDU ios.log && echo IOS_PRET
           node "$GITHUB_WORKSPACE/tools/image-jeu.js" "$GITHUB_WORKSPACE/ios.png"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: ios, path: "*.png" }
+        with: { name: "ios-${{ matrix.jeu }}", path: "*.png" }
   windows:
     runs-on: windows-latest
     timeout-minutes: 25
