@@ -90,6 +90,15 @@ declare namespace Maxy {
     setColor(color: string): void; playAnimation(name: string, once?: boolean): void; destroy(): void;
     /** Rocher : le casse en deux éclats. */
     breakApart(dir?: [number, number, number]): Promise<boolean>;
+    /** Marche vers un objet ou un point en contournant les obstacles. */
+    walkTo(name: string, speed?: number): void; walkTo(x: number, y: number, z: number, speed?: number): void;
+    stopWalking(): void; readonly walking: boolean;
+    /** Longueur du chemin jusqu'à un objet, ou -1 s'il est inaccessible. */
+    pathLength(name: string): number;
+    /** Voit-il cet objet : devant lui, sans mur entre les deux, à max mètres au plus ? */
+    canSee(name: string, max?: number): boolean;
+    /** Relie cet objet à un autre (physique Rapier). */
+    attach(name: string, type?: 'fixe' | 'rotule' | 'corde' | 'ressort' | 'charnière x' | 'charnière y' | 'charnière z'): boolean; detach(): void;
   }
   /** Variables de la Scène, partagées avec MaxyCode : Maxy.vars.score += 1 */
   const vars: Record<string, any>;
@@ -149,6 +158,8 @@ declare namespace Maxy {
     remove(id: string): void;
     leave(): void;
   }
+  /** Effets d'image (projets 3D). */
+  const image: { set(effect: 'halo' | 'ombres' | 'rayons' | 'flou' | 'distance' | 'exposition' | 'contraste' | 'couleurs' | 'température' | 'coins' | 'grain', value: number): boolean; on(): void; off(): void };
   /** Hauteur du sol des terrains au point (x, z) du monde, ou null s'il n'y a pas de terrain dessous. */
   function terrainHeight(x: number, z: number): number | null;
   /** Nature (projets 3D) : ciel réaliste (Environnement > Nature), météo, heure du jour, eau (objet Océan). */

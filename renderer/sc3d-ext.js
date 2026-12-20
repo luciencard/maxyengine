@@ -354,6 +354,7 @@
   function stopWorld() {
     W.running = false;
     W.follow = null; W.fps = null;
+    if (walk) walk.list.clear(); sizes = new WeakMap();
     W.objects.clear(); W.bodies.clear(); W.terrains.clear();
     for (const m of W.mixers.values()) m.mixer.stopAllAction();
     W.mixers.clear();
@@ -378,7 +379,7 @@
   function removeObject(o) {
     if (o.parent) o.parent.remove(o);
     if (W.world) W.world.waterList = null;
-    W.objects.delete(o.userData.id); W.bodies.delete(o); W.mixers.delete(o);
+    W.objects.delete(o.userData.id); W.bodies.delete(o); W.mixers.delete(o); if (walk) walk.stop(o);
     if (!removed.length) removedAt = performance.now();
     removed.push(o);
     if (W.running && !o.userData.def.temp) gone.push(o);
@@ -572,9 +573,66 @@
     body.v.x *= k; body.v.y *= Math.max(0, 1 - 4.5 * sub * dt); body.v.z *= k;
     if (sub > 0.15) body.grounded = true;
   }
+  // ---------- Marcher vers un but en contournant les obstacles (sc3d-nav.js) ----------
+  let walk = null, sizes = new WeakMap();
+  const STEP_UP = h => Math.min(0.55, Math.max(0.2, h * 0.3));
+  /** Taille d'un objet debout, gardée une seconde. */
+  function sizeOf(o) {
+    const now = performance.now(), old = sizes.get(o); if (old && now - old.t < 1000) return old;
+    const y = o.rotation.y; o.rotation.y = 0; const b = core.worldBox(o); o.rotation.y = y; o.updateWorldMatrix(true, true);
+    const p = o.getWorldPosition(new core.THREE.Vector3()), e = b.isEmpty(), w = e ? 0.5 : b.max.x - b.min.x, d = e ? 0.5 : b.max.z - b.min.z, round = W.rapier && ['capsule', 'cylinder', 'cone', 'sphere'].includes(o.userData.def.kind);
+    const s = { t: now, r: round ? Math.max(w, d) / 2 + 0.05 : Math.hypot(w, d) / 2 + 0.03, rMin: Math.max(w, d) / 2 + 0.03, h: e ? 1 : Math.max(0.3, b.max.y - b.min.y), foot: e ? 0 : p.y - b.min.y };
+    sizes.set(o, s); return s;
+  }
+  function boxProbe(obj, r, h, but, step) {
+    const THREE = core.THREE, col = new THREE.Box3(), body = new THREE.Box3(); grid.update(obj);
+    return {
+      floor(x, y, z) {
+        let best = null; const g = W.terrains.size ? groundAt(x, z, obj) : null; if (g != null) best = g;
+        const e = r * 0.5; col.min.set(x - e, y - 1.5, z - e); col.max.set(x + e, y + step, z + e);
+        for (const { obj: o, box: b } of grid.near(obj, col)) if (o !== but && b.max.y <= y + step + 1e-3 && (best == null || b.max.y > best)) best = b.max.y;
+        return best;
+      },
+      free(x, y, z) { body.min.set(x - r, y + step + 0.03, z - r); body.max.set(x + r, y + Math.max(h, step + 0.2), z + r); return !grid.near(obj, body).some(e => e.obj !== but); }
+    };
+  }
+  function walker() {
+    if (walk) return walk; const THREE = core.THREE, v = new THREE.Vector3();
+    return walk = core.walkers({
+      size: sizeOf, alive: o => !!o.parent && W.objects.get(o.userData.id) === o, at: o => o.getWorldPosition(v).clone(), body: o => W.bodies.get(o) || null,
+      probe: (o, r, h, but) => { if (W.rapier && W.rapier.ready) return W.rapier.probe(o, r, h, but, STEP_UP(h)); if (W.rapier) grid.reset(); return boxProbe(o, r, h, but, STEP_UP(h)); },
+      move: (o, x, z) => { const b = moveWithCollision(o, new THREE.Vector3(x, 0, z), W.bodies.get(o)); if (!W.rapier) grid.forget(o); return b; },
+      lift: (o, y) => { o.position.y += y; },
+      turn: (o, a, dt) => { let d = a - o.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) <= 1e-3) return;
+        const old = o.rotation.y, add = d * Math.min(1, dt * 10); if (W.rapier) { o.rotation.y += add; return; }
+        // Physique classique : sa boîte grandit quand il tourne. S'il n'a pas la place, il attend, sinon il serait poussé sur la tête du voisin.
+        const n = grid.near(o, core.worldBox(o)).length; o.rotation.y += add; if (grid.near(o, core.worldBox(o)).length > n) o.rotation.y = old;
+      }
+    });
+  }
+  /** Un objet voit-il l'autre ? Assez près, devant lui (60° de chaque côté), et rien ne le cache. */
+  function canSee(me, to, max) {
+    const THREE = core.THREE, a = core.worldBox(me), b = core.worldBox(to), eye = me.getWorldPosition(new THREE.Vector3()), at = to.getWorldPosition(new THREE.Vector3());
+    if (!a.isEmpty()) eye.y = a.max.y - (a.max.y - a.min.y) * 0.1; if (!b.isEmpty()) b.getCenter(at);
+    const dir = at.clone().sub(eye), d = dir.length(); if (d > max) return false; if (d < 1e-3) return true; dir.divideScalar(d);
+    const front = new THREE.Vector3(0, 0, 1).applyQuaternion(me.getWorldQuaternion(new THREE.Quaternion())), flat = Math.hypot(front.x, front.z) * Math.hypot(dir.x, dir.z);
+    if (flat > 1e-6 && (front.x * dir.x + front.z * dir.z) / flat < 0.5) return false;
+    const ray = new THREE.Raycaster(eye, dir, 0, d), mine = x => { for (let p = x; p; p = p.parent) if (p === me) return true; return false; };
+    const hit = core.pickObject(ray, [...W.objects.values()].filter(x => !mine(x) && !x.isCamera && !x.isLight && x.userData.def.kind !== 'particles'), owner); if (!hit) return true;
+    for (let p = hit; p; p = p.parent) if (p === to) return true; for (let p = to; p; p = p.parent) if (p === hit) return true; return false;
+  }
+  const JOINTS = { fixe: 'fixe', fixed: 'fixe', rotule: 'rotule', ball: 'rotule', corde: 'corde', rope: 'corde', ressort: 'ressort', spring: 'ressort', 'charniere x': 'charniere x', 'charniere y': 'charniere y', 'charniere z': 'charniere z', 'hinge x': 'charniere x', 'hinge y': 'charniere y', 'hinge z': 'charniere z', charniere: 'charniere y', hinge: 'charniere y' };
+  let warned = false;
+  function attach(a, b, type) {
+    const t = JOINTS[String(type || 'fixe').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')];
+    if (!t) { print('Liaison inconnue : ' + type + '. Choisis fixe, rotule, corde, ressort, charnière x, charnière y ou charnière z.', 'error'); return false; }
+    if (!W.rapier) { if (!warned) print('Les liaisons demandent la physique Rapier : Réglages de la scène, Environnement, Moteur physique.', 'error'); warned = true; return false; }
+    if (!W.rapier.join(a, b, t)) { print(`Impossible de relier « ${a.name} » à « ${b.name} » : les deux objets doivent avoir une collision.`, 'error'); return false; } return true;
+  }
   function simulate(dt) {
     const THREE = core.THREE, P = perf();
     if (P) P.begin('physique');
+    if (walk && walk.list.size) walk.step(dt);
     if (W.rapier) {
       W.rapier.step(dt);
       if (W.terrains.size) for (const [obj, body] of W.bodies) if (obj.parent) imprint(obj, body);
@@ -689,7 +747,7 @@
     try {
       W.shadows.begin(W.renderer, camera);
       if (W.world.env.lod) W.lod.begin(camera, W.canvas.height);
-      W.batches.begin(); W.renderer.render(scene, camera);
+      W.batches.begin(); core.drawWorld(W.renderer, W.world, camera);
     } finally { W.batches.end(); W.lod.end(); W.shadows.end(); scene.matrixWorldAutoUpdate = auto; }
   }
   W.draw = draw;
@@ -728,7 +786,17 @@
     spray: (x, y, z, dx, dz, n) => !!(W.world && core.spray(W.world, +x, +y, +z, +dx, +dz, n)),
     // Sable qui se creuse et rochers qui se cassent
     dig: (x, z, radius, depth) => dig(+x, +z, Math.max(0.05, +radius || 0.5), +depth || 0.1, 'creux'),
-    breakRock: (o, dir) => breakRock(o, dir)
+    breakRock: (o, dir) => breakRock(o, dir),
+    // Chemin, vue et liaisons
+    walkTo: (o, to, speed) => { if (W.rapier) W.rapier.drive(o); walker().walk(o, to, speed); },
+    stopWalking: o => { if (walk) walk.stop(o); },
+    walking: o => !!(walk && walk.walking(o)),
+    pathLength: (o, to) => walker().measure(o, to),
+    canSee: (a, b, max) => canSee(a, b, max == null ? Infinity : +max),
+    attach: (a, b, type) => attach(a, b, type),
+    detach: (a, b) => { if (W.rapier) W.rapier.unjoin(a, b); },
+    imageEffect: (name, v) => core.setImageEffect(W.world, name, v),
+    imageEffects: on => { if (W.world) W.world.env.post = { ...core.defaultPost(), ...(W.world.env.post || {}), enabled: !!on }; }
   };
 
   // ---------- Outils pour les blocs ----------
@@ -748,7 +816,7 @@
   const deg = v => num(v) * Math.PI / 180;
   function withObj(name, util, fn) {
     const go = () => { const o = target(name, util); if (o) return fn(o); };
-    return W.world ? go() : W.ready.then(go);
+    return W.world && W.running ? go() : W.ready.then(go);      // au lancement, l'ancien monde est encore là : on attend le nouveau
   }
   function addObject(def, util) {
     return W.ready.then(async () => {
@@ -868,6 +936,16 @@
           cmd('particleRate', 'set particle rate of [OBJ] to [N]', { OBJ: S('Feu'), N: N(50) }),
           cmd('clearMarks', 'clean blood and burn marks', {}),
           cmd('createEffect', 'create effect [EFFECT] named [NAME] at x: [X] y: [Y] z: [Z]', { EFFECT: { type: Scratch.ArgumentType.STRING, menu: 'effects', defaultValue: 'explosion' }, NAME: S('Effet'), ...XYZ(0, 1, 0) }),
+          cmd('walkToObject', 'walk to object [OBJ] at speed [S]', { OBJ: S('Joueur'), S: N(3) }),
+          cmd('walkToPoint', 'walk to x: [X] y: [Y] z: [Z] at speed [S]', { ...XYZ(), S: N(3) }),
+          cmd('stopWalking', 'stop walking'),
+          bool('walking', 'walking?'),
+          rep('pathLength', 'path length to object [OBJ]', { OBJ: S('Joueur') }),
+          bool('canSee', 'object [OBJ] in sight within [D] m?', { OBJ: S('Joueur'), D: N(20) }),
+          cmd('attach', 'attach this object to [OBJ] with [JOINT]', { OBJ: S('Cube'), JOINT: { type: Scratch.ArgumentType.STRING, menu: 'joints', defaultValue: 'charnière y' } }),
+          cmd('detach', 'detach this object'),
+          cmd('imageEffect', 'set image effect [EFFECT] to [N]', { EFFECT: { type: Scratch.ArgumentType.STRING, menu: 'image', defaultValue: 'halo' }, N: N(0.5) }),
+          cmd('imageEffects', 'turn image effects [ONOFF]', { ONOFF: { type: Scratch.ArgumentType.STRING, menu: 'onoff', defaultValue: 'on' } }),
           rep('terrainHeight', 'terrain height at x: [X] z: [Z]', { X: N(0), Z: N(0) }),
           cmd('sky', 'set sky colors top [TOP] bottom [BOTTOM]', { TOP: S('#5d9fe8'), BOTTOM: S('#dcecfb') }),
           cmd('setTimeOfDay', 'set time of day to [H] h', { H: N(18) }),
@@ -905,6 +983,8 @@
           shapes: { acceptReporters: false, items: ['cube', 'sphere', 'cylinder', 'cone', 'capsule', 'plane', 'torus'] },
           onoff: { acceptReporters: false, items: ['on', 'off'] },
           weather: { acceptReporters: true, items: ['clair', 'nuageux', 'pluie', 'orage', 'brouillard', 'neige'] },
+          joints: { acceptReporters: true, items: ['charnière x', 'charnière y', 'charnière z', 'rotule', 'corde', 'ressort', 'fixe'] },
+          image: { acceptReporters: true, items: ['halo', 'ombres', 'rayons', 'flou', 'distance', 'exposition', 'contraste', 'couleurs', 'température', 'coins', 'grain'] },
           axes: { acceptReporters: false, items: ['horizontal', 'vertical'] },
           axes3: { acceptReporters: false, items: ['x', 'y', 'z'] },
           xy: { acceptReporters: false, items: ['x', 'y'] },
@@ -1020,6 +1100,16 @@
       });
     }
     camFree() { W.follow = null; W.fps = null; }
+    walkToObject(a, u) { return withObj('', u, o => { const t = target(a.OBJ, u); if (t && t !== o) W.api.walkTo(o, t, num(a.S)); }); }
+    walkToPoint(a, u) { return withObj('', u, o => W.api.walkTo(o, { x: num(a.X), y: num(a.Y), z: num(a.Z) }, num(a.S))); }
+    stopWalking(a, u) { return withObj('', u, o => W.api.stopWalking(o)); }
+    walking(a, u) { const o = self(u); return !!(o && W.api.walking(o)); }
+    pathLength(a, u) { return withObj('', u, o => { const t = target(a.OBJ, u); return t && t !== o ? Math.round(W.api.pathLength(o, t) * 100) / 100 : 0; }) ?? -1; }
+    canSee(a, u) { const o = self(u), t = o && target(a.OBJ, u); return !!(t && t !== o && canSee(o, t, num(a.D))); }
+    attach(a, u) { return withObj('', u, o => { const t = target(a.OBJ, u); if (t && t !== o) attach(o, t, Cast.toString(a.JOINT)); }); }
+    detach(a, u) { return withObj('', u, o => W.api.detach(o)); }
+    imageEffect(a) { return W.ready.then(() => { if (W.world && !W.api.imageEffect(Cast.toString(a.EFFECT), num(a.N))) print('Effet d\'image inconnu : ' + Cast.toString(a.EFFECT), 'error'); }); }
+    imageEffects(a) { return W.ready.then(() => W.api.imageEffects(a.ONOFF !== 'off')); }
     axis(a) { return axis(a.AXIS); }
     touchControls() { touchControls(true); }
     touchControlsOff() { touchControls(false); }
@@ -1094,6 +1184,11 @@
     if (b.blockType !== Scratch.BlockType.COMMAND || typeof ext[b.opcode] !== 'function') continue;
     const fn = ext[b.opcode].bind(ext);
     ext[b.opcode] = (args, util) => { runtime.requestRedraw(); return fn(args, util); };
+  }
+  // Un bloc qui attend (monde en cours de chargement, modèle à lire) doit retrouver SON objet : le moteur Scratch, lui, est déjà passé au script suivant.
+  for (const b of ext.getInfo().blocks) {
+    const fn = ext[b.opcode]; if (typeof fn !== 'function') continue;
+    ext[b.opcode] = (args, util) => fn.call(ext, args, util && util.target ? Object.create(util, { target: { value: util.target } }) : util);
   }
   window.__sc3dInstance = { runtime, ext };
   Scratch.extensions.register(ext);

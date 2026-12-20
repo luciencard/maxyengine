@@ -115,6 +115,17 @@ class Object3D {
   destroy() { this.W.api.remove(this.o); }
   /** Rocher : le casse en deux éclats (dir : [x, y, z], direction du coup). */
   breakApart(dir) { return this.W.api.breakRock(this.o, dir); }
+  /** Marche vers un objet (son nom) ou un point, en contournant les obstacles. walkTo('Joueur', 3) ou walkTo(x, y, z, 3). */
+  walkTo(a, b, c, d) { if (typeof a === 'string') { const t = Maxy.find(a); if (t && t.o && t.o !== this.o) this.W.api.walkTo(this.o, t.o, b ?? 3); } else this.W.api.walkTo(this.o, { x: +a, y: +b, z: +c }, d ?? 3); }
+  stopWalking() { this.W.api.stopWalking(this.o); }
+  get walking() { return this.W.api.walking(this.o); }
+  /** Longueur du chemin jusqu'à un objet, ou -1 s'il est inaccessible. */
+  pathLength(name) { const t = Maxy.find(name); return t && t.o ? this.W.api.pathLength(this.o, t.o) : -1; }
+  /** Cet objet voit-il l'autre (devant lui, sans mur entre les deux, à max mètres au plus) ? */
+  canSee(name, max) { const t = Maxy.find(name); return !!(t && t.o && t.o !== this.o && this.W.api.canSee(this.o, t.o, max)); }
+  /** Relie cet objet à un autre (physique Rapier) : 'fixe', 'rotule', 'corde', 'ressort', 'charnière x', 'charnière y', 'charnière z'. */
+  attach(name, type = 'fixe') { const t = Maxy.find(name); return !!(t && t.o && t.o !== this.o && this.W.api.attach(this.o, t.o, type)); }
+  detach() { this.W.api.detach(this.o); }
 }
 
 /** La Scène (script du monde ou de l'arrière-plan). */
@@ -256,6 +267,12 @@ const Maxy = {
     setWaveHeight: h => { const W = window.__sc3d; if (W && W.api) W.api.setWaveHeight(h); },
     trail: (x, z, width = 0.8) => { const W = window.__sc3d; return !!(W && W.api && W.api.trail(x, z, width)); },
     spray: (x, y, z, dx = 0, dz = 0, amount = 1) => { const W = window.__sc3d; return !!(W && W.api && W.api.spray(x, y, z, dx, dz, amount)); }
+  },
+  /** Effets d'image (projets 3D) : Maxy.image.set('halo', 0.5). */
+  image: {
+    set: (effect, value) => { const W = window.__sc3d; return !!(W && W.api && W.api.imageEffect(effect, value)); },
+    on: () => { const W = window.__sc3d; W && W.api && W.api.imageEffects(true); },
+    off: () => { const W = window.__sc3d; W && W.api && W.api.imageEffects(false); }
   },
   goToScene(name) { const g = window.__maxyGoToScene; if (typeof g === 'function') setTimeout(() => g(String(name)), 0); },
   random(a = 0, b = 1) { return Number.isInteger(a) && Number.isInteger(b) ? a + Math.floor(Math.random() * (b - a + 1)) : a + Math.random() * (b - a); },

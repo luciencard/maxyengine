@@ -21,6 +21,7 @@ export function rapierWorld(R, game) {
   const recs = new Map(), byCollider = new Map(), queue = new R.EventQueue(true), ctrl = world.createCharacterController(SKIN);
   ctrl.setSlideEnabled(true); ctrl.setApplyImpulsesToDynamicBodies(true); ctrl.setMaxSlopeClimbAngle(50 * Math.PI / 180);
   let rest = 0, ticks = 0, moved = false;
+  const joints = [];
 
   // ---------- Formes ----------
   const isTerrain = o => o.userData.def && o.userData.def.kind === 'terrain';
@@ -146,6 +147,27 @@ export function rapierWorld(R, game) {
     }
   }
 
+  // ---------- Liaisons entre deux objets : charnière, rotule, corde, ressort, soudure ----------
+  const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), local = (r, p) => new THREE.Vector3().subVectors(p, r.p).applyQuaternion(_qa.copy(r.q).invert());
+  function tie(j) {
+    const A = recs.get(j.a), B = recs.get(j.b), J = R.JointData; if (!A || !B || A === B) return false;
+    if (j.A === A && j.B === B) return true;
+    const pivot = B.p.clone(), add = d => { const x = world.createImpulseJoint(d, A.body, B.body, true); if (x.setContactsEnabled) x.setContactsEnabled(false); return x; };
+    if (j.rest == null) j.rest = A.p.distanceTo(B.p);
+    if (j.type === 'corde') add(J.rope(Math.max(0.01, j.rest), { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0 }));
+    else if (j.type === 'ressort') { const m = Math.max(0.1, A.dynamic ? A.body.mass() : 1); add(J.spring(Math.max(0.01, j.rest), 60 * m, 3 * m, { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0 })); }
+    else if (j.type === 'rotule') add(J.spherical(local(A, pivot), local(B, pivot)));
+    else if (j.type === 'fixe') add(J.fixed(local(A, pivot), _qa.copy(A.q).invert().multiply(B.q).clone(), { x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 0, w: 1 }));
+    else {      // charnière : l'axe est donné dans le monde
+      const ax = new THREE.Vector3(j.type.endsWith('x') ? 1 : 0, j.type.endsWith('y') ? 1 : 0, j.type.endsWith('z') ? 1 : 0), la = ax.clone().applyQuaternion(_qa.copy(A.q).invert()), lb = ax.clone().applyQuaternion(_qb.copy(B.q).invert());
+      if (la.distanceTo(lb) < 1e-3) add(J.revolute(local(A, pivot), local(B, pivot), la));
+      else for (const k of [-0.5, 0.5]) { const q = pivot.clone().addScaledVector(ax, k); add(J.spherical(local(A, q), local(B, q))); }      // objets tournés l'un par rapport à l'autre : deux rotules sur l'axe
+    }
+    j.A = A; j.B = B; A.body.wakeUp(); if (B.dynamic) B.body.wakeUp(); return true;
+  }
+  /** Un objet supprimé emporte ses liaisons ; un objet refait retrouve les siennes. */
+  function keepJoints() { for (let i = joints.length - 1; i >= 0; i--) { const j = joints[i]; if (j.A !== recs.get(j.a) || j.B !== recs.get(j.b)) { if (!j.a.parent || !j.b.parent || !tie(j)) joints.splice(i, 1); } } }
+
   // ---------- De Rapier vers le jeu ----------
   function writePose(r, p, q) {
     const o = r.obj;
@@ -163,7 +185,7 @@ export function rapierWorld(R, game) {
   }
   function tick() {
     if (game.fixed) game.fixed(STEP);
-    readGame();
+    readGame(); if (joints.length) keepJoints();
     if (game.float) for (const [obj, b] of game.bodies) { const r = recs.get(obj); if (!r) continue; writePose(r, r.p, r.q); game.float(obj, b, STEP); if (!b.v.equals(r.v)) { r.body.setLinvel(b.v, true); r.v.copy(b.v); } }
     world.step(queue); ticks++; moved = false;
     queue.drainCollisionEvents((h1, h2, start) => { if (!start || !game.hit) return; const a = byCollider.get(h1), b = byCollider.get(h2); if (a && b && a !== b) game.hit(a, b); });
@@ -206,6 +228,30 @@ export function rapierWorld(R, game) {
       if (game.hit) for (let i = 0; i < ctrl.numComputedCollisions(); i++) { const c = ctrl.computedCollision(i), o = c && c.collider && byCollider.get(c.collider.handle); if (o) game.hit(obj, o); }
       _v.set(mv.x, mv.y, mv.z); r.p.add(_v); r.p0.add(_v); r.body.setTranslation(r.p, true); moved = true; r.still = false;
       const shown = poseOf(obj).p.clone().add(_v); writePose(r, shown, pose.q.clone());
+    },
+    /** Objet conduit par un script : il reste debout. */
+    drive(obj) { if (!recs.get(obj)) readGame(); const r = recs.get(obj); if (r) r.driven = true; },
+    /** Relie a à b, à la place où ils sont. Le point de liaison est le centre de b (corde et ressort : de centre à centre). Renvoie false si l'un des deux n'a pas de corps. */
+    join(a, b, type) { readGame(); this.unjoin(a, b); const j = { a, b, type, rest: null, A: null, B: null }; if (!tie(j)) return false; joints.push(j); return true; },
+    /** Défait les liaisons de a (seulement avec b s'il est donné). */
+    unjoin(a, b) {
+      for (let i = joints.length - 1; i >= 0; i--) { const j = joints[i]; if ((j.a !== a && j.b !== a) || (b && j.a !== b && j.b !== b)) continue; joints.splice(i, 1);
+        if (j.A && j.B && recs.get(j.a) === j.A && recs.get(j.b) === j.B) { const del = []; world.impulseJoints.forEach(x => { const p = x.body1().handle, q = x.body2().handle; if (p === j.A.body.handle && q === j.B.body.handle) del.push(x); }); for (const x of del) world.removeImpulseJoint(x, true); } }
+    },
+    get joints() { return joints.length; },
+    /** Faux avant le premier pas de calcul : Rapier ne sait pas encore répondre aux recherches de place. */
+    get ready() { return ticks > 0; },
+    /** Pour la recherche de chemin : sol sous un point, et place libre pour un corps debout (rayon r, hauteur h), sans compter obj ni but. */
+    probe(obj, r, h, but, step) {
+      readGame(); fresh(); const me = carrier(obj), to = but && carrier(but), pass = c => { const o = byCollider.get(c.handle); return o !== me && o !== to; }, tall = Math.max(0.1, h - step - 0.04), shape = new R.Cylinder(tall / 2, Math.max(0.05, r)), rot = { x: 0, y: 0, z: 0, w: 1 }, ray = new R.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
+      const under = (x, y, z) => { ray.origin.x = x; ray.origin.y = y + step; ray.origin.z = z; const hit = world.castRay(ray, step + 1.5, true, undefined, undefined, undefined, undefined, pass); return hit ? y + step - (hit.timeOfImpact ?? hit.toi) : null; };
+      return {
+        floor: (x, y, z) => {
+          let h = under(x, y, z); if (h != null && h > y - 0.15) return h;
+          const e = r * 0.6; for (const [a, b] of [[e, 0], [-e, 0], [0, e], [0, -e]]) { const k = under(x + a, y, z + b); if (k != null && k < y + step - 1e-3 && (h == null || k > h)) h = k; } return h;      // une fente plus étroite que lui ne l'arrête pas
+        },
+        free: (x, y, z) => world.intersectionWithShape({ x, y: y + step + 0.03 + tall / 2, z }, rot, shape, undefined, undefined, undefined, undefined, pass) == null
+      };
     },
     /** Deux objets se touchent-ils vraiment (leurs formes, pas leurs boîtes) ? null si l'un des deux n'a pas de forme. */
     touch(a, b, margin) {

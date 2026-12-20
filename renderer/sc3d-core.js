@@ -17,6 +17,9 @@ export { cacheShadows } from './sc3d-shadows.js';
 export { batchScene } from './sc3d-batch.js';
 export { lodScene, lodReady } from './sc3d-lod.js';
 export { collisionGrid } from './sc3d-grid.js';
+export { pathSearch, pathLength, walkers } from './sc3d-nav.js';
+import { defaultPost, drawWorld, setImageEffect, POST_NAMES } from './sc3d-post.js';
+export { defaultPost, drawWorld, setImageEffect, POST_NAMES };
 export { loadRapier, rapierWorld } from './sc3d-rapier.js';
 import { Particles, PARTICLE_PRESETS, PARTICLE_NAMES, particlePreset, updateEffects } from './sc3d-fx.js';
 export { PARTICLE_PRESETS, PARTICLE_NAMES, particlePreset, Particles, updateEffects };
@@ -49,7 +52,7 @@ export function defaultEnvironment() {
     sun: { color: '#fff6e5', intensity: 1.6, direction: [-0.6, -1, -0.4], shadows: true },
     fog: { enabled: false, color: '#dcecfb', near: 40, far: 160 },
     gravity: 9.81,
-    nature: defaultNature()
+    nature: defaultNature(), post: defaultPost()
   };
 }
 
@@ -254,6 +257,7 @@ function makeMaterial(m, resolveUrl) {
   if (m.roughnessMap) { mat.roughnessMap = loadTexture(resolveUrl(m.roughnessMap), true); if (m.roughness == null) mat.roughness = 1; }
   if (m.metalnessMap) mat.metalnessMap = loadTexture(resolveUrl(m.metalnessMap), true);
   if (m.aoMap) mat.aoMap = loadTexture(resolveUrl(m.aoMap), true);
+  if (+m.emission > 0) { mat.emissive.set(m.emissionColor || m.color || '#ffffff'); mat.emissiveIntensity = +m.emission; if (mat.map) mat.emissiveMap = mat.map; }      // néon, lave, écran
   return mat;
 }
 
@@ -327,9 +331,16 @@ export async function buildObject(def, resolveUrl, opts = {}) {
 export function makeSky(top, bottom) {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { top: { value: new THREE.Color(top) }, bottom: { value: new THREE.Color(bottom) } },
+    uniforms: { top: { value: new THREE.Color(top) }, bottom: { value: new THREE.Color(bottom) }, uHdr: { value: 0 } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.6 + 0.25, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, h), 1.0); }'
+    // uHdr (effets d'image) : la lumière qui, une fois la courbe de couleurs appliquée à la fin, redonne exactement ce dégradé
+    fragmentShader: `uniform vec3 top; uniform vec3 bottom; uniform float uHdr; varying vec3 vP;
+      vec3 light(vec3 d){
+        vec3 c = mix(d / 12.92, pow((d + 0.055) / 1.055, vec3(2.4)), step(0.04045, d));
+        c = clamp(mat3(0.64304, 0.05927, 0.00596, 0.31119, 0.93144, 0.06393, 0.04578, 0.00929, 0.93012) * c, 0.0, 0.985);
+        vec3 a = 1.0 - 0.983729 * c, b = 0.0245786 - 0.4329510 * c, k = 0.000090537 + 0.238081 * c; vec3 v = (-b + sqrt(b * b + 4.0 * a * k)) / (2.0 * a);
+        return max(mat3(1.76474, -0.14703, -0.03634, -0.67578, 1.16025, -0.16244, -0.08896, -0.01322, 1.19877) * v, 0.0) * 0.6 / uHdr; }
+      void main(){ float h = clamp(vP.y * 1.6 + 0.25, 0.0, 1.0); vec3 c = mix(bottom, top, h); gl_FragColor = vec4(uHdr > 0.0 ? light(c) : c, 1.0); }`
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), mat);
   sky.name = '__sky';

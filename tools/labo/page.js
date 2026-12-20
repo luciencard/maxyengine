@@ -20,7 +20,7 @@ for (const p of plans) {
   for (const stop of p.temps || [0.5]) {
     while (t < stop - 1e-6) { if (p.pas) p.pas(world, core, t); const a = performance.now(); core.updateEffects(world.scene, dt, false, world); core.updateNature(world, dt, { camera: cam, renderer, playing: true }); ms.push(performance.now() - a); t += dt; }
     if (world.sun && !world.nature) renderer.toneMappingExposure = 1;
-    const a = performance.now(); renderer.render(world.scene, cam); renderer.getContext().finish();
+    const a = performance.now(); core.drawWorld(renderer, world, cam); renderer.getContext().finish();
     ipcRenderer.send('photo', p.nom + (p.temps && p.temps.length > 1 ? '-' + stop : ''), canvas.toDataURL('image/png'));
     ms.sort((x, y) => x - y); dire(`${p.nom} t=${stop} : création ${cree.toFixed(0)} ms, calcul ${(ms[ms.length >> 1] || 0).toFixed(2)} ms, ${renderer.info.render.calls} dessins, ${renderer.info.render.triangles} triangles`);
   }

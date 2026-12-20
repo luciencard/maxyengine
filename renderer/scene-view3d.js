@@ -263,7 +263,7 @@ export class SceneView3D {
     const icons = [];
     this.world.scene.traverse(o => { if (o.userData.isIcon) icons.push(o); });
     icons.forEach(o => { o.visible = true; });
-    r.render(this.world.scene, this.camera);
+    core.drawWorld(r, this.world, this.camera);
     this.viewHelper.render(r);
     // Aperçu de la caméra sélectionnée, comme dans Unity
     const cam = this.selected && this.selected.isCamera ? this.selected : null;

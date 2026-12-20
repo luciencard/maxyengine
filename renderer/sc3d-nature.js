@@ -995,7 +995,7 @@ function gradeSky(sky) {
   if (m.userData.graded) return;
   m.uniforms.uGrade = { value: new THREE.Vector3(1, 1, 1) };
   m.fragmentShader = 'uniform vec3 uGrade;\n' + m.fragmentShader.replace('gl_FragColor = vec4( retColor, 1.0 );',
-    'retColor *= mix(vec3(1.0), uGrade, 1.0 - smoothstep(-0.08, 0.55, direction.y));\n\t\t\tgl_FragColor = vec4( retColor, 1.0 );');
+    'retColor *= mix(vec3(1.0), uGrade, 1.0 - smoothstep(-0.08, 0.55, direction.y));\n\t\t\tgl_FragColor = vec4( min( retColor, vec3( 60000.0 ) ), 1.0 );');      // au-delà, une image à virgule flottante donne l'infini
   m.needsUpdate = true; m.userData.graded = true;
 }
 function updateSky(world) {

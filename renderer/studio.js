@@ -505,6 +505,7 @@ function renderObj3D(box, o) {
       ${lbl('Carte de rugosité')}${selectF('mesh.roughnessMap', o.mesh.roughnessMap || '', textures)}${o.mesh.metalnessMap ? lbl('Carte de métal') + selectF('mesh.metalnessMap', o.mesh.metalnessMap, textures) : ''}
       ${lbl('Motif (m)', 'mesh.tile', 0.02)}${num('mesh.tile', o.mesh.tile || 0, 0.1)}
       ${lbl('Métal')}${range('mesh.metalness', o.mesh.metalness || 0, 0, 1, 0.01)}${lbl('Rugosité')}${range('mesh.roughness', o.mesh.roughness ?? 0.75, 0, 1, 0.01)}
+      ${lbl('Lumière émise')}${range('mesh.emission', o.mesh.emission || 0, 0, 20, 0.1)}${o.mesh.emission > 0 ? lbl('Couleur émise') + color('mesh.emissionColor', o.mesh.emissionColor || o.mesh.color || '#ffffff') : ''}
       ${lbl('Ombres')}<div class="in-row2">${check('mesh.castShadow', o.mesh.castShadow !== false, 'Projette')}${check('mesh.receiveShadow', o.mesh.receiveShadow !== false, 'Reçoit')}</div>`);
   }
   if (o.kind === 'model') {
@@ -695,6 +696,15 @@ function renderEnv(box) {
     ${lbl('Sol mouillé, neige au sol')}${check('nature.sol', n.sol !== false, 'La pluie fait des flaques, la neige recouvre le sol')}
     ${lbl('Phase de la lune')}${range('nature.moonPhase', n.moonPhase, 0, 1, 0.01)}
     <div class="full in-note">Jour/nuit qui avance : heures par minute de jeu (0 = l'heure reste fixe). L'orage fait des éclairs et de grosses vagues, la pluie et la neige tombent autour de la caméra. Blocs : <code>set time of day to (21) h</code>, <code>set weather to [orage v]</code>, <code>(time of day)</code>. Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.</div>`);
+  const im = e.post = Object.assign(core.defaultPost(), e.post || {});
+  html += comp('post', 'image', 'Effets d\u2019image', `${lbl('Effets')}${check('post.enabled', !!im.enabled, 'Activés')}
+    ${im.enabled ? `${lbl('Halo lumineux')}${range('post.bloom', im.bloom, 0, 2, 0.01)}${lbl('Seuil du halo')}${range('post.bloomLimit', im.bloomLimit, 0.1, 5, 0.05)}
+    ${lbl('Ombres de contact')}${range('post.ao', im.ao, 0, 2, 0.01)}${lbl('Taille des ombres (m)')}${range('post.aoRadius', im.aoRadius, 0.1, 3, 0.05)}
+    ${lbl('Rayons du soleil')}${range('post.shafts', im.shafts, 0, 2, 0.01)}
+    ${lbl('Flou de profondeur')}${range('post.dof', im.dof, 0, 2, 0.01)}${lbl('Distance nette (m)', 'post.dofDistance', 0.1)}${num('post.dofDistance', im.dofDistance, 0.5)}
+    ${lbl('Exposition')}${range('post.exposure', im.exposure, 0, 3, 0.01)}${lbl('Contraste')}${range('post.contrast', im.contrast, 0.5, 1.5, 0.01)}${lbl('Couleurs')}${range('post.saturation', im.saturation, 0, 2, 0.01)}${lbl('Température')}${range('post.temperature', im.temperature, -1, 1, 0.01)}
+    ${lbl('Coins sombres')}${range('post.vignette', im.vignette, 0, 1, 0.01)}${lbl('Grain')}${range('post.grain', im.grain, 0, 1, 0.01)}
+    <div class="full in-note">Visibles ici et dans le jeu. Ils demandent plus de travail à la carte graphique : laisse à 0 ceux qui ne servent pas. Bloc : <code>set image effect [halo v] to (0.5)</code>.</div>` : ''}`);
   html += comp('worldScript', 'fileCode', 'Script du monde', `${lbl('Fichier')}${selectF('worldScript', S.scene.worldScript || '', scriptOptions())}
     <div class="full in-row2"><button class="un-btn sm" data-act="openWorld"${S.scene.worldScript ? '' : ' disabled'}>${icon('edit', 12)}Ouvrir</button><button class="un-btn sm" data-act="newWorld">${icon('plus', 12)}Nouveau script</button></div>
     <div class="full in-note">Ce script n'appartient à aucun objet : idéal pour les variables partagées et les règles du jeu.</div>`);
@@ -702,6 +712,7 @@ function renderEnv(box) {
   box.innerHTML = html;
   bindInsp(box, e, k => (k === 'physics' ? 'env+insp' : 'env'), box.querySelector('[data-comp="env"]'));
   bindInsp(box, e, () => 'env', box.querySelector('[data-comp="nature"]'));
+  bindInsp(box, e, k => (k === 'post.enabled' ? 'env+insp' : 'env'), box.querySelector('[data-comp="post"]'));
   bindInsp(box, e, k => (k === 'hdri' ? 'env+insp' : 'env'), box.querySelector('[data-comp="hdri"]'));
   bindInsp(box.querySelector('[data-comp="worldScript"]'), S.scene, () => 'none');
   const act = (a, fn) => { const b = box.querySelector(`[data-act="${a}"]`); if (b) b.onclick = fn; };
@@ -2473,6 +2484,7 @@ const BLOCKS_3D = [
   'set color to [#ff6680]', 'set opacity to (50) %', 'set texture to [assets/texture.png]', 'show object [myself]', 'hide object [myself]', 'play animation [Walk]', 'play animation [Jump] once', 'stop animations', '(animations of this object)',
   'create [cube v] named [Caisse] at x: (0) y: (3) z: (0)', 'create model [assets/modele.glb] named [Modèle] at x: (0) y: (0) z: (0)', 'clone object [myself] as [Copie]', 'delete object [Copie]', '<object [Copie] exists?>', '(name of this object)',
   'turn physics [on v]', 'set velocity to x: (0) y: (0) z: (0)', 'change velocity by x: (0) y: (5) z: (0)', 'jump with force (6)', 'set world gravity to (9.81)', '<on ground?>', '<touching object [anything]?>', 'when this object touches [Joueur]', '([y v] velocity)',
+  'walk to object [Joueur] at speed (3)', 'walk to x: (0) y: (0) z: (0) at speed (3)', 'stop walking', '<walking?>', '(path length to object [Joueur])', '<object [Joueur] in sight within (20) m?>', 'attach this object to [Cube] with [charnière y v]', 'detach this object', 'set image effect [halo v] to (0.5)', 'turn image effects [on v]',
   'camera follow [myself] distance (7) height (3)', 'first person camera on [myself] eye height (1.6)', 'set camera position to x: (0) y: (4) z: (9)', 'point camera at x: (0) y: (0) z: (0)', 'set camera field of view to (60)', 'stop camera follow', 'start particles [Feu]', 'stop particles [Feu]', 'burst (30) particles from [Feu]', 'set particle rate of [Feu] to (50)', 'create effect [explosion v] named [Boum] at x: (0) y: (1) z: (0)', '(terrain height at x: (0) z: (0))', 'set bar [Vie] to (50) %', 'set image of [Icone] to [assets/image.png]', 'show element [Menu]', 'hide element [Menu]', 'play clip [Porte]', 'play clip [Porte] once', 'stop clip', '<clip playing?>',
   '(axis [horizontal v])', '(axis [vertical v])', '(mouse movement [x v])', 'lock mouse pointer', 'unlock mouse pointer', 'when this object clicked', '(object under mouse)',
   'set sky colors top [#5d9fe8] bottom [#dcecfb]', 'set fog from (20) to (90)', 'remove fog', 'set sun brightness to (1.6)', 'set ambient light to (0.5)', 'show message [Bienvenue !]', 'hide message',
@@ -2499,7 +2511,7 @@ function setupMonaco() {
         [/^\s*return\b/, 'hat'],
         [/^\s*import\b.*$/, 'hat'],
         [/\b(forever|repeat until|repeat|if|then|else|end|wait until|wait|stop|create clone of|delete this clone|broadcast and wait|broadcast)\b/, 'control'],
-        [/\b(set position|change position|move forward|move sideways|rotate by|set rotation|look at|set scale|set color|set opacity|set texture|show object|hide object|play animation|stop animations|create|clone object|delete object|turn physics|set velocity|change velocity|jump with force|set world gravity|camera follow|first person camera|start particles|set bar|set image of|show element|hide element|play clip|stop clip|stop particles|burst|set particle rate|create effect|terrain height at|set camera|point camera|stop camera follow|lock mouse pointer|unlock mouse pointer|set sky colors|set fog|remove fog|set sun brightness|set ambient light|show message|hide message|play sound file|stop sound files|print|add title|add label|add button|add text field|add image|set text of|remove element|clear interface|arrange elements|set app background|show notification)\b/, 'engine'],
+        [/\b(set position|change position|move forward|move sideways|rotate by|set rotation|look at|set scale|set color|set opacity|set texture|show object|hide object|walk to|stop walking|attach this object|detach this object|set image effect|turn image effects|play animation|stop animations|create|clone object|delete object|turn physics|set velocity|change velocity|jump with force|set world gravity|camera follow|first person camera|start particles|set bar|set image of|show element|hide element|play clip|stop clip|stop particles|burst|set particle rate|create effect|terrain height at|set camera|point camera|stop camera follow|lock mouse pointer|unlock mouse pointer|set sky colors|set fog|remove fog|set sun brightness|set ambient light|show message|hide message|play sound file|stop sound files|print|add title|add label|add button|add text field|add image|set text of|remove element|clear interface|arrange elements|set app background|show notification)\b/, 'engine'],
         [/\b(set|change|go to|glide|move|turn|point in direction|point towards|say|think|show|hide|switch costume to|next costume|play sound|start sound|add|delete|insert|replace)\b/, 'action'],
         [/\[[^\]]*\]/, 'string'],
         [/\(\s*-?\d+(\.\d+)?\s*\)/, 'number'],
