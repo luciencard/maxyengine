@@ -37,6 +37,42 @@ Souris et mémoire (`npm run banc -- --verifier … --contre=9d35c88`) :
 
 Si aucun script ne demande l'objet sous la souris, un mouvement ne coûte plus rien. Les captures des cinq scènes sont identiques (0 % de pixels changés).
 
+## Phase 2b : moins de dessins, modèles et ombres au loin, textures KTX2
+
+Avant = commit `a60c73c`, 5 essais, caméra en mouvement (`phase-2b.json`).
+
+| Scène | Draw calls | Coût corrigé |
+|---|---|---|
+| Salon | 47 → 41 | 37,5 → 39,0 |
+| Ruelle | 70 → 70 | 38,5 → 41,7 |
+| Canyon | 177 → 118 | 56,4 → 53,6 |
+| 1500 cubes (1 essai) | 1 988 → 2 | 245 → 81 |
+
+Salon et Ruelle coûtaient un peu plus cher, car chercher des objets à regrouper ne rapportait rien. Le regroupement se met maintenant en pause quand il économise moins de 16 dessins. Mesure refaite ensuite sur Ruelle (tableau de la phase 3) : plus de hausse. Salon n'a pas été remesuré avec 5 essais.
+
+Images : 0 % de pixels changés sur les cinq scènes.
+
+Trois réglages au choix, coupés par défaut :
+
+| Réglage | Gain | Prix |
+|---|---|---|
+| Modèles au loin allégés | Canyon : 3,65 → 1,28 million de triangles pour la même vue | Calcul à l'ouverture, dans un worker |
+| Ombres lointaines | Ombres visibles à 120 m au lieu de 30 | Canyon : coût corrigé 54 → 74 (1 essai) |
+| Textures KTX2 | Mémoire de la carte divisée par 4 (21,3 → 5,3 Mo pour une image de 2048) | Conversion de 3 à 13 s, fichier parfois plus lourd qu'un JPG |
+
+## Phase 3 : physique
+
+Avant = commit `a60c73c`, 2 essais courts (`phase-3.json`). La mesure de référence de Ruelle varie de 31 % : ne pas y voir un gain, seulement l'absence de hausse.
+
+| Scène | Coût corrigé | Physique par image |
+|---|---|---|
+| Ruelle | 46,5 → 42,7 | 0,81 → 0,71 ms |
+| 400 cubes fixes, 60 qui tombent | 211 → 53 | 10,71 → 3,09 ms |
+
+- **Classique** : mêmes positions qu'avant, au bit près, dans 6 mondes tirés au hasard (`tools/test-physique.mjs`). Hors du jeu, le calcul seul passe de 4,9 à 0,8 ms par image.
+- **Rapier** (au choix) : 30 corps pendant 4 s donnent la même trajectoire, au bit près, à 30, 60, 144, 240 images par seconde et avec des images irrégulières (`tools/test-rapier.mjs`, 34 essais). 60 corps et 460 obstacles : environ 1,5 ms par pas.
+- Rapier ajoute 4,4 Mo à un jeu exporté, seulement si une scène l'utilise.
+
 ## Quel chiffre comparer
 
 Le **coût corrigé** : temps processeur du jeu divisé par celui d'un calcul étalon fait au même moment (100 = autant que l'étalon). Sur un portable, la vitesse du processeur change sans arrêt, donc les FPS et les millisecondes ne se comparent pas d'un jour à l'autre.
