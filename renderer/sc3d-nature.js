@@ -1,6 +1,7 @@
 // Nature réaliste de MaxyEngine : ciel physique (soleil, lune, étoiles, nuages), cycle jour/nuit, météo,
 // et océan côtier (sc3d-ocean.js) qui fait flotter les objets et réagit aux impacts.
 // Utilisé par l'éditeur (vue Scène) et par le moteur de jeu, pour que les deux montrent exactement la même chose.
+import { buildPrecip, updatePrecip } from './sc3d-weather.js';
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { oceanUniforms, oceanSetup, oceanHeight, shoreField, disturb, updateSim, SIMU, GLSL_OCEAN, GLSL_SIM, N_CAP } from './sc3d-ocean.js';
@@ -19,7 +20,7 @@ const WEATHER = {
 };
 
 export function defaultNature() {
-  return { realistic: false, time: 17.2, daySpeed: 0, weather: 'clair', azimuth: 200, clouds: true, stars: true, moon: true, wind: 7, windDir: 220, moonPhase: 0.42, cloudBase: 380, volumetric: true };
+  return { realistic: false, time: 17.2, daySpeed: 0, weather: 'clair', azimuth: 200, clouds: true, stars: true, moon: true, wind: 7, windDir: 220, sol: true, moonPhase: 0.42, cloudBase: 380, volumetric: true };
 }
 export function defaultWater() {
   return {
@@ -337,6 +338,7 @@ void mxSurface() {
   #include <opaque_fragment>`);
   };
   mat.forceSinglePass = true;   // sinon three dessine les deux côtés en deux fois et la vue de dessous se croit au-dessus
+  mat.defines = { ...mat.defines, MAXY_SEC: '' };
   mat.customProgramCacheKey = () => 'maxy-ocean-2';
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = false;
@@ -936,27 +938,6 @@ function makeVolClouds() {
   m.userData.freeGpu = () => { for (const k in rts) { rts[k].dispose(); delete rts[k]; } };
   return m;
 }
-/** Pluie : traits plus clairs en bas qu'en haut (flou de mouvement), poussés par le vent ; neige : flocons qui ondulent. */
-function makeRain(snow) {
-  const N = snow ? 2600 : 7000;
-  const g = new THREE.BufferGeometry();
-  const pos = new Float32Array(N * (snow ? 3 : 6));
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  let obj;
-  if (snow) obj = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 0.16, transparent: true, opacity: 0.9, depthWrite: false, map: glowTexture('rgba(255,255,255,1)', 'rgba(255,255,255,0)') }));
-  else {
-    const col = new Float32Array(N * 8);
-    for (let i = 0; i < N; i++) { const a = 0.16 + Math.random() * 0.3; col.set([0.7, 0.76, 0.82, 0, 0.86, 0.9, 0.95, a], i * 8); }
-    g.setAttribute('color', new THREE.BufferAttribute(col, 4));
-    obj = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
-  }
-  obj.frustumCulled = false; obj.name = snow ? '__snow' : '__rain';
-  const seeds = new Float32Array(N * 4);
-  for (let i = 0; i < N; i++) seeds.set([(Math.random() - 0.5) * 60, Math.random() * 40, (Math.random() - 0.5) * 60, 0.5 + Math.random() * 0.9], i * 4);
-  obj.userData = { N, seeds, snow };
-  return obj;
-}
-
 /** Applique les réglages « Nature » (appelé par applyEnvironment, à chaque changement de l'environnement). */
 export function applyNature(world, env) {
   const nat = (env.nature = Object.assign(defaultNature(), env.nature || {}));
@@ -986,7 +967,7 @@ export function applyNature(world, env) {
     world.clouds = makeClouds();
     world.vol = makeVolClouds();
     world.night = makeNightDome();
-    world.rain = makeRain(false); world.snow = makeRain(true);
+    buildPrecip(world);
     // Ciel, astres et nuages : un groupe qui suit la caméra (on peut voler des kilomètres sans sortir du ciel)
     world.skyRoot = new THREE.Group(); world.skyRoot.name = '__skyRoot';
     world.skyRoot.add(world.physSky, world.night, world.stars, world.moonGlow, world.moon, world.sunGlow, world.sunDisc, world.flareAnchor, world.clouds, world.vol);
@@ -1041,6 +1022,7 @@ function updateSky(world) {
   const warm = new THREE.Color('#fff3df').lerp(new THREE.Color('#ff9a52'), lowK);
   // tout près de l'horizon : lumière dorée puis rouge orangé (heure dorée)
   warm.lerp(new THREE.Color('#ff6a24'), (1 - THREE.MathUtils.smoothstep(sun.y, 0.0, 0.16)) * 0.75);
+  light.shadow.intensity = 1 - 0.72 * THREE.MathUtils.smoothstep(W.clouds, 0.55, 1);      // ciel couvert : ombres douces, presque absentes
   light.color.copy(dayK > 0.02 ? warm : new THREE.Color('#9fb6ff'));
   const goldK = lowK * dayK * (1 - W.clouds); N.goldK = goldK;
   light.intensity = (dayK > 0.02 ? 3.2 * dayK * (1 + 0.7 * goldK) : 0.35) * W.light + N.flash * 4;
@@ -1119,28 +1101,6 @@ function updateSky(world) {
   N.dayK = dayK; N.sun = sun; FLORA_SUN.value = dayK * W.light;
 }
 
-// Gouttes placées dans le monde (elles défilent quand on avance) et ramenées autour de la caméra quand elles en sortent
-const wrapAround = (v, c, half) => c + ((((v - c + half) % (2 * half)) + 2 * half) % (2 * half)) - half;
-function updatePrecip(obj, cam, dt, speed, wind) {
-  if (!obj.visible) return;
-  const { N, seeds, snow } = obj.userData;
-  const pos = obj.geometry.attributes.position.array;
-  const cx = cam ? cam.position.x : 0, cy = cam ? cam.position.y : 0, cz = cam ? cam.position.z : 0;
-  const wx = wind ? wind.x : 0, wz = wind ? wind.z : 0, t = performance.now() / 1000;
-  for (let i = 0; i < N; i++) {
-    const L = seeds[i * 4 + 3], fall = snow ? 1.1 + L * 0.5 : (8.5 + L * 2.5) * (0.85 + 0.15 * speed);
-    let x = seeds[i * 4] + wx * dt * (snow ? 0.8 : 1), y = seeds[i * 4 + 1] - fall * dt, z = seeds[i * 4 + 2] + wz * dt * (snow ? 0.8 : 1);
-    x = wrapAround(x, cx, 30); z = wrapAround(z, cz, 30); y = wrapAround(y, cy + 10, 22);
-    seeds[i * 4] = x; seeds[i * 4 + 1] = y; seeds[i * 4 + 2] = z;
-    if (snow) { pos[i * 3] = x + Math.sin(t * 1.3 + i) * 0.35; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z + Math.cos(t * 1.1 + i * 0.7) * 0.35; continue; }
-    // Trait = chemin de la goutte pendant ~1/20 s (penché par le vent)
-    const k = 0.045 + L * 0.03;
-    pos[i * 6] = x - wx * k; pos[i * 6 + 1] = y + fall * k; pos[i * 6 + 2] = z - wz * k;
-    pos[i * 6 + 3] = x; pos[i * 6 + 4] = y; pos[i * 6 + 5] = z;
-  }
-  obj.geometry.attributes.position.needsUpdate = true;
-}
-
 /**
  * À chaque image : temps qui passe (jour/nuit si daySpeed), vagues, gouttes, pluie, éclairs,
  * et reflets du ciel sur les objets (carte d'environnement), recalculés quand le ciel change.
@@ -1201,7 +1161,6 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   N.gust = 1 + 0.32 * Math.sin(tw * 0.31) * Math.sin(tw * 1.7 + 1) + 0.12 * Math.sin(tw * 3.1);
   const gw = { x: N.wind.x * N.gust, z: N.wind.z * N.gust };
   FLORA.uWind.value.set(gw.x, gw.z, Math.min(3, N.wind.speed * N.gust / 7));
-  updatePrecip(world.rain, camera, dt, W.rain || 1, gw);
   if (W.waves >= 1.6 && camera) {
     world.sprayT = (world.sprayT || 0) - dt;
     if (world.sprayT <= 0) {
@@ -1213,7 +1172,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   }
   seaLight(world, list);
   sousLEau(world, camera, N);
-  updatePrecip(world.snow, camera, dt, 1, gw);
+  updatePrecip(world, dt, { camera, renderer, rain: W.rain, snow: W.snow, wind: gw, light: (0.05 + 0.95 * (N.dayK ?? 1)) * W.light * 1.6 + N.flash * 1.5, playing });
   if (renderer) {
     // soleil bas : exposition plus faible, le ciel près du soleil reste orangé au lieu de saturer en blanc (heure dorée)
     const sy = world.physSky ? world.physSky.material.uniforms.sunPosition.value.y : 1;

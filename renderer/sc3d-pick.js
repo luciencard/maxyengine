@@ -48,7 +48,9 @@ export function prepare(roots) { for (const r of roots) r.traverse(o => { if (si
 export const ready = () => waiting.size === 0;
 
 const _ray = new THREE.Ray(), _inv = new THREE.Matrix4(), _hit = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _p = new THREE.Vector3();
-const _stack = new Uint32Array(256);
+const _stack = new Uint32Array(256), _n = new THREE.Vector3(), _nm = new THREE.Matrix3();
+/** Dernier point trouvé par pickObject : maillage, distance, et normale dans le monde. */
+export const lastHit = { mesh: null, distance: 0, normal: new THREE.Vector3() };
 /** Distance du premier triangle touché, ou `best` si rien n'est plus proche. */
 function cast(o, tree, raycaster, best) {
   const g = o.geometry, from = raycaster.ray.origin;
@@ -76,7 +78,7 @@ function cast(o, tree, raycaster, best) {
       const h = side === THREE.BackSide ? _ray.intersectTriangle(_c, _b, _a, true, _hit) : _ray.intersectTriangle(_a, _b, _c, side === THREE.FrontSide, _hit);
       if (!h) continue;
       const dist = from.distanceTo(_hit.applyMatrix4(o.matrixWorld));
-      if (dist >= raycaster.near && dist < best) { best = dist; limit = best / scale; }
+      if (dist >= raycaster.near && dist < best) { best = dist; limit = best / scale; _n.crossVectors(_c.sub(_b), _a.sub(_b)); }
     }
   }
   return best;
@@ -117,8 +119,8 @@ export function pickObject(raycaster, roots, owner) {
       // un peu plus loin que le meilleur : à distance égale, c'est l'objet le premier dans la liste qui gagne
       const limit = Math.min(far, best * 1.0000001); let d = Infinity;
       if (tree) d = cast(o, tree, raycaster, limit);
-      else { raycaster.far = limit; _hits.length = 0; o.raycast(raycaster, _hits); for (const h of _hits) if (h.distance < d) d = h.distance; }
-      if (d < limit && (d < best || (d === best && found && n < rank))) { best = d; found = who; rank = n; }
+      else { raycaster.far = limit; _hits.length = 0; o.raycast(raycaster, _hits); for (const h of _hits) if (h.distance < d) { d = h.distance; if (h.face) _n.copy(h.face.normal); } }
+      if (d < limit && (d < best || (d === best && found && n < rank))) { best = d; found = who; rank = n; lastHit.mesh = o; lastHit.distance = d; lastHit.normal.copy(_n).applyNormalMatrix(_nm.getNormalMatrix(o.matrixWorld)); }
     }
   } finally { raycaster.far = far; _hits.length = 0; _found.length = 0; }
   return found;

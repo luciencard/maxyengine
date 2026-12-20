@@ -18,6 +18,10 @@ export { batchScene } from './sc3d-batch.js';
 export { lodScene, lodReady } from './sc3d-lod.js';
 export { collisionGrid } from './sc3d-grid.js';
 export { loadRapier, rapierWorld } from './sc3d-rapier.js';
+import { Particles, PARTICLE_PRESETS, PARTICLE_NAMES, particlePreset, updateEffects } from './sc3d-fx.js';
+export { PARTICLE_PRESETS, PARTICLE_NAMES, particlePreset, Particles, updateEffects };
+import { keepDry } from './sc3d-weather.js';
+import { pickObject, lastHit } from './sc3d-pick.js';
 import { PRESETS2, heights2, relief, hollows } from './sc3d-terrain.js';
 import { setCascades } from './sc3d-cascades.js';
 import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
@@ -236,7 +240,7 @@ function loadModelSource(url) {
 export async function loadModel(url) {
   const src = await loadModelSource(url);
   const root = SkeletonUtils.clone(src.root);
-  root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  root.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.isSkinnedMesh && !('MAXY_SEC' in ([].concat(o.material)[0].defines || {}))) keepDry(o.material); } });      // pas de neige figée sur un personnage qui bouge
   return { root, animations: src.animations };
 }
 
@@ -265,6 +269,7 @@ export async function buildObject(def, resolveUrl, opts = {}) {
   let obj;
   if (def.mesh && SHAPES.includes(def.kind)) {
     obj = new THREE.Mesh(geometryFor(def.kind), makeMaterial(def.mesh, resolveUrl));
+    if (def.rigidbody && def.rigidbody.enabled) keepDry(obj.material);      // il roule : une couche de neige resterait collée en haut
     obj.castShadow = def.mesh.castShadow !== false;
     obj.receiveShadow = def.mesh.receiveShadow !== false;
   } else if (def.kind === 'model') {
@@ -375,7 +380,25 @@ export async function buildWorld(sceneDef, resolveUrl, opts = {}) {
     const parent = d.parent && world.byId.get(d.parent);
     (parent || scene).add(built[i]);
   });
+  world.roots = () => world.byId.values();      // le jeu la remplace par ses propres objets (ceux créés en cours de partie compris)
+  world.surface = (from, dir, far) => surfaceHit(world, from, dir, far);
   return world;
+}
+
+const _ray = new THREE.Raycaster();
+/** Surfaces où un effet peut laisser une marque : ni l'eau, ni les arbres, ni un personnage animé, ni un objet caché. */
+function solidOwner(o) {
+  if (o.isSkinnedMesh || o.userData.isFx) return null;
+  for (let q = o; q; q = q.parent) if (!q.visible) return null;
+  while (o && !o.userData.def) o = o.parent;
+  return o && !['water', 'particles', 'tree'].includes(o.userData.def.kind) ? o : null;
+}
+/** Première surface rencontrée : { point, normal, object, distance } ou null. Sert aux effets (sol, taches). */
+function surfaceHit(world, from, dir, far) {
+  _ray.ray.origin.copy(from); _ray.ray.direction.copy(dir); _ray.near = 0; _ray.far = far;
+  if (!pickObject(_ray, world.roots(), solidOwner)) return null;
+  const normal = lastHit.normal.clone(); if (normal.dot(dir) > 0) normal.negate();
+  return { point: new THREE.Vector3().copy(from).addScaledVector(dir, lastHit.distance), normal, object: lastHit.mesh, distance: lastHit.distance };
 }
 
 // Boîte englobante en coordonnées du monde (un plan reçoit une épaisseur pour servir de sol).
@@ -661,126 +684,4 @@ export function terrainHeightWorld(obj, x, z) {
   if (h == null) return null;
   p.y = h;
   return obj.localToWorld(p).y;
-}
-
-// ---------------- Particules ----------------
-const P = o => Object.assign({ playing: true, loop: true, rate: 30, burst: 0, life: 1, speed: 1, dir: 'up', spread: 20, size: 0.3, sizeEnd: 0.1, color: '#ffffff', colorEnd: '#ffffff', opacity: 1, gravity: 0, drag: 0, shape: 'point', radius: 0, blend: 'normal' }, o);
-export const PARTICLE_PRESETS = {
-  feu: P({ rate: 70, life: 0.9, speed: 1.8, spread: 14, size: 0.7, sizeEnd: 0.15, color: '#ffd25a', colorEnd: '#ff3d1a', opacity: 0.85, gravity: -1.5, drag: 0.6, shape: 'disc', radius: 0.3, blend: 'add' }),
-  fumee: P({ rate: 14, life: 3.2, speed: 0.9, spread: 12, size: 0.7, sizeEnd: 2.6, color: '#8f8f8f', colorEnd: '#3f3f3f', opacity: 0.35, gravity: -0.4, drag: 0.3, shape: 'disc', radius: 0.3 }),
-  etincelles: P({ rate: 35, life: 0.9, speed: 5, spread: 50, size: 0.14, sizeEnd: 0.03, color: '#fff4b8', colorEnd: '#ff8a00', gravity: 9.81, drag: 0.2, blend: 'add' }),
-  pluie: P({ rate: 500, life: 1.1, speed: 16, dir: 'down', spread: 3, size: 0.07, sizeEnd: 0.07, color: '#c4dcff', colorEnd: '#c4dcff', opacity: 0.55, gravity: 4, shape: 'box', radius: 15 }),
-  neige: P({ rate: 90, life: 7, speed: 1.2, dir: 'down', spread: 10, size: 0.16, sizeEnd: 0.16, color: '#ffffff', colorEnd: '#eaf2ff', opacity: 0.9, gravity: 0.15, drag: 0.4, shape: 'box', radius: 15 }),
-  explosion: P({ loop: false, rate: 0, burst: 140, life: 1.1, speed: 9, spread: 180, size: 0.9, sizeEnd: 0.1, color: '#fff1a8', colorEnd: '#ff3d14', gravity: 2, drag: 2.5, shape: 'sphere', radius: 0.3, blend: 'add' }),
-  magie: P({ rate: 45, life: 1.5, speed: 0.8, spread: 180, size: 0.22, sizeEnd: 0, color: '#8fe9ff', colorEnd: '#b46bff', gravity: -0.6, drag: 0.5, shape: 'sphere', radius: 0.7, blend: 'add' }),
-  poussiere: P({ rate: 20, life: 2.4, speed: 0.5, spread: 70, size: 0.35, sizeEnd: 1.1, color: '#cbb68c', colorEnd: '#cbb68c', opacity: 0.3, gravity: 0.1, drag: 0.8, shape: 'disc', radius: 0.8 })
-};
-export const PARTICLE_NAMES = { feu: 'Feu', fumee: 'Fumée', etincelles: 'Étincelles', pluie: 'Pluie', neige: 'Neige', explosion: 'Explosion', magie: 'Magie', poussiere: 'Poussière' };
-export function particlePreset(name) {
-  const key = String(name || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-  const k = PARTICLE_PRESETS[key] ? key : 'feu';
-  return { preset: k, ...JSON.parse(JSON.stringify(PARTICLE_PRESETS[k])) };
-}
-
-const PVERT = `attribute float aSize; attribute vec4 aColor; varying vec4 vC; uniform float uScale;
-void main() { vC = aColor; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_PointSize = clamp(aSize * uScale / max(0.001, -mv.z), 0.0, 512.0); gl_Position = projectionMatrix * mv; }`;
-const PFRAG = `varying vec4 vC;
-void main() { float d = length(gl_PointCoord - vec2(0.5)); if (d > 0.5) discard; gl_FragColor = vec4(vC.rgb, vC.a * (1.0 - smoothstep(0.12, 0.5, d)));
-#include <colorspace_fragment>
-}`;
-const _pp = new THREE.Vector3(), _pd = new THREE.Vector3(), _v2 = new THREE.Vector2(), _c0 = new THREE.Color();
-/** Système de particules : les particules vivent dans le monde (elles ne suivent pas l'émetteur une fois lancées). */
-export class Particles {
-  constructor(cfg) {
-    this.cfg = cfg;
-    const max = this.max = Math.max(32, Math.min(6000, Math.ceil((+cfg.rate || 0) * (+cfg.life || 1) * 1.3) + (+cfg.burst || 0) + 16));
-    this.pos = new Float32Array(max * 3); this.vel = new Float32Array(max * 3); this.age = new Float32Array(max); this.life = new Float32Array(max);
-    this.n = 0; this.acc = 0; this.time = 0; this.started = false; this.playing = cfg.playing !== false;
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(max * 3), 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aColor', new THREE.BufferAttribute(new Float32Array(max * 4), 4).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aSize', new THREE.BufferAttribute(new Float32Array(max), 1).setUsage(THREE.DynamicDrawUsage));
-    g.setDrawRange(0, 0);
-    const mat = new THREE.ShaderMaterial({
-      vertexShader: PVERT, fragmentShader: PFRAG, uniforms: { uScale: { value: 400 } },
-      transparent: true, depthWrite: false, blending: cfg.blend === 'add' ? THREE.AdditiveBlending : THREE.NormalBlending
-    });
-    this.points = new THREE.Points(g, mat);
-    this.points.frustumCulled = false;
-    this.points.userData.isFx = true;
-    this.points.raycast = () => {};
-    // Les positions sont déjà dans le monde : on annule la transformation de l'émetteur au moment du rendu.
-    this.points.onBeforeRender = (renderer, scene, camera) => {
-      this.points.matrixWorld.identity();
-      this.points.modelViewMatrix.copy(camera.matrixWorldInverse);
-      const h = renderer.getDrawingBufferSize(_v2).y;
-      mat.uniforms.uScale.value = h / (2 * Math.tan((camera.isPerspectiveCamera ? camera.fov : 60) * Math.PI / 360));
-    };
-    this.c0 = new THREE.Color(cfg.color || '#ffffff'); this.c1 = new THREE.Color(cfg.colorEnd || cfg.color || '#ffffff');
-  }
-  spawn(count, m) {
-    const c = this.cfg, s = +c.speed || 0, r = +c.radius || 0, down = c.dir === 'down';
-    const cosMax = Math.cos(THREE.MathUtils.degToRad(Math.max(0, Math.min(180, +c.spread || 0))));
-    for (let q = 0; q < count && this.n < this.max; q++) {
-      const i = this.n++;
-      let x = 0, y = 0, z = 0;
-      if (c.shape === 'sphere') { do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; z = Math.random() * 2 - 1; } while (x * x + y * y + z * z > 1); x *= r; y *= r; z *= r; }
-      else if (c.shape === 'disc') { const a = Math.random() * 6.2832, d = Math.sqrt(Math.random()) * r; x = Math.cos(a) * d; z = Math.sin(a) * d; }
-      else if (c.shape === 'box') { x = (Math.random() * 2 - 1) * r; z = (Math.random() * 2 - 1) * r; }
-      _pp.set(x, y, z).applyMatrix4(m);
-      const ct = 1 - Math.random() * (1 - cosMax), st = Math.sqrt(Math.max(0, 1 - ct * ct)), ph = Math.random() * 6.2832;
-      _pd.set(st * Math.cos(ph), down ? -ct : ct, st * Math.sin(ph)).transformDirection(m).multiplyScalar(s * (0.8 + Math.random() * 0.4));
-      this.pos[i * 3] = _pp.x; this.pos[i * 3 + 1] = _pp.y; this.pos[i * 3 + 2] = _pp.z;
-      this.vel[i * 3] = _pd.x; this.vel[i * 3 + 1] = _pd.y; this.vel[i * 3 + 2] = _pd.z;
-      this.age[i] = 0; this.life[i] = Math.max(0.05, (+c.life || 1) * (0.8 + Math.random() * 0.4));
-    }
-  }
-  burst(count, emitter) { emitter.updateWorldMatrix(true, false); this.spawn(count, emitter.matrixWorld); }
-  restart() { this.started = false; this.time = 0; this.acc = 0; }
-  get done() { return this.cfg.loop === false && this.started && this.time > (+this.cfg.life || 1) && this.n === 0; }
-  update(dt, emitter, preview = false) {
-    const c = this.cfg, life = +c.life || 1;
-    emitter.updateWorldMatrix(true, false);
-    const m = emitter.matrixWorld;
-    if (!this.started) { this.started = true; this.time = 0; if (this.playing && +c.burst > 0) this.spawn(+c.burst | 0, m); }
-    this.time += dt;
-    if (this.playing && emitter.visible && (c.loop !== false || this.time < life)) {
-      this.acc += (+c.rate || 0) * dt;
-      const k = Math.floor(this.acc);
-      this.acc -= k;
-      if (k) this.spawn(k, m);
-    }
-    // Aperçu dans l'éditeur : un effet qui ne boucle pas est rejoué après une courte pause
-    if (preview && c.loop === false && this.n === 0 && this.time > life + 0.6) this.restart();
-    const g = +c.gravity || 0, keep = Math.max(0, 1 - (+c.drag || 0) * dt), P3 = this.pos, V3 = this.vel;
-    for (let i = 0; i < this.n;) {
-      this.age[i] += dt;
-      if (this.age[i] >= this.life[i]) {
-        const L = --this.n;
-        for (let a = 0; a < 3; a++) { P3[i * 3 + a] = P3[L * 3 + a]; V3[i * 3 + a] = V3[L * 3 + a]; }
-        this.age[i] = this.age[L]; this.life[i] = this.life[L];
-        continue;
-      }
-      V3[i * 3 + 1] -= g * dt;
-      for (let a = 0; a < 3; a++) { V3[i * 3 + a] *= keep; P3[i * 3 + a] += V3[i * 3 + a] * dt; }
-      i++;
-    }
-    const geo = this.points.geometry, ap = geo.attributes.position.array, ac = geo.attributes.aColor.array, as = geo.attributes.aSize.array;
-    const s0 = +c.size || 0, s1 = c.sizeEnd == null ? s0 : +c.sizeEnd, op = c.opacity == null ? 1 : +c.opacity;
-    for (let i = 0; i < this.n; i++) {
-      const t = this.age[i] / this.life[i];
-      ap[i * 3] = P3[i * 3]; ap[i * 3 + 1] = P3[i * 3 + 1]; ap[i * 3 + 2] = P3[i * 3 + 2];
-      _c0.copy(this.c0).lerp(this.c1, t);
-      ac[i * 4] = _c0.r; ac[i * 4 + 1] = _c0.g; ac[i * 4 + 2] = _c0.b;
-      ac[i * 4 + 3] = op * Math.min(1, t / 0.08) * Math.min(1, (1 - t) / 0.35);
-      as[i] = s0 + (s1 - s0) * t;
-    }
-    geo.attributes.position.needsUpdate = geo.attributes.aColor.needsUpdate = geo.attributes.aSize.needsUpdate = true;
-    geo.setDrawRange(0, this.n);
-    return this.n;
-  }
-}
-/** Fait avancer tous les systèmes de particules d'une scène. */
-export function updateEffects(root, dt, preview = false) {
-  root.traverse(o => { if (o.userData.fx) o.userData.fx.update(dt, o, preview); });
 }

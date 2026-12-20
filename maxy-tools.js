@@ -11,7 +11,7 @@ const JSON_EXT = /\.(json|scene|prefab|anim|maxycode)$/i;
 const SHAPES = ['cube', 'sphere', 'cylinder', 'cone', 'capsule', 'plane', 'torus'];
 const KINDS_3D = [...SHAPES, 'empty', 'light', 'camera', 'model', 'terrain', 'particles'];
 const TERRAINS = ['hasard', 'plat', 'collines', 'montagnes', 'alpes', 'vallee', 'canyon', 'mesas', 'dunes', 'plage', 'ile', 'archipel', 'falaises', 'volcan'];
-const PARTICLES = ['feu', 'fumee', 'etincelles', 'pluie', 'neige', 'explosion', 'magie', 'poussiere'];
+const PARTICLES = ['feu', 'fumee', 'etincelles', 'pluie', 'neige', 'explosion', 'sang', 'magie', 'poussiere'];
 
 // ---------- Fichiers du projet ----------
 /** Chemin d'un fichier du projet ; refuse tout ce qui sort du dossier (.., chemins absolus, liens). */

@@ -246,7 +246,7 @@ export class SceneView3D {
     this.fly(dt);
     if (this.viewHelper.animating) this.viewHelper.update(dt);
     this.orbit.update();
-    core.updateEffects(this.world.scene, dt, true);
+    core.updateEffects(this.world.scene, dt, true, this.world);
     core.updateNature(this.world, dt, { camera: this.camera, renderer: this.renderer, playing: false });
     if (this.stroke) this.applyBrush(dt);
     if (this.sculptTarget() && this.hover) {

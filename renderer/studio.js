@@ -588,6 +588,7 @@ function renderObj3D(box, o) {
   if (o.kind === 'particles') {
     const p = o.particles;
     html += comp('particles', 'sparkles', 'Particules', `${lbl('Préréglage')}${selectF('particles.preset', p.preset || '', [['', '(personnalisé)'], ...Object.entries(core.PARTICLE_NAMES)])}
+      ${lbl('Aspect')}${selectF('particles.look', p.look || '', [['', 'Celui du préréglage'], ['doux', 'Points doux'], ['fumee', 'Fumée éclairée'], ['flamme', 'Flammes'], ['boule', 'Boule de feu'], ['etincelle', 'Étincelles'], ['goutte', 'Gouttes d\'eau'], ['flocon', 'Flocons'], ['sang', 'Sang'], ['eclat', 'Éclats']])}
       ${lbl('Lecture')}<div class="in-row2">${check('particles.playing', p.playing !== false, 'Au démarrage')}${check('particles.loop', p.loop !== false, 'En boucle')}</div>
       ${lbl('Par seconde', 'particles.rate', 0.5)}${num('particles.rate', p.rate, 1)}
       ${lbl('Rafale', 'particles.burst', 0.5)}${num('particles.burst', p.burst || 0, 1)}
@@ -691,6 +692,7 @@ function renderEnv(box) {
     ${lbl('Base des nuages (m)', 'nature.cloudBase', 2)}${num('nature.cloudBase', n.cloudBase, 10)}
     ${lbl('Vent (m/s)', 'nature.wind', 0.05)}${num('nature.wind', n.wind, 0.5)}
     ${lbl('Direction du vent (°)')}${range('nature.windDir', n.windDir, 0, 360, 1)}
+    ${lbl('Sol mouillé, neige au sol')}${check('nature.sol', n.sol !== false, 'La pluie fait des flaques, la neige recouvre le sol')}
     ${lbl('Phase de la lune')}${range('nature.moonPhase', n.moonPhase, 0, 1, 0.01)}
     <div class="full in-note">Jour/nuit qui avance : heures par minute de jeu (0 = l'heure reste fixe). L'orage fait des éclairs et de grosses vagues, la pluie et la neige tombent autour de la caméra. Blocs : <code>set time of day to (21) h</code>, <code>set weather to [orage v]</code>, <code>(time of day)</code>. Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.</div>`);
   html += comp('worldScript', 'fileCode', 'Script du monde', `${lbl('Fichier')}${selectF('worldScript', S.scene.worldScript || '', scriptOptions())}

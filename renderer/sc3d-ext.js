@@ -605,7 +605,7 @@
     dirtyTerrains.clear();
     if (P) { P.end(); P.begin('effets'); }
     for (const m of W.mixers.values()) m.mixer.update(dt);
-    core.updateEffects(W.world.scene, dt, false);
+    W.world.roots = roots; core.updateEffects(W.world.scene, dt, false, W.world);
     core.updateNature(W.world, dt, { camera: W.camera, renderer: W.renderer, playing: true });
     for (const o of W.objects.values()) {
       if (o.userData.def.temp && o.userData.fx && o.userData.fx.done) {
@@ -615,6 +615,7 @@
     updateCamera(dt);
     if (P) P.end();
   }
+  const roots = () => W.objects.values();
   function crosshair(show) {
     if (!W.cross) {
       if (!show) return;
@@ -865,6 +866,7 @@
           cmd('stopParticles', 'stop particles [OBJ]', { OBJ: S('Feu') }),
           cmd('burstParticles', 'burst [N] particles from [OBJ]', { N: N(30), OBJ: S('Feu') }),
           cmd('particleRate', 'set particle rate of [OBJ] to [N]', { OBJ: S('Feu'), N: N(50) }),
+          cmd('clearMarks', 'clean blood and burn marks', {}),
           cmd('createEffect', 'create effect [EFFECT] named [NAME] at x: [X] y: [Y] z: [Z]', { EFFECT: { type: Scratch.ArgumentType.STRING, menu: 'effects', defaultValue: 'explosion' }, NAME: S('Effet'), ...XYZ(0, 1, 0) }),
           rep('terrainHeight', 'terrain height at x: [X] z: [Z]', { X: N(0), Z: N(0) }),
           cmd('sky', 'set sky colors top [TOP] bottom [BOTTOM]', { TOP: S('#5d9fe8'), BOTTOM: S('#dcecfb') }),
@@ -909,7 +911,7 @@
           tilts: { acceptReporters: false, items: ['left-right', 'front-back'] },
           vrbtns: { acceptReporters: false, items: ['trigger', 'grip', 'A/X', 'B/Y', 'stick'] },
           hands: { acceptReporters: false, items: ['right', 'left'] },
-          effects: { acceptReporters: true, items: ['explosion', 'feu', 'fumee', 'etincelles', 'magie', 'poussiere', 'pluie', 'neige'] }
+          effects: { acceptReporters: true, items: ['explosion', 'feu', 'fumee', 'etincelles', 'sang', 'magie', 'poussiere', 'pluie', 'neige'] }
         }
       };
     }
@@ -1055,6 +1057,7 @@
     stopParticles(a, u) { return withObj(a.OBJ, u, o => { const f = o.userData.fx; if (f) f.playing = false; }); }
     burstParticles(a, u) { return withObj(a.OBJ, u, o => { const f = o.userData.fx; if (f) f.burst(Math.max(0, Math.min(3000, Math.round(num(a.N)))), o); }); }
     particleRate(a, u) { return withObj(a.OBJ, u, o => { const f = o.userData.fx; if (f) f.cfg.rate = Math.max(0, num(a.N)); }); }
+    clearMarks() { if (W.world && W.world.marks) W.world.marks.clear(); }
     createEffect(a) {
       return coreReady.then(() => {
         const p = core.particlePreset(Cast.toString(a.EFFECT));
