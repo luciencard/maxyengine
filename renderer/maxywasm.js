@@ -30,21 +30,12 @@ export function whereWasm(stack, map) {
   return null;
 }
 
-/**
- * module : WebAssembly.Module (sa section « maxy.lines » donne les lignes) ; me : objet du script (Sprite2D, Object3D ou StageHandle) ; maxy : API Maxy ;
- * say(texte, niveau) : console ; stuck() : vrai si le script bloque la page.
- * Renvoie un script avec les mêmes méthodes que JavaScript (start, update, onCollision…).
- */
-export function wasmScript({ module, rel, me, maxy, say, stuck }) {
-  let lines = null; const info = WebAssembly.Module.customSections(module, 'maxy.lines')[0]; if (info) try { lines = JSON.parse(dec.decode(info)); } catch { /* sans lignes */ }
-  const objects = [null], ids = new Map(); let ex = null, pending = '';
+const stop = message => Object.assign(new Error(message), { wasm: true });
+/** Accès au jeu commun aux langages compilés (C++, C#) : les objets sont des numéros, 0 = aucun. Les numéros des propriétés et des actions sont ceux de maxy_abi.h. */
+export function gameBridge({ maxy, say }) {
+  const objects = [null], ids = new Map();
   const keyOf = w => w && (w.o || w.t || w);
   const idOf = w => { if (!w) return 0; const k = keyOf(w); let i = ids.get(k); if (!i) { i = objects.push(w) - 1; ids.set(k, i); } return i; };
-  const mem = () => new Uint8Array(ex.memory.buffer), view = () => new DataView(ex.memory.buffer);
-  const text = (p, n) => dec.decode(mem().subarray(p >>> 0, (p >>> 0) + n));
-  /** Copie un texte dans la mémoire du script et renvoie sa longueur totale (le script redemande s'il manque de la place). */
-  const give = (t, p, cap) => { const b = enc.encode(t); mem().set(b.subarray(0, cap), p >>> 0); return b.length; };
-  const stop = message => Object.assign(new Error(message), { wasm: true });
   const object = i => { const w = objects[i]; if (!w) throw stop('objet vide : vérifie le nom donné à find(), ou teste l\'objet avec if'); return w; };
   const alive = w => (w.o ? !!w.o.parent : w.t ? w.t.runtime == null || w.t.runtime.targets.includes(w.t) : true);
   const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
@@ -83,8 +74,8 @@ export function wasmScript({ module, rel, me, maxy, say, stuck }) {
     else if (a === 7) w.o ? (w.x = x, w.y = y) : method(w, 'goTo', x, y);
     else if (a === 8) w.o ? w.rotate(0, x, 0) : method(w, 'turn', x);
   };
-  const withText = (i, a, p, n, v) => {
-    const w = object(i), t = text(p, n);
+  const withText = (i, a, t, v) => {
+    const w = object(i);
     if (a === 0) return +!!method(w, 'touching', t);
     if (a === 1) return method(w, 'distanceTo', t);
     if (a === 2) { if (typeof w.say === 'function') w.say(t, v || undefined); else say(t, 'log'); } else if (a === 3) method(w, 'setColor', t);
@@ -93,16 +84,32 @@ export function wasmScript({ module, rel, me, maxy, say, stuck }) {
     return 0;
   };
   const world = k => (k === 0 ? maxy.time : k === 1 ? maxy.axis('horizontal') : k === 2 ? maxy.axis('vertical') : k === 3 ? maxy.mouse.x : k === 4 ? maxy.mouse.y : k === 5 ? +!!maxy.mouse.down : k === 6 ? +!!maxy.is3D : 0);
+  const height = (water, x, z) => { const h = water ? maxy.nature.waterHeight(x, z) : maxy.terrainHeight(x, z); return h == null || !Number.isFinite(h) ? null : h; };
+  return { idOf, object, get, set, call, withText, world, height, num };
+}
+
+/**
+ * module : WebAssembly.Module (sa section « maxy.lines » donne les lignes) ; me : objet du script (Sprite2D, Object3D ou StageHandle) ; maxy : API Maxy ;
+ * say(texte, niveau) : console ; stuck() : vrai si le script bloque la page.
+ * Renvoie un script avec les mêmes méthodes que JavaScript (start, update, onCollision…).
+ */
+export function wasmScript({ module, rel, me, maxy, say, stuck }) {
+  let lines = null; const info = WebAssembly.Module.customSections(module, 'maxy.lines')[0]; if (info) try { lines = JSON.parse(dec.decode(info)); } catch { /* sans lignes */ }
+  let ex = null, pending = ''; const { idOf, object, get, set, call, withText, world, height, num } = gameBridge({ maxy, say });
+  const mem = () => new Uint8Array(ex.memory.buffer), view = () => new DataView(ex.memory.buffer);
+  const text = (p, n) => dec.decode(mem().subarray(p >>> 0, (p >>> 0) + n));
+  /** Copie un texte dans la mémoire du script et renvoie sa longueur totale (le script redemande s'il manque de la place). */
+  const give = (t, p, cap) => { const b = enc.encode(t); mem().set(b.subarray(0, cap), p >>> 0); return b.length; };
   const env = {
     log: (l, p, n) => say(text(p, n), l === 2 ? 'error' : l === 1 ? 'warn' : 'log'),
     panic: (p, n) => { throw stop(text(p, n)); },
     tick: () => { if (stuck()) throw stop('boucle sans fin : le script a bloqué le jeu pendant 5 secondes. Vérifie la condition de sortie'); },
     object_find: (p, n) => idOf(maxy.find(text(p, n))),
     object_name: (i, p, cap) => give(String(object(i).name), p, cap),
-    object_get: get, object_set: set, object_call: call, object_text: withText, world,
+    object_get: get, object_set: set, object_call: call, object_text: (i, a, p, n, v) => withText(i, a, text(p, n), v), world,
     key: (p, n, once) => +!!(once ? maxy.keyPressed(text(p, n)) : maxy.key(text(p, n))),
     random: (a, b) => a + Math.random() * (b - a),
-    height: (water, x, z, out) => { const h = water ? maxy.nature.waterHeight(x, z) : maxy.terrainHeight(x, z); if (h == null || !Number.isFinite(h)) return 0; view().setFloat64(out >>> 0, h, true); return 1; },
+    height: (water, x, z, out) => { const h = height(water, x, z); if (h == null) return 0; view().setFloat64(out >>> 0, h, true); return 1; },
     var_get: (p, n) => num(maxy.vars[text(p, n)]),
     var_set: (p, n, v) => { maxy.vars[text(p, n)] = v; },
     var_text: (p, n, out, cap) => { const v = maxy.vars[text(p, n)]; return give(v == null ? '' : String(v), out, cap); },

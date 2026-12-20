@@ -1,12 +1,12 @@
 // Scripts C++ : compilation en WebAssembly, erreurs lisibles, garde des boucles, table des lignes.
 // Utilisé par l'éditeur (main.js), le serveur MCP (maxy-tools.js) et les essais.
-const { fork } = require('child_process'), fs = require('fs'), path = require('path'), crypto = require('crypto');
-const zlib = require('zlib'), { guard, strip, lineMap, sections, attach } = require('./wasm-guard.js');
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const { guard, strip, lineMap, sections, attach } = require('./wasm-guard.js'), { Tool, untar } = require('./tool.js');
 
 /** Clang et LLD en WebAssembly (licence ISC ; LLVM : Apache 2.0 avec exception). Version fixe, vérifiée par son empreinte. */
 const PKG = { name: '@yowasp/clang', version: '22.0.0-git20695-13', url: 'https://registry.npmjs.org/@yowasp/clang/-/clang-22.0.0-git20695-13.tgz', size: 26954747, sha256: '1fb5582be2ef27b0d2452ea5972b59bbc64b6cbbf99c33c4ac3510c60f3f56d6' };
 const KEEP = /^package\/(gen\/(bundle\.js|llvm-resources\.tar|llvm\.core\d?\.wasm)|package\.json)$/;
-const HERE = __dirname.replace(/app\.asar(?=[\\/])/, 'app.asar.unpacked');      // application installée : le processus de compilation est hors de l'archive
+PKG.files = untar; PKG.to = n => (KEEP.test(n) ? n.slice(8) : null);
 const isCpp = r => /\.cpp$/i.test(r || '');
 const INCLUDE = path.join(__dirname, 'include');
 const HEADERS = () => Object.fromEntries(['maxy_abi.h', 'maxy.hpp'].map(f => [f, fs.readFileSync(path.join(INCLUDE, f), 'utf8')]));
@@ -36,31 +36,10 @@ function diagnostics(log, main) {
   return out;
 }
 
-class CppCompiler {
-  /** tools : dossier des outils installés ; node : programme qui lance le processus (Electron en mode Node). */
-  constructor({ tools, cache, node = process.execPath }) { this.tools = tools; this.cache = cache; this.node = node; this.wait = new Map(); this.n = 0; this.proc = null; this.running = new Map(); }
-  dir() { return path.join(this.tools, 'clang-' + PKG.version); }
-  installed() { return fs.existsSync(path.join(this.dir(), 'gen', 'llvm.core.wasm')) && fs.existsSync(path.join(this.dir(), 'gen', 'bundle.js')); }
-  /** Télécharge Clang, vérifie son empreinte, puis l'installe. Un téléchargement coupé ne laisse rien à moitié installé. */
-  install(progress = () => {}, url = PKG.url) {
-    if (this.installing) return this.installing;
-    const work = async () => {
-      if (this.installed()) return true;
-      const r = await fetch(url, { redirect: 'follow' }); if (!r.ok) throw new Error(`Le serveur a répondu ${r.status}. Réessaie plus tard.`);
-      const parts = [], h = crypto.createHash('sha256'); let n = 0;
-      for await (const c of r.body) { parts.push(Buffer.from(c)); h.update(c); n += c.length; if (n > PKG.size) break; progress(Math.min(1, n / PKG.size) * 0.9); }
-      if (n !== PKG.size || h.digest('hex') !== PKG.sha256) throw new Error('Le fichier reçu est incomplet ou différent de celui attendu : rien n\'a été installé.');
-      const tar = zlib.gunzipSync(Buffer.concat(parts)), tmp = this.dir() + '.part'; fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(path.join(tmp, 'gen'), { recursive: true });
-      for (let i = 0; i + 512 <= tar.length && tar[i];) {
-        const str = (a, l) => tar.toString('utf8', i + a, i + a + l).replace(/\0.*$/s, ''), name = str(0, 100), size = parseInt(str(124, 12).trim() || '0', 8);
-        if (KEEP.test(name)) fs.writeFileSync(path.join(tmp, name.slice(8)), tar.subarray(i + 512, i + 512 + size));
-        i += 512 + Math.ceil(size / 512) * 512;
-      }
-      fs.rmSync(this.dir(), { recursive: true, force: true }); fs.renameSync(tmp, this.dir()); progress(1);
-      if (!this.installed()) throw new Error('L\'installation est incomplète.'); return true;
-    };
-    this.installing = work().finally(() => { this.installing = null; }); return this.installing;
-  }
+class CppCompiler extends Tool {
+  constructor(o) { super(o); this.running = new Map(); }
+  get label() { return 'C++'; } get folder() { return 'clang-' + PKG.version; } get packages() { return [PKG]; } get worker() { return 'clang-worker.mjs'; } get proofs() { return ['gen/llvm.core.wasm', 'gen/bundle.js']; }
+  args() { return [this.dir()]; }
   /** Démarre Clang d'avance : la première compilation est la plus longue. */
   warm() { if (this.installed() && !this.proc) this.start().then(() => this.run({ files: { include: HEADERS(), src: { 'a.cpp': 'class A : public maxy::Script { void start() override { log("a", 1.5f); } };\nMAXY_SCRIPT(A)\n' } }, main: '/src/a.cpp' })).catch(() => { /* sera redit à la compilation */ }); }
   tree(files) { const t = { include: HEADERS() }; for (const [r, s] of Object.entries(files)) { const ps = ('src/' + r).split('/'); let d = t; for (const p of ps.slice(0, -1)) d = d[p] = d[p] || {}; d[ps[ps.length - 1]] = s; } return t; }
@@ -78,26 +57,6 @@ class CppCompiler {
     }
     return files;
   }
-  start() {
-    if (this.proc) return this.ready;
-    const p = this.proc = fork(path.join(HERE, 'clang-worker.mjs'), [this.dir()], { execPath: this.node, execArgv: [], env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'], windowsHide: true });
-    let err = ''; p.stderr.on('data', d => { err = (err + d).slice(-2000); });
-    this.ready = new Promise((ok, no) => {
-      p.on('message', m => { if (m.ready) ok(); else { const w = this.wait.get(m.id); this.wait.delete(m.id); if (w) w.ok(m); } });
-      p.on('exit', () => { if (this.proc === p) this.proc = null; const e = new Error('Le compilateur C++ s\'est arrêté. ' + err.trim().split('\n').pop()); no(e); for (const w of this.wait.values()) w.no(e); this.wait.clear(); });
-    });
-    this.ready.catch(() => { /* rendu à celui qui attend */ });
-    this.hold(0);
-    return this.ready;
-  }
-  /** Au repos, Clang n'empêche pas le programme qui l'a lancé de se fermer. */
-  hold(n) { this.busy = (this.busy || 0) + n; const p = this.proc; if (!p) return; const k = this.busy > 0 ? 'ref' : 'unref'; p[k](); if (p.channel) p.channel[k](); if (p.stderr && p.stderr[k]) p.stderr[k](); }
-  stop() { if (this.proc) this.proc.kill(); this.proc = null; }
-  async run(job) {
-    this.start(); this.hold(1);
-    try { await this.ready; const id = ++this.n; return await new Promise((ok, no) => { this.wait.set(id, { ok, no }); this.proc.send({ id, ...job }); }); } finally { this.hold(-1); }
-  }
-
   /** Fichiers inclus par le script (#include "outils.hpp"), cherchés dans son dossier puis dans scripts/. */
   gather(project, rel) {
     const files = {}, read = r => { try { return fs.readFileSync(path.join(project, r), 'utf8').replace(/^\uFEFF/, ''); } catch { return null; } };
