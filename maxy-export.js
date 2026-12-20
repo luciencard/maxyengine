@@ -14,7 +14,7 @@ module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage,
   const opened = dir => { if (!openDirs.has(dir)) throw new Error('Projet non ouvert.'); };
   const winOf = e => BrowserWindow.fromWebContents(e.sender);
   const readCfg = async dir => JSON.parse(await fsp.readFile(path.join(dir, cfgName), 'utf8'));
-  async function gameFiles(dir) { const o = {}; for (const rel of await walkFiles(dir)) o[rel] = await fsp.readFile(path.join(dir, rel)); return cpp().addCompiled(dir, o); }
+  async function gameFiles(dir, target) { const o = {}; for (const rel of await walkFiles(dir)) o[rel] = await fsp.readFile(path.join(dir, rel)); return cpp().addCompiled(dir, o, { mobile: /^(apk|aab|ios)$/.test(target) }); }
 
   /** Réglages complets, à partir de project.maxycode (clé « export ») et de ce que la fenêtre envoie. */
   function gameInfo(cfg, opts = {}) {
@@ -91,7 +91,7 @@ module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage,
       const game = gameInfo(await readCfg(dir), opts), bad = X.check(target, game); if (bad.length) throw new Error(bad.join(' '));
       if (!MAC && (target === 'macos' || (target === 'ios' && !process.env.MAXY_XCODE))) throw new Error(target === 'ios' ? 'Le projet Xcode se fabrique sur un Mac.' : 'L\'application macOS se fabrique sur un Mac.');
       const send = (text, pct) => { if (!win.isDestroyed()) win.webContents.send('export:progress', text, pct); };
-      const files = await gameFiles(dir), icon = iconFrom(iconPng);
+      const files = await gameFiles(dir, target), icon = iconFrom(iconPng);
       let r;
       if (target === 'macos') {
         const folder = X.freshDir(path.join(out, `${game.exe} (macOS)`), `${game.exe}.app`); send('Fabrication de l\'application…', 20);

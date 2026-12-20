@@ -71,10 +71,10 @@ class CppCompiler {
     return { errors, warnings: d.filter(x => x.warning) };
   }
   /** Export : ajoute à côté de chaque script .cpp son fichier .wasm. Une faute arrête l'export avec sa ligne. */
-  async addCompiled(project, files) {
+  async addCompiled(project, files, { mobile = false } = {}) {
     for (const rel of Object.keys(files)) {
       if (!isCpp(rel) || !/\bMAXY_SCRIPT\s*\(/.test(files[rel].toString('utf8'))) continue;
-      const r = await this.compile(project, rel); if (!r.ok) throw new Error(`Script C++ ${r.errors[0].file}, ligne ${r.errors[0].line} : ${r.errors[0].message}`); files[rel + '.wasm'] = r.wasm;
+      const r = await this.compile(project, rel, null, !mobile); if (!r.ok) throw new Error(`Script C++ ${r.errors[0].file}, ligne ${r.errors[0].line} : ${r.errors[0].message}`); files[rel + '.wasm'] = r.wasm;
     }
     return files;
   }
@@ -109,19 +109,19 @@ class CppCompiler {
   }
   /**
    * Compile un script. Renvoie { errors, warnings, wasm, lines } ; le résultat est gardé tant que les fichiers ne changent pas.
-   * source : texte non enregistré de l'éditeur, à la place du fichier.
+   * source : texte non enregistré de l'éditeur, à la place du fichier. simd : calcule 4 nombres à la fois ; absent des iPhone avant iOS 16.4.
    */
-  compile(project, rel, source) {
+  compile(project, rel, source, simd = true) {
     const key = project + '|' + rel, last = this.running.get(key) || Promise.resolve();
-    const p = last.catch(() => {}).then(() => this.compile1(project, rel, source)); this.running.set(key, p); p.finally(() => { if (this.running.get(key) === p) this.running.delete(key); }).catch(() => {}); return p;
+    const p = last.catch(() => {}).then(() => this.compile1(project, rel, source, simd)); this.running.set(key, p); p.finally(() => { if (this.running.get(key) === p) this.running.delete(key); }).catch(() => {}); return p;
   }
-  async compile1(project, rel, source) {
+  async compile1(project, rel, source, simd) {
     rel = rel.replace(/\\/g, '/'); const files = this.gather(project, rel); if (source != null) files[rel] = source;
     if (files[rel] == null) throw new Error(`Fichier introuvable : ${rel}`);
-    const head = HEADERS(), hash = crypto.createHash('sha256').update(JSON.stringify([PKG.version, 6, head, rel, files])).digest('hex').slice(0, 32), base = path.join(this.cache, hash);
+    const head = HEADERS(), hash = crypto.createHash('sha256').update(JSON.stringify([PKG.version, 7, simd, head, rel, files])).digest('hex').slice(0, 32), base = path.join(this.cache, hash);
     try { const meta = JSON.parse(fs.readFileSync(base + '.json', 'utf8')); return { ...meta, hash, cached: true, wasm: meta.ok ? fs.readFileSync(base + '.wasm') : null }; } catch { /* pas encore compilé */ }
     if (!this.installed()) return { ok: false, missing: true, errors: [{ file: rel, line: 1, col: 1, message: 'le C++ n\'est pas installé : ouvre ce script dans MaxyEngine et accepte l\'installation (27 Mo à télécharger)' }], warnings: [] };
-    const r = await this.run({ files: this.tree(files), main: '/src/' + rel }), diag = diagnostics(r.log, rel), errors = diag.filter(d => !d.warning), warnings = diag.filter(d => d.warning);
+    const r = await this.run({ files: this.tree(files), main: '/src/' + rel, simd }), diag = diagnostics(r.log, rel), errors = diag.filter(d => !d.warning), warnings = diag.filter(d => d.warning);
     if (!r.wasm && !errors.length) errors.push({ file: rel, line: 1, col: 1, message: r.log.trim().split('\n').slice(-3).join(' ') || 'compilation impossible' });
     let meta = { ok: false, errors, warnings, ms: r.ms }, wasm = null;
     if (r.wasm) {

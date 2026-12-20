@@ -5,16 +5,16 @@ import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const { runClang } = await import(pathToFileURL(path.join(process.argv[2], 'gen', 'bundle.js')).href);
-const FLAGS = ['-std=c++20', '-O2', '-g', '-fno-exceptions', '-Wall', '-Wno-unused', '-Wno-missing-braces', '-fvisibility=hidden', '-fdiagnostics-color=never', '-fno-caret-diagnostics', '-fdiagnostics-absolute-paths',
+const FLAGS = ['-std=c++20', '-O3', '-fno-math-errno', '-fassociative-math', '-freciprocal-math', '-fno-signed-zeros', '-fno-trapping-math', '-g', '-fno-exceptions', '-Wall', '-Wno-unused', '-Wno-missing-braces', '-fvisibility=hidden', '-fdiagnostics-color=never', '-fno-caret-diagnostics', '-fdiagnostics-absolute-paths',
   '-I/include', '-include', 'maxy.hpp'];
 const LINK = ['-mexec-model=reactor', '-Wl,-z,stack-size=262144', '-Wl,--gc-sections', '-Wl,--no-merge-data-segments'];
 const text = list => Buffer.concat(list.map(b => Buffer.from(b))).toString('utf8');
 let idle = null; const rest = () => { clearTimeout(idle); idle = setTimeout(() => process.exit(0), 180000); };
 
 /** check : analyse seule (fautes de l'éditeur pendant l'écriture), sans fabriquer de fichier. */
-async function build({ files, main, check }) {
+async function build({ files, main, check, simd }) {
   const err = [], opts = { stdout: b => b && err.push(b.slice()), stderr: b => b && err.push(b.slice()) };
-  const args = ['clang++', ...FLAGS, ...(check ? ['-fsyntax-only', main] : [...LINK, main, '-o', 'out.wasm'])];
+  const args = ['clang++', ...FLAGS, ...(simd ? ['-msimd128'] : []), ...(check ? ['-fsyntax-only', main] : [...LINK, main, '-o', 'out.wasm'])];
   try { const out = await runClang(args, files, opts); return { wasm: check ? null : out['out.wasm'], log: text(err) }; }
   catch (e) { return { wasm: null, log: text(err) || String(e && e.message || e) }; }
 }

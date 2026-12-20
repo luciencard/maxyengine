@@ -88,6 +88,21 @@ Même scène avec WebGL2 puis WebGPU (three.js 0.169, Electron 33), 1280 × 720,
 - « Image finie » attend la carte graphique à chaque image : ce temps sert à comparer les deux, il ne donne pas les FPS d'un jeu.
 - Ces chiffres valent pour ce PC et cette version de three.js. À refaire après une mise à jour : `node_modules/electron/dist/electron.exe tools/webgpu`.
 
+## Phase 4b : C++ contre JavaScript
+
+Le même calcul dans les deux langages (`tools/mesure-cpp.mjs`), comparé par paires, 60 fois. 1,00 = le temps de JavaScript dans un jeu exporté.
+
+| Calcul | C++ sans SIMD | C++ avec SIMD et calculs regroupés |
+|---|---|---|
+| Attraction de 600 corps (nombres à virgule) | 0,72 | 0,38 |
+| Nombres premiers jusqu'à 400 000 (entiers) | 1,14 | 1,11 |
+| 2000 fois `me.x += 1` (appels au moteur) | 1,44 | 1,42 |
+
+- Le C++ vaut la peine pour de longs calculs à virgule : 2,6 fois plus rapide avec SIMD. Il n'accélère pas un script qui fait surtout bouger des objets.
+- SIMD est activé dans l'éditeur et sur ordinateur. Les exports Android et iPhone s'en passent : iOS 15 ne le connaît pas.
+- La vitesse du PC change beaucoup pendant la mesure : un essai sur deux est entre 0,29 et 0,46 pour le premier calcul, et entre 0,88 et 1,26 pour le deuxième. Sur les entiers, il n'y a donc pas de différence prouvée.
+- La garde des boucles de l'éditeur ne ralentit pas JavaScript de façon mesurable (1,00 à 1,04).
+
 ## Quel chiffre comparer
 
 Le **coût corrigé** : temps processeur du jeu divisé par celui d'un calcul étalon fait au même moment (100 = autant que l'étalon). Sur un portable, la vitesse du processeur change sans arrêt, donc les FPS et les millisecondes ne se comparent pas d'un jour à l'autre.

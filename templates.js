@@ -382,7 +382,7 @@ impl Script for Joueur {
 - Champs de \`me\` : ${api.fields.map(f => '\`' + f.name + ': ' + f.type + '\`').join(', ')} (\`z\` en 3D ; \`direction\` et \`size\` en 2D).
 - Méthodes de \`me\` et des objets trouvés par \`find("Nom")\` : ${api.methods.map(f => '\`' + f.sig.replace('&mut self, ', '').replace('&mut self', '') + '\`').join(', ')}.
 
-## C++ (compilé, pour les gros calculs)
+## C++ (compilé, pour les calculs lourds à virgule)
 Fichier \`scripts/Nom.cpp\`, C++20. Compilé en WebAssembly par Clang (27 Mo, installé à la demande), donc le même script marche dans tous les exports. Un jeu exporté ne contient que le résultat compilé.
 \`\`\`cpp
 #include <maxy.hpp>
@@ -406,6 +406,7 @@ MAXY_SCRIPT(Joueur)
 - Autres fichiers : \`#include "outils.hpp"\`, à côté du script. Un objet introuvable se teste avec \`if (Object o = find("Porte"))\`.
 - Fonctions : ${cpp.functions.map(f => '\`' + f.sig + '\`').join(', ')}. Variables de la Scène : \`vars["score"] += 1\`, texte avec \`vars["nom"].str()\`. Interface : \`ui("Nom").set_text(…)\`, \`.set_value(50)\`, \`.show()\`, \`.hide()\`.
 - \`me\` et les objets trouvés : \`x\`, \`y\`, \`z\`, ${cpp.methods.map(f => '\`' + f.sig + '\`').join(', ')}.
+- Quand s'en servir : de longs calculs sur des nombres à virgule rangés dans des tableaux (foules, particules, simulation), mesurés ici 2,6 fois plus rapides qu'en JavaScript. Sur des entiers, c'est pareil. Un script qui fait surtout bouger des objets va plus vite en JavaScript : chaque appel au moteur coûte environ 1,4 fois plus cher en C++.
 - Une faute, un accès mémoire interdit ou une boucle sans fin arrête seulement ce script, avec la ligne dans la console.
 
 ## Exemple
