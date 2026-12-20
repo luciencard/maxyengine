@@ -27,6 +27,15 @@ contextBridge.exposeInMainWorld('studio', {
     xcodeRun: (dir, action) => ipcRenderer.invoke('xcode:run', dir, action)
   },
   onExportProgress: (cb) => ipcRenderer.on('export:progress', (_e, text, pct) => cb(text, pct)),
+  cpp: {
+    status: () => ipcRenderer.invoke('cpp:status'),
+    install: () => ipcRenderer.invoke('cpp:install'),
+    onProgress: (cb) => ipcRenderer.on('cpp:progress', (_e, p) => cb(p)),
+    warm: () => ipcRenderer.invoke('cpp:warm'),
+    template: (type, name) => ipcRenderer.invoke('cpp:template', type, name),
+    check: (dir, rel, source) => ipcRenderer.invoke('cpp:check', dir, rel, source),
+    compile: (dir, rel) => ipcRenderer.invoke('cpp:compile', dir, rel)
+  },
   playArchive: (dir, spec) => ipcRenderer.invoke('play:archive', dir, spec),
   importAssets: (dir, folder) => ipcRenderer.invoke('assets:import', dir, folder),
   importPaths: (dir, folder, paths) => ipcRenderer.invoke('assets:importPaths', dir, folder, paths),

@@ -5,7 +5,7 @@ const path = require('path'), fs = require('fs'), fsp = fs.promises, crypto = re
 const { execFile, spawn } = require('child_process');
 const X = require('./export/stores');
 
-module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs, cfgName, openDirs, walkFiles, safeName }) {
+module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs, cfgName, openDirs, walkFiles, safeName, cpp }) {
   const MAC = process.platform === 'darwin';
   const ctx = () => ({
     ...dirs, cache: path.join(app.getPath('userData'), 'moteurs'), autres: process.env.LOCALAPPDATA ? [path.join(process.env.LOCALAPPDATA, 'electron', 'Cache')] : [],
@@ -14,7 +14,7 @@ module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage,
   const opened = dir => { if (!openDirs.has(dir)) throw new Error('Projet non ouvert.'); };
   const winOf = e => BrowserWindow.fromWebContents(e.sender);
   const readCfg = async dir => JSON.parse(await fsp.readFile(path.join(dir, cfgName), 'utf8'));
-  async function gameFiles(dir) { const o = {}; for (const rel of await walkFiles(dir)) o[rel] = await fsp.readFile(path.join(dir, rel)); return o; }
+  async function gameFiles(dir) { const o = {}; for (const rel of await walkFiles(dir)) o[rel] = await fsp.readFile(path.join(dir, rel)); return cpp().addCompiled(dir, o); }
 
   /** Réglages complets, à partir de project.maxycode (clé « export ») et de ce que la fenêtre envoie. */
   function gameInfo(cfg, opts = {}) {

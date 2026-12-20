@@ -146,12 +146,24 @@ function resolveAppPath(urlPath) {
 }
 
 const { guardLoops } = require('./maxy-guard.js');
+// Scripts C++ : Clang en WebAssembly, installé à la demande dans <données de l'appli>/outils. Les .wasm déjà faits sont gardés dans cache-cpp.
+const { CppCompiler, cppTemplate, cppApi } = require('./compilers/cpp.js');
+let cppInst = null;
+const cpp = () => cppInst || (cppInst = new CppCompiler({ tools: !app.isPackaged && process.env.MAXY_TOOLS || path.join(app.getPath('userData'), 'outils'), cache: path.join(app.getPath('userData'), 'cache-cpp') }));
+app.on('will-quit', () => { if (cppInst) cppInst.stop(); });
+/** /project/<clé>/scripts/A.cpp.wasm : compilé à la demande ; les fautes sont renvoyées en liste (422). */
+async function compiledScript(pathname) {      // resolveAppPath a déjà vérifié que le projet est ouvert et que le fichier est dedans
+  const [, , key, ...rest] = decodeURIComponent(pathname).split('/'), rel = rest.join('/').replace(/\.wasm$/i, '');
+  const r = await cpp().compile(decDir(key), rel).catch(e => ({ ok: false, errors: [{ file: rel, line: 1, message: e.message }] }));
+  return r.ok ? new Response(r.wasm, { headers: { 'content-type': 'application/wasm', 'cache-control': 'no-cache' } }) : new Response(JSON.stringify(r.errors), { status: 422, headers: { 'content-type': 'application/json' } });
+}
 function registerProtocol() {
   protocol.handle('app', async (request) => {
     const url = new URL(request.url);
     let file;
     try { file = resolveAppPath(url.pathname); } catch { file = null; }
     if (!file) return new Response('Not found', { status: 404 });
+    if (url.pathname.startsWith('/project/') && /\.cpp\.wasm$/i.test(file)) return compiledScript(url.pathname);
     try {
       const stat = await fsp.stat(file).catch(() => null);
       if (stat && stat.isDirectory()) file = path.join(file, 'index.html');
@@ -595,10 +607,16 @@ async function projectArchive(dir) {
   }
   return createZipBuffer(entries);
 }
+ipcMain.handle('cpp:status', () => ({ installed: cpp().installed(), api: cppApi() }));
+ipcMain.handle('cpp:install', e => cpp().install(p => { if (!e.sender.isDestroyed()) e.sender.send('cpp:progress', p); }));
+ipcMain.handle('cpp:warm', () => cpp().warm());
+ipcMain.handle('cpp:template', (_e, type, name) => cppTemplate(type, name));
+ipcMain.handle('cpp:check', (_e, dir, rel, source) => { safeJoin(dir, rel); return cpp().check(dir, rel, source); });
+ipcMain.handle('cpp:compile', async (_e, dir, rel) => { safeJoin(dir, rel); const { wasm, ...r } = await cpp().compile(dir, rel); return r; });
 ipcMain.handle('play:archive', (_e, dir, spec) => buildPlayArchive(dir, spec));
 
 // ---------- Export du jeu : Windows, Microsoft Store, Linux, Steam, Android, iPhone, macOS ----------
-require('./maxy-export.js')({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs: { root: ROOT, ui: UI_DIR, three: THREE_DIR, pyodide: PYODIDE_DIR }, cfgName: CFG, openDirs, walkFiles, safeName });
+require('./maxy-export.js')({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs: { root: ROOT, ui: UI_DIR, three: THREE_DIR, pyodide: PYODIDE_DIR }, cfgName: CFG, openDirs, walkFiles, safeName, cpp });
 ipcMain.handle('assets:import', async (e, dir, folder) => {
   const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), {
     title: 'Importer des assets', properties: ['openFile', 'multiSelections'],

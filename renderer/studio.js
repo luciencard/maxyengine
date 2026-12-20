@@ -93,6 +93,7 @@ const confirmBox = (title, text, ok = 'Supprimer') => modal(title, `<p class="in
 // ---------------- Fichiers du projet ----------------
 const allFiles = (nodes = S.tree, out = []) => { for (const n of nodes) n.type === 'dir' ? allFiles(n.children, out) : out.push(n.path); return out; };
 const allDirs = (nodes = S.tree, out = []) => { for (const n of nodes) if (n.type === 'dir') { out.push(n.path); allDirs(n.children, out); } return out; };
+const SCRIPT_EXT = ['mc', 'sc', 'js', 'py', 'rt', 'cpp'];
 const filesBy = exts => allFiles().filter(f => exts.includes(ext(f)));
 const resolveUrl = rel => S.base + String(rel).split('/').map(encodeURIComponent).join('/');
 function kindOf(rel) {
@@ -101,7 +102,7 @@ function kindOf(rel) {
   if (core.IMAGE_EXT.includes(e)) return 'image';
   if (e === 'ktx2') return 'texture';
   if (core.SOUND_EXT.includes(e)) return 'sound';
-  if (e === 'mc' || e === 'sc' || e === 'js' || e === 'py' || e === 'rt') return 'sc';
+  if (e === 'mc' || e === 'sc' || e === 'js' || e === 'py' || e === 'rt' || e === 'cpp') return 'sc';
   if (e === 'scene') return 'scene';
   if (e === 'hdr') return 'sky';
   if (e === 'prefab') return 'prefab';
@@ -469,7 +470,7 @@ const check = (k, v, text = '') => `<label class="in-check"><input type="checkbo
 const range = (k, v, min, max, step) => `<div class="in-row2"><input type="range" data-k="${k}" data-t="range" min="${min}" max="${max}" step="${step}" value="${+v}"><span class="in-l" style="width:34px;text-align:right" data-out="${k}">${fmt(v)}</span></div>`;
 const selectF = (k, v, options) => `<select class="f" data-k="${k}" data-t="select">${options.map(([val, text]) => `<option value="${esc(val)}"${String(val) === String(v) ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
 const isMc = rel => /\.(mc|sc)$/i.test(rel || '');
-const scriptOptions = () => [['', '(aucun)'], ...filesBy(['mc', 'sc', 'js', 'py', 'rt']).map(f => [f, f])];
+const scriptOptions = () => [['', '(aucun)'], ...filesBy(SCRIPT_EXT).map(f => [f, f])];
 
 function renderInsp() {
   const box = $('#insp');
@@ -491,7 +492,7 @@ function scriptComp(target, key = 'script') {
   const cur = getPath(target, key) || '';
   return comp('script', 'fileCode', 'Script', `${lbl('Fichier')}${selectF(key, cur, scriptOptions())}
     <div class="full in-row2"><button class="un-btn sm" data-act="openScript"${cur ? '' : ' disabled'}>${icon('edit', 12)}Ouvrir</button>${cur && EDITORS.length ? `<button class="un-btn sm" data-act="openVsc" title="Ouvrir dans ${esc(EDITORS[0].label)}">${icon('code', 12)}${esc(EDITORS[0].label)}</button>` : ''}<button class="un-btn sm" data-act="newScript">${icon('plus', 12)}Nouveau script</button></div>
-    ${/\.js$/.test(cur) ? '<div class="full in-note">Script JavaScript : il s&#39;exécute tel quel dans le moteur, sans traduction.</div>' : ''}${/\.py$/.test(cur) ? '<div class="full in-note">Script Python 3 : le paquet maxycode est déjà installé (from maxycode import Script, maxy).</div>' : ''}${/\.rt$/.test(cur) ? '<div class="full in-note">Script Rattle : types vérifiés avant le lancement, contrats contrôlés pendant le jeu.</div>' : ''}`, { remove: cur ? 'script' : '' });
+    ${/\.js$/.test(cur) ? '<div class="full in-note">Script JavaScript : il s&#39;exécute tel quel dans le moteur, sans traduction.</div>' : ''}${/\.py$/.test(cur) ? '<div class="full in-note">Script Python 3 : le paquet maxycode est déjà installé (from maxycode import Script, maxy).</div>' : ''}${/\.rt$/.test(cur) ? '<div class="full in-note">Script Rattle : types vérifiés avant le lancement, contrats contrôlés pendant le jeu.</div>' : ''}${isCpp(cur) ? '<div class="full in-note">Script C++ : compilé en WebAssembly quand tu lances le jeu.</div>' : ''}`, { remove: cur ? 'script' : '' });
 }
 function renderObj3D(box, o) {
   const textures = [['', '(aucune)'], ...filesBy(core.TEXTURE_EXT).map(f => [f, f])];
@@ -782,7 +783,7 @@ function bindInsp(root, target, howOf, scope) {
     { label: 'Physique', ic: 'physics', disabled: target.rigidbody && target.rigidbody.enabled, fn: () => { snapshot(); target.rigidbody = { enabled: true, gravity: 1, bounce: 0 }; if (!target.collider) target.collider = true; saveScene(); renderInsp(); } },
     { label: 'Animation', ic: 'clock', disabled: !!target.animator, fn: () => addAnimTo(target) },
     { label: 'Collision', ic: 'shield', disabled: !!target.collider, fn: () => { snapshot(); target.collider = true; saveScene(); renderInsp(); } },
-    { label: 'Script existant…', ic: 'fileCode', disabled: !!target.script || !filesBy(['mc', 'sc', 'js', 'py', 'rt']).length, fn: () => { snapshot(); target.script = filesBy(['mc', 'sc', 'js', 'py', 'rt'])[0]; saveScene(); renderInsp(); renderHier(); } },
+    { label: 'Script existant…', ic: 'fileCode', disabled: !!target.script || !filesBy(SCRIPT_EXT).length, fn: () => { snapshot(); target.script = filesBy(SCRIPT_EXT)[0]; saveScene(); renderInsp(); renderHier(); } },
     { label: 'Nouveau script', ic: 'plus', disabled: !!target.script, fn: () => newScriptFor(target) }
   ]));
 }
@@ -1105,19 +1106,21 @@ async function dropAsset(rel, point, onId) {
 // ---------------- Scripts (onglets de code) ----------------
 async function newScript(name, code) {
   let lang = 'mc';
-  try { lang = ['js', 'py', 'rt'].includes(localStorage.getItem('studio.scriptLang')) ? localStorage.getItem('studio.scriptLang') : 'mc'; } catch { /* stockage indisponible */ }
+  try { lang = ['js', 'py', 'rt', 'cpp'].includes(localStorage.getItem('studio.scriptLang')) ? localStorage.getItem('studio.scriptLang') : 'mc'; } catch { /* stockage indisponible */ }
   const ok = await modal('Nouveau script', `<label class="m-l">Nom</label><input class="f" id="nsName" value="${esc(name)}" spellcheck="false">
-    <label class="m-l">Langage</label><select class="f" id="nsLang"><option value="mc"${lang === 'mc' ? ' selected' : ''}>MaxyCode (.mc, blocs en texte, simple)</option><option value="js"${lang === 'js' ? ' selected' : ''}>JavaScript (.js, le plus rapide, VS Code)</option><option value="py"${lang === 'py' ? ' selected' : ''}>Python (.py, Python 3, maxycode déjà installé)</option><option value="rt"${lang === 'rt' ? ' selected' : ''}>Rattle (.rt, types et contrats vérifiés, idéal avec une IA)</option></select>
-    <p class="m-note">MaxyCode, JavaScript, Python et Rattle peuvent être mélangés dans un même jeu : ils partagent les variables de la Scène, les messages et l'interface.</p>`, { ok: 'Créer', focus: '#nsName' });
+    <label class="m-l">Langage</label><select class="f" id="nsLang"><option value="mc"${lang === 'mc' ? ' selected' : ''}>MaxyCode (.mc, blocs en texte, simple)</option><option value="js"${lang === 'js' ? ' selected' : ''}>JavaScript (.js, le plus rapide, VS Code)</option><option value="py"${lang === 'py' ? ' selected' : ''}>Python (.py, Python 3, maxycode déjà installé)</option><option value="rt"${lang === 'rt' ? ' selected' : ''}>Rattle (.rt, types et contrats vérifiés, idéal avec une IA)</option><option value="cpp"${lang === 'cpp' ? ' selected' : ''}>C++ (.cpp, compilé, pour les gros calculs)</option></select>
+    <p class="m-note">MaxyCode, JavaScript, Python, Rattle et C++ peuvent être mélangés dans un même jeu : ils partagent les variables de la Scène, les messages et l'interface.</p>`, { ok: 'Créer', focus: '#nsName' });
   if (!ok) return null;
   const n = $('#modalBody #nsName').value.trim();
   lang = $('#modalBody #nsLang').value;
   if (!n) return null;
+  if (lang === 'cpp' && !await cppReady()) return null;
   try { localStorage.setItem('studio.scriptLang', lang); } catch { /* stockage indisponible */ }
-  let rel = `scripts/${n.replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py|rt)$/, '')}.${lang}`;
+  let rel = `scripts/${n.replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py|rt|cpp)$/, '')}.${lang}`;
   if (lang === 'js') { code = jsTemplate(S.type, n); await ensureJsSetup(); }
   if (lang === 'py') code = pyTemplate(S.type, n);
   if (lang === 'rt') code = rtTemplate(S.type, n);
+  if (lang === 'cpp') code = await studio.cpp.template(S.type, n);
   if (allFiles().includes(rel)) { toast('Un script porte déjà ce nom : il est réutilisé.'); }
   else await writeText(rel, code);
   await refreshTree();
@@ -1138,11 +1141,12 @@ async function openScript(rel, line) {
   if (!S.models.has(rel)) {
     let text;
     try { text = await studio.readFile(DIR, rel); } catch { return toast(`Fichier introuvable : ${rel}`, true); }
-    const lang = isMc(rel) ? 'scratchcode' : rel.endsWith('.js') ? 'javascript' : rel.endsWith('.py') ? 'python' : rel.endsWith('.rt') ? 'rattle' : rel.endsWith('.md') ? 'markdown' : (rel.endsWith('.json') || rel.endsWith('.maxycode') || rel.endsWith('.scratchcode') || rel.endsWith('.scene')) ? 'json' : 'plaintext';
+    const lang = isMc(rel) ? 'scratchcode' : rel.endsWith('.js') ? 'javascript' : rel.endsWith('.py') ? 'python' : rel.endsWith('.rt') ? 'rattle' : /\.(cpp|hpp|h)$/i.test(rel) ? 'cpp' : rel.endsWith('.md') ? 'markdown' : (rel.endsWith('.json') || rel.endsWith('.maxycode') || rel.endsWith('.scratchcode') || rel.endsWith('.scene')) ? 'json' : 'plaintext';
     const model = monaco.editor.createModel(text, lang, monaco.Uri.parse('file:///' + encodeURI(rel)));
-    model.onDidChangeContent(() => { renderTabs(); if (isRt(rel)) checkRattleSoon(rel); });
+    model.onDidChangeContent(() => { renderTabs(); if (isRt(rel)) checkRattleSoon(rel); if (isCpp(rel)) checkCppSoon(rel, 900); });
     S.models.set(rel, model); S.saved.set(rel, text);
     if (isRt(rel)) checkRattle(rel, text);
+    if (isCpp(rel)) checkCppSoon(rel, 50);
   }
   if (!S.tabs.includes(rel)) S.tabs.push(rel);
   activateTab(rel);
@@ -1161,6 +1165,28 @@ function checkRattle(rel, src) {
 function checkRattleSoon(rel) {
   clearTimeout(rtTimer);
   rtTimer = setTimeout(() => { const m = S.models.get(rel); if (!m) return; checkRattle(rel, m.getValue()); applyMarkers(rel); updateInspection(); }, 250);
+}
+/** Script C++ : Clang (27 Mo) est installé la première fois, avec l'accord de l'utilisateur. */
+const isCpp = rel => /\.cpp$/i.test(rel || '');
+const CPP = { installed: null, timer: 0, turn: 0 };
+async function cppReady() {
+  if (CPP.installed || (CPP.installed = (await studio.cpp.status()).installed)) return true;
+  const ok = await modal('Installer le C++', '<p class="m-note">Les scripts C++ ont besoin du compilateur Clang : 27 Mo à télécharger une seule fois depuis npm, 104 Mo sur le disque. Il ne touche pas à Windows et reste dans les données de MaxyEngine.</p>', { ok: 'Télécharger', cancel: 'Plus tard' });
+  if (!ok) return false;
+  try {
+    let last = -1; if (!CPP.listen) { CPP.listen = true; studio.cpp.onProgress(p => { const n = Math.floor(p * 10); if (n !== last) { last = n; toast(`Installation du C++ : ${Math.round(p * 100)} %`); } }); }
+    await studio.cpp.install(); CPP.installed = true; log('ok', 'Le C++ est installé.'); studio.cpp.warm(); return true;
+  } catch (e) { toast(cleanErr(e), true); log('error', 'Installation du C++ : ' + cleanErr(e)); return false; }
+}
+const setCppProblems = (rel, r) => { S.problems[rel] = [...r.errors, ...r.warnings.map(w => ({ ...w, warning: true }))].filter(e => e.file === rel); };
+function checkCppSoon(rel, wait) {
+  clearTimeout(CPP.timer); const turn = ++CPP.turn;
+  CPP.timer = setTimeout(async () => {
+    const m = S.models.get(rel); if (!m) return;
+    const r = await studio.cpp.check(DIR, rel, m.getValue()).catch(() => null);
+    if (!r || turn !== CPP.turn) return;      // pas installé, ou le texte a changé depuis
+    setCppProblems(rel, r); applyMarkers(rel); updateInspection();
+  }, wait);
 }
 const isDirty = rel => S.models.has(rel) && S.models.get(rel).getValue() !== S.saved.get(rel);
 async function saveScript(rel) {
@@ -1379,6 +1405,13 @@ async function runScene(sc, scene, vars, name, debug = DBG.on) {
     if (isRt(rel)) { // Rattle : vérifié ici, lancé par maxyjs.js (qui affiche les erreurs)
       if (S.problems[rel]) return;
       errors += checkRattle(rel, await readScript(rel)).errors.length;
+      return;
+    }
+    if (isCpp(rel)) { // C++ : compilé ici, lancé par maxyjs.js (qui affiche les erreurs)
+      if (S.problems[rel]) return;
+      if (!await cppReady()) { errors++; S.problems[rel] = []; return; }
+      const r = await studio.cpp.compile(DIR, rel); setCppProblems(rel, r); errors += r.errors.length;
+      if (r.ok && !r.cached) log('ok', `${rel} compilé en ${(r.ms / 1000).toFixed(1).replace('.', ',')} s.`);
       return;
     }
     // MaxyCode (fonctions qui renvoient une valeur…) est d'abord traduit en blocs Scratch ; les erreurs gardent les lignes d'origine.
@@ -1686,6 +1719,18 @@ function setupRattleLanguage() {
     if (/\.$/.test(before)) return { suggestions: /\bme\.$/.test(before) ? [...api.methods.map(f => item(f, K.Method)), ...api.fields.map(f => ({ label: f.name, kind: K.Field, detail: f.type, insertText: f.name, range }))] : [] };
     const block = (label, text) => ({ label, kind: K.Snippet, insertText: text, insertTextRules: snip, range });
     return { suggestions: [...api.functions.map(f => item(f, K.Function)), ...kw.map(k => ({ label: k, kind: K.Keyword, insertText: k, range })), block('update', 'fn update(&mut self, me: &mut Object, dt: f32) {\n\t$0\n}'), block('start', 'fn start(&mut self, me: &mut Object) {\n\t$0\n}'), block('on_click', 'fn on_click(&mut self, me: &mut Object) {\n\t$0\n}'), block('on_message', 'fn on_message(&mut self, me: &mut Object, message: &str) {\n\t$0\n}'), block('requires', 'requires { $0 }'), block('ensures', 'ensures { result ≡ $0 }'), block('println!', 'println!("{}", $0);')] };
+  } });
+}
+/** Saisie assistée des scripts C++ : les fonctions sont lues dans maxy.hpp. Les couleurs viennent de Monaco. */
+async function setupCppLanguage() {
+  const L = monaco.languages, K = L.CompletionItemKind, snip = L.CompletionItemInsertTextRule.InsertAsSnippet, { api, installed } = await studio.cpp.status(); CPP.installed = installed;
+  if (installed && filesBy(['cpp']).length) studio.cpp.warm();
+  L.registerCompletionItemProvider('cpp', { triggerCharacters: ['.'], provideCompletionItems: (model, pos) => {
+    const w = model.getWordUntilPosition(pos), range = { startLineNumber: pos.lineNumber, endLineNumber: pos.lineNumber, startColumn: w.startColumn, endColumn: w.endColumn }, before = model.getLineContent(pos.lineNumber).slice(0, w.startColumn - 1);
+    const item = (f, kind) => ({ label: f.name, kind, detail: f.sig, insertText: f.name + (f.args ? '($0)' : '()'), insertTextRules: snip, range }), block = (label, text) => ({ label, kind: K.Snippet, insertText: text, insertTextRules: snip, range });
+    if (/\.$/.test(before)) return { suggestions: [...api.methods.map(f => item(f, K.Method)), ...['x', 'y', 'z'].map(n => ({ label: n, kind: K.Field, detail: 'position', insertText: n, range }))] };
+    return { suggestions: [...api.functions.map(f => item(f, K.Function)), { label: 'vars', kind: K.Variable, detail: 'variables de la Scène', insertText: 'vars["$0"]', insertTextRules: snip, range },
+      ...[['start', ''], ['update', 'float dt'], ['fixed_update', 'float dt'], ['on_collision', 'Object autre'], ['on_message', 'Text message'], ['on_click', ''], ['on_destroy', '']].map(([n, a]) => block(n, `void ${n}(${a}) override {\n\t$0\n}`))] };
   } });
 }
 function setupJsLanguage() {
@@ -2181,7 +2226,7 @@ function applyMarkers(rel) {
 }
 function updateInspection() {
   const el = $('#inspection');
-  if (!S.active || !(isMc(S.active) || isRt(S.active))) { el.innerHTML = ''; el.className = 'un-insp-badge'; return; }
+  if (!S.active || !(isMc(S.active) || isRt(S.active) || isCpp(S.active))) { el.innerHTML = ''; el.className = 'un-insp-badge'; return; }
   const n = (S.problems[S.active] || []).filter(e => !e.warning).length;
   el.className = 'un-insp-badge ' + (n ? 'err' : 'ok');
   el.innerHTML = n ? `${icon('alert', 12)}<span>${n}</span>` : icon('check', 13);
@@ -2412,6 +2457,7 @@ function setupMonaco() {
     monaco = window.monaco;
     setupJsLanguage();
     setupRattleLanguage();
+    setupCppLanguage().catch(() => { /* sans saisie assistée */ });
     monaco.languages.register({ id: 'scratchcode', extensions: ['.mc', '.sc'] });
     monaco.languages.setMonarchTokensProvider('scratchcode', {
       tokenizer: { root: [

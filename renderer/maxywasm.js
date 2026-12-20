@@ -8,7 +8,7 @@ const AXES = ['x', 'y', 'z'];
 
 /** Phrases simples pour les arrêts décidés par WebAssembly. */
 const TRAPS = [
-  [/memory access out of bounds|out of bounds memory/i, 'accès à la mémoire hors limites : un tableau est lu ou écrit trop loin, ou un pointeur est vide'],
+  [/memory access out of bounds|out of bounds memory/i, 'accès à la mémoire hors limites : un tableau est lu ou écrit trop loin, un pointeur est vide, ou une fonction s\'appelle elle-même sans fin'],
   [/divide by zero/i, 'division entière par zéro'],
   [/divide result unrepresentable|float unrepresentable|integer overflow/i, 'nombre trop grand pour un entier'],
   [/null function|signature mismatch|table index/i, 'appel d\'une fonction qui n\'existe pas (pointeur vide ou objet déjà supprimé)'],

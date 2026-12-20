@@ -284,7 +284,7 @@ Ce dossier est un projet de jeu MaxyEngine. Lis MAXYCODE.md avant d'écrire du c
 - Les fichiers modifiés sont rechargés tout seuls dans MaxyEngine.
 `;
 function guide(type) {
-  const api = rattleApi();
+  const api = rattleApi(), cpp = require('./compilers/cpp.js').cppApi();
   return `# Projet MaxyEngine 2.0 (${type === '3d' ? '3D' : type === 'app' ? 'Application' : '2D'})
 
 Ce dossier est un projet **MaxyEngine** : des blocs Scratch écrits en texte, dans un moteur de jeu.
@@ -381,6 +381,32 @@ impl Script for Joueur {
 - Fonctions de \`maxy\` : ${api.functions.map(f => '\`' + f.sig + '\`').join(', ')}.
 - Champs de \`me\` : ${api.fields.map(f => '\`' + f.name + ': ' + f.type + '\`').join(', ')} (\`z\` en 3D ; \`direction\` et \`size\` en 2D).
 - Méthodes de \`me\` et des objets trouvés par \`find("Nom")\` : ${api.methods.map(f => '\`' + f.sig.replace('&mut self, ', '').replace('&mut self', '') + '\`').join(', ')}.
+
+## C++ (compilé, pour les gros calculs)
+Fichier \`scripts/Nom.cpp\`, C++20. Compilé en WebAssembly par Clang (27 Mo, installé à la demande), donc le même script marche dans tous les exports. Un jeu exporté ne contient que le résultat compilé.
+\`\`\`cpp
+#include <maxy.hpp>
+using namespace maxy;
+
+class Joueur : public Script {
+  float vitesse = 5;
+  List<Text> sac;
+  void start() override { log("Bonjour ", me.name()); vars["score"] = 0; }
+  void update(float dt) override {
+    ${type === '3d' ? 'me.move(axis("horizontal") * vitesse * dt, 0, -axis("vertical") * vitesse * dt);' : 'me.x += axis("horizontal") * vitesse * 40 * dt;'}
+    if (me.touching("Ennemi")) ui("Vie").set_value(50);
+  }
+  void on_collision(Object autre) override { sac.add(autre.name()); vars["score"] += 1; }
+  void on_message(Text message) override { if (message == "soin") send("soigne"); }
+};
+MAXY_SCRIPT(Joueur)
+\`\`\`
+- \`MAXY_SCRIPT(NomDeLaClasse)\` à la fin du fichier est obligatoire. Méthodes possibles : \`start()\`, \`update(float dt)\`, \`fixed_update(float dt)\`, \`on_collision(Object autre)\`, \`on_message(Text message)\`, \`on_click()\`, \`on_destroy()\`, toujours avec \`override\`.
+- \`Text\` et \`List<T>\` (\`add\`, \`remove_at\`, \`clear\`, \`size\`, \`[i]\` vérifié) sont fournis. \`#include <vector>\` et le reste de la bibliothèque standard marchent, mais la compilation est bien plus longue. Absent : exceptions (\`try\`, \`throw\`), threads, fichiers, réseau.
+- Autres fichiers : \`#include "outils.hpp"\`, à côté du script. Un objet introuvable se teste avec \`if (Object o = find("Porte"))\`.
+- Fonctions : ${cpp.functions.map(f => '\`' + f.sig + '\`').join(', ')}. Variables de la Scène : \`vars["score"] += 1\`, texte avec \`vars["nom"].str()\`. Interface : \`ui("Nom").set_text(…)\`, \`.set_value(50)\`, \`.show()\`, \`.hide()\`.
+- \`me\` et les objets trouvés : \`x\`, \`y\`, \`z\`, ${cpp.methods.map(f => '\`' + f.sig + '\`').join(', ')}.
+- Une faute, un accès mémoire interdit ou une boucle sans fin arrête seulement ce script, avec la ligne dans la console.
 
 ## Exemple
 \`\`\`

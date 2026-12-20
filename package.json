@@ -32,6 +32,9 @@
       "output": "dist",
       "buildResources": "build"
     },
+    "asarUnpack": [
+      "compilers/**"
+    ],
     "files": [
       "main.js",
       "preload.js",
@@ -40,6 +43,7 @@
       "maxy-tools.js",
       "maxy-packs.js",
       "maxy-guard.js",
+      "compilers/**",
       "packs.json",
       "maxy-publish.js",
       "export/**",

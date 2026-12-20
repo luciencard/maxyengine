@@ -73,17 +73,17 @@ Défauts trouvés en chemin : sous 20 FPS les scripts avancent plus vite que la 
 Pas de `.dll` native : un crash natif fermerait l'éditeur, et iOS l'interdit. Un seul binaire WebAssembly marche dans tous les exports.
 
 ```
-Maxy.cpp ─ clang (wasi-sdk) ─> script.wasm ─┐
+Maxy.cpp ─ clang (en WebAssembly) ─> .wasm ─┐
                                             ├─ maxy_abi v1 ─> objet Maxy (celui de JS, Python, Rattle)
 Maxy.cs ── dotnet ─> script.dll ─ .NET WASM ┘
 ```
 
 - **ABI C** (`maxy_abi.h`) : numéro de version, objets désignés par un numéro (jamais un pointeur), nombres simples, textes en UTF-8 avec longueur.
 - **Cycle de vie commun aux 6 langages** : `start`, `update`, `fixed_update`, `on_collision`, `on_message`, `on_click`, `on_destroy`. Les trois nouveaux sont ajoutés aussi aux 4 langages actuels.
-- **C++** : `maxy.hpp`, compilé par wasi-sdk, qui donne un seul `.wasm` sans code JavaScript autour. `emcc` est accepté s'il est déjà installé.
+- **C++** : `maxy.hpp`, compilé en un seul `.wasm` sans code JavaScript autour. Décision du 20 décembre 2026 : Clang lui-même tourne en WebAssembly (`@yowasp/clang`, 27 Mo), à la place de wasi-sdk (674 Mo). `maxy.hpp` évite `<string>` et `<vector>`, qui prennent 4 à 12 s à analyser contre environ 0,5 s sans eux.
 - **C#** : le SDK .NET compile en `.dll`, exécutée par le runtime .NET WebAssembly livré avec le jeu seulement si le projet contient du `.cs`, comme Python.
-- **Crash** : une erreur mémoire en WebAssembly devient une exception, donc le script s'arrête et l'éditeur continue. Une boucle sans fin ne s'arrête pas toute seule : il faut une garde ajoutée à la compilation (instrumentation de clang pour C++, réécriture des boucles pour C#). **C'est le premier prototype à faire.**
-- **Rechargement à chaud** : la scène vit hors du script, donc elle reste. Les variables du script sont gardées si leur nom et leur type n'ont pas changé.
+- **Crash** : une erreur mémoire en WebAssembly devient une exception, donc le script s'arrête et l'éditeur continue. Une boucle sans fin ne s'arrête pas toute seule : il faut une garde ajoutée à la compilation (instrumentation de clang pour C++, réécriture des boucles pour C#). Fait pour C++ autrement que prévu : un compteur est ajouté à chaque boucle du `.wasm` après la compilation (`compilers/wasm-guard.js`), donc il marchera aussi pour un autre langage compilé.
+- **Rechargement à chaud** : la scène vit hors du script, donc elle reste. Garder aussi les variables du script est prévu, mais **pas fait** : elles repartent de zéro à chaque lancement.
 - **Outil manquant** : message clair et commande d'installation. Les 4 autres langages ne sont pas touchés, et un jeu déjà compilé se lance sans outil.
 
 ## 5. Ordre proposé
@@ -111,5 +111,5 @@ La seule différence avec ta liste : WebGPU passe après C++ et C#. Chaque lot e
 | Objets regroupés alors qu'un script les modifie un par un | Un objet sort du groupe dès qu'un script le touche |
 | Compression KTX2 visible sur les reliefs | Réglage par texture, original gardé dans le projet |
 | Le runtime .NET alourdit les jeux C# | Taille à mesurer au prototype, avant de s'engager |
-| wasi-sdk 35 pèse 674 Mo | Installation facultative. Au débit déjà mesuré vers GitHub ici (0,06 Mo/s), environ 3 h |
+| Première compilation C++ lente (environ 12 s ici, puis 1 à 3 s) | Clang démarre dès l'ouverture d'un projet C++, et un script déjà compilé n'est pas recompilé |
 | macOS et iOS ne se testent pas sur ce PC | Essais automatiques GitHub existants. Pas d'essai sur un vrai iPhone |

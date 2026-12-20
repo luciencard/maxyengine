@@ -87,10 +87,16 @@ class CppCompiler {
       p.on('exit', () => { if (this.proc === p) this.proc = null; const e = new Error('Le compilateur C++ s\'est arrêté. ' + err.trim().split('\n').pop()); no(e); for (const w of this.wait.values()) w.no(e); this.wait.clear(); });
     });
     this.ready.catch(() => { /* rendu à celui qui attend */ });
+    this.hold(0);
     return this.ready;
   }
+  /** Au repos, Clang n'empêche pas le programme qui l'a lancé de se fermer. */
+  hold(n) { this.busy = (this.busy || 0) + n; const p = this.proc; if (!p) return; const k = this.busy > 0 ? 'ref' : 'unref'; p[k](); if (p.channel) p.channel[k](); if (p.stderr && p.stderr[k]) p.stderr[k](); }
   stop() { if (this.proc) this.proc.kill(); this.proc = null; }
-  async run(job) { await this.start(); const id = ++this.n; return new Promise((ok, no) => { this.wait.set(id, { ok, no }); this.proc.send({ id, ...job }); }); }
+  async run(job) {
+    this.start(); this.hold(1);
+    try { await this.ready; const id = ++this.n; return await new Promise((ok, no) => { this.wait.set(id, { ok, no }); this.proc.send({ id, ...job }); }); } finally { this.hold(-1); }
+  }
 
   /** Fichiers inclus par le script (#include "outils.hpp"), cherchés dans son dossier puis dans scripts/. */
   gather(project, rel) {
