@@ -141,11 +141,12 @@ namespace Maxy
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static class Guard
     {
-        static int turns;
-        public static void Tick() { if ((++turns & 1023) == 0 && Bridge.Stuck()) throw new StopException("boucle sans fin : le script a bloqué le jeu pendant 5 secondes. Vérifie la condition de sortie"); }
+        /// <summary>Le compteur est augmenté dans le script lui-même : un appel à chaque tour de boucle rendait les calculs 4 à 9 fois plus lents.</summary>
+        public static int Turns;
+        public static void Check() { if (Bridge.Stuck()) throw new StopException("boucle sans fin : le script a bloqué le jeu pendant 5 secondes. Vérifie la condition de sortie"); }
         public static void Enter()
         {
-            Tick();
+            if ((++Turns & 1023) == 0) Check();
             if (!System.Runtime.CompilerServices.RuntimeHelpers.TryEnsureSufficientExecutionStack()) throw new StopException("trop d'appels imbriqués : une méthode s'appelle elle-même sans s'arrêter");
         }
     }

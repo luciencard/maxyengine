@@ -88,9 +88,9 @@ Même scène avec WebGL2 puis WebGPU (three.js 0.169, Electron 33), 1280 × 720,
 - « Image finie » attend la carte graphique à chaque image : ce temps sert à comparer les deux, il ne donne pas les FPS d'un jeu.
 - Ces chiffres valent pour ce PC et cette version de three.js. À refaire après une mise à jour : `node_modules/electron/dist/electron.exe tools/webgpu`.
 
-## Phase 4b : C++ contre JavaScript
+## Phases 4b et 4c : C++ et C# contre JavaScript
 
-Le même calcul dans les deux langages (`tools/mesure-cpp.mjs`), comparé par paires, 60 fois. 1,00 = le temps de JavaScript dans un jeu exporté.
+Le même calcul dans chaque langage (`tools/mesure-langages.mjs`), comparé par paires, 60 fois. 1,00 = le temps de JavaScript dans un jeu exporté.
 
 | Calcul | C++ sans SIMD | C++ avec SIMD et calculs regroupés |
 |---|---|---|
@@ -98,6 +98,16 @@ Le même calcul dans les deux langages (`tools/mesure-cpp.mjs`), comparé par pa
 | Nombres premiers jusqu'à 400 000 (entiers) | 1,14 | 1,11 |
 | 2000 fois `me.x += 1` (appels au moteur) | 1,44 | 1,42 |
 
+C#, au même endroit, avec deux façons de surveiller les boucles sans fin :
+
+| Calcul | C#, un appel par tour de boucle | C#, compteur écrit dans le script (version gardée) |
+|---|---|---|
+| Attraction de 600 corps | 22,2 | 5,1 (entre 4,3 et 5,8) |
+| Nombres premiers jusqu'à 400 000 | 18,6 | 2,1 (entre 1,8 et 2,5) |
+| 2000 fois `Me.X += 1` | 11,2 | 12,1 (entre 9,1 et 15,9) |
+
+- Le C# est plus lent que JavaScript partout : .NET interprète le code dans le navigateur. Il est là pour le confort, pas pour la vitesse.
+- .NET démarre en 0,5 s environ dans la page du jeu, et un jeu avec du C# pèse environ 9 Mo de plus.
 - Le C++ vaut la peine pour de longs calculs à virgule : 2,6 fois plus rapide avec SIMD. Il n'accélère pas un script qui fait surtout bouger des objets.
 - SIMD est activé dans l'éditeur et sur ordinateur. Les exports Android et iPhone s'en passent : iOS 15 ne le connaît pas.
 - La vitesse du PC change beaucoup pendant la mesure : un essai sur deux est entre 0,29 et 0,46 pour le premier calcul, et entre 0,88 et 1,26 pour le deuxième. Sur les entiers, il n'y a donc pas de différence prouvée.

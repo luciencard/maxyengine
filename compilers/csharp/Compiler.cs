@@ -31,7 +31,7 @@ namespace MaxyCompiler
         {
             public readonly string Path; public readonly SyntaxTree Tree; readonly SourceText text; readonly List<(int At, int Length)> moves = new();
             readonly List<(int At, int Order, string Code)> add = new();
-            const string T = "global::Maxy.Guard.Tick();", E = "global::Maxy.Guard.Enter();";
+            const string T = "if((++global::Maxy.Guard.Turns&1023)==0)global::Maxy.Guard.Check();", E = "global::Maxy.Guard.Enter();";
 
             public Source(string path, string code)
             {

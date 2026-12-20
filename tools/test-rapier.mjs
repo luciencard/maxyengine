@@ -82,8 +82,10 @@ const blocked = () => ({ x: false, y: false, z: false });
 { // Forme quelconque (modèle) : creuse si elle est fixe
   const g = game(); floor(g); const ring = g.add('anneau', GEO.torus, [0, 0.3, 0], [6, 6, 2]); ring.rotation.x = Math.PI / 2; const b = g.add('bille', 'sphere', [0, 3, 0], [0.6, 0.6, 0.6], {}); g.start(); g.run(2); check('une bille passe dans le trou d’un anneau fixe', close(b.position.y, 0.3, 0.05), n3(b.position)); g.w.dispose();
 }
-{ // Vitesse
+{ // Vitesse, comparée à un calcul étalon fait au même moment : le processeur d'un portable change sans arrêt de vitesse
+  const etalon = () => { const t = performance.now(); let x = 0; for (let i = 0; i < 1e6; i++) x += Math.sqrt(i) * (i % 7); return x > 0 ? performance.now() - t : 0; }; for (let i = 0; i < 5; i++) etalon();
   const g = game(); floor(g); for (let i = 0; i < 460; i++) g.add('o' + i, 'cube', [(i % 23 - 11) * 2, 0.5, (Math.floor(i / 23) - 10) * 2]); for (let i = 0; i < 60; i++) g.add('c' + i, i % 2 ? 'cube' : 'sphere', [(i % 8 - 4) * 1.5, 4 + i * 0.3, (i % 5 - 2) * 1.5], [1, 1, 1], {}); g.start(); g.run(0.3);
-  const t = performance.now(); g.run(2); const ms = (performance.now() - t) / 120; check('60 corps et 460 obstacles : moins de 4 ms par pas', ms < 4, ms.toFixed(2) + ' ms'); g.w.dispose();
+  const r = [], ms = []; for (let i = 0; i < 10; i++) { const a = etalon(), t = performance.now(); g.run(0.2); const m = (performance.now() - t) / 12; ms.push(m); r.push(m / ((a + etalon()) / 2)); } r.sort((a, b) => a - b); ms.sort((a, b) => a - b);
+  check('60 corps et 460 obstacles : un pas coûte moins de 0,75 étalon', r[5] < 0.75, `${r[5].toFixed(2)} étalon, ${ms[5].toFixed(2)} ms par pas`); g.w.dispose();
 }
 console.log(`${ok} réussis, ${bad} ratés`); process.exit(bad ? 1 : 0);

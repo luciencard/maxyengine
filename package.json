@@ -2,7 +2,7 @@
   "name": "maxyengine",
   "productName": "MaxyEngine",
   "version": "2.36.0",
-  "description": "MaxyEngine : moteur de jeu 2D et 3D. Scripts MaxyCode, JavaScript, Python et Rattle, export vers Windows, macOS, Linux, Android et iPhone.",
+  "description": "MaxyEngine : moteur de jeu 2D et 3D. Scripts MaxyCode, JavaScript, Python, Rattle, C++ et C#, export vers Windows, macOS, Linux, Android et iPhone.",
   "main": "main.js",
   "author": "MaxyEngine",
   "license": "MIT",

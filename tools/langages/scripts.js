@@ -96,13 +96,15 @@ function project(type, physics, langs) {
   // Le chef : attend que tout soit chargé, fait tomber (ou avancer) les objets, clique, envoie le message, supprime.
   files['scripts/Chef.js'] = `const noms = ${names}, v = Maxy.vars, dort = s => Maxy.wait(s);
 export default class Chef extends Maxy.Script {
+  update() { this.images = (this.images || 0) + 1; }
   async start() {
     const rt = window.__maxyPlus.runtime; await dort(${d3 ? 1.5 : 0.5});
     ${d3 ? '' : 'for (const [i, n] of noms.entries()) Maxy.find(n).goTo(-200 + i * 60, 0);'}
     await dort(0.5); Maxy.send('ping'); await dort(0.1);
     for (const n of noms) { const t = rt.getSpriteTargetByName(n); rt.startHats('${d3 ? 'sc3dengine_whenClicked' : 'event_whenthisspriteclicked'}', null, t); }
     await dort(0.5); ${d3 ? 'for (const n of noms) Maxy.find(n).destroy();' : ''}
-    await dort(0.4); v.fini = 1;
+    const vu = this.images; while (this.images < vu + 10) await dort(0.05);      // en images, pas en secondes : un PC lent en fait peu
+    await dort(0.2); v.fini = 1;
   }
 }
 `;

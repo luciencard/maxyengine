@@ -184,6 +184,132 @@ Object.assign(T3D, {
       })
     };
   },
+  // Six langages : chaque cube a son script dans un autre langage et passe le relais au suivant par un message
+  langages: () => {
+    const cubes = [['MaxyCode', 'mc', '#ff8c1a'], ['JavaScript', 'js', '#ffcc33'], ['Python', 'py', '#4c97ff'], ['Rattle', 'rt', '#cf63cf'], ['Cpp', 'cpp', '#0fbd8c'], ['CSharp', 'cs', '#ff6680']];
+    return {
+      'scripts/MaxyCode.mc': `when app run
+set [tours v] to (0)
+set [prets v] to (0)
+wait until <(prets) = (5)>
+broadcast [MaxyCode v]
+
+when I receive [MaxyCode v]
+repeat (15)
+    change position by x: (0) y: (0.1) z: (0)
+    rotate by x: (0) y: (6) z: (0) degrees
+end
+repeat (15)
+    change position by x: (0) y: (-0.1) z: (0)
+    rotate by x: (0) y: (6) z: (0) degrees
+end
+change [tours v] by (1)
+show message (join [Tours complets : ] (tours))
+broadcast [JavaScript v]
+`,
+      'scripts/JavaScript.js': `export default class Relais extends Maxy.Script {
+  start() { this.temps = 1; this.sol = this.y; Maxy.vars.prets++; }
+  onMessage(message) { if (message === 'JavaScript') this.temps = 0; }
+  update(dt) {
+    if (this.temps >= 1) return;
+    this.temps = Math.min(1, this.temps + dt * 2);
+    this.y = this.sol + Math.sin(Math.PI * this.temps) * 1.5;
+    this.rotate(0, 360 * dt, 0);
+    if (this.temps === 1) Maxy.send('Python');
+  }
+}
+`,
+      'scripts/Python.py': `import math
+from maxycode import Script, maxy, vars
+
+class Relais(Script):
+    def start(self):
+        self.temps = 1
+        self.sol = self.y
+        vars["prets"] += 1
+
+    def on_message(self, message, data=None):
+        if message == "Python":
+            self.temps = 0
+
+    def update(self, dt):
+        if self.temps >= 1:
+            return
+        self.temps = min(1, self.temps + dt * 2)
+        self.y = self.sol + math.sin(math.pi * self.temps) * 1.5
+        self.rotate(0, 360 * dt, 0)
+        if self.temps == 1:
+            maxy.send("Rattle")
+`,
+      'scripts/Rattle.rt': `#![dialect(Rust)]
+use maxy::*;
+
+struct Relais { temps: f32, sol: f32 }
+
+impl Script for Relais {
+    fn new() -> Self { Relais { temps: 1.0, sol: 0.0 } }
+    fn start(&mut self, me: &mut Object) {
+        self.sol = me.y;
+        set_number_var("prets", number_var("prets") + 1.0);
+    }
+    fn on_message(&mut self, me: &mut Object, message: &str) {
+        if message == "Rattle" { self.temps = 0.0; }
+    }
+    fn update(&mut self, me: &mut Object, dt: f32) {
+        if self.temps >= 1.0 { return; }
+        self.temps = (self.temps + dt * 2.0).min(1.0);
+        me.y = self.sol + (3.14159 * self.temps).sin() * 1.5;
+        me.rotate(0.0, 360.0 * dt, 0.0);
+        if self.temps >= 1.0 { send("Cpp"); }
+    }
+}
+`,
+      'scripts/Cpp.cpp': `#include <maxy.hpp>
+using namespace maxy;
+
+class Relais : public Script {
+  float temps = 1, sol = 0;
+  void start() override { sol = me.y; vars["prets"] += 1; }
+  void on_message(Text message) override { if (message == "Cpp") temps = 0; }
+  void update(float dt) override {
+    if (temps >= 1) return;
+    temps += dt * 2;
+    if (temps > 1) temps = 1;
+    me.y = sol + sin(3.14159f * temps) * 1.5f;
+    me.rotate(0, 360 * dt, 0);
+    if (temps >= 1) send("CSharp");
+  }
+};
+MAXY_SCRIPT(Relais)
+`,
+      'scripts/CSharp.cs': `using Maxy;
+
+public class CSharp : Script
+{
+    float temps = 1, sol;
+
+    public override void Start() { sol = Me.Y; Vars["prets"] += 1; }
+    public override void OnMessage(string message) { if (message == "CSharp") temps = 0; }
+    public override void Update(float dt)
+    {
+        if (temps >= 1) return;
+        temps = Math.Min(1, temps + dt * 2);
+        Me.Y = sol + MathF.Sin(MathF.PI * temps) * 1.5f;
+        Me.Rotate(0, 360 * dt, 0);
+        if (temps >= 1) Send("MaxyCode");
+    }
+}
+`,
+      'scenes/Main.scene': scene('3d', {
+        environment: natureEnv(16), worldScript: '',
+        objects: [
+          camera([0, 3.2, 10], [-12, 0, 0]),
+          obj('cube', 'Sol', { position: [0, -0.25, 0], scale: [24, 0.5, 14], mesh: { color: '#8f96a3', roughness: 0.9 } }),
+          ...cubes.map(([n, e, color], i) => obj('cube', n, { position: [(i - 2.5) * 2, 0.5, 0], script: `scripts/${n}.${e}`, mesh: { color, roughness: 0.4 } }))
+        ]
+      })
+    };
+  },
   // Monde ouvert : vallée érodée, forêt, première personne
   monde: () => {
     const trees = [];
@@ -284,7 +410,7 @@ Ce dossier est un projet de jeu MaxyEngine. Lis MAXYCODE.md avant d'écrire du c
 - Les fichiers modifiés sont rechargés tout seuls dans MaxyEngine.
 `;
 function guide(type) {
-  const api = rattleApi(), cpp = require('./compilers/cpp.js').cppApi();
+  const api = rattleApi(), cpp = require('./compilers/cpp.js').cppApi(), cs = require('./compilers/csharp.js').csApi();
   return `# Projet MaxyEngine 2.0 (${type === '3d' ? '3D' : type === 'app' ? 'Application' : '2D'})
 
 Ce dossier est un projet **MaxyEngine** : des blocs Scratch écrits en texte, dans un moteur de jeu.
@@ -408,6 +534,35 @@ MAXY_SCRIPT(Joueur)
 - \`me\` et les objets trouvés : \`x\`, \`y\`, \`z\`, ${cpp.methods.map(f => '\`' + f.sig + '\`').join(', ')}.
 - Quand s'en servir : de longs calculs sur des nombres à virgule rangés dans des tableaux (foules, particules, simulation), mesurés ici 2,6 fois plus rapides qu'en JavaScript. Sur des entiers, c'est pareil. Un script qui fait surtout bouger des objets va plus vite en JavaScript : chaque appel au moteur coûte environ 1,4 fois plus cher en C++.
 - Une faute, un accès mémoire interdit ou une boucle sans fin arrête seulement ce script, avec la ligne dans la console.
+
+## C# (.NET, la même forme que dans Unity)
+Fichier \`scripts/Nom.cs\`. .NET et le compilateur de Microsoft (47 Mo) sont installés à la demande. Un jeu exporté contient la bibliothèque compilée et les parties utiles de .NET (environ 9 Mo), jamais les sources.
+\`\`\`csharp
+using Maxy;
+
+public class Joueur : Script
+{
+    float vitesse = 5;
+    readonly List<string> sac = new();
+
+    public override void Start() { Log("Bonjour ", Me.Name); Vars["score"] = 0; }
+    public override void Update(float dt)
+    {
+        ${type === '3d' ? 'Me.Move(Axis("horizontal") * vitesse * dt, 0, -Axis("vertical") * vitesse * dt);' : 'Me.X += Axis("horizontal") * vitesse * 40 * dt;'}
+        if (Me.Touching("Ennemi")) Ui("Vie").SetValue(50);
+    }
+    public override void OnCollision(GameObject autre) { sac.Add(autre.Name); Vars["score"] += 1; }
+    public override void OnMessage(string message) { if (message == "soin") Send("soigne"); }
+}
+\`\`\`
+- Méthodes possibles, toujours avec \`public override void\` : \`Start()\`, \`Update(float dt)\`, \`FixedUpdate(float dt)\`, \`OnCollision(GameObject autre)\`, \`OnMessage(string message)\`, \`OnClick()\`, \`OnDestroy()\`. La classe attachée à l'objet est celle qui porte le nom du fichier, sinon la première qui hérite de \`Script\`.
+- Tous les \`.cs\` de \`scripts/\` forment une seule bibliothèque : une classe d'un fichier sert dans les autres, sans rien importer. Une faute dans un fichier n'arrête que lui et ceux qui en ont besoin.
+- \`Find("Porte")\` renvoie \`null\` si l'objet n'existe pas : \`if (Find("Porte") is GameObject porte)\`. Pour arrêter le script : \`throw new Exception("message")\`. Pour attendre : \`await Task.Delay(500)\` dans une méthode \`async void\` (avec \`using System.Threading.Tasks;\`).
+- Fonctions : ${cs.functions.map(f => '\`' + f.sig + '\`').join(', ')}. Interface : \`Ui("Nom").SetText(…)\`, \`.SetValue(50)\`, \`.Show()\`, \`.Hide()\`.
+- \`Me\` et les objets trouvés : ${cs.methods.map(f => '\`' + f.sig + '\`').join(', ')}.
+- Absent : threads, fichiers, code \`unsafe\`, et les API de Unity (\`MonoBehaviour\`, \`transform\`, \`Input\`). Un script Unity doit être adapté.
+- Vitesse : le C# est interprété. Mesuré ici, un long calcul prend 2 à 5 fois le temps de JavaScript, et chaque appel au moteur environ 12 fois. Pour quelques dizaines d'objets, ça ne se voit pas ; pour des milliers, prends JavaScript, ou C++ pour les calculs.
+- Sur iPhone, un jeu avec du C# demande iOS 16.4 au minimum.
 
 ## Exemple
 \`\`\`
