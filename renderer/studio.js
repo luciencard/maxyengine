@@ -505,7 +505,7 @@ function renderObj3D(box, o) {
       ${lbl('Carte de rugosité')}${selectF('mesh.roughnessMap', o.mesh.roughnessMap || '', textures)}${o.mesh.metalnessMap ? lbl('Carte de métal') + selectF('mesh.metalnessMap', o.mesh.metalnessMap, textures) : ''}
       ${lbl('Motif (m)', 'mesh.tile', 0.02)}${num('mesh.tile', o.mesh.tile || 0, 0.1)}
       ${lbl('Métal')}${range('mesh.metalness', o.mesh.metalness || 0, 0, 1, 0.01)}${lbl('Rugosité')}${range('mesh.roughness', o.mesh.roughness ?? 0.75, 0, 1, 0.01)}
-      ${lbl('Lumière émise')}${range('mesh.emission', o.mesh.emission || 0, 0, 20, 0.1)}${o.mesh.emission > 0 ? lbl('Couleur émise') + color('mesh.emissionColor', o.mesh.emissionColor || o.mesh.color || '#ffffff') : ''}
+      ${lbl('Lumière émise')}${range('mesh.emission', o.mesh.emission || 0, 0, 20, 0.1)}${lbl('Couleur émise')}${color('mesh.emissionColor', o.mesh.emissionColor || o.mesh.color || '#ffffff')}
       ${lbl('Ombres')}<div class="in-row2">${check('mesh.castShadow', o.mesh.castShadow !== false, 'Projette')}${check('mesh.receiveShadow', o.mesh.receiveShadow !== false, 'Reçoit')}</div>`);
   }
   if (o.kind === 'model') {
