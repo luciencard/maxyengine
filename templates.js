@@ -67,9 +67,10 @@ const T2D = {
 const camera = (pos, rot) => obj('camera', 'Main Camera', { position: pos, rotation: rot });
 const T3D = {
   // Vide : une caméra et un sol, sans code. Les autres modèles sont des exemples.
+  // Les nouveaux projets vides utilisent Rapier ; les exemples et les anciens projets gardent la physique classique.
   vide: () => ({
     'scenes/Main.scene': scene('3d', {
-      environment: env(), worldScript: '',
+      environment: env({ physics: 'rapier' }), worldScript: '',
       objects: [
         camera([0, 3, 8], [-15, 0, 0]),
         obj('plane', 'Sol', { scale: [20, 1, 20], mesh: { color: '#9aa3b5' } })
@@ -250,6 +251,7 @@ const BLOCKS_3D = `
   \`clone object [myself] as [Copie]\`, \`delete object [Copie]\`, \`<object [Copie] exists?>\`, \`(name of this object)\`
 - Physique : \`turn physics [on v]\`, \`set velocity to x: () y: () z: ()\`, \`change velocity by x: () y: () z: ()\`, \`jump with force (6)\`,
   \`set world gravity to (9.81)\`, \`<on ground?>\`, \`<touching object [anything]?>\`, \`when this object touches [Joueur]\`, \`([y v] velocity)\`
+- Moteur physique (Inspecteur de la scène, ou \`"environment": { "physics": "rapier" }\` dans la scène) : Rapier fait basculer, rouler et empiler les objets avec leur vraie forme, et donne le même résultat à 30 ou 144 images par seconde. Champs d'un objet : \`"rigidbody": { "enabled": true, "gravity": 1, "bounce": 0.2, "mass": 5, "friction": 0.6, "upright": false }\`. Un objet déplacé par un script (move) reste debout tout seul. Sans ce réglage, la scène garde la physique classique : des boîtes droites qui ne basculent pas.
 - Caméra : \`camera follow [myself] distance (7) height (3)\`, \`first person camera on [myself] eye height (1.6)\`, \`set camera position to x: () y: () z: ()\`,
   \`point camera at x: () y: () z: ()\`, \`set camera field of view to (60)\`, \`stop camera follow\`
 - Entrées : \`(axis [horizontal v])\` et \`(axis [vertical v])\` (ZQSD, WASD, flèches, manette), \`(mouse movement [x v])\`, \`lock mouse pointer\`,

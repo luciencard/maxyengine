@@ -16,6 +16,8 @@ export { pickObject, prepare as preparePick } from './sc3d-pick.js';
 export { cacheShadows } from './sc3d-shadows.js';
 export { batchScene } from './sc3d-batch.js';
 export { lodScene, lodReady } from './sc3d-lod.js';
+export { collisionGrid } from './sc3d-grid.js';
+export { loadRapier, rapierWorld } from './sc3d-rapier.js';
 import { setCascades } from './sc3d-cascades.js';
 import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };

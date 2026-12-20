@@ -478,9 +478,10 @@ function inside(mesh, x, z) {
   return Math.abs(x - o.x) <= h && Math.abs(z - o.z) <= h;
 }
 function waters(world) {
-  const out = [];
-  world.scene.traverse(o => { if (o.userData.water && o.visible) out.push(o); });
-  return out;
+  // la liste est gardée pendant l'image : chaque objet qui bouge demande où est l'eau
+  const all = world.waterList || (world.waterList = []);
+  if (!all.read) { all.read = true; world.scene.traverse(o => { if (o.userData.water) all.push(o); }); }
+  return all.filter(o => o.visible);
 }
 /** Eau sous le point (x, z) : { height, water } ou null. swellOnly : seulement la houle (sans le petit clapot). */
 export function waterAt(world, x, z, swellOnly = false) {
@@ -1146,6 +1147,7 @@ function updatePrecip(obj, cam, dt, speed, wind) {
  */
 export function updateNature(world, dt, { camera = null, renderer = null, playing = false } = {}) {
   if (!world) return;
+  world.waterList = null;
   world.waterTime = (world.waterTime || 0) + dt;
   FLORA.uTime.value = world.waterTime;
   // Vagues sur la plage : niveau de la première eau, montée selon la houle

@@ -609,6 +609,8 @@ function renderObj3D(box, o) {
   }
   if (o.collider) html += comp('collider', 'shield', 'Collision', `<div class="full in-note">Les objets avec la physique ne traversent pas cet objet. Sa boîte englobante sert aux blocs <code>touching object</code>.</div>`, { remove: 'collider' });
   if (o.rigidbody && o.rigidbody.enabled) html += comp('rigidbody', 'physics', 'Physique', `${lbl('Gravité', 'rigidbody.gravity', 0.02)}${num('rigidbody.gravity', o.rigidbody.gravity ?? 1, 0.1)}${lbl('Rebond')}${range('rigidbody.bounce', o.rigidbody.bounce || 0, 0, 1, 0.05)}
+    ${S.scene.environment.physics === 'rapier' ? `${lbl('Masse (kg)', 'rigidbody.mass', 0.05)}${num('rigidbody.mass', o.rigidbody.mass || 0, 0.5)}${lbl('Frottement')}${range('rigidbody.friction', o.rigidbody.friction ?? 0.6, 0, 2, 0.05)}${lbl('Reste debout')}${check('rigidbody.upright', !!o.rigidbody.upright, 'Ne bascule jamais')}
+    <div class="full in-note">Masse 0 : calculée selon la taille. Un objet déplacé par un script reste debout tout seul.</div>` : ''}
     <div class="full in-note">L'objet tombe et se pose sur les objets avec collision. Blocs utiles : <code>jump with force (6)</code>, <code>set velocity to x: y: z:</code>.</div>`, { remove: 'rigidbody' });
   if (o.prefab) html += prefabComp(o);
   if (o.animator) html += animComp(o);
@@ -668,7 +670,9 @@ function renderEnv(box) {
     ${lbl('Ombres lointaines')}${check('sun.cascades', !!e.sun.cascades, 'Visibles à 120 m au lieu de 30')}
     ${lbl('Modèles au loin')}${check('lod', !!e.lod, 'Allégés, sans différence de plus d\u2019un pixel')}
     ${lbl('Brouillard')}${check('fog.enabled', e.fog.enabled, 'Activé')}${lbl('Couleur')}${color('fog.color', e.fog.color)}${lbl('Début', 'fog.near', 0.5)}${num('fog.near', e.fog.near, 1)}${lbl('Fin', 'fog.far', 0.5)}${num('fog.far', e.fog.far, 1)}
-    ${lbl('Gravité', 'gravity', 0.05)}${num('gravity', e.gravity, 0.1)}`);
+    ${lbl('Gravité', 'gravity', 0.05)}${num('gravity', e.gravity, 0.1)}
+    ${lbl('Moteur physique')}${selectF('physics', e.physics === 'rapier' ? 'rapier' : '', [['', 'Classique'], ['rapier', 'Rapier']])}
+    <div class="full in-note">${e.physics === 'rapier' ? 'Rapier : les objets basculent, roulent et s\u2019empilent avec leur vraie forme. Même résultat sur un PC lent ou rapide.' : 'Classique : des boîtes droites qui ne basculent pas. Les jeux déjà faits gardent ce réglage.'}</div>`);
   const n = e.nature = Object.assign(core.defaultNature(), e.nature || {});
   const skies = [['', '(aucun)'], ...filesBy(['hdr']).map(f => [f, stem(f)])];
   html += comp('hdri', 'image', 'Ciel photographique', `${lbl('Photo')}${selectF('hdri', e.hdri || '', skies)}
@@ -692,7 +696,7 @@ function renderEnv(box) {
     <div class="full in-note">Ce script n'appartient à aucun objet : idéal pour les variables partagées et les règles du jeu.</div>`);
   html += projectComp();
   box.innerHTML = html;
-  bindInsp(box, e, () => 'env', box.querySelector('[data-comp="env"]'));
+  bindInsp(box, e, k => (k === 'physics' ? 'env+insp' : 'env'), box.querySelector('[data-comp="env"]'));
   bindInsp(box, e, () => 'env', box.querySelector('[data-comp="nature"]'));
   bindInsp(box, e, k => (k === 'hdri' ? 'env+insp' : 'env'), box.querySelector('[data-comp="hdri"]'));
   bindInsp(box.querySelector('[data-comp="worldScript"]'), S.scene, () => 'none');

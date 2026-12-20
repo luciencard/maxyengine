@@ -47,6 +47,7 @@ function sceneFiles(full) {
   const [name, ...on] = full.split('+'), files = baseFiles(name); if (!on.length) return files;
   const main = JSON.parse(files['project.maxycode']).mainScene || 'scenes/Main.scene', s = JSON.parse(files[main]), e = s.environment = s.environment || {};
   if (on.includes('lod')) e.lod = true;
+  if (on.includes('rapier')) e.physics = 'rapier';
   if (on.includes('cascades')) e.sun = { direction: [-0.5, -1, -0.3], color: '#ffffff', intensity: 1.5, shadows: true, ...e.sun, cascades: true };
   files[main] = Buffer.from(JSON.stringify(s)); return files;
 }

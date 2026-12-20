@@ -297,6 +297,7 @@
   const requestIdleCallback = window.requestIdleCallback ? f => window.requestIdleCallback(f, { timeout: 100 }) : f => setTimeout(f, 16);
 
   function register(obj) {
+    if (W.world) W.world.waterList = null;
     W.objects.set(obj.userData.id, obj);
     const def = obj.userData.def;
     if (def.kind === 'terrain') W.terrains.add(obj);
@@ -322,9 +323,10 @@
     if (p.type !== '3d') return;
     ensureCanvas();
     W.canvas.style.display = 'block';
-    const load = loadingScreen();
+    const load = loadingScreen(); let R = null;
     try {
       const world = await core.buildWorld(p.scene || { objects: [] }, resolveUrl, { onError: m => print(m, 'error'), onProgress: load.set });
+      R = await rapierFor(world.env);
       if (W.world) retired.push(W.world);
       W.world = world;
     } finally { load.end(); }
@@ -345,6 +347,7 @@
     W.defaultCam.position.set(0, 4, 9);
     W.defaultCam.lookAt(0, 0, 0);
     W.camera = camObj || W.defaultCam;
+    startRapier(R);
     W.running = true;
     W.last = performance.now();
   }
@@ -357,6 +360,7 @@
     W.sounds.forEach(a => a.pause()); W.sounds = [];
     if (W.hud) W.hud.style.display = 'none';
     if (document.pointerLockElement) document.exitPointerLock();
+    if (W.rapier) { W.rapier.dispose(); W.rapier = null; }
     if (W.vr.session) W.vr.session.end().catch(() => {});
     if (W.vr.btn) W.vr.btn.style.display = 'none';
     if (W.touch.el) touchControls(false);
@@ -373,6 +377,7 @@
   /** Retire un objet du jeu. */
   function removeObject(o) {
     if (o.parent) o.parent.remove(o);
+    if (W.world) W.world.waterList = null;
     W.objects.delete(o.userData.id); W.bodies.delete(o); W.mixers.delete(o);
     if (!removed.length) removedAt = performance.now();
     removed.push(o);
@@ -383,52 +388,28 @@
   runtime.on('PROJECT_STOP_ALL', () => { if (!alive()) return; W.running = false; W.sounds.forEach(a => a.pause()); if (document.pointerLockElement) document.exitPointerLock(); });
 
   // ---------- Physique simple (boîtes alignées) ----------
-  const boxes = new Map();
-  function collidersExcept(obj) {
-    const out = [];
-    for (const o of W.objects.values()) {
-      if (o === obj || !o.visible || !o.userData.def.collider || o.userData.def.kind === 'terrain') continue;
-      let p = o, related = false;
-      while (p) { if (p === obj) { related = true; break; } p = p.parent; }
-      p = obj; while (p) { if (p === o) { related = true; break; } p = p.parent; }
-      if (related) continue;
-      let b = boxes.get(o);
-      if (!b) { b = core.worldBox(o); boxes.set(o, b); }
-      if (!b.isEmpty()) out.push([o, b]);
-    }
-    return out;
-  }
+  // Deux moteurs au choix (environment.physics) : « classique » (boîtes droites, sc3d-grid.js) et « rapier » (sc3d-rapier.js).
+  let grid = null;
+  coreReady.then(() => { grid = core.collisionGrid(core.worldBox); for (const [id, o] of W.objects) grid.objects.set(id, o); W.objects = grid.objects; });
   // Déplace un objet axe par axe et le repousse hors des collisions. Retourne les axes bloqués.
   function moveWithCollision(obj, delta, body) {
     const blocked = { x: false, y: false, z: false };
-    if (!obj.userData.def.collider) { obj.position.add(delta); return blocked; }
-    const others = collidersExcept(obj);
-    for (const ax of ['x', 'y', 'z']) {
-      const d = delta[ax];
-      if (!d) continue;
-      // Un objet déjà chevauché avant ce mouvement (par exemple un cube qui tourne sous la balle)
-      // ne repousse pas sur les côtés : sinon l'objet serait éjecté de plus en plus loin.
-      const before = core.worldBox(obj);
-      const overlapping = new Set(others.filter(([, b]) => before.intersectsBox(b)).map(([o]) => o));
-      obj.position[ax] += d;
-      const me = core.worldBox(obj);
-      if (me.isEmpty()) continue;
-      for (const [o, b] of others) {
-        if (!me.intersectsBox(b)) continue;
-        // les deux éclats d'un même rocher cassé ne se repoussent pas (ils se touchent par la cassure)
-        const g1 = obj.userData.def.breakGroup, g2 = o.userData.def && o.userData.def.breakGroup;
-        if (g1 && g1 === g2) continue;
-        if (overlapping.has(o) && ax !== 'y') continue;
-        if (overlapping.has(o) && d > 0) continue;
-        const push = d > 0 ? b.min[ax] - me.max[ax] - 1e-4 : b.max[ax] - me.min[ax] + 1e-4;
-        obj.position[ax] += push;
-        me.min[ax] += push; me.max[ax] += push;
-        blocked[ax] = true;
-        if (body && ax === 'y' && d < 0) body.grounded = true;
-      }
-    }
-    groundOnTerrain(obj, body, blocked);
+    if (!obj.userData.def.collider) obj.position.add(delta);
+    else if (W.rapier) W.rapier.slide(obj, delta, blocked, body);
+    else { grid.slide(obj, delta, blocked, body); groundOnTerrain(obj, body, blocked); }
     return blocked;
+  }
+  /** Prépare Rapier si la scène le demande. S'il ne se charge pas, la physique classique prend le relais et la console le dit. */
+  async function rapierFor(env) {
+    if (!env || env.physics !== 'rapier') return null;
+    try { return await core.loadRapier(); } catch (e) { print('Physique Rapier indisponible, la physique classique la remplace : ' + (e.message || e), 'error'); return null; }
+  }
+  function startRapier(R) {
+    W.rapier = R && core.rapierWorld(R, {
+      objects: W.objects, bodies: W.bodies, gravity: () => W.gravity,
+      terrain: o => { const t = o.userData.def.terrain, heights = core.terrainHeights(t); return { res: Math.round(Math.sqrt(heights.length)) - 1, size: +t.size || 60, heights }; },
+      float: (o, body, dt) => floatOnWater(o, body, dt)
+    });
   }
   // ---------- Sable qui se déforme (terrain « déformable ») ----------
   const dirtyTerrains = new Set();
@@ -555,16 +536,19 @@
     if (sub > 0.15) body.grounded = true;
   }
   function simulate(dt) {
-    boxes.clear();
     const THREE = core.THREE, P = perf();
     if (P) P.begin('physique');
-    for (const [obj, body] of W.bodies) {
+    if (W.rapier) {
+      W.rapier.step(dt);
+      if (W.terrains.size) for (const [obj, body] of W.bodies) if (obj.parent) imprint(obj, body);
+    } else grid.reset();
+    if (!W.rapier) for (const [obj, body] of W.bodies) {
       if (!obj.parent) continue;
       body.v.y -= W.gravity * body.gravity * dt;
       body.grounded = false;
       const blocked = moveWithCollision(obj, new THREE.Vector3().copy(body.v).multiplyScalar(dt), body);
       for (const ax of ['x', 'y', 'z']) if (blocked[ax]) body.v[ax] = -body.v[ax] * body.bounce;
-      boxes.delete(obj);
+      grid.forget(obj);
       floatOnWater(obj, body, dt);
       imprint(obj, body);
       if (body.grounded && obj.userData.def && obj.userData.def.kind === 'rock') {
@@ -576,7 +560,7 @@
       }
     }
     // les terrains creusés sont recalculés une fois par image
-    for (const t of dirtyTerrains) { core.refreshTerrainGeometry(t.geometry, t.userData.def.terrain); }
+    for (const t of dirtyTerrains) { core.refreshTerrainGeometry(t.geometry, t.userData.def.terrain); if (W.rapier) W.rapier.terrainChanged(t); }
     dirtyTerrains.clear();
     if (P) { P.end(); P.begin('effets'); }
     for (const m of W.mixers.values()) m.mixer.update(dt);
@@ -634,7 +618,7 @@
     if (!xr) { if (W.vr.session) return; requestAnimationFrame(frame); }
     if (!W.world || !W.renderer) return;
     const P = perf();
-    const dt = P && P.banc ? P.banc.dt : Math.max(0, Math.min(0.05, (now - (W.last || now)) / 1000));   // jamais négatif (horloges différentes, pause)
+    const dt = P && P.banc ? P.banc.dt : Math.max(0, Math.min(W.rapier ? 0.1 : 0.05, (now - (W.last || now)) / 1000));   // jamais négatif (horloges différentes, pause)
     W.last = now;
     if (P) P.frameStart(W.renderer);
     try {
@@ -758,12 +742,13 @@
     return W.hud;
   }
   function touching(obj, name, util) {
-    boxes.clear();
     const me = core.worldBox(obj).expandByScalar(0.03);
     if (me.isEmpty()) return false;
     const n = Cast.toString(name).trim().toLowerCase();
-    for (const [o, b] of collidersExcept(obj)) {
-      if ((n === 'anything' || n === 'any' || o.name.toLowerCase() === n) && me.intersectsBox(b)) return true;
+    grid.reset(); grid.update(obj);
+    for (const { obj: o } of grid.near(obj, me)) {
+      if (n !== 'anything' && n !== 'any' && o.name.toLowerCase() !== n) continue;
+      if (!W.rapier || W.rapier.touch(obj, o, 0.03) !== false) return true;      // Rapier compare les vraies formes, pas les boîtes
     }
     for (const t of W.terrains) {
       if (t === obj || !t.visible || !t.userData.def.collider || !(n === 'anything' || n === 'any' || t.name.toLowerCase() === n)) continue;

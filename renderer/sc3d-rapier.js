@@ -29,7 +29,7 @@ export function rapierWorld(R, game) {
     const out = [];
     (function walk(o) {
       if (o !== root && o.userData.def && (!o.userData.def.collider || !o.visible)) return;
-      if (o.isMesh && o.geometry && o.geometry.attributes.position && !o.userData.fx) out.push(o);
+      if (o.isMesh && !o.isInstancedMesh && o.geometry && o.geometry.attributes.position && !o.userData.fx) out.push(o);
       for (const c of o.children) walk(c);
     })(root);
     return out;
