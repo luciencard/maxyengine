@@ -2,11 +2,11 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 // Tous les modules du moteur (sc3d-core importe sc3d-nature, maxyjs importe maxynet) : un oubli empêche le jeu de démarrer
-const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-pick.js', 'sc3d-bvh-worker.js', 'sc3d-shadows.js', 'sc3d-free.js', 'sc3d-batch.js', 'sc3d-lod.js', 'sc3d-lod-worker.js', 'meshopt-simplifier.js', 'sc3d-cascades.js', 'sc3d-ktx2.js', 'sc3d-grid.js', 'sc3d-rapier.js', 'sc3d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxywasm.js', 'maxynet.js'];
-const IGNORE = r => /\.(sb3|cpp|hpp|h)$/i.test(r) || /^(types\/|jsconfig\.json$|exports?\/)/.test(r) || /(^|\/)(\.|Thumbs\.db$)/.test(r);
+const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-pick.js', 'sc3d-bvh-worker.js', 'sc3d-shadows.js', 'sc3d-free.js', 'sc3d-batch.js', 'sc3d-lod.js', 'sc3d-lod-worker.js', 'meshopt-simplifier.js', 'sc3d-cascades.js', 'sc3d-ktx2.js', 'sc3d-grid.js', 'sc3d-rapier.js', 'sc3d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxywasm.js', 'maxycs.js', 'maxynet.js'];
+const IGNORE = r => /\.(sb3|cpp|hpp|h|cs)$/i.test(r) || /^(types\/|jsconfig\.json$|exports?\/)/.test(r) || /(^|\/)(\.|Thumbs\.db$)/.test(r);
 
 /**
- * ctx : dossiers de MaxyEngine { root, ui, three, pyodide } ; files : { chemin: Buffer } du projet ; game : { name, type, ... }.
+ * ctx : dossiers de MaxyEngine { root, ui, three, pyodide }, et dotnet(nom) → fichier du moteur .NET ; files : { chemin: Buffer } du projet ; game : { name, type, ... }.
  * Les fichiers du jeu sont livrés un par un : c'est l'application (PC ou téléphone) qui les donne au moteur.
  */
 function buildWww(ctx, files, game) {
@@ -20,6 +20,10 @@ function buildWww(ctx, files, game) {
   const proj = Object.fromEntries(Object.entries(files).filter(([r]) => !IGNORE(r)));
   // Scripts C++ : le jeu reçoit seulement le fichier compilé (compilers/cpp.js, addCompiled)
   for (const r of Object.keys(files)) if (/\.cpp$/i.test(r) && /\bMAXY_SCRIPT\s*\(/.test(files[r].toString('utf8')) && !files[r + '.wasm']) throw new Error(`Le script ${r} n'a pas été compilé.`);
+  // Scripts C# : une bibliothèque compilée (compilers/csharp.js, addCompiled) et les seules parties de .NET dont elle a besoin
+  const cs = proj['scripts/csharp.compiled.json'];
+  if (!cs && Object.keys(files).some(r => /^scripts\/.*\.cs$/i.test(r))) throw new Error('Les scripts C# n\'ont pas été compilés.');
+  if (cs) for (const f of ['dotnet.js', 'dotnet.native.js', 'dotnet.runtime.js', 'dotnet.native.wasm', ...JSON.parse(cs.toString('utf8')).libs.map(l => l + '.bin')]) out['dotnet/' + f] = read(ctx.dotnet(f));
   // Scripts Python : Python 3 (Pyodide) est livré avec le jeu, seulement s'il en a besoin
   if (Object.keys(proj).some(r => /\.py$/i.test(r))) for (const f of ['pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json']) out['pyodide/' + f] = read(ctx.pyodide, f);
   // Physique Rapier (4 Mo) : seulement si une scène du jeu la demande

@@ -13,6 +13,7 @@ import { net } from './maxynet.js';
 import { pythonScript } from './maxypy.js';
 import { rattleScript } from './rattle.js';
 import { wasmScript } from './maxywasm.js';
+import { csharpGame } from './maxycs.js';
 
 const D2R = Math.PI / 180;
 let session = 0;
@@ -348,9 +349,9 @@ export async function start({ runtime, project, base, bust = '' }) {
   state = { id, runtime, is3d, list: [], on: true, ended: false, rest: 0, dt: 0, frame: 0, t0: performance.now(), last: performance.now() };
   const jobs = [];
   const stageRel = is3d ? sc.worldScript : sc.stage && sc.stage.script;
-  if (stageRel && /\.(js|py|rt|cpp)$/i.test(stageRel)) jobs.push({ rel: stageRel, who: 'Scène', handle: () => new StageHandle(runtime.getTargetForStage()), target: runtime.getTargetForStage() });
+  if (stageRel && /\.(js|py|rt|cpp|cs)$/i.test(stageRel)) jobs.push({ rel: stageRel, who: 'Scène', handle: () => new StageHandle(runtime.getTargetForStage()), target: runtime.getTargetForStage() });
   for (const o of sc.objects || []) {
-    if (!o.script || !/\.(js|py|rt|cpp)$/i.test(o.script)) continue;
+    if (!o.script || !/\.(js|py|rt|cpp|cs)$/i.test(o.script)) continue;
     jobs.push({
       rel: o.script, who: o.name,
       handle: () => {
@@ -371,7 +372,7 @@ export async function start({ runtime, project, base, bust = '' }) {
   }
   const modules = new Map();
   for (const j of jobs) {
-    if (/\.(py|rt|cpp)$/i.test(j.rel)) continue;
+    if (/\.(py|rt|cpp|cs)$/i.test(j.rel)) continue;
     if (!modules.has(j.rel)) {
       const url = base + j.rel.split('/').map(encodeURIComponent).join('/') + bust;
       modules.set(j.rel, import(url).catch(e => { print(`${j.rel} : ${e.message || e}`, 'error', j.who); return null; }));
@@ -384,7 +385,27 @@ export async function start({ runtime, project, base, bust = '' }) {
     if (!r.ok) throw new Error('fichier compilé introuvable'); return WebAssembly.compile(await r.arrayBuffer());
   });
   for (const j of jobs) if (/\.cpp$/i.test(j.rel) && !built.has(j.rel)) { const p = wasm(j.rel); p.catch(() => { /* dit plus bas */ }); built.set(j.rel, p); }
+  // Scripts C# : une seule bibliothèque pour tout le jeu ; .NET démarre pendant que les autres scripts se chargent.
+  let cs = null; const csErr = new Set();
+  if (jobs.some(j => /\.cs$/i.test(j.rel))) {
+    cs = fetch(base + 'scripts/csharp.compiled.json' + bust).then(async r => {
+      if (!r.ok) throw new Error('bibliothèque C# introuvable'); const data = await r.json();
+      const game = data.dll ? await csharpGame({ data, base: new URL('/dotnet/', location.href).href, maxy: Maxy, stuck, wake }) : null; return { data, game };
+    }); cs.catch(() => { /* dit plus bas */ });
+  }
   for (const j of jobs) {
+    if (/\.cs$/i.test(j.rel)) {
+      let inst, h;
+      try {
+        const { data, game } = await cs; if (id !== session) return;
+        for (const x of data.errors) { const k = `${x.file}, ligne ${x.line} : ${x.message}`; if (!csErr.has(k)) { csErr.add(k); print(k, 'error', j.who); } }
+        if (!game || data.errors.some(x => x.file === j.rel)) continue;
+        h = j.handle(); if (!h) { print(`${j.rel} : objet « ${j.who} » introuvable dans le jeu.`, 'error', j.who); continue; }
+        wake(); const it = inst = game.create({ rel: j.rel, me: h, say: (t, level) => print(t, level, j.who), late: e => fail(it, 'await', e) });
+      } catch (e) { if (id !== session) return; print(`${j.rel}${where(e, j.rel)} : ${e.message || e}`, 'error', j.who); continue; }
+      inst.__rel = j.rel; inst.__who = j.who; inst.__obj = h.o || null; inst.__target = typeof j.target === 'function' ? j.target() : j.target;
+      state.list.push(inst); continue;
+    }
     if (/\.cpp$/i.test(j.rel)) {
       let inst, h;
       try {

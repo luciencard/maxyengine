@@ -1,7 +1,7 @@
 // MaxyEngine en C#. Un script = une classe qui hérite de Maxy.Script, attachée à un objet du jeu.
 // Compilé par tools/build-csharp.mjs en bin/Maxy.dll, livré avec les jeux qui ont des scripts C#.
 using System; using System.Collections.Generic; using System.ComponentModel; using System.Diagnostics; using System.Globalization; using System.IO;
-using System.Linq; using System.Numerics; using System.Reflection; using System.Runtime.InteropServices.JavaScript; using System.Text;
+using System.Linq; using System.Numerics; using System.Reflection; using System.Runtime.InteropServices.JavaScript; using System.Text; using System.Threading;
 
 namespace Maxy
 {
@@ -172,43 +172,65 @@ namespace Maxy
         [JSImport("goToScene", "maxy")] internal static partial void GoToScene(string n);
         [JSImport("uiText", "maxy")] internal static partial void UiText(string n, string v);
         [JSImport("uiValue", "maxy")] internal static partial void UiValue(string n, double v);
+        [JSImport("later", "maxy")] internal static partial void Later();
         [JSImport("uiShow", "maxy")] internal static partial void UiShow(string n, bool on);
+    }
+
+    /// <summary>La suite d'un « await » repasse par le moteur : elle garde son script, et une erreur n'arrête que lui.
+    /// Le contexte est retiré à la fin de chaque appel : sinon .NET, qui n'a qu'un fil, se croit encore dans le script et reprend sans prévenir.</summary>
+    sealed class ScriptContext : SynchronizationContext
+    {
+        internal static readonly Queue<(ScriptContext Owner, SendOrPostCallback Do, object State)> Todo = new();
+        internal readonly int Id; internal bool Dead; internal ScriptContext(int id) { Id = id; }
+        public override void Post(SendOrPostCallback d, object state) { if (Dead) return; Todo.Enqueue((this, d, state)); if (Todo.Count == 1) Bridge.Later(); }
+        public override void Send(SendOrPostCallback d, object state) => d(state);
+        public override SynchronizationContext CreateCopy() => this;
     }
 
     /// <summary>Ce que le moteur appelle (renderer/maxycs.js). Une erreur est renvoyée en texte « méthode+position,…|message », jamais lancée.</summary>
     public static partial class Host
     {
         const int Abi = 1;
-        static Assembly scripts; static readonly List<Script> list = new() { null };
+        static Assembly scripts; static readonly List<(Script Do, ScriptContext Context)> list = new() { default };
         static readonly string[] Hooks = { "Start", "Update", "FixedUpdate", "OnCollision", "OnMessage", "OnClick", "OnDestroy" };
 
         static void Main() { }
         [JSExport] internal static int Version() => Abi;
         [JSExport] internal static string Load(byte[] dll)
         {
-            try { Console.SetOut(new Out(0)); Console.SetError(new Out(2)); scripts = Assembly.Load(dll); list.RemoveRange(1, list.Count - 1); GameObject.Forget(); return null; } catch (Exception e) { return Describe(e); }
+            try { Console.SetOut(new Out(0)); Console.SetError(new Out(2)); scripts = Assembly.Load(dll); list.RemoveRange(1, list.Count - 1); GameObject.Forget(); ScriptContext.Todo.Clear(); return null; } catch (Exception e) { return Describe(e); }
         }
         /// <summary>« numéro méthodes » (un bit par méthode écrite dans le script), ou « !erreur ».</summary>
         [JSExport] internal static string Create(string type, int me)
         {
+            var context = new ScriptContext(list.Count); SynchronizationContext.SetSynchronizationContext(context);
             try
             {
                 var t = scripts.GetType(type, true); Script.Next = GameObject.Of(me);
-                var s = (Script)Activator.CreateInstance(t, true); list.Add(s); int bits = 0;
+                var s = (Script)Activator.CreateInstance(t, true); list.Add((s, context)); int bits = 0;
                 for (int i = 0; i < Hooks.Length; i++) if (t.GetMethods().Any(m => m.Name == Hooks[i] && m.IsVirtual && m.GetBaseDefinition().DeclaringType == typeof(Script) && m.DeclaringType != typeof(Script))) bits |= 1 << i;
                 return (list.Count - 1) + " " + bits;
             }
-            catch (Exception e) { return "!" + Describe(e); }
+            catch (Exception e) { context.Dead = true; return "!" + Describe(e); } finally { SynchronizationContext.SetSynchronizationContext(null); }
         }
         [JSExport] internal static string Run(int id, int hook, double v, string text)
         {
+            var (s, context) = list[id]; SynchronizationContext.SetSynchronizationContext(context);
             try
             {
-                var s = list[id];
                 switch (hook) { case 0: s.Start(); break; case 1: s.Update((float)v); break; case 2: s.FixedUpdate((float)v); break; case 3: s.OnCollision(GameObject.Of((int)v)); break; case 4: s.OnMessage(text); break; case 5: s.OnClick(); break; case 6: s.OnDestroy(); break; }
                 return null;
             }
-            catch (Exception e) { return Describe(e); }
+            catch (Exception e) { context.Dead = true; return Describe(e); } finally { SynchronizationContext.SetSynchronizationContext(null); }
+        }
+        /// <summary>Le script est fini : ce qu'il attend encore est oublié.</summary>
+        [JSExport] internal static void Free(int id) => list[id].Context.Dead = true;
+        /// <summary>Script dont la suite d'un « await » est prête, ou 0.</summary>
+        [JSExport] internal static int Next() { while (ScriptContext.Todo.TryPeek(out var w)) { if (!w.Owner.Dead) return w.Owner.Id; ScriptContext.Todo.Dequeue(); } return 0; }
+        [JSExport] internal static string Pump()
+        {
+            var (owner, run, state) = ScriptContext.Todo.Dequeue(); SynchronizationContext.SetSynchronizationContext(owner);
+            try { run(state); return null; } catch (Exception e) { owner.Dead = true; return Describe(e); } finally { SynchronizationContext.SetSynchronizationContext(null); }
         }
         static string Describe(Exception e)
         {

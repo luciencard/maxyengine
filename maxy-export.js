@@ -5,16 +5,16 @@ const path = require('path'), fs = require('fs'), fsp = fs.promises, crypto = re
 const { execFile, spawn } = require('child_process');
 const X = require('./export/stores');
 
-module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs, cfgName, openDirs, walkFiles, safeName, cpp }) {
+module.exports = function initExport({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs, cfgName, openDirs, walkFiles, safeName, cpp, cs }) {
   const MAC = process.platform === 'darwin';
   const ctx = () => ({
-    ...dirs, cache: path.join(app.getPath('userData'), 'moteurs'), autres: process.env.LOCALAPPDATA ? [path.join(process.env.LOCALAPPDATA, 'electron', 'Cache')] : [],
+    ...dirs, dotnet: n => cs().runtimeFile(n), cache: path.join(app.getPath('userData'), 'moteurs'), autres: process.env.LOCALAPPDATA ? [path.join(process.env.LOCALAPPDATA, 'electron', 'Cache')] : [],
     platform: process.platform, execPath: process.execPath, fetch
   });
   const opened = dir => { if (!openDirs.has(dir)) throw new Error('Projet non ouvert.'); };
   const winOf = e => BrowserWindow.fromWebContents(e.sender);
   const readCfg = async dir => JSON.parse(await fsp.readFile(path.join(dir, cfgName), 'utf8'));
-  async function gameFiles(dir, target) { const o = {}; for (const rel of await walkFiles(dir)) o[rel] = await fsp.readFile(path.join(dir, rel)); return cpp().addCompiled(dir, o, { mobile: /^(apk|aab|ios)$/.test(target) }); }
+  async function gameFiles(dir, target) { const o = {}; for (const rel of await walkFiles(dir)) o[rel] = await fsp.readFile(path.join(dir, rel)); await cpp().addCompiled(dir, o, { mobile: /^(apk|aab|ios)$/.test(target) }); return cs().addCompiled(dir, o); }
 
   /** Réglages complets, à partir de project.maxycode (clé « export ») et de ce que la fenêtre envoie. */
   function gameInfo(cfg, opts = {}) {

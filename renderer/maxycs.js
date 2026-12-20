@@ -12,6 +12,7 @@ const imports = {
   name: i => String(now().b.object(i).name), world: k => now().b.world(k), log: (l, t) => now().say(t, l === 2 ? 'error' : l === 1 ? 'warn' : 'log'), stuck: () => now().stuck(),
   find: n => now().b.idOf(now().maxy.find(n)), key: (k, once) => !!(once ? now().maxy.keyPressed(k) : now().maxy.key(k)), height: (w, x, z) => { const h = now().b.height(w, x, z); return h == null ? NaN : h; },
   varGet: k => now().b.num(now().maxy.vars[k]), varSet: (k, v) => { now().maxy.vars[k] = v; }, varText: k => { const v = now().maxy.vars[k]; return v == null ? '' : String(v); }, varSetText: (k, v) => { now().maxy.vars[k] = v; },
+  later: () => { const g = now(); setTimeout(() => g.pump()); },
   send: m => now().maxy.send(m), goToScene: n => now().maxy.goToScene(n), uiText: (n, v) => { now().maxy.ui(n).text = v; }, uiValue: (n, v) => { now().maxy.ui(n).value = v; }, uiShow: (n, on) => { const u = now().maxy.ui(n); on ? u.show() : u.hide(); }
 };
 
@@ -49,16 +50,19 @@ function friendly(t, lines, rel) {
 
 /**
  * data : réponse du compilateur { classes, libs, dll, lines } ; maxy : API Maxy ; stuck() : vrai si un script bloque la page.
- * Renvoie { create({ rel, me, say }) } : create donne un script avec les mêmes méthodes que JavaScript (start, update, onCollision…).
+ * wake() : un script commence ; late(erreur) : erreur arrivée après un « await ».
+ * Renvoie { create({ rel, me, say, late }) } : create donne un script avec les mêmes méthodes que JavaScript (start, update, onCollision…).
  */
-export async function csharpGame({ data, base, maxy, stuck, read = async u => { const r = await fetch(u); if (!r.ok) throw new Error('fichier absent : ' + u.split('/').pop()); return r.arrayBuffer(); } }) {
+export async function csharpGame({ data, base, maxy, stuck, wake = () => {}, read = async u => { const r = await fetch(u); if (!r.ok) throw new Error('fichier absent : ' + u.split('/').pop()); return r.arrayBuffer(); } }) {
   if (!host) host = boot(base, data.libs, read).catch(e => { host = null; throw e; });
   const { H, libs } = await host;
   const more = data.libs.filter(l => !libs.has(l)); if (more.length) throw new Error(`relance le jeu : il manque ${more.join(', ')}`);
-  const g = game = { maxy, stuck, say: () => {}, b: null, dead: '' }; g.b = gameBridge({ maxy, say: (t, l) => g.say(t, l) });
+  const g = game = { maxy, stuck, say: () => {}, b: null, dead: '' }; const scripts = new Map();
+  g.pump = () => { let id; if (g === game && !g.dead) while ((id = H.Next())) { wake(); scripts.get(id)(); } };
+  g.b = gameBridge({ maxy, say: (t, l) => g.say(t, l) });
   const bad = H.Load(bytes(data.dll)); if (bad) throw friendly(bad, data.lines);
   return {
-    create({ rel, me, say }) {
+    create({ rel, me, say, late = e => say(e.message, 'error') }) {
       const type = data.classes[rel]; if (!type) throw new Error('aucune classe de ce fichier n\'hérite de Script : écris public class NomDuScript : Script { … }');
       /** Appelle .NET au nom de ce script. Si .NET lui-même s'est arrêté, tous les scripts C# sont perdus, mais pas le jeu. */
       const enter = f => {
@@ -68,6 +72,8 @@ export async function csharpGame({ data, base, maxy, stuck, read = async u => { 
       const r = enter(() => H.Create(type, g.b.idOf(me))); if (r[0] === '!') throw friendly(r.slice(1), data.lines, rel);
       const [id, bits] = r.split(' ').map(Number), script = {};
       HOOKS.forEach((h, i) => { if (bits >> i & 1) script[h] = v => { const t = enter(() => H.Run(id, i, i === 3 ? g.b.idOf(v) : i === 1 || i === 2 ? v : 0, i === 4 ? String(v) : null)); if (t) throw friendly(t, data.lines, rel); }; });
+      scripts.set(id, () => { try { const t = enter(() => H.Pump()); if (t) late(friendly(t, data.lines, rel)); } catch (e) { late(e); } });
+      script.__free = () => { if (g === game && !g.dead) H.Free(id); };
       return script;
     }
   };

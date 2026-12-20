@@ -126,6 +126,7 @@ function resolveAppPath(urlPath) {
   if (p.startsWith('/studio/')) return path.join(UI_DIR, p.slice('/studio/'.length));
   if (p.startsWith('/monaco/')) return path.join(MONACO_DIR, p.slice('/monaco/'.length));
   // Python 3 (Pyodide, WebAssembly) pour les scripts .py
+  if (p.startsWith('/dotnet/')) return cs().runtimeFile(p.slice('/dotnet/'.length));
   if (p.startsWith('/pyodide/')) return safeJoin(PYODIDE_DIR, p.slice('/pyodide/'.length));
   // Les modules « examples » de three.js sont copiés dans vendor/ : electron-builder exclut les dossiers examples de node_modules.
   if (p.startsWith('/three/examples/jsm/')) return path.join(ROOT, 'vendor', 'three-addons', p.slice('/three/examples/jsm/'.length));
@@ -148,14 +149,23 @@ function resolveAppPath(urlPath) {
 const { guardLoops } = require('./maxy-guard.js');
 // Scripts C++ : Clang en WebAssembly, installé à la demande dans <données de l'appli>/outils. Les .wasm déjà faits sont gardés dans cache-cpp.
 const { CppCompiler, cppTemplate, cppApi } = require('./compilers/cpp.js');
-let cppInst = null;
-const cpp = () => cppInst || (cppInst = new CppCompiler({ tools: !app.isPackaged && process.env.MAXY_TOOLS || path.join(app.getPath('userData'), 'outils'), cache: path.join(app.getPath('userData'), 'cache-cpp') }));
-app.on('will-quit', () => { if (cppInst) cppInst.stop(); });
+const { CsharpCompiler, csTemplate, csApi, CS_DATA, CS_SIZE } = require('./compilers/csharp.js');
+let cppInst = null, csInst = null;
+const toolDirs = cache => ({ tools: !app.isPackaged && process.env.MAXY_TOOLS || path.join(app.getPath('userData'), 'outils'), cache: path.join(app.getPath('userData'), cache) });
+const cpp = () => cppInst || (cppInst = new CppCompiler(toolDirs('cache-cpp')));
+// Scripts C# : .NET et Roslyn, installés de la même façon. Tous les .cs du projet donnent un seul fichier.
+const cs = () => csInst || (csInst = new CsharpCompiler(toolDirs('cache-cs')));
+app.on('will-quit', () => { for (const c of [cppInst, csInst]) if (c) c.stop(); });
 /** /project/<clé>/scripts/A.cpp.wasm : compilé à la demande ; les fautes sont renvoyées en liste (422). */
 async function compiledScript(pathname) {      // resolveAppPath a déjà vérifié que le projet est ouvert et que le fichier est dedans
   const [, , key, ...rest] = decodeURIComponent(pathname).split('/'), rel = rest.join('/').replace(/\.wasm$/i, '');
   const r = await cpp().compile(decDir(key), rel).catch(e => ({ ok: false, errors: [{ file: rel, line: 1, message: e.message }] }));
   return r.ok ? new Response(r.wasm, { headers: { 'content-type': 'application/wasm', 'cache-control': 'no-cache' } }) : new Response(JSON.stringify(r.errors), { status: 422, headers: { 'content-type': 'application/json' } });
+}
+/** /project/<clé>/scripts/csharp.compiled.json : compilé à la demande ; les fautes sont dans le fichier, et les scripts sans faute marchent quand même. */
+async function compiledCsharp(pathname) {
+  const dir = decDir(decodeURIComponent(pathname).split('/')[2]), r = await cs().compile(dir).catch(e => ({ errors: [{ file: 'scripts', line: 1, message: e.message }], classes: {} }));
+  return new Response(JSON.stringify(r), { headers: { 'content-type': 'application/json', 'cache-control': 'no-cache' } });
 }
 function registerProtocol() {
   protocol.handle('app', async (request) => {
@@ -164,6 +174,7 @@ function registerProtocol() {
     try { file = resolveAppPath(url.pathname); } catch { file = null; }
     if (!file) return new Response('Not found', { status: 404 });
     if (url.pathname.startsWith('/project/') && /\.cpp\.wasm$/i.test(file)) return compiledScript(url.pathname);
+    if (url.pathname.startsWith('/project/') && url.pathname.endsWith('/' + CS_DATA)) return compiledCsharp(url.pathname);
     try {
       const stat = await fsp.stat(file).catch(() => null);
       if (stat && stat.isDirectory()) file = path.join(file, 'index.html');
@@ -607,6 +618,12 @@ async function projectArchive(dir) {
   }
   return createZipBuffer(entries);
 }
+ipcMain.handle('cs:status', () => ({ installed: cs().installed(), api: csApi(), size: CS_SIZE }));
+ipcMain.handle('cs:install', e => cs().install(p => { if (!e.sender.isDestroyed()) e.sender.send('cs:progress', p); }));
+ipcMain.handle('cs:warm', () => cs().warm());
+ipcMain.handle('cs:template', (_e, type, name) => csTemplate(type, name));
+ipcMain.handle('cs:check', (_e, dir, rel, source) => { safeJoin(dir, rel); return cs().check(dir, rel, source); });
+ipcMain.handle('cs:compile', async (_e, dir, rel) => { safeJoin(dir, rel); const { dll, lines, ...r } = await cs().compile(dir); return r; });
 ipcMain.handle('cpp:status', () => ({ installed: cpp().installed(), api: cppApi() }));
 ipcMain.handle('cpp:install', e => cpp().install(p => { if (!e.sender.isDestroyed()) e.sender.send('cpp:progress', p); }));
 ipcMain.handle('cpp:warm', () => cpp().warm());
@@ -616,7 +633,7 @@ ipcMain.handle('cpp:compile', async (_e, dir, rel) => { safeJoin(dir, rel); cons
 ipcMain.handle('play:archive', (_e, dir, spec) => buildPlayArchive(dir, spec));
 
 // ---------- Export du jeu : Windows, Microsoft Store, Linux, Steam, Android, iPhone, macOS ----------
-require('./maxy-export.js')({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs: { root: ROOT, ui: UI_DIR, three: THREE_DIR, pyodide: PYODIDE_DIR }, cfgName: CFG, openDirs, walkFiles, safeName, cpp });
+require('./maxy-export.js')({ app, ipcMain, dialog, shell, safeStorage, nativeImage, BrowserWindow, dirs: { root: ROOT, ui: UI_DIR, three: THREE_DIR, pyodide: PYODIDE_DIR }, cfgName: CFG, openDirs, walkFiles, safeName, cpp, cs });
 ipcMain.handle('assets:import', async (e, dir, folder) => {
   const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), {
     title: 'Importer des assets', properties: ['openFile', 'multiSelections'],

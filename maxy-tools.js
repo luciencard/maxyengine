@@ -6,7 +6,7 @@ const fsp = fs.promises;
 const path = require('path');
 
 const CFG = 'project.maxycode';
-const TEXT_EXT = /\.(mc|sc|js|py|rt|cpp|hpp|h|json|scene|prefab|anim|md|txt|maxycode|ts|svg|css|html)$/i;
+const TEXT_EXT = /\.(mc|sc|js|py|rt|cpp|hpp|h|cs|json|scene|prefab|anim|md|txt|maxycode|ts|svg|css|html)$/i;
 const JSON_EXT = /\.(json|scene|prefab|anim|maxycode)$/i;
 const SHAPES = ['cube', 'sphere', 'cylinder', 'cone', 'capsule', 'plane', 'torus'];
 const KINDS_3D = [...SHAPES, 'empty', 'light', 'camera', 'model', 'terrain', 'particles'];
@@ -108,19 +108,21 @@ function rattleReport(rootDir, rel, src) {
   return [c.errors.length ? `${c.errors.length} erreur${c.errors.length > 1 ? 's' : ''} à corriger (le script ne se lancera pas) :\n${c.errors.map(show).join('\n')}` : 'Vérification Rattle : aucune erreur.', c.warnings.length ? `À savoir :\n${c.warnings.map(show).join('\n')}` : ''].filter(Boolean).join('\n');
 }
 
-// ---------- Scripts C++ ----------
-let CPP = null;
-function cppCompiler(ctx) {
-  const m = require(path.join(ctx.rootDir, 'compilers', 'cpp.js'));
-  if (!CPP) CPP = new m.CppCompiler({ tools: path.join(ctx.dataDir, 'outils'), cache: path.join(ctx.dataDir, 'cache-cpp') });
-  return Object.assign(CPP, { template: m.cppTemplate });
+// ---------- Scripts C++ et C# ----------
+const COMPILERS = {};
+const compiledLang = rel => { const m = /\.(cpp|cs)$/i.exec(rel || ''); return m ? m[1].toLowerCase() : null; };
+function compiler(ctx, k) {
+  if (COMPILERS[k]) return COMPILERS[k];
+  const m = require(path.join(ctx.rootDir, 'compilers', k === 'cs' ? 'csharp.js' : 'cpp.js')), o = { tools: path.join(ctx.dataDir, 'outils'), cache: path.join(ctx.dataDir, 'cache-' + k) };
+  return COMPILERS[k] = Object.assign(k === 'cs' ? new m.CsharpCompiler(o) : new m.CppCompiler(o), { template: k === 'cs' ? m.csTemplate : m.cppTemplate });
 }
-async function cppReport(ctx, dir, rel) {
-  const c = cppCompiler(ctx).check(dir, rel), r = await c; if (!r) return 'Vérification C++ impossible : le compilateur n\'est pas installé. Dans MaxyEngine, l\'utilisateur doit créer un script C++ et accepter le téléchargement de 27 Mo.';
+async function compiledReport(ctx, dir, rel) {
+  const k = compiledLang(rel), label = k === 'cs' ? 'C#' : 'C++', r = await compiler(ctx, k).check(dir, rel);
+  if (!r) return `Vérification ${label} impossible : le compilateur n'est pas installé. Dans MaxyEngine, l'utilisateur doit créer un script ${label} et accepter le téléchargement de ${k === 'cs' ? 47 : 27} Mo.`;
   const show = e => `${e.file}:${e.line}:${e.col} : ${e.message}`;
-  return [r.errors.length ? `${r.errors.length} erreur${r.errors.length > 1 ? 's' : ''} à corriger (le script ne se lancera pas) :\n${r.errors.map(show).join('\n')}` : 'Vérification C++ : aucune erreur.', r.warnings.length ? `À savoir :\n${r.warnings.map(show).join('\n')}` : ''].filter(Boolean).join('\n');
+  return [r.errors.length ? `${r.errors.length} erreur${r.errors.length > 1 ? 's' : ''} à corriger (le script ne se lancera pas) :\n${r.errors.map(show).join('\n')}` : `Vérification ${label} : aucune erreur.`,
+    k === 'cs' && !r.errors.length && !r.script ? 'Ce fichier n\'a aucune classe qui hérite de Script : il peut aider les autres scripts, mais pas être attaché à un objet.' : '', r.warnings.length ? `À savoir :\n${r.warnings.map(show).join('\n')}` : ''].filter(Boolean).join('\n');
 }
-const isCpp = rel => /\.cpp$/i.test(rel || '');
 
 // ---------- Bibliothèque d'assets (Kenney, CC0) ----------
 let libCache = null;
@@ -177,10 +179,10 @@ const TOOLS = [
   { name: 'get_guide', description: "Guide complet de MaxyEngine : syntaxe MaxyCode (blocs Scratch en texte), API JavaScript (classe Maxy.Script), langage Rattle et toutes ses fonctions, blocs 3D, interface, animation, scènes. À lire avant d'écrire un script.", schema: obj({ type: { type: 'string', enum: ['2d', '3d', 'app'], description: 'Type de projet (par défaut celui du projet).' } }) },
   { name: 'get_project', description: 'Résumé du projet : nom, type (2d, 3d, app), scènes avec leurs objets (nom, type, script), interface, fichiers.', schema: obj({ ...P }) },
   { name: 'list_files', description: "Liste les fichiers du projet (ou d'un dossier).", schema: obj({ ...P, folder: { type: 'string', description: 'Dossier relatif, par exemple scripts' } }) },
-  { name: 'read_file', description: 'Lit un fichier texte du projet : script .mc (MaxyCode), .js (JavaScript), .rt (Rattle), .cpp (C++) ou .py (Python 3, paquet maxycode : from maxycode import Script, maxy), scène .scene (JSON), prefab, clip .anim.', schema: obj({ ...P, path: { type: 'string', description: 'Chemin relatif, par exemple scripts/Joueur.mc' } }, ['path']) },
+  { name: 'read_file', description: 'Lit un fichier texte du projet : script .mc (MaxyCode), .js (JavaScript), .rt (Rattle), .cpp (C++), .cs (C#) ou .py (Python 3, paquet maxycode : from maxycode import Script, maxy), scène .scene (JSON), prefab, clip .anim.', schema: obj({ ...P, path: { type: 'string', description: 'Chemin relatif, par exemple scripts/Joueur.mc' } }, ['path']) },
   { name: 'write_file', description: 'Crée ou remplace un fichier texte du projet (MaxyEngine recharge tout seul). Les fichiers JSON (.scene, .json, .anim, .prefab) sont vérifiés avant écriture. Pour un script, préfère create_script ; pour les objets, add_object et update_object.', schema: obj({ ...P, path: { type: 'string' }, content: { type: 'string' } }, ['path', 'content']), eager: true },
-  { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) rattle (fichier .rt, proche de Rust : types et contrats vérifiés, les erreurs sont renvoyées aussitôt avec leur ligne ; recommandé pour une IA), cpp (fichier .cpp, C++20 compilé, utile pour les calculs lourds sur des nombres à virgule : #include <maxy.hpp>, classe qui hérite de maxy::Script avec start(), update(float dt), on_collision(Object autre), on_message(Text message), on_click(), puis MAXY_SCRIPT(NomDeLaClasse) à la fin ; les fautes sont renvoyées avec leur ligne) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python', 'rattle', 'cpp'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
-  { name: 'check_script', description: "Vérifie un script Rattle (.rt) ou C++ (.cpp) sans lancer le jeu : erreurs de type et de syntaxe avec leur ligne, contrats non contrôlés. À refaire après chaque modification jusqu'à zéro erreur.", schema: obj({ ...P, path: { type: 'string', description: 'Par exemple scripts/Joueur.rt' } }, ['path']) },
+  { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) rattle (fichier .rt, proche de Rust : types et contrats vérifiés, les erreurs sont renvoyées aussitôt avec leur ligne ; recommandé pour une IA), cpp (fichier .cpp, C++20 compilé, utile pour les calculs lourds sur des nombres à virgule : #include <maxy.hpp>, classe qui hérite de maxy::Script avec start(), update(float dt), on_collision(Object autre), on_message(Text message), on_click(), puis MAXY_SCRIPT(NomDeLaClasse) à la fin ; les fautes sont renvoyées avec leur ligne), csharp (fichier .cs dans scripts/ : using Maxy; public class Joueur : Script avec public override void Start(), Update(float dt), OnCollision(GameObject autre), OnMessage(string message), OnClick() ; Me.X, Me.Move(x, y, z), Axis(\"horizontal\"), Vars[\"score\"] += 1 ; les fautes sont renvoyées avec leur ligne) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python', 'rattle', 'cpp', 'csharp'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
+  { name: 'check_script', description: "Vérifie un script Rattle (.rt), C++ (.cpp) ou C# (.cs) sans lancer le jeu : erreurs de type et de syntaxe avec leur ligne, contrats non contrôlés. À refaire après chaque modification jusqu'à zéro erreur.", schema: obj({ ...P, path: { type: 'string', description: 'Par exemple scripts/Joueur.rt' } }, ['path']) },
   { name: 'add_object', description: `Ajoute un objet à une scène. 2D : kind "sprite" (x, y en pixels, scène de 480 x 360 centrée en 0,0). 3D : kind parmi ${KINDS_3D.join(', ')} (position [x, y, z]). Pour un modèle 3D, donne model (chemin d'un .glb du projet, voir import_library_asset). Pour des particules, preset parmi ${PARTICLES.join(', ')}.`, schema: obj({ ...P, ...SC, kind: { type: 'string' }, name: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' }, position: { type: 'array', items: { type: 'number' }, description: '3D : [x, y, z]' }, costume: { type: 'string', description: "2D : image du projet (sinon le lutin par défaut)" }, model: { type: 'string' }, preset: { type: 'string' }, color: { type: 'string', description: '3D : couleur #rrggbb' }, physics: { type: 'boolean', description: '3D : active la physique (gravité, collisions)' } }, ['kind', 'name']) },
   { name: 'update_object', description: "Modifie un objet d'une scène : les champs donnés sont fusionnés (par exemple {\"position\": [0, 2, 0]}, {\"mesh\": {\"color\": \"#ff0000\"}}, {\"x\": 100, \"size\": 50}, {\"rigidbody\": {\"enabled\": true}}). Lis d'abord la scène pour connaître les champs.", schema: obj({ ...P, ...SC, name: { type: 'string' }, changes: { type: 'object', description: 'Champs à modifier' } }, ['name', 'changes']) },
   { name: 'remove_object', description: "Supprime un objet d'une scène (et ses enfants en 3D).", schema: obj({ ...P, ...SC, name: { type: 'string' } }, ['name']) },
@@ -241,26 +243,26 @@ async function callTool(ctx, name, a = {}) {
       if (ctx.before) ctx.before(dir, rel);
       fs.mkdirSync(path.dirname(full), { recursive: true });
       fs.writeFileSync(full, content, 'utf8');
-      return J(`Écrit : ${rel} (${Buffer.byteLength(content)} octets). MaxyEngine l'a rechargé.${/\.rt$/i.test(rel) ? '\n' + rattleReport(ctx.rootDir, rel, content) : isCpp(rel) ? '\n' + await cppReport(ctx, dir, rel) : ''}`);
+      return J(`Écrit : ${rel} (${Buffer.byteLength(content)} octets). MaxyEngine l'a rechargé.${/\.rt$/i.test(rel) ? '\n' + rattleReport(ctx.rootDir, rel, content) : compiledLang(rel) ? '\n' + await compiledReport(ctx, dir, rel) : ''}`);
     }
     case 'check_script': {
       const dir = await ctx.project(a.project), full = safe(dir, a.path);
-      if (isCpp(full)) { if (!fs.existsSync(full)) throw new Error(`Fichier introuvable : ${a.path}`); return J(await cppReport(ctx, dir, String(a.path).replace(/\\/g, '/'))); }
-      if (!/\.rt$/i.test(full)) throw new Error('check_script vérifie les scripts Rattle (.rt) et C++ (.cpp). Pour les autres langages, lance run_game et lis la console.');
+      if (compiledLang(full)) { if (!fs.existsSync(full)) throw new Error(`Fichier introuvable : ${a.path}`); return J(await compiledReport(ctx, dir, String(a.path).replace(/\\/g, '/'))); }
+      if (!/\.rt$/i.test(full)) throw new Error('check_script vérifie les scripts Rattle (.rt), C++ (.cpp) et C# (.cs). Pour les autres langages, lance run_game et lis la console.');
       if (!fs.existsSync(full)) throw new Error(`Fichier introuvable : ${a.path}`);
       return J(rattleReport(ctx.rootDir, a.path, fs.readFileSync(full, 'utf8')));
     }
     case 'create_script': {
       const dir = await ctx.project(a.project);
       const { type } = projectInfo(dir);
-      const js = a.language === 'javascript', py = a.language === 'python', rt = a.language === 'rattle', cc = a.language === 'cpp';
-      const base = String(a.name || 'Script').replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py|rt|cpp)$/i, '').trim() || 'Script';
-      const rel = `scripts/${base}.${js ? 'js' : py ? 'py' : rt ? 'rt' : cc ? 'cpp' : 'mc'}`;
+      const js = a.language === 'javascript', py = a.language === 'python', rt = a.language === 'rattle', cc = a.language === 'cpp' ? 'cpp' : a.language === 'csharp' ? 'cs' : null;
+      const base = String(a.name || 'Script').replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py|rt|cpp|cs)$/i, '').trim() || 'Script';
+      const rel = `scripts/${base}.${js ? 'js' : py ? 'py' : rt ? 'rt' : cc || 'mc'}`;
       let code = a.code;
       if (js) { const t = await ensureJsTypes(dir, ctx.rootDir); if (!code) code = t.jsTemplate(type, base); }
       else if (py) { if (!code) code = (await ensureJsTypes(dir, ctx.rootDir)).pyTemplate(type, base); }
       else if (rt) { if (!code) code = rattle(ctx.rootDir).rtTemplate(type, base); }
-      else if (cc) { if (!code) code = cppCompiler(ctx).template(type, base); }
+      else if (cc) { if (!code) code = compiler(ctx, cc).template(type, base); }
       else if (!code) code = 'when app run\n';
       const full = safe(dir, rel);
       if (ctx.before) ctx.before(dir, rel);
@@ -276,7 +278,7 @@ async function callTool(ctx, name, a = {}) {
         } else { findObject(sc, a.attach_to).script = rel; attached = ` Attaché à « ${a.attach_to} » dans ${sc.rel}.`; }
         saveScene(sc);
       }
-      return J(`Script créé : ${rel}.${attached}${rt ? '\n' + rattleReport(ctx.rootDir, rel, code) : cc ? '\n' + await cppReport(ctx, dir, rel) : ''}`);
+      return J(`Script créé : ${rel}.${attached}${rt ? '\n' + rattleReport(ctx.rootDir, rel, code) : cc ? '\n' + await compiledReport(ctx, dir, rel) : ''}`);
     }
     case 'add_object': {
       const dir = await ctx.project(a.project);

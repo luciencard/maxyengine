@@ -13,13 +13,16 @@ let ok = 0, bad = 0; const check = (n, good, more = '') => { good ? ok++ : bad++
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const { CppCompiler, isCpp } = require(path.join(ROOT, 'compilers', 'cpp.js')), cpp = new CppCompiler({ tools: process.env.MAXY_TOOLS || path.join(app.getPath('appData'), require(path.join(ROOT, 'package.json')).name, 'outils'), cache: path.join(os.tmpdir(), 'maxy-langages', 'cpp') });
 if (!cpp.installed()) { console.log('C++ non testé : Clang est absent de ' + cpp.dir()); delete L.life.cpp; delete L.crash.cpp; }
+const { CsharpCompiler, isCs } = require(path.join(ROOT, 'compilers', 'csharp.js')), cs = new CsharpCompiler({ tools: cpp.tools, cache: path.join(os.tmpdir(), 'maxy-langages', 'cs') });
+if (!cs.installed()) { console.log('C# non testé : .NET est absent de ' + cs.dir()); delete L.life.cs; delete L.crash.cs; }
 let www = {}, refused = {};
 
 async function play(files, type, code, until, limit = 40000) {
-  const { buildWww } = require(path.join(ROOT, 'export', 'stores', 'www.js')), ctx = { root: ROOT, ui: path.join(ROOT, 'renderer'), three: path.join(ROOT, 'node_modules', 'three'), pyodide: path.join(ROOT, 'node_modules', 'pyodide') };
+  const { buildWww } = require(path.join(ROOT, 'export', 'stores', 'www.js')), ctx = { root: ROOT, ui: path.join(ROOT, 'renderer'), three: path.join(ROOT, 'node_modules', 'three'), pyodide: path.join(ROOT, 'node_modules', 'pyodide'), dotnet: n => cs.runtimeFile(n) };
   const proj = Object.fromEntries(Object.entries(files).map(([k, v]) => [k, Buffer.from(v)])); refused = {};
   const src = path.join(os.tmpdir(), 'maxy-langages', 'projet');
   for (const rel of Object.keys(files).filter(isCpp)) { const r = await cpp.compile(src, rel, files[rel]); if (r.ok) proj[rel + '.wasm'] = r.wasm; else { refused['jeux-cache/jeu/' + rel + '.wasm'] = JSON.stringify(r.errors); delete proj[rel]; } }
+  const list = Object.fromEntries(Object.entries(files).filter(([k]) => isCs(k))); if (Object.keys(list).length) { const r = await cs.compile('', list); proj['scripts/csharp.compiled.json'] = Buffer.from(JSON.stringify(r)); }
   www = buildWww(ctx, proj, { name: 'Langages', type });
   for (const k in www) if (/^jeux-cache\/jeu\/.*\.js$/.test(k)) www[k] = Buffer.from(guardLoops(www[k].toString('utf8')));      // comme dans l'éditeur
   const w = new BrowserWindow({ width: 640, height: 480, show: false, focusable: false, webPreferences: { backgroundThrottling: false } }), err = [];
@@ -65,5 +68,5 @@ app.whenReady().then(async () => {
     if (do1('2d')) await sameLife('2D', '2d', '');
     if (do1('crash')) await crashes();
   } catch (e) { check('essai', false, e.stack); }
-  console.log(`${ok} réussis, ${bad} ratés`); cpp.stop(); app.exit(bad ? 1 : 0);
+  console.log(`${ok} réussis, ${bad} ratés`); cpp.stop(); cs.stop(); app.exit(bad ? 1 : 0);
 });

@@ -25,4 +25,28 @@ MAXY_SCRIPT(Vie)
     recursion: { name: 'récursion sans fin', line: '[4-6]', says: /appels imbriqués|mémoire hors limites/, src: script('  int f(int n) { volatile int t[64]; t[n % 64] = n;\n    return f(n + 1) + t[n % 7]; }\n  void start() override { log(f(1)); }') },
     faute: { name: 'faute de frappe', line: 5, says: /avance_un_peu.*n'existe pas/, src: script('  void start() override {\n    me.avance_un_peu(3);\n  }') }
   };
+
+  life.cs = `using Maxy;
+
+public class Vie : Script
+{
+    static void Plus(string n) => Vars["@_" + n] += 1;
+    public override void Start() => Plus("lancement");
+    public override void Update(float dt) => Plus("image");
+    public override void FixedUpdate(float dt) { if (Math.Abs(dt - 1 / 60f) < 1e-6f) Plus("fixe"); }
+    public override void OnCollision(GameObject autre) { Plus("collision"); Vars["@_avec"] = autre.Name; }
+    public override void OnMessage(string message) { if (message == "ping") Plus("message"); }
+    public override void OnClick() => Plus("clic");
+    public override void OnDestroy() => Plus("detruit");
+}
+`;
+  const classe = (nom, body) => `using Maxy;\npublic class ${nom} : Script\n{\n${body}\n}\n`;
+  crash.cs = {
+    boucle: { name: 'boucle sans fin', line: 7, says: /boucle sans fin/, src: classe('Boucle', '    int n;\n    public override void Start()\n    {\n        while (true) n++;\n    }') },
+    erreur: { name: 'objet absent', line: 6, says: /objet vide/, src: classe('Erreur', '    public override void Update(float dt)\n    {Find("personne").X = 1;}'.replace('{Find', '{\n        Find').replace(';}', ';\n    }')) },
+    liste: { name: 'liste dépassée', line: 7, says: /en dehors de la liste/, src: classe('Liste', '    List<int> l = new() { 1, 2 }; int i = 9;\n    public override void Start()\n    {\n        Log(l[i]);\n    }') },
+    recursion: { name: 'récursion sans fin', line: 4, says: /appels imbriqués/, src: classe('Recursion', '    int F(int n) => F(n + 1) + 1;\n    public override void Start() => Log(F(1));') },
+    exception: { name: 'exception lancée', line: 6, says: /plus de vies/, src: classe('Lancee', '    public override void Start()\n    {\n        throw new Exception("plus de vies");\n    }') },
+    faute: { name: 'faute de frappe', line: 6, says: /AvanceUnPeu/, src: classe('Faute', '    public override void Start()\n    {\n        Me.AvanceUnPeu(3);\n    }') }
+  };
 };

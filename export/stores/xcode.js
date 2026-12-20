@@ -140,7 +140,7 @@ const CONF = (g, dbg) => `{
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Jeu/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = ${g.iosMin || '15.0'};
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = ${g.version};
 				PRODUCT_BUNDLE_IDENTIFIER = "${g.idApple || g.id}";
@@ -195,6 +195,7 @@ const SCHEME = `<?xml version="1.0" encoding="UTF-8"?>
 const INFO = '"info" : { "author" : "xcode", "version" : 1 }';
 /** www : fichiers (mode natif) ; icon1024 : PNG sans transparence. Renvoie { chemin: Buffer|string }. */
 function xcodeProject(g, www, icon1024) {
+  if (www['dotnet/dotnet.native.wasm']) g = { ...g, iosMin: '16.4' };      // scripts C# : .NET utilise SIMD, absent avant iOS 16.4
   const out = {
     'Jeu.xcodeproj/project.pbxproj': pbx(g), 'Jeu.xcodeproj/xcshareddata/xcschemes/Jeu.xcscheme': SCHEME, 'Jeu/Jeu.swift': SWIFT, 'Jeu/Info.plist': plist(g),
     // UserDefaults et dates de fichiers ne sont pas lus par l'application ; aucune donnée n'est collectée par MaxyEngine

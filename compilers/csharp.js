@@ -27,10 +27,10 @@ class CsharpCompiler extends Tool {
     if (!/^[\w.-]+$/.test(name)) return null; const m = /^(.+)\.bin$/.exec(name);
     return !m ? path.join(this.dir(), 'native', name) : m[1] === 'Maxy' ? path.join(BIN, 'Maxy.dll') : path.join(this.dir(), 'lib', m[1] + '.dll');
   }
-  /** Tous les .cs du projet : ils forment une seule bibliothèque. */
+  /** Tous les .cs du dossier scripts/ : ils forment une seule bibliothèque. Ailleurs, ce sont souvent des fichiers d'un autre moteur, importés avec des modèles. */
   gather(project) {
     const files = {}, walk = (d, r) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (e.name.startsWith('.') || e.isDirectory() && SKIP.test(e.name)) continue; if (e.isDirectory()) walk(path.join(d, e.name), r + e.name + '/'); else if (isCs(e.name)) files[r + e.name] = fs.readFileSync(path.join(d, e.name), 'utf8').replace(/^\uFEFF/, ''); } };
-    try { walk(project, ''); } catch (e) { if (e.code !== 'ENOENT') throw e; } return Object.fromEntries(Object.entries(files).sort(([a], [b]) => a < b ? -1 : 1));
+    try { walk(path.join(project, 'scripts'), 'scripts/'); } catch (e) { if (e.code !== 'ENOENT') throw e; } return Object.fromEntries(Object.entries(files).sort(([a], [b]) => a < b ? -1 : 1));
   }
   async ask(request) { const r = await this.run({ request }); if (r.error) { this.stop(); throw new Error('Le compilateur C# a eu un problème : ' + r.error.split('\n')[0]); } return { ms: r.ms, ...JSON.parse(r.result) }; }
   /** Démarre .NET d'avance : la première compilation est la plus longue. */
@@ -52,7 +52,7 @@ class CsharpCompiler extends Tool {
   }
   /** Export : ajoute la bibliothèque compilée. Une faute arrête l'export avec sa ligne. */
   async addCompiled(project, files) {
-    const list = Object.fromEntries(Object.keys(files).filter(r => isCs(r) && !r.split('/').slice(0, -1).some(p => SKIP.test(p) || p.startsWith('.'))).sort().map(r => [r, files[r].toString('utf8').replace(/^\uFEFF/, '')])); if (!Object.keys(list).length) return files;
+    const list = Object.fromEntries(Object.keys(files).filter(r => isCs(r) && r.startsWith('scripts/') && !r.split('/').slice(0, -1).some(p => SKIP.test(p) || p.startsWith('.'))).sort().map(r => [r, files[r].toString('utf8').replace(/^\uFEFF/, '')])); if (!Object.keys(list).length) return files;
     const r = await this.compile(project, list); if (!r.ok) throw new Error(`Script C# ${r.errors[0].file}, ligne ${r.errors[0].line} : ${r.errors[0].message}`);
     const { classes, libs, lines, dll } = r; files[CS_DATA] = Buffer.from(JSON.stringify({ errors: [], classes, libs, lines, dll })); return files;
   }

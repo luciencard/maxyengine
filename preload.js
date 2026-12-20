@@ -36,6 +36,15 @@ contextBridge.exposeInMainWorld('studio', {
     check: (dir, rel, source) => ipcRenderer.invoke('cpp:check', dir, rel, source),
     compile: (dir, rel) => ipcRenderer.invoke('cpp:compile', dir, rel)
   },
+  cs: {
+    status: () => ipcRenderer.invoke('cs:status'),
+    install: () => ipcRenderer.invoke('cs:install'),
+    onProgress: (cb) => ipcRenderer.on('cs:progress', (_e, p) => cb(p)),
+    warm: () => ipcRenderer.invoke('cs:warm'),
+    template: (type, name) => ipcRenderer.invoke('cs:template', type, name),
+    check: (dir, rel, source) => ipcRenderer.invoke('cs:check', dir, rel, source),
+    compile: (dir, rel) => ipcRenderer.invoke('cs:compile', dir, rel)
+  },
   playArchive: (dir, spec) => ipcRenderer.invoke('play:archive', dir, spec),
   importAssets: (dir, folder) => ipcRenderer.invoke('assets:import', dir, folder),
   importPaths: (dir, folder, paths) => ipcRenderer.invoke('assets:importPaths', dir, folder, paths),
