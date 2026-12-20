@@ -332,7 +332,7 @@ function applyChange(target, path, value, how) {
   else if (how === 'ui') uiEd.render();
   else if (how === 'ui+insp') { uiEd.render(); renderInsp(); }
   else if (how === 'uiName') { target.name = uniqueUiName(String(value).trim() || 'Élément', target.id); uiEd.render(); }
-  else if (how === 'terrainGen') { core.generateTerrain(target.terrain); view.updateObject(target); }
+  else if (how === 'terrainGen') { const t = target.terrain; if (path !== 'terrain.height' && path !== 'terrain.erosion') t.gen = 2; core.generateTerrain(t); view.updateObject(target); if (path === 'terrain.preset' || path === 'terrain.seed') renderInsp(); }
   else if (how === 'particlePreset') { Object.assign(target.particles, core.particlePreset(value)); view.updateObject(target); renderInsp(); }
   if (how === 'rebuild+insp' || how === 'env+insp') renderInsp();
   if (path === 'active' || path === 'visible') renderHier();
@@ -525,11 +525,12 @@ function renderObj3D(box, o) {
     const t = o.terrain, c = t.colors || {}, lv = t.levels || {};
     const tools = [['raise', 'Lever'], ['lower', 'Abaisser'], ['smooth', 'Lisser'], ['flatten', 'Aplatir']];
     html += comp('terrain', 'mountain', 'Terrain', `${lbl('Relief')}${selectF('terrain.preset', t.preset, core.TERRAIN_PRESETS)}
-      ${lbl('Graine', 'terrain.seed', 0.2)}<div class="in-row2">${num('terrain.seed', t.seed, 1)}<button class="un-btn sm" data-act="terrainSeed" title="Un autre relief du même type">${icon('refresh', 12)}Autre</button></div>
+      ${lbl('Graine', 'terrain.seed', 0.2)}<div class="in-row2">${num('terrain.seed', t.seed, 1)}<button class="un-btn sm" data-act="terrainSeed" title="${t.preset === 'hasard' ? 'Un tout autre paysage' : 'Un autre relief du même type'}">${icon('refresh', 12)}Autre</button></div>${t.preset === 'hasard' ? `<div class="full in-note">Paysage tiré : ${esc((core.TERRAIN_PRESETS.find(p => p[0] === core.terrainKind(t)) || [0, ''])[1])}. Clique sur « Autre » pour en changer.</div>` : ''}
       ${lbl('Hauteur', 'terrain.height', 0.05)}${num('terrain.height', t.height, 0.5)}
       ${lbl('Taille', 'terrain.size', 0.2)}${num('terrain.size', t.size, 1)}
-      ${lbl('Détail')}${selectF('terrain.res', t.res, [[48, 'Bas'], [96, 'Moyen'], [144, 'Élevé'], [192, 'Très élevé']])}
-      ${lbl('Érosion', 'terrain.erosion', 0.01)}${num('terrain.erosion', t.erosion || 0, 0.1)}
+      ${lbl('Détail')}${selectF('terrain.res', t.res, [[48, 'Bas'], [96, 'Moyen'], [144, 'Élevé'], [192, 'Très élevé'], [288, 'Extrême']])}
+      ${lbl('Érosion', 'terrain.erosion', 0.01)}${num('terrain.erosion', t.erosion ?? (t.gen === 2 ? 0.5 : 0), 0.1)}
+      ${t.gen === 2 ? lbl('Horizon') + check('terrain.horizon', t.horizon !== false, 'Le paysage continue au loin (décor)') : ''}
       ${lbl('Sol déformable')}${check('terrain.deformable', !!t.deformable, 'Le sable se creuse (traces, empreintes)')}
       <div class="full in-note">Changer le relief, la graine ou la hauteur recrée le terrain (Ctrl+Z pour revenir en arrière).</div>
       <div class="full in-sub">Sculpter</div>
@@ -775,7 +776,7 @@ function bindInsp(root, target, howOf, scope) {
   act('prefabApply', () => applyPrefab(target.id));
   act('openAnim', () => openAnim(target.animator && target.animator.clip));
   act('addAnim', () => addAnimTo(target));
-  act('terrainSeed', () => { snapshot(); target.terrain.seed = Math.floor(Math.random() * 99999); core.generateTerrain(target.terrain); view.updateObject(target); saveScene(); renderInsp(); });
+  act('terrainSeed', () => { snapshot(); target.terrain.seed = core.newSeed(); target.terrain.gen = 2; core.generateTerrain(target.terrain); view.updateObject(target); saveScene(); renderInsp(); });
   act('prefabUpdate', () => updateInstances(target.prefab));
   act('prefabDetach', () => detachPrefab(target.id));
   act('addComp', e => menuAt(e.currentTarget, [

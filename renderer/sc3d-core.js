@@ -18,6 +18,7 @@ export { batchScene } from './sc3d-batch.js';
 export { lodScene, lodReady } from './sc3d-lod.js';
 export { collisionGrid } from './sc3d-grid.js';
 export { loadRapier, rapierWorld } from './sc3d-rapier.js';
+import { PRESETS2, heights2, relief, hollows } from './sc3d-terrain.js';
 import { setCascades } from './sc3d-cascades.js';
 import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
@@ -290,8 +291,9 @@ export async function buildObject(def, resolveUrl, opts = {}) {
     obj = buildWater(def);
   } else if (def.kind === 'terrain') {
     if (!def.terrain) { def.terrain = defaultTerrain(); generateTerrain(def.terrain); }
-    obj = new THREE.Mesh(buildTerrainGeometry(def.terrain), terrainMaterial());
+    obj = new THREE.Mesh(buildTerrainGeometry(def.terrain), terrainMaterial(def.terrain, def.terrain.gen === 2 && def.terrain.preset !== 'plage' ? relief(def.terrain).ochre : 0));
     obj.castShadow = true; obj.receiveShadow = true;
+    if (def.terrain.gen === 2 && def.terrain.horizon !== false && !['plat', 'plage'].includes(def.terrain.preset)) obj.add(buildHorizon(obj.geometry, def.terrain, obj.material));
   } else if (def.kind === 'tree') {
     obj = buildTree(def.tree || (def.tree = defaultTree())); markShared(obj, shared);
   } else if (def.kind === 'rock') {
@@ -394,13 +396,13 @@ export function worldBox(obj, out = new THREE.Box3()) {
 
 // ---------------- Terrain ----------------
 // Hauteurs d'une grille (res + 1) x (res + 1), enregistrées en base64 (entiers 16 bits, au centimètre).
-export const TERRAIN_PRESETS = [['plat', 'Plat'], ['collines', 'Collines'], ['montagnes', 'Montagnes'], ['ile', 'Île'], ['dunes', 'Dunes'],
-  ['plage', 'Plage et mer'], ['falaises', 'Falaises'], ['canyon', 'Canyon'], ['vallee', 'Vallée'], ['volcan', 'Volcan']];
+export const TERRAIN_PRESETS = PRESETS2;
+export const newSeed = () => 1 + Math.floor(Math.random() * 99998);
 export function defaultTerrain() {
   return {
-    preset: 'collines', seed: 1, size: 60, res: 96, height: 8,
-    colors: { sand: '#d9c58f', grass: '#5b9a3e', rock: '#857e72', snow: '#f2f4f7' },
-    levels: { sand: 0.4, snow: 12 }, data: ''
+    gen: 2, preset: 'hasard', seed: newSeed(), size: 160, res: 192, height: 18, erosion: 0.5, horizon: true,
+    colors: { sand: '#d9b98a', grass: '#5f7f3c', rock: '#857c70', snow: '#f2f4f7' },
+    levels: { sand: 0.4, snow: 24 }, data: ''
   };
 }
 function hash2(x, y, seed) {
@@ -490,7 +492,10 @@ function resampleHeights(arr, N) {
   }
   return out;
 }
+/** Type de relief réellement affiché (« Au hasard » dépend de la graine). */
+export const terrainKind = t => (t.gen === 2 && t.preset !== 'plage' ? relief(t).preset : t.preset);
 function shapeHeights(t, N) {
+  if (t.gen === 2 && t.preset !== 'plage') return heights2(t, N);
   const arr = new Float32Array(N * N);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) arr[j * N + i] = terrainShape(t.preset, i / (N - 1), j / (N - 1), t.seed | 0, +t.height || 8, +t.size || 60);
   const er = Math.max(0, Math.min(1, +t.erosion || 0));
@@ -559,7 +564,7 @@ export function deformTerrain(t, x, z, radius, depth, mode = 'creux') {
   return changed;
 }
 const terrainCache = new WeakMap();
-const terrainRes = t => Math.max(8, Math.min(192, Math.round(+t.res || 96)));
+const terrainRes = t => Math.max(8, Math.min(384, Math.round(+t.res || 96)));
 /** Hauteurs du terrain (tableau partagé : le modifier puis appeler setTerrainHeights pour l'enregistrer). */
 export function terrainHeights(t) {
   const N = terrainRes(t) + 1;
@@ -582,11 +587,45 @@ export function buildTerrainGeometry(t) {
   const res = terrainRes(t), size = +t.size || 60;
   const g = new THREE.PlaneGeometry(size, size, res, res).rotateX(-Math.PI / 2);
   g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
-  g.setAttribute('aMat', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+  g.setAttribute('aMat', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 4), 4));
   refreshTerrainGeometry(g, t);
   return g;
 }
 const _ca = new THREE.Color(), _cs = new THREE.Color(), _cg = new THREE.Color(), _cr = new THREE.Color(), _cn = new THREE.Color();
+const dryness = t => (t.gen === 2 && t.preset !== 'plage' ? (t.kind2 && t.kind2.key === t.preset + t.seed ? t.kind2 : Object.defineProperty(t, 'kind2', { value: { key: t.preset + t.seed, dry: relief(t).dry }, configurable: true, writable: true }).kind2).dry : 0);
+/** Matière du sol en un point : sable (bas ou désert), roche (pentes et crêtes), neige (haut et creux). Les limites suivent un bruit, jamais une ligne droite. */
+function groundAt(k, h, ny, hol, x, z, sandL, snowL, span, dry, mat, col) {
+  const j = vnoise(x * 0.11 + 40, z * 0.11 + 40, 5) - 0.5, j2 = vnoise(x * 0.43 + 9, z * 0.43 + 9, 6) - 0.5;
+  const ks = Math.max(1 - smooth(sandL - 0.2, sandL + 0.7, h - (j + j2) * 0.5), dry >= 0.9 ? 1 : dry * smooth(0.1, 0.5, dry + j * 0.5 + (1 - ny) * 0.4)), kr = dry >= 1 ? 0 : smooth(0.84, 0.66, ny + hol * 0.07 + (j + j2) * 0.07);
+  const kn = dry > 0.7 ? 0 : smooth(-span, span, h - snowL + j * span * 2.2 + hol * span * 0.9) * smooth(0.52, 0.74, ny + hol * 0.08 + j2 * 0.08);
+  _ca.copy(_cg).lerp(_cs, ks); _ca.lerp(_cr, kr); _ca.lerp(_cn, kn);
+  if (mat) mat.setXYZW(k, ks * (1 - kr) * (1 - kn), kr * (1 - kn), kn, hol);
+  col.setXYZ(k, _ca.r, _ca.g, _ca.b);
+}
+/**
+ * Horizon : le relief continue au loin (décor sans collision), de plus en plus large. Le premier anneau suit exactement le bord du terrain.
+ */
+function buildHorizon(g, t, material) {
+  const M = terrainRes(t), size = +t.size || 60, R = relief(t), rings = 30, side = 4 * M, N = M + 1, pos = new Float32Array((rings + 1) * side * 3), idx = [];
+  const edge = i => { const s = Math.floor(i / M), q = i % M; return s === 0 ? [q, 0] : s === 1 ? [M, q] : s === 2 ? [M - q, M] : [0, M - q]; };
+  const H = terrainHeights(t), far = size * 7, at = [];
+  for (let r = 0; r <= rings; r++) { const f = r / rings, d = far * (Math.pow(60, f) - 1) / 59; for (let i = 0; i < side; i++) {
+    const [a, b] = edge(i), u = a / M, v = b / M, s = 1 + 2 * d / size, U = 0.5 + (u - 0.5) * s, V = 0.5 + (v - 0.5) * s, k = r * side + i;
+    if (!r) at.push([b * N + a, R.h(u, v)]);
+    pos[k * 3] = (U - 0.5) * size; pos[k * 3 + 2] = (V - 0.5) * size; pos[k * 3 + 1] = r ? R.h(U, V) + (H[at[i][0]] - at[i][1]) * Math.exp(-d / (size * 0.04)) : H[at[i][0]];
+    if (r < rings) { const i2 = (i + 1) % side, A = k, B = r * side + i2, C = A + side, D = B + side; idx.push(A, B, C, B, D, C); }
+  } }
+  const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.BufferAttribute(pos, 3)); f.setIndex(idx); f.computeVertexNormals();
+  const n = f.attributes.position.count, col = new THREE.BufferAttribute(new Float32Array(n * 3), 3), mat = new THREE.BufferAttribute(new Float32Array(n * 4), 4), nrm = f.attributes.normal;
+  const lv = t.levels || {}, sandL = lv.sand == null ? 0.4 : +lv.sand, snowL = lv.snow == null ? 12 : +lv.snow, span = Math.max(1.5, snowL * 0.16), dry = dryness(t), up = nrm.getY(side * 4) < 0 ? -1 : 1;
+  if (up < 0) { f.setIndex(idx.map((v, i) => (i % 3 === 1 ? idx[i + 1] : i % 3 === 2 ? idx[i - 1] : v))); f.computeVertexNormals(); }
+  const bn = g.attributes.normal; for (let i = 0; i < side; i++) nrm.setXYZ(i, bn.getX(at[i][0]), bn.getY(at[i][0]), bn.getZ(at[i][0]));
+  for (let k = 0; k < n; k++) groundAt(k, pos[k * 3 + 1], nrm.getY(k), 0, pos[k * 3], pos[k * 3 + 2], sandL, snowL, span, dry, mat, col);
+  f.setAttribute('color', col); f.setAttribute('aMat', mat);
+  const m = new THREE.Mesh(f, material); m.name = '__horizon'; m.receiveShadow = true; m.raycast = THREE.Object3D.prototype.raycast; m.userData.box = new THREE.Box3(); m.userData.isFx = true;
+  g.userData.far = h => { for (let i = 0; i < side; i++) pos[i * 3 + 1] = h[at[i][0]]; f.attributes.position.needsUpdate = true; };
+  return m;
+}
 /** Recalcule le relief et les couleurs (sable en bas, roche sur les pentes, neige en haut). */
 export function refreshTerrainGeometry(g, t) {
   const H = terrainHeights(t), pos = g.attributes.position, col = g.attributes.color;
@@ -596,17 +635,9 @@ export function refreshTerrainGeometry(g, t) {
   const nrm = g.attributes.normal, c = t.colors || {}, lv = t.levels || {};
   _cs.set(c.sand || '#d9c58f'); _cg.set(c.grass || '#5b9a3e'); _cr.set(c.rock || '#857e72'); _cn.set(c.snow || '#f2f4f7');
   const sandL = lv.sand == null ? 0.4 : +lv.sand, snowL = lv.snow == null ? 12 : +lv.snow;
-  const mat = g.attributes.aMat;
-  for (let k = 0; k < pos.count; k++) {
-    const h = H[k], ny = nrm.getY(k);
-    const ks = 1 - smooth(sandL - 0.2, sandL + 0.6, h), kr = smooth(0.86, 0.66, ny), kn = smooth(snowL - 1, snowL + 1, h) * (ny > 0.6 ? 1 : 0.35);
-    _ca.copy(_cg).lerp(_cs, ks);
-    _ca.lerp(_cr, kr);
-    _ca.lerp(_cn, kn);
-    if (mat) mat.setXYZ(k, ks * (1 - kr) * (1 - kn), kr * (1 - kn), kn);
-    const n = 0.93 + hash2(k, 7, 3) * 0.14;
-    col.setXYZ(k, _ca.r * n, _ca.g * n, _ca.b * n);
-  }
+  const mat = g.attributes.aMat, N = terrainRes(t) + 1, hol = hollows(H, N, (+t.size || 60) / (N - 1)), dry = dryness(t), span = Math.max(1.5, snowL * 0.16);
+  for (let k = 0; k < pos.count; k++) groundAt(k, H[k], nrm.getY(k), hol[k], pos.getX(k), pos.getZ(k), sandL, snowL, span, dry, mat, col);
+  const far = g.userData.far; if (far) far(H);
   col.needsUpdate = true;
   if (mat) mat.needsUpdate = true;
 }

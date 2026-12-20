@@ -1633,14 +1633,17 @@ export function buildTree(t) {
   return grp;
 }
 
-/** Couleur et matière du sol par sommet : x = sable, y = roche, z = neige (le reste est de l'herbe). */
-export function terrainMaterial() {
+/** Matière du sol, par sommet : x = sable, y = roche, z = neige (le reste est de l'herbe), w = creux (+) ou bosse (-). t.colors : les quatre couleurs. */
+export function terrainMaterial(t = {}, ochre = 0) {
+  const c = t.colors || {}, cols = [['sand', '#d9c58f'], ['grass', '#5b9a3e'], ['rock', '#857e72'], ['snow', '#f2f4f7']].map(([k, d]) => new THREE.Color(c[k] || d));
+  // Désert : pierre ocre ; volcan : basalte sombre
+  if (ochre > 0) cols[2].lerp(new THREE.Color('#b06a3c'), ochre * 0.85); else if (ochre < 0) cols[2].lerp(new THREE.Color('#3c3634'), -ochre);
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 });
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, { uSunK: FLORA_SUN }, SEA, MIRROR, CSH);
-    sh.vertexShader = 'attribute vec3 aMat; varying vec3 vMat; varying vec3 vTW;\n' + sh.vertexShader
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n  vMat = aMat; vTW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    sh.fragmentShader = `varying vec3 vMat; varying vec3 vTW; uniform float uSunK; vec3 mxCaus;
+    Object.assign(sh.uniforms, { uSunK: FLORA_SUN, uTc: { value: cols } }, SEA, MIRROR, CSH);
+    sh.vertexShader = 'attribute vec4 aMat; varying vec4 vMat; varying vec3 vTW; varying vec3 vWN;\n' + sh.vertexShader
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n  vMat = aMat; vTW = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = mat3(modelMatrix) * objectNormal;');
+    sh.fragmentShader = `varying vec4 vMat; varying vec3 vTW; varying vec3 vWN; uniform vec3 uTc[4]; uniform float uSunK; vec3 mxCaus;
 precision highp sampler3D;
 ${GLSL_OCEAN}
 uniform sampler2D uMir; uniform mat4 uMirMat; uniform float uMirOn;
@@ -1658,6 +1661,20 @@ float tH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float tN(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(tH(i), tH(i + vec2(1, 0)), u.x), mix(tH(i + vec2(0, 1)), tH(i + vec2(1, 1)), u.x), u.y); }
 float tF(vec2 p) { return tN(p) * 0.55 + tN(p * 2.07 + 5.3) * 0.3 + tN(p * 4.3 + 1.7) * 0.15; }
+// Roche : (relief, fissures, teinte), vue de face quelle que soit la pente (trois projections mélangées)
+vec3 mxRoche1(vec2 p, float kM, float kF) {
+  float a = tN(p * 0.55), b = tN(mat2(0.8, -0.6, 0.6, 0.8) * p * 1.35 + a * 0.8), f = tN(p * 0.8 + b * 0.9 + 31.0);
+  float d = mix(0.5, tN(p * 4.2 + b), kM), e = mix(0.5, tN(p * 15.0), kF);
+  float cr = smoothstep(0.0, 0.055, abs(f - 0.5)) * 0.65 + 0.35 * mix(1.0, smoothstep(0.0, 0.07, abs(d - 0.5)), kM);
+  return vec3(a * 0.42 + b * 0.3 + d * 0.18 + e * 0.10, cr, b);
+}
+vec3 mxRoche(vec3 P, vec3 n, float kM, float kF) {
+  vec3 w = pow(abs(n), vec3(5.0)); w /= w.x + w.y + w.z; vec3 r = vec3(0.0);
+  if (w.x > 0.03) r += w.x * mxRoche1(P.zy * vec2(0.8, 1.25), kM, kF);
+  if (w.y > 0.03) r += w.y * mxRoche1(P.xz + 13.0, kM, kF);
+  if (w.z > 0.03) r += w.z * mxRoche1(P.xy * vec2(0.8, 1.25) + 37.0, kM, kF);
+  return r;
+}
 float mxBump; float mxWet; float mxFilm; float mxGlint;
 float mxGr = 0.0;
 // grain : (relief du caillou, teinte, tirage)
@@ -1678,19 +1695,25 @@ vec3 mxGrain(vec2 p) {
     float kF = 1.0 - smoothstep(0.03, 0.12, px), kM = 1.0 - smoothstep(0.15, 0.6, px);
     vec2 Q = mat2(0.8, -0.6, 0.6, 0.8) * P.xz;
     float n1 = tF(P.xz * 0.045), n2 = tF(Q * 0.35), n3 = mix(0.5, tN(Q * 2.4) * 0.6 + tN(P.xz * 4.1 + 3.7) * 0.4, kM), n4 = mix(0.5, tN(Q * 13.0) * 0.5 + tN(P.xz * 21.0) * 0.5, kF);
-    float sand = vMat.x, rock = vMat.y, snow = vMat.z, grass = clamp(1.0 - sand - rock - snow, 0.0, 1.0);
-    vec3 c = diffuseColor.rgb * (0.84 + 0.32 * n1);
+    // Limites nettes et irrégulières entre les matières
+    vec3 m3 = clamp(vMat.xyz, 0.0, 1.0); float jag = (n2 - 0.5) * 0.9 + (n3 - 0.5) * 0.9 + (n4 - 0.5) * 0.35;
+    m3 = smoothstep(0.28, 0.72, m3 + jag * 4.0 * m3 * (1.0 - m3) * vec3(0.7, 1.0, 1.0));
+    float snow = m3.z, rock = m3.y * (1.0 - snow), sand = m3.x * (1.0 - snow) * (1.0 - rock), grass = clamp(1.0 - sand - rock - snow, 0.0, 1.0), hol = vMat.w;
+    // Herbe : la couleur choisie, ramenée vers des verts naturels, avec des zones grasses, sèches et de la terre
+    float gl = dot(uTc[1], vec3(0.22, 0.71, 0.07)); vec3 gr = mix(uTc[1], gl * vec3(1.12, 1.0, 0.36), 0.5) * 0.62;
+    gr *= mix(vec3(1.42, 1.12, 0.78), vec3(0.72, 0.86, 0.62), smoothstep(0.32, 0.68, n1 + hol * 0.35));
+    gr = mix(gr, vec3(0.155, 0.115, 0.070), smoothstep(0.60, 0.80, n2 * 0.62 + (1.0 - n3) * 0.38) * 0.65);
+    vec3 c = gr;
     // Herbe : taches sèches et plus sombres, brins
-    c = mix(c, c * vec3(1.2, 1.08, 0.62), grass * smoothstep(0.5, 0.78, n2) * 0.55);
-    c *= 1.0 - grass * (0.22 * (1.0 - n3) + 0.2 * (n4 - 0.5));
+    { float br = mix(0.5, tN(Q * vec2(62.0, 11.0)) * 0.5 + tN(P.xz * vec2(13.0, 57.0)) * 0.5, smoothstep(0.05, 0.012, px)); c *= 0.80 + 0.44 * n3; c *= 1.0 + (n4 - 0.5) * 0.45 + (br - 0.5) * 0.8; }
     // Sable : grain fin, variations de ton, rides du vent très douces, minéraux sombres et rares éclats de coquillage
     vec2 W = P.xz + ocOrig;
     ocField(P.xz);
     float al = ocAl(P.xz), sh = ocOn > 0.5 && ocTerOn > 0.5 ? ocS : -50.0;
     float gVis = smoothstep(0.18, 0.015, px), mVis = smoothstep(0.6, 0.08, px);
     float grain = mix(0.5, ocN(W * 26.0), gVis), grain2 = mix(0.5, ocN(W * 91.0 + 4.0), smoothstep(0.03, 0.006, px)), sv = ocFbm(W * 0.42), big = ocN(W * 0.06 + 2.0);
-    vec3 teinte = mix(vec3(1.0), clamp(diffuseColor.rgb / vec3(0.690, 0.540, 0.285), 0.35, 1.8), sand);
-    vec3 sc = mix(vec3(0.55, 0.435, 0.29), vec3(0.69, 0.575, 0.405), clamp(sv * 0.72 + grain * 0.28, 0.0, 1.0)) * teinte * (0.90 + 0.18 * big);
+    vec3 teinte = mix(vec3(1.0), clamp(uTc[0] / vec3(0.690, 0.515, 0.285), 0.35, 1.8), 1.0);
+    vec3 sc = mix(vec3(0.43, 0.300, 0.170), vec3(0.61, 0.455, 0.280), clamp(sv * 0.72 + grain * 0.28, 0.0, 1.0)) * teinte * (0.90 + 0.18 * big);
     sc *= 1.0 + (grain2 - 0.5) * 0.34 + (grain - 0.5) * 0.10;
     float mineral = smoothstep(0.60, 0.86, ocFbm(vec2(al * 0.35, sh * 1.9) + ocN(W * 0.5) * 1.6)) * mVis;             // traînées de sable noir, parallèles à la mer
     sc = mix(sc, sc * vec3(0.62, 0.58, 0.56), mineral * 0.38);
@@ -1708,17 +1731,28 @@ vec3 mxGrain(vec2 p) {
     // rides du vent, seulement sur le sable sec et par plaques ; sous l'eau, rides de courant parallèles au rivage
     float wv = (ocN(W * 0.9) - 0.5) * 2.4 + (ocN(W * 0.23) - 0.5) * 3.0, f1 = fract(dot(W, vec2(0.70, 0.71)) * 4.2 + wv);
     float r1 = f1 < 0.7 ? f1 / 0.7 : (1.0 - f1) / 0.3; r1 = r1 * r1 * (3.0 - 2.0 * r1) * mVis;
-    float rip = r1 * smoothstep(0.42, 0.75, ocN(W * 0.07 + 3.7));
+    float sec = ocOn > 0.5 ? 0.0 : 1.0, rip = r1 * smoothstep(0.42 - 0.3 * sec, 0.75 - 0.3 * sec, ocN(W * 0.07 + 3.7)) * (1.0 + 0.9 * sec);
+    // Désert : grandes ondes de vent, visibles de loin, et creux plus sombres
+    float ond = sec * (sin(dot(W, vec2(0.62, 0.78)) * 1.9 + ocN(W * 0.21) * 9.0) * 0.5 + 0.5) * smoothstep(1.2, 0.2, px); sc *= 1.0 + sec * ((r1 - 0.5) * 0.14 * smoothstep(0.12, 0.02, px) + (ond - 0.5) * 0.07);
     float bosse = (ocFbm(W * 1.3) - 0.5) * mVis;                                                                      // sable foulé, creux et bosses
     c = mix(c, sc, sand);
     mxGlint = sand * step(0.985, ocH1(floor(W * 55.0))) * gVis;
     // Roche : strates, fissures
-    float strata = sin(P.y * 2.6 + n2 * 5.0 + n3 * 1.2);
-    c *= 1.0 + rock * (strata * 0.07 + (n3 - 0.5) * 0.4 + (n4 - 0.5) * 0.18);
-    c = mix(c, c * vec3(0.9, 0.95, 1.08), snow * 0.5);
+    vec3 ro = vec3(0.5, 1.0, 0.5); float strata = 0.5;
+    if (rock > 0.01) {
+      ro = mxRoche(P, normalize(vWN), kM, kF);
+      float yy = P.y + n1 * 5.0 + n2 * 1.1 + ro.x * 0.5; strata = tN(vec2(yy * 0.75, 3.1)) * 0.55 + tN(vec2(yy * 2.6, 8.7)) * 0.3 + mix(0.5, tN(vec2(yy * 8.0, 1.3)), kM) * 0.15;
+      vec3 rc = uTc[2] * (0.62 + 0.62 * strata + 0.42 * (ro.x - 0.5)) * mix(vec3(1.13, 0.97, 0.83), vec3(0.93, 1.0, 1.07), smoothstep(0.3, 0.7, n1 * 0.5 + strata * 0.5));
+      rc *= 0.45 + 0.55 * ro.y; rc = mix(rc, rc * vec3(0.72, 0.80, 0.52), smoothstep(0.55, 0.8, n2 + (normalize(vWN).y - 0.6) * 0.5) * 0.5 * (1.0 - sand));   // mousse et lichen sur le plat
+      c = mix(c, rc, rock);
+    }
+    c *= 1.0 - 0.30 * clamp(hol, 0.0, 1.0) * (1.0 - snow);                                                                // creux : moins de ciel
+    c = mix(c, uTc[3] * (0.90 + 0.10 * n2) * mix(vec3(1.0), vec3(0.86, 0.93, 1.06), clamp(hol, 0.0, 1.0)), snow);
     float seche = 1.0;
     float sandB = grain * 0.0011 + grain2 * 0.0006 + shell * 0.004 + mxGr;
-    mxBump = rock * (n3 * 0.09 + strata * 0.02 + n4 * 0.02) + grass * (n4 * 0.02 + n3 * 0.025) + snow * n3 * 0.015;
+    mxBump = rock * (ro.x * 0.34 + ro.y * 0.05 + strata * 0.10) + grass * (n4 * 0.03 + n3 * 0.045) + snow * (n3 * 0.035 + n2 * 0.10);
+    mxGlint = max(mxGlint, snow * step(0.982, ocH1(floor(P.xz * 70.0))) * smoothstep(0.02, 0.005, px));
+    sandB += ond * 0.028 + r1 * sec * 0.006;
     // Bord de mer : le sable se souvient des vagues passées (12 dernières secondes), reste sombre et brille comme un miroir
     mxWet = 0.0; mxFilm = 0.0; mxCaus = vec3(0.0);
     if (ocOn > 0.5) {
@@ -1754,7 +1788,7 @@ vec3 mxGrain(vec2 p) {
       seche = 1.0 - mxWet;
     }
     sandB += (rip * 0.007 + bosse * 0.045) * seche * seche;
-    mxBump += sandB * sand;
+    mxBump += sandB * sand * (1.0 - rock);
     mxBump *= 1.0 - mxFilm * 0.8;
     diffuseColor.rgb = c;
   }`)
@@ -1785,6 +1819,6 @@ vec3 mxGrain(vec2 p) {
     normal = normalize(mix(normalize(abs(det) * normal - grad), normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), mxFilm * 0.74));
   }`);
   };
-  mat.customProgramCacheKey = () => 'maxy-terrain-6';
+  mat.customProgramCacheKey = () => 'maxy-terrain-7';
   return mat;
 }

@@ -10,6 +10,7 @@ const TEXT_EXT = /\.(mc|sc|js|py|rt|cpp|hpp|h|cs|json|scene|prefab|anim|md|txt|m
 const JSON_EXT = /\.(json|scene|prefab|anim|maxycode)$/i;
 const SHAPES = ['cube', 'sphere', 'cylinder', 'cone', 'capsule', 'plane', 'torus'];
 const KINDS_3D = [...SHAPES, 'empty', 'light', 'camera', 'model', 'terrain', 'particles'];
+const TERRAINS = ['hasard', 'plat', 'collines', 'montagnes', 'alpes', 'vallee', 'canyon', 'mesas', 'dunes', 'plage', 'ile', 'archipel', 'falaises', 'volcan'];
 const PARTICLES = ['feu', 'fumee', 'etincelles', 'pluie', 'neige', 'explosion', 'magie', 'poussiere'];
 
 // ---------- Fichiers du projet ----------
@@ -78,7 +79,7 @@ function object3D(kind, name) {
   if (kind === 'light') o.light = { type: 'point', color: '#ffffff', intensity: 2, range: 12 };
   if (kind === 'camera') o.camera = { fov: 60, main: false };
   if (kind === 'plane') o.scale = [10, 1, 10];
-  if (kind === 'terrain') o.terrain = { preset: 'collines', seed: 1, size: 60, res: 96, height: 8, colors: { sand: '#d9c58f', grass: '#5b9a3e', rock: '#857e72', snow: '#f2f4f7' }, levels: { sand: 0.4, snow: 12 }, data: '' };
+  if (kind === 'terrain') o.terrain = { gen: 2, preset: 'hasard', seed: 1 + Math.floor(Math.random() * 99998), size: 160, res: 192, height: 18, erosion: 0.5, horizon: true, colors: { sand: '#d9b98a', grass: '#5f7f3c', rock: '#857c70', snow: '#f2f4f7' }, levels: { sand: 0.4, snow: 24 }, data: '' };
   if (kind === 'particles') o.particles = { preset: 'feu' };
   return o;
 }
@@ -183,7 +184,7 @@ const TOOLS = [
   { name: 'write_file', description: 'Crée ou remplace un fichier texte du projet (MaxyEngine recharge tout seul). Les fichiers JSON (.scene, .json, .anim, .prefab) sont vérifiés avant écriture. Pour un script, préfère create_script ; pour les objets, add_object et update_object.', schema: obj({ ...P, path: { type: 'string' }, content: { type: 'string' } }, ['path', 'content']), eager: true },
   { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) rattle (fichier .rt, proche de Rust : types et contrats vérifiés, les erreurs sont renvoyées aussitôt avec leur ligne ; recommandé pour une IA), cpp (fichier .cpp, C++20 compilé, utile pour les calculs lourds sur des nombres à virgule : #include <maxy.hpp>, classe qui hérite de maxy::Script avec start(), update(float dt), on_collision(Object autre), on_message(Text message), on_click(), puis MAXY_SCRIPT(NomDeLaClasse) à la fin ; les fautes sont renvoyées avec leur ligne), csharp (fichier .cs dans scripts/ : using Maxy; public class Joueur : Script avec public override void Start(), Update(float dt), OnCollision(GameObject autre), OnMessage(string message), OnClick() ; Me.X, Me.Move(x, y, z), Axis(\"horizontal\"), Vars[\"score\"] += 1 ; les fautes sont renvoyées avec leur ligne) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python', 'rattle', 'cpp', 'csharp'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
   { name: 'check_script', description: "Vérifie un script Rattle (.rt), C++ (.cpp) ou C# (.cs) sans lancer le jeu : erreurs de type et de syntaxe avec leur ligne, contrats non contrôlés. À refaire après chaque modification jusqu'à zéro erreur.", schema: obj({ ...P, path: { type: 'string', description: 'Par exemple scripts/Joueur.rt' } }, ['path']) },
-  { name: 'add_object', description: `Ajoute un objet à une scène. 2D : kind "sprite" (x, y en pixels, scène de 480 x 360 centrée en 0,0). 3D : kind parmi ${KINDS_3D.join(', ')} (position [x, y, z]). Pour un modèle 3D, donne model (chemin d'un .glb du projet, voir import_library_asset). Pour des particules, preset parmi ${PARTICLES.join(', ')}.`, schema: obj({ ...P, ...SC, kind: { type: 'string' }, name: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' }, position: { type: 'array', items: { type: 'number' }, description: '3D : [x, y, z]' }, costume: { type: 'string', description: "2D : image du projet (sinon le lutin par défaut)" }, model: { type: 'string' }, preset: { type: 'string' }, color: { type: 'string', description: '3D : couleur #rrggbb' }, physics: { type: 'boolean', description: '3D : active la physique (gravité, collisions)' } }, ['kind', 'name']) },
+  { name: 'add_object', description: `Ajoute un objet à une scène. 2D : kind "sprite" (x, y en pixels, scène de 480 x 360 centrée en 0,0). 3D : kind parmi ${KINDS_3D.join(', ')} (position [x, y, z]). Pour un modèle 3D, donne model (chemin d'un .glb du projet, voir import_library_asset). Pour des particules, preset parmi ${PARTICLES.join(', ')}. Pour un terrain, preset parmi ${TERRAINS.join(', ')} ; seed change tout le relief, height et size sont en mètres.`, schema: obj({ ...P, ...SC, kind: { type: 'string' }, name: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' }, position: { type: 'array', items: { type: 'number' }, description: '3D : [x, y, z]' }, costume: { type: 'string', description: "2D : image du projet (sinon le lutin par défaut)" }, model: { type: 'string' }, preset: { type: 'string' }, seed: { type: 'number', description: 'Terrain : graine du relief' }, color: { type: 'string', description: '3D : couleur #rrggbb' }, physics: { type: 'boolean', description: '3D : active la physique (gravité, collisions)' } }, ['kind', 'name']) },
   { name: 'update_object', description: "Modifie un objet d'une scène : les champs donnés sont fusionnés (par exemple {\"position\": [0, 2, 0]}, {\"mesh\": {\"color\": \"#ff0000\"}}, {\"x\": 100, \"size\": 50}, {\"rigidbody\": {\"enabled\": true}}). Lis d'abord la scène pour connaître les champs.", schema: obj({ ...P, ...SC, name: { type: 'string' }, changes: { type: 'object', description: 'Champs à modifier' } }, ['name', 'changes']) },
   { name: 'remove_object', description: "Supprime un objet d'une scène (et ses enfants en 3D).", schema: obj({ ...P, ...SC, name: { type: 'string' } }, ['name']) },
   { name: 'create_scene', description: 'Crée une nouvelle scène (un niveau). En jeu, le bloc go to scene [Nom] (MaxyCode) ou Maxy.goToScene("Nom") (JavaScript) y mène.', schema: obj({ ...P, name: { type: 'string' } }, ['name']) },
@@ -296,6 +297,7 @@ async function callTool(ctx, name, a = {}) {
         if (a.model) o.model = String(a.model);
         if (a.color && o.mesh) o.mesh.color = String(a.color);
         if (kind === 'particles' && a.preset) o.particles = { preset: PARTICLES.includes(a.preset) ? a.preset : 'feu' };
+        if (kind === 'terrain') { if (a.preset) { if (!TERRAINS.includes(a.preset)) throw new Error(`Relief inconnu : ${a.preset}. Reliefs : ${TERRAINS.join(', ')}.`); o.terrain.preset = a.preset; } if (a.seed) o.terrain.seed = Math.round(+a.seed) || 1; }
         if (a.physics) { o.rigidbody.enabled = true; o.collider = true; }
         if (kind === 'camera' && !sc.data.objects.some(x => x.kind === 'camera')) o.camera.main = true;
       } else {
@@ -319,6 +321,8 @@ async function callTool(ctx, name, a = {}) {
       const { id, ...changes } = a.changes;
       if (ctx.before) ctx.before(dir, sc.rel);
       merge(o, changes);
+      // Relief changé par l'assistant : les anciennes hauteurs sont effacées, le moteur les recalcule
+      const nt = changes.terrain; if (nt && o.terrain && !nt.data && ['preset', 'seed', 'height', 'erosion', 'size', 'res'].some(k => k in nt)) { o.terrain.data = ''; if (nt.preset || nt.seed) o.terrain.gen = 2; }
       saveScene(sc);
       return J(`Objet « ${o.name} » modifié : ${JSON.stringify(o)}`);
     }
