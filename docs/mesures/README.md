@@ -113,6 +113,29 @@ C#, au même endroit, avec deux façons de surveiller les boucles sans fin :
 - La vitesse du PC change beaucoup pendant la mesure : un essai sur deux est entre 0,29 et 0,46 pour le premier calcul, et entre 0,88 et 1,26 pour le deuxième. Sur les entiers, il n'y a donc pas de différence prouvée.
 - La garde des boucles de l'éditeur ne ralentit pas JavaScript de façon mesurable (1,00 à 1,04).
 
+## Phase 5 : bilan, de la 2.36 à la 2.37
+
+Avant = commit `1d4ff34`, c'est-à-dire la 2.36 avec le profileur en plus. Les deux versions en alternance, 3 essais, 20 décembre 2026 ([phase-5.json](phase-5.json)).
+
+| Scène | Coût corrigé | Draw calls | Triangles | Carte graphique |
+|---|---|---|---|---|
+| Salon | 69,0 → **38,2** (−45 %) | 313 → 47 | 1 117 652 → 257 532 | 1,84 → 1,85 ms |
+| Ruelle | 46,0 → **38,7** (−16 %) | 145 → 70 | 764 783 → 361 924 | 2,08 → 1,82 ms |
+| Canyon | 67,3 → **54,4** (−19 %) | 339 → 118 | 6 979 232 → 3 382 812 | 3,45 → 2,72 ms |
+
+- D'autres programmes utilisaient le processeur pendant la mesure. Les FPS (69 → 112, 106 → 126, 85 → 121) varient donc de 7 à 34 % d'un essai à l'autre, et le 1 % low n'est pas exploitable. Le coût corrigé, lui, varie de 2 à 12 %.
+- La mémoire graphique au premier lancement et le temps de chargement ne baissent pas. Ruelle a chargé en 20,5 s au lieu de 16,3 s : mesure unique et PC occupé, donc ni gain ni perte prouvés.
+- Salon fait 47 dessins par image ici, contre 41 dans l'essai de la phase 2b.
+
+| Demande de départ | Résultat |
+|---|---|
+| Moteur plus rapide | Oui : 16 à 45 % de calcul en moins selon la scène |
+| WebGPU | Essayé, plus lent que WebGL2 : laissé désactivé |
+| Physique | Classique plus rapide à résultat égal, Rapier au choix |
+| C++ | Oui, 2,6 fois plus rapide que JavaScript sur des nombres à virgule seulement |
+| C# | Oui, mais plus lent que JavaScript |
+| Un script fautif n'arrête pas l'éditeur | Oui, dans les six langages |
+
 ## Quel chiffre comparer
 
 Le **coût corrigé** : temps processeur du jeu divisé par celui d'un calcul étalon fait au même moment (100 = autant que l'étalon). Sur un portable, la vitesse du processeur change sans arrêt, donc les FPS et les millisecondes ne se comparent pas d'un jour à l'autre.

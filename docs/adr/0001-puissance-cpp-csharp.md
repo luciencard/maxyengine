@@ -1,6 +1,6 @@
 # ADR 0001 : puissance du moteur, C++ et C#
 
-Date : 19 décembre 2026. État : **proposé, attend le GO de Haydar**. Version auditée : 2.36.0 (commit 408527e). Aucun fichier du moteur n'a été modifié.
+Date : 19 décembre 2026. État : **réalisé le 20 décembre 2026**, résultats dans `docs/mesures`. Version auditée : 2.36.0 (commit 408527e). Aucun fichier du moteur n'a été modifié.
 
 ## 1. Ce qu'est vraiment le moteur
 
