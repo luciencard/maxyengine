@@ -18,9 +18,9 @@ float mxOpen(vec3 p, float soft) {
 const uniforms = () => ({ uMeteo: { value: METEO }, uMxRoofP: { value: ROOF }, uMxRoof: { value: [roof.texture] } });
 
 // ---------------------------------------------------------------- Surfaces mouillées ou enneigées
-// Ajouté à tous les matériaux réalistes de three.js ; quand il ne pleut pas, un seul test par pixel.
+// Ajouté aux matériaux réalistes de three.js la première fois qu'il pleut ou qu'il neige (MAXY_METEO) : sans météo, aucun coût.
 const SURFACE_PARS = /* glsl */`
-#ifndef MAXY_SEC
+#if defined(MAXY_METEO) && !defined(MAXY_SEC)
 ${ROOF_GLSL}
 float mxH2(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float mxV2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mxH2(i), mxH2(i + vec2(1.0, 0.0)), f.x), mix(mxH2(i + vec2(0.0, 1.0)), mxH2(i + 1.0), f.x), f.y); }
@@ -37,7 +37,7 @@ vec2 mxRonds(vec2 p, float t) {
 #endif
 `;
 const SURFACE_MAIN = /* glsl */`
-#ifndef MAXY_SEC
+#if defined(MAXY_METEO) && !defined(MAXY_SEC)
 if (uMeteo.x + uMeteo.y > 0.002) {
   vec3 mxW = -vViewPosition * mat3(viewMatrix) + cameraPosition, mxWn = normalize(normal * mat3(viewMatrix)); float mxO = mxOpen(mxW + mxWn * 0.12, 0.5), mxD = length(vViewPosition);
   if (uMeteo.x > 0.002 && mxO > 0.0) {
@@ -92,7 +92,8 @@ void main() {
 function drawRoof(world, renderer, camera) {
   const scene = world.scene, hidden = []; camera.getWorldPosition(_c); const step = SPAN / SIZE;
   _c.x = Math.round(_c.x / step) * step; _c.z = Math.round(_c.z / step) * step;
-  scene.traverse(o => { if (o.visible && (o.isSprite || o.isLine || o.isPoints || o.userData.isFx || o.userData.water || o.userData.noRoof || /^__/.test(o.name))) { o.visible = false; hidden.push(o); } });
+  scene.traverse(o => { if (o.isMesh) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && m.isMeshStandardMaterial && !(m.defines && ('MAXY_METEO' in m.defines || 'MAXY_SEC' in m.defines))) { m.defines = { ...m.defines, MAXY_METEO: '' }; m.needsUpdate = true; }
+    if (o.visible && (o.isSprite || o.isLine || o.isPoints || o.userData.isFx || o.userData.water || o.userData.noRoof || /^__/.test(o.name))) { o.visible = false; hidden.push(o); } });
   roofCam.position.set(_c.x, _c.y + 200, _c.z); roofCam.updateMatrixWorld(); roofMat.uniforms.uRef.value = _c.y;
   const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled, sh = renderer.shadowMap.autoUpdate, auto = renderer.autoClear, al = renderer.getClearAlpha(), bg = scene.background, ov = scene.overrideMaterial, hooks = [scene.onBeforeRender, scene.onAfterRender], tone = renderer.toneMapping; renderer.getClearColor(_col);
   const noop = THREE.Object3D.prototype.onBeforeRender;
