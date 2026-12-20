@@ -87,19 +87,25 @@ export function walkers(game) {
         if (far <= (g.reach || 0.12) && Math.abs(g.y - foot) < 1.5) { w.arrived = true; w.path = null; w.search = null; continue; }
         if (w.arrived && far < (g.reach || 0.12) + 0.3) continue;
         w.arrived = false;
+        if (!(far > (w.best ?? Infinity) - 0.3)) { w.best = far; w.since = 0; } else w.since = (w.since || 0) + dt;      // il se rapproche-t-il du but ?
         const moved = !w.goal || Math.hypot(g.x - w.goal.x, g.y - w.goal.y, g.z - w.goal.z) > Math.min(1.5, 0.25 + far * 0.1);
-        if (!w.search && (!w.path || (moved && w.age > 0.35) || w.age > (w.blocked ? 1 : 2.5) || w.still > 0.6)) { if (w.still > 0.6) w.still = 0; if (!w.tight || w.age > 5) w.tight = false; start(w, g); }
+        if (!w.search && (!w.path || (moved && w.age > 0.35) || w.age > (w.blocked ? 1 : 2.5) || (w.redo && !(w.dodge > 0)))) { w.redo = false; if (!w.tight || w.age > 5) w.tight = false; start(w, g); }
         if (w.search && left > 0) {
           const t = performance.now(); do w.search.run(24); while (!w.search.done && performance.now() - t < left); left -= performance.now() - t;
           if (w.search.done) {
             if (!w.search.found && !w.tight && w.rMin < w.r - 0.02) { w.tight = true; start(w, g); continue; }      // passage étroit : deuxième essai en se serrant
-            w.blocked = !w.search.found; w.path = w.search.path(); w.i = 1; w.search = null; w.age = 0;
+            w.blocked = !w.search.found || w.since > 8; w.path = w.search.path(); w.i = 1; w.search = null; w.age = 0;
           }
         }
         if (!w.path || w.i >= w.path.length) continue;
         let q = w.path[w.i], dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz);
         while (d < Math.max(0.08, w.speed * dt) && w.i < w.path.length - 1) { q = w.path[++w.i]; dx = q.x - p.x; dz = q.z - p.z; d = Math.hypot(dx, dz); }
         if (d < 0.05) { w.i++; continue; }
+        if (w.dodge > 0) {      // collé à un coin ou à un voisin : un pas de côté et un peu en arrière, puis il repart
+          w.dodge -= dt; const go = w.speed * dt; game.move(w.obj, (-dz * w.side - dx * 0.4) / d * go, (dx * w.side - dz * 0.4) / d * go);
+          if (!game.body(w.obj)) { const now = game.at(w.obj), low = now.y - w.foot, f = game.probe(w.obj, w.rMin, w.h, w.target).floor(now.x, low, now.z); if (f != null) game.lift(w.obj, f - low); }
+          continue;
+        }
         const go = Math.min(d, w.speed * dt), mx = dx / d * go, mz = dz / d * go, hit = game.move(w.obj, mx, mz), b = game.body(w.obj);
         game.turn(w.obj, Math.atan2(dx, dz), dt);
         const now = game.at(w.obj), gone = Math.hypot(now.x - p.x, now.z - p.z);
@@ -110,6 +116,7 @@ export function walkers(game) {
           if (up > 0.02 && up <= w.step + 0.02) { game.lift(w.obj, up + 0.03); const r = game.move(w.obj, mx, mz); if ((r.x || r.z) && Math.hypot(game.at(w.obj).x - now.x, game.at(w.obj).z - now.z) < go * 0.3) game.lift(w.obj, -up - 0.03); }
         }
         const real = game.at(w.obj), adv = Math.hypot(real.x - p.x, real.z - p.z); w.still = adv < go * 0.2 ? w.still + dt : 0;
+        if (w.still > 0.5) { w.still = 0; w.dodge = 0.35; w.redo = true; w.side = w.side > 0 ? -1 : 1; }
       }
     }
   };
