@@ -58,6 +58,27 @@ async function crashes() {
   check('les autres scripts continuent', !!out && out.b > out.a, out && `${out.a} → ${out.b}`);
 }
 
+/** Modèle « Six langages » relancé trois fois : rien avant start(), une seule mise à jour par image, et le relais repart. */
+async function relaunch() {
+  const t = require(path.join(ROOT, 'templates.js')).build('3d', 'langages').files, sc = JSON.parse(t['scenes/Main.scene']), drop = ['cpp', 'cs'].filter(l => !L.life[l]);
+  if (drop.length) { console.log('relance non testée : il faut C++ et C#'); return; }
+  sc.objects.unshift({ ...sc.objects.find(o => o.name === 'JavaScript'), id: 'compteur', name: 'Compteur', position: [0, 9, 0], script: 'scripts/Compteur.js' });
+  const files = { ...t, 'project.maxycode': JSON.stringify({ format: 'scratchcode', version: 2, engine: '1.2', name: 'Langages', type: '3d', mainScene: 'scenes/Main.scene', settings: { title: 'Langages' } }), 'scenes/Main.scene': JSON.stringify(sc),
+    'scripts/Compteur.js': `const v = Maxy.vars, tot = n => { v.trop_tot = (v.trop_tot || '') + n + ' '; };
+export default class Compteur extends Maxy.Script {
+  start() { this.pret = true; v.maj = 0; }
+  update() { if (!this.pret) return tot('update'); v.maj++; }
+  onMessage(m) { if (!this.pret) tot('message'); if (m === 'bonjour') v.bonjour = (+v.bonjour || 0) + 1; }
+}
+` };
+  const { out, err, ready } = await play(files, '3d', `const S=g.Maxy.vars,wait=async f=>{const t=Date.now();while(!f()){if(Date.now()-t>30000)return false;await new Promise(r=>setTimeout(r,50));}return true;};let tours=0;
+    for(let i=0;i<3;i++){rt.stopAll();S.bonjour=0;rt.greenFlag();rt.startHats('event_whenbroadcastreceived',{BROADCAST_OPTION:'rien'});await new Promise(r=>setTimeout(r,60));S.tours=0;if(await wait(()=>+S.tours>=1))tours++;}
+    let n=0;const compte=()=>{n++;g.requestAnimationFrame(compte);};await new Promise(r=>g.requestAnimationFrame(r));const b0=+S.maj;g.requestAnimationFrame(compte);await wait(()=>n>=40);return {tours,tot:S.trop_tot||'',n,maj:+S.maj-b0,J:g.__journal};`, 'return +V.tours>=1', 90000);
+  if (!ready || !out || out.erreur) { check('relance', false, JSON.stringify([out, err]).slice(0, 500)); return; }
+  check('relancé trois fois, le relais repart', out.tours === 3, `${out.tours} sur 3`); check('rien avant start()', !out.tot, out.tot.slice(0, 80)); check('une mise à jour par image après trois relances', Math.abs(out.maj - out.n) <= 2, `${out.maj} pour ${out.n} images`);
+  const bad = [...out.J.filter(x => x.startsWith('error')), ...err]; check('relance : aucune erreur', !bad.length, bad.slice(0, 3).join(' | '));
+}
+
 app.whenReady().then(async () => {
   protocol.handle('app', q => { const p = decodeURIComponent(new URL(q.url).pathname).slice(1), d = www[p]; return refused[p] ? new Response(refused[p], { status: 422 }) : d ? new Response(d, { headers: { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' } }) : new Response('', { status: 404 }); });
   app.on('window-all-closed', () => { /* la fenêtre suivante arrive */ });
@@ -66,6 +87,7 @@ app.whenReady().then(async () => {
     if (do1('3d')) await sameLife('3D classique', '3d', '');
     if (do1('rapier')) await sameLife('3D Rapier', '3d', 'rapier');
     if (do1('2d')) await sameLife('2D', '2d', '');
+    if (do1('relance')) await relaunch();
     if (do1('crash')) await crashes();
   } catch (e) { check('essai', false, e.stack); }
   console.log(`${ok} réussis, ${bad} ratés`); cpp.stop(); cs.stop(); app.exit(bad ? 1 : 0);

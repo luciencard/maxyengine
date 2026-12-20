@@ -292,6 +292,7 @@ globalThis.__maxyTick = () => { if ((++turns & 1023) === 0 && stuck()) { STUCK.a
 
 function call(inst, fn, ...a) {
   if (inst.__dead || typeof inst[fn] !== 'function') return;
+  if (!inst.__on) { if (fn === 'onMessage' || fn === 'onClick') (inst.__early ||= []).push([fn, ...a]); return; }      // le jeu charge encore : rien avant start()
   if (!depth++) beat = performance.now();
   const P = window.__maxyPerf, on = P && P.on;   // Profiler : temps par langage (js, py, rt)
   if (on) P.begin(String(inst.__rel).split('.').pop().toLowerCase());
@@ -301,6 +302,9 @@ function call(inst, fn, ...a) {
   } catch (e) { fail(inst, fn + '()', e); }
   finally { depth--; if (on) P.end(); }
 }
+
+/** start() en premier, puis les messages et les clics arrivés avant lui. */
+function begin(i) { i.__on = true; call(i, 'start'); const early = i.__early; i.__early = null; if (early) for (const a of early) call(i, ...a); }
 
 // ---------- Pas fixe, collisions, destruction ----------
 const STEP = 1 / 60;
@@ -328,9 +332,10 @@ function bye(i) { if (i.__gone) return; i.__gone = true; call(i, 'onDestroy'); i
 function finish() { if (!state || state.ended) return; state.on = false; state.ended = true; const W = window.__sc3d; if (W && W.life === life3d) W.life = null; for (const i of state.list) bye(i); }
 /** Avance les scripts d'une image (enregistrement vidéo image par image, jeu en pause). */
 window.__maxyStep = dt => { if (!state) return; state.dt = dt; state.frame++; life2d(dt); each('update', dt); pressed.clear(); };
-function tick(now) {
-  if (!state || state.id !== session) return;
-  requestAnimationFrame(tick);
+/** Une boucle par partie : celle d'une partie finie s'arrête, sinon elle ferait avancer la suivante pendant son chargement. */
+function tick(now, id) {
+  if (id !== session || !state || state.ended) return;
+  requestAnimationFrame(t => tick(t, id));
   const P = window.__maxyPerf, dt = P && P.banc ? P.banc.dt : Math.min(0.1, (now - state.last) / 1000);
   state.last = now;
   if (!state.on || window.__scPaused) return;
@@ -455,8 +460,8 @@ export async function start({ runtime, project, base, bust = '' }) {
     state.list.push(inst);
   }
   if (is3d && window.__sc3d && window.__sc3d.api.listen) window.__sc3d.api.listen(life3d);
-  each('start');
-  requestAnimationFrame(t => { if (state && state.id === id) { state.last = t; tick(t); } });
+  for (const i of state.list) begin(i);
+  requestAnimationFrame(t => { if (state && state.id === id) { state.last = t; tick(t, id); } });
 }
 export function stop() { finish(); net.closeAll(); }
 /** Clic sur un objet ou message envoyé par MaxyCode : prévient les scripts .js concernés. */
