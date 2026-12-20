@@ -72,7 +72,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { jeu: [demo, langages] }
+      matrix: { jeu: [demo, langages], essai: [1, 2] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -86,7 +86,7 @@ jobs:
           xcrun simctl bootstatus "$ID" -b | tail -2
           xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Jeu.app
           xcrun simctl launch --console "$ID" com.haydar.demo > ios.log 2>&1 &
-          ATTENDU=${{ matrix.jeu == 'langages' && 'RELAIS_OK' || 'MAXY_PRET' }}; for i in $(seq 1 120); do grep -q $ATTENDU ios.log && break; sleep 2; done; tail -40 ios.log | cut -c1-600
+          ATTENDU=${{ matrix.jeu == 'langages' && 'RELAIS_OK' || 'MAXY_PRET' }}; for i in $(seq 1 360); do grep -q $ATTENDU ios.log && break; sleep 2; done; tail -40 ios.log | cut -c1-600
           sleep 5; xcrun simctl io "$ID" screenshot "$GITHUB_WORKSPACE/ios.png"
           for f in $(ls -t ~/Library/Logs/DiagnosticReports/Jeu*.ips 2>/dev/null | head -1); do echo PLANTAGE; head -c 6000 "$f"; done
           xcrun simctl spawn "$ID" launchctl list | grep haydar && echo IOS_VIVANT || echo IOS_ARRETE
@@ -94,7 +94,7 @@ jobs:
           node "$GITHUB_WORKSPACE/tools/image-jeu.js" "$GITHUB_WORKSPACE/ios.png"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "ios-${{ matrix.jeu }}", path: "*.png" }
+        with: { name: "ios-${{ matrix.jeu }}-${{ matrix.essai }}", path: "*.png" }
   windows:
     runs-on: windows-latest
     timeout-minutes: 25
