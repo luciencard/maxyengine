@@ -406,3 +406,9 @@ body.un textarea.f:focus { border-color: var(--accent); }
 #libActions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 #libStore { flex: none; }
 .st .un-btn { white-space: nowrap; flex: none; }
+/* Palette d'une carte de tuiles */
+.tm-pal { display: grid; grid-template-columns: repeat(auto-fill, 36px); gap: 4px; max-height: 240px; overflow: auto; padding: 2px; }
+.tm-cell { position: relative; width: 36px; height: 36px; padding: 0; border: 1px solid var(--line, #3a3b40); border-radius: 4px; background-color: #24252a !important; background-repeat: no-repeat !important; image-rendering: pixelated; cursor: pointer; }
+.tm-cell:hover { border-color: #8a8d99; }
+.tm-cell.on { border: 2px solid var(--accent, #4c97ff); box-shadow: 0 0 0 1px #000 inset; }
+.tm-cell i { position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 1px; background: #fff; box-shadow: 0 0 0 1px #000; }

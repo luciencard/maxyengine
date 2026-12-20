@@ -393,6 +393,25 @@ const BLOCKS_3D = `
 - Particules : Créer > Particules (feu, fumée, étincelles, pluie, neige, explosion, magie, poussière). \`start particles [Feu]\`, \`stop particles [Feu]\`, \`burst (30) particles from [Feu]\`,
   \`set particle rate of [Feu] to (50)\`, \`create effect [explosion v] named [Boum] at x: (0) y: (1) z: (0)\` (une explosion disparaît seule quand elle est finie ; \`sang\` laisse des taches, des coulures et une flaque, l'explosion laisse une brûlure), \`clean blood and burn marks\`
 `;
+const BLOCKS_2D = `
+## Tuiles et lumières 2D (projets 2D)
+- Carte de tuiles : Créer > Carte de tuiles (ou add_object kind "tilemap"). Une grille de tuiles d'une image (assets/Tuiles.png : 0 herbe, 1 terre,
+  2 pierre, 3 brique, 4 bois, 5 sable, 6 eau, 7 glace, 8 lave, 9 métal, 10 feuillage, 11 pavés, 12 roche, 13 pics, 14 échelle, 15 caisse ; -1 = vide).
+  Dans la scène : clic pour peindre, clic droit pour gommer, outil Remplir. Les colonnes et rangées commencent à 0, en haut à gauche.
+  En jeu, la carte est un lutin du même nom : \`<touching [Tuiles v]?>\` marche avec toutes les tuiles.
+- Blocs des tuiles : \`<touching solid tiles of [Tuiles]?>\` (seulement les tuiles pleines : pour marcher sur le sol et buter contre les murs),
+  \`set tile at column (3) row (5) of [Tuiles] to (2)\`, \`(tile at column (3) row (5) of [Tuiles])\`, \`(tile at x: (0) y: (0) of [Tuiles])\`,
+  \`<solid tile at x: (0) y: (0) of [Tuiles]?>\`, \`(column at x: (0) of [Tuiles])\`, \`(row at y: (0) of [Tuiles])\`,
+  \`fill tiles of [Tuiles] from column (0) row (0) to column (3) row (0) with (2)\`, \`scroll tile map [Tuiles] to x: (0) y: (0)\`, \`(scroll [x v] of tile map [Tuiles])\`
+- Lumières 2D : Créer > Lumière 2D (ou add_object kind "light2d"), puis Inspecteur de la scène > Lumières 2D (obscurité, couleur de l'ombre).
+  Les tuiles pleines et les lutins cochés « Ombre » font de vraies ombres. Vacillement : torche ou feu.
+- Blocs des lumières : \`turn 2D lights [on v]\`, \`set darkness to (80) %\`, \`set ambient light color to [#141a2e]\`,
+  \`create light named [Torche] at x: (0) y: (0) radius (160) color [#ffd9a0]\`, \`delete light [Torche]\`, \`move light [Lumière] to x: (0) y: (0)\`,
+  \`light [Lumière] follows [Joueur]\`, \`set light [Lumière] [radius v] to (200)\` (radius, intensity, glow, flicker), \`set light [Lumière] color to [#ffffff]\`, \`turn light [Lumière] [off v]\`
+- JavaScript : \`Maxy.tiles.set("Tuiles", c, r, n)\`, \`Maxy.tiles.get("Tuiles", c, r)\`, \`Maxy.tiles.at("Tuiles", x, y)\`, \`Maxy.tiles.solidAt("Tuiles", x, y)\`,
+  \`this.touchingSolidTiles("Tuiles")\`, \`Maxy.lights.create("Torche", x, y, 160, "#ffd9a0")\`, \`Maxy.lights.get("Lumière").radius = 200\`, \`Maxy.lights.enabled = true\`
+`;
+
 const BLOCKS_UI = `
 ## Blocs Interface (projets Application)
 - \`add title [id] text [Mon application]\`, \`add label [id] text [Bonjour]\`, \`add button [id] text [OK]\`, \`add text field [id] hint [Ton prénom]\`, \`add image [id] from [assets/logo.png]\`
@@ -446,7 +465,7 @@ Pour partager le projet, utilise Fichier > Exporter : tout le dossier devient un
 - Moments de vie, les mêmes dans tous les langages : \`when physics step\` (60 fois par seconde de jeu, sur tous les ordinateurs), \`when this object collides with [anything]\` (une fois par contact ; \`(object hit)\` donne le nom de l'autre), \`when this object is deleted\` (projets 3D). En JavaScript : fixedUpdate, onCollision, onDestroy ; en Python et Rattle : fixed_update, on_collision, on_destroy.
 - Boucle sans fin : dans l'éditeur, un script qui bloque le jeu plus de 5 secondes est arrêté, avec sa ligne dans la console. Les autres continuent.
 - Commentaires : \`// comme ceci\`
-${type === '3d' ? BLOCKS_3D : type === 'app' ? BLOCKS_UI : ''}
+${type === '3d' ? BLOCKS_3D : type === 'app' ? BLOCKS_UI : BLOCKS_2D}
 ## JavaScript (le langage rapide)
 Comme Blueprint et C++ dans Unreal : MaxyCode pour aller vite, JavaScript pour la puissance. À la création d'un script, choisis « JavaScript » : le fichier \`scripts/Nom.js\` s'exécute tel quel dans le moteur, sans traduction. Fichier > Ouvrir dans VS Code (ou VS Code Insiders, Visual Studio 2022) ouvre le projet avec l'autocomplétion (\`types/maxy.d.ts\`) ; ce que tu enregistres là-bas revient tout seul dans MaxyEngine.
 \`\`\`js

@@ -151,12 +151,14 @@ for (const C of [Sprite2D, Object3D]) {
 // Propriétés (lecture et écriture) que Python transmet à l'objet : self.x = 3 déplace l'objet
 const PY_PROPS = Object.entries(Object.getOwnPropertyDescriptors(Script.prototype)).filter(([, d]) => d.set).map(([k]) => k);
 Script.prototype.playClip = function (clip, once = false) { const a = window.__maxyAnim; if (a) return a.play(this.$.name, clip, once); };
+Script.prototype.touchingSolidTiles = function (map = 'Tuiles') { const A = window.__sc2d && window.__sc2d.api; return !!(A && this.$.t && A.touchingSolid(this.$.t, map)); };
 Script.prototype.stopClip = function () { const a = window.__maxyAnim; if (a) a.stop(this.$.name); };
 
 // Les objets trouvés par Maxy.find() jouent aussi des clips
 for (const C of [Sprite2D, Object3D]) C.prototype.playClip = function (clip, once = false) { const a = window.__maxyAnim; if (a) return a.play(this.name, clip, once); };
 
 // ---------- API globale Maxy ----------
+const api2d = () => { const G = window.__sc2d; if (!G || !G.api) { print('Tuiles et lumières 2D : seulement dans un projet 2D.', 'warn'); return null; } return G.api; };
 function stage() { return state.runtime.getTargetForStage(); }
 const vars = new Proxy({}, {
   get(_o, name) {
@@ -187,6 +189,24 @@ const Maxy = {
   get scene() { return window.__maxySceneName || ''; },
   get is3D() { return !!(state && state.is3d); },
   get world() { return window.__sc3d || null; },
+  /** Cartes de tuiles 2D (sc2d-ext.js) : colonnes et rangées depuis 0, en haut à gauche ; -1 = vide. */
+  tiles: {
+    get: (map, c, r) => { const A = api2d(); return A ? A.tile(map, c, r) : -1; },
+    set: (map, c, r, n) => { const A = api2d(); if (A) A.setTile(map, c, r, n); },
+    at: (map, x, y) => { const A = api2d(); return A ? A.tileAt(map, x, y) : -1; },
+    solidAt: (map, x, y) => { const A = api2d(); return !!(A && A.solidAt(map, x, y)); },
+    fill: (map, c1, r1, c2, r2, n) => { const A = api2d(); if (A) A.fill(map, c1, r1, c2, r2, n); },
+    scroll: (map, x, y) => { const A = api2d(); if (A) A.scroll(map, x, y); }
+  },
+  /** Lumières 2D : Maxy.lights.enabled = true, Maxy.lights.get("Torche").radius = 200. */
+  lights: {
+    get enabled() { const A = api2d(); return !!(A && A.lights().enabled); }, set enabled(v) { const A = api2d(); if (A) A.lights().enabled = !!v; },
+    get darkness() { const A = api2d(); return A ? A.lights().darkness : 0; }, set darkness(v) { const A = api2d(); if (A) A.lights().darkness = Math.max(0, Math.min(1, +v || 0)); },
+    get ambient() { const A = api2d(); return A ? A.lights().ambient : ''; }, set ambient(v) { const A = api2d(); if (A) A.lights().ambient = String(v); },
+    get: name => { const A = api2d(); return (A && A.light(name)) || null; },
+    create: (name, x, y, radius = 160, color = '#ffd9a0') => { const A = api2d(); if (A) A.createLight(name, x, y, radius, color); return A ? A.light(name) : null; },
+    remove: name => { const A = api2d(); if (A) A.deleteLight(name); }
+  },
   THREE: null,
   key(k) { return keys.has(norm(k)); },
   keyPressed(k) { return pressed.has(norm(k)); },

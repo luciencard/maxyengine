@@ -78,6 +78,8 @@ declare namespace Maxy {
     onMessage?(message: string, data?: any): void;
     /** Joue un clip d'animation (assets/animations/Nom.anim). */
     playClip(clip: string, once?: boolean): Promise<void> | void;
+    /** 2D : vrai si l'objet touche une tuile pleine de la carte (sol, mur). */
+    touchingSolidTiles(map?: string): boolean;
     stopClip(): void;
     log(...values: any[]): void;
     x: number; y: number; z: number; direction: number; size: number; visible: boolean; costume: string | number; ghost: number;
@@ -121,6 +123,11 @@ declare namespace Maxy {
   /** -1 à 1 : flèches, ZQSD, WASD, manette. */
   function axis(name: 'horizontal' | 'vertical'): number;
   /** Téléphone et tablette : joystick à l'écran, boutons Saut et Action, inclinaison, vibration. */
+  /** Cartes de tuiles 2D : colonnes et rangées depuis 0, en haut à gauche ; -1 = vide. */
+  const tiles: { get(map: string, c: number, r: number): number; set(map: string, c: number, r: number, tile: number): void; at(map: string, x: number, y: number): number; solidAt(map: string, x: number, y: number): boolean; fill(map: string, c1: number, r1: number, c2: number, r2: number, tile: number): void; scroll(map: string, x: number, y: number): void };
+  interface Light2D { name: string; x: number; y: number; color: string; radius: number; intensity: number; glow: number; flicker: number; follow: string; visible: boolean; shadows: boolean }
+  /** Lumières 2D : Maxy.lights.enabled = true ; Maxy.lights.get("Torche").radius = 200. */
+  const lights: { enabled: boolean; darkness: number; ambient: string; get(name: string): Light2D | null; create(name: string, x: number, y: number, radius?: number, color?: string): Light2D | null; remove(name: string): void };
   const touch: { show(): void; hide(): void; tilt(): { leftRight: number; frontBack: number }; vibrate(ms?: number): void };
   /** Réalité virtuelle (WebXR). */
   const vr: { showButton(show?: boolean): void; readonly active: boolean; pressed(button?: 'trigger' | 'grip' | 'A/X' | 'B/Y' | 'stick', hand?: 'right' | 'left'): boolean; hand(hand?: 'right' | 'left'): { x: number; y: number; z: number } | null };

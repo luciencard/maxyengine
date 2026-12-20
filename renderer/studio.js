@@ -2,6 +2,7 @@
 import * as core from './sc3d-core.js';
 import { SceneView3D } from './scene-view3d.js';
 import { SceneView2D } from './scene-view2d.js';
+import * as d2 from './sc2d.js';
 import { initPlugins } from './plugins.js';
 import { initStore } from './store.js';
 import { initPublish } from './publish.js';
@@ -220,6 +221,16 @@ async function ensureDefaultCostume() {
   if (!allFiles().includes(rel)) { await writeText(rel, LUTIN_SVG); await refreshTree(); }
   return rel;
 }
+/** Le jeu de tuiles fourni, copié dans le projet la première fois. */
+async function ensureTileset() {
+  const rel = 'assets/Tuiles.png';
+  if (!allFiles().includes(rel)) {
+    const buf = new Uint8Array(await (await fetch(d2.TILESET)).arrayBuffer()); let s = '';
+    for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    await studio.writeBinary(DIR, rel, btoa(s)); await refreshTree();
+  }
+  return rel;
+}
 async function createObject(kind, extra = {}, parent = null) {
   if (S.mode !== 'edit') return toast('Arrête le jeu pour modifier la scène.', true);
   snapshot();
@@ -233,6 +244,13 @@ async function createObject(kind, extra = {}, parent = null) {
     def.name = uniqueName(def.name);
     def.parent = parent;
     if (parent) def.position = [0, 1, 0];
+  } else if (kind === 'tilemap') {
+    def = Object.assign(d2.defaultTilemap(core.newId(), uniqueName(extra.name || 'Tuiles')), { tileset: extra.tileset || await ensureTileset() });
+    S.scene.objects.unshift(def); await view.addObject(def); select(def.id); saveScene();      // derrière les lutins
+    status(`« ${def.name} » créé : choisis une tuile dans l'Inspecteur, puis peins dans la scène`); return def;
+  } else if (kind === 'light2d') {
+    def = Object.assign(d2.defaultLight2d(core.newId(), uniqueName(extra.name || 'Lumière')), { x: extra.x || 0, y: extra.y || 0 });
+    const st = S.scene.stage; if (!st.lighting || !st.lighting.enabled) { st.lighting = Object.assign(d2.defaultLighting(), st.lighting || {}, { enabled: true }); toast('Lumières 2D activées pour cette scène (Inspecteur de la scène).'); }
   } else {
     const costume = extra.costume || await ensureDefaultCostume();
     def = { id: core.newId(), name: uniqueName(extra.name || stem(costume) || 'Lutin'), kind: 'sprite', x: extra.x || 0, y: extra.y || 0, size: 100, direction: 90, visible: true, rotationStyle: 'all around', draggable: false, costumes: [costume], sounds: [], script: '' };
@@ -329,6 +347,7 @@ function applyChange(target, path, value, how) {
   else if (how === 'rebuild' || how === 'rebuild+insp') view.updateObject(target);
   else if (how === 'name') { target.name = uniqueName(String(value).trim() || 'Objet', target.id); view.updateObject(target); renderHier(); }
   else if (how === 'draw') view.updateObject(target);
+  else if (how === 'draw+insp') { view.updateObject(target); renderInsp(); }
   else if (how === 'ui') uiEd.render();
   else if (how === 'ui+insp') { uiEd.render(); renderInsp(); }
   else if (how === 'uiName') { target.name = uniqueUiName(String(value).trim() || 'Élément', target.id); uiEd.render(); }
@@ -340,7 +359,7 @@ function applyChange(target, path, value, how) {
 }
 
 // ---------------- Hiérarchie ----------------
-const OBJ_ICON = { rock: 'sphere', tree: 'tree', water: 'globe', terrain: 'mountain', particles: 'sparkles', empty: 'empty', cube: 'box', sphere: 'sphere', cylinder: 'box', cone: 'box', capsule: 'box', plane: 'grid', torus: 'sphere', model: 'box', light: 'light', camera: 'camera', sprite: 'sprite' };
+const OBJ_ICON = { rock: 'sphere', tree: 'tree', water: 'globe', terrain: 'mountain', particles: 'sparkles', empty: 'empty', cube: 'box', sphere: 'sphere', cylinder: 'box', cone: 'box', capsule: 'box', plane: 'grid', torus: 'sphere', model: 'box', light: 'light', camera: 'camera', sprite: 'sprite', tilemap: 'grid', light2d: 'light' };
 function renderHier() {
   if (uiEd) uiEd.render();
   const box = $('#hier');
@@ -412,6 +431,7 @@ $('#hier').addEventListener('contextmenu', e => { if (!e.target.closest('.un-row
 
 function createItems(parent = null) {
   if (S.type !== '3d') return ['Créer', { label: 'Nouveau lutin', ic: 'sprite', fn: () => createObject('sprite') },
+    ...(S.type === '2d' ? [{ label: 'Carte de tuiles', ic: 'grid', fn: () => createObject('tilemap') }, { label: 'Lumière 2D', ic: 'light', fn: () => createObject('light2d') }] : []),
     ...filesBy(core.IMAGE_EXT).slice(0, 12).map(rel => ({ label: `Lutin avec ${base(rel)}`, ic: 'image', fn: () => createObject('sprite', { costume: rel }) }))];
   return [
     'Créer', { label: 'Objet vide', ic: 'empty', key: 'Ctrl+Maj+N', fn: () => createObject('empty', {}, parent) },
@@ -480,6 +500,8 @@ function renderInsp() {
   if (ue) return renderUiInsp(box, ue);
   const o = findObj(S.sel);
   if (o && S.type === '3d') return renderObj3D(box, o);
+  if (o && o.kind === 'tilemap') return renderTilemap(box, o);
+  if (o && o.kind === 'light2d') return renderLight2d(box, o);
   if (o) return renderSprite(box, o);
   if (S.type === '3d') return renderEnv(box);
   return renderStage(box);
@@ -637,7 +659,7 @@ function renderSprite(box, o) {
   let html = head(o, 'sprite');
   html += comp('transform', 'move', 'Transformation 2D', `${lbl('X', 'x', 1)}${num('x', o.x, 1)}${lbl('Y', 'y', 1)}${num('y', o.y, 1)}${lbl('Taille %', 'size', 1)}${num('size', o.size, 1)}
     ${lbl('Direction', 'direction', 1)}${num('direction', o.direction, 1)}${lbl('Rotation')}${selectF('rotationStyle', o.rotationStyle, [['all around', 'Dans tous les sens'], ['left-right', 'Gauche-droite'], ["don't rotate", 'Ne pas tourner']])}
-    ${lbl('Déplaçable')}${check('draggable', o.draggable, 'Pendant le jeu')}`);
+    ${lbl('Déplaçable')}${check('draggable', o.draggable, 'Pendant le jeu')}${S.scene.stage.lighting && S.scene.stage.lighting.enabled ? lbl('Ombre') + check('shadow', !!o.shadow, 'Arrête les lumières 2D') : ''}`);
   html += comp('costumes', 'image', 'Costumes', thumbs(o.costumes, 'image'));
   html += comp('sounds', 'volume', 'Sons', thumbs(o.sounds, 'sound'));
   if (o.prefab) html += prefabComp(o);
@@ -649,16 +671,71 @@ function renderSprite(box, o) {
   bindInsp(box, o, k => k === 'name' ? 'name' : 'draw');
   bindLists(box, o);
 }
+// Carte de tuiles : palette, outils, taille. Le pinceau choisi ici sert dans la vue Scène (scene-view2d.js).
+const BRUSH = { tile: 0, tool: 'paint' };
+function renderTilemap(box, o) {
+  const img = tilesetImage(o.tileset, () => { if (findObj(S.sel) === o) renderInsp(); });
+  const t = +o.tile || 32, per = img ? Math.max(1, Math.floor(img.naturalWidth / t)) : 0, count = img ? per * Math.max(1, Math.floor(img.naturalHeight / t)) : 0, z = 34 / t;
+  if (BRUSH.tile >= count && count) BRUSH.tile = 0;
+  const names = o.tileset === 'assets/Tuiles.png' ? d2.TILE_NAMES : [];
+  const cell = i => `<button class="tm-cell${BRUSH.tile === i && BRUSH.tool !== 'erase' ? ' on' : ''}" data-tile="${i}" title="${esc((names[i] ? names[i] + ' · ' : '') + 'tuile ' + i + (d2.isSolid(o, i) ? ' · pleine' : ''))}" style="background:url('${esc(resolveUrl(o.tileset))}') -${(i % per) * t * z}px -${Math.floor(i / per) * t * z}px / ${img ? img.naturalWidth * z : 0}px auto">${d2.isSolid(o, i) ? '<i></i>' : ''}</button>`;
+  const tool = (k, ic, text) => `<button class="un-btn sm${BRUSH.tool === k ? ' primary' : ''}" data-tool="${k}">${icon(ic, 12)}${text}</button>`;
+  let html = head(o, 'grid');
+  html += comp('tiles', 'grid', 'Carte de tuiles', `<div class="full in-row2" style="gap:6px">${tool('paint', 'edit', 'Peindre')}${tool('erase', 'x', 'Gomme')}${tool('fill', 'layers', 'Remplir')}</div>
+    <div class="full tm-pal">${img ? Array.from({ length: count }, (_, i) => cell(i)).join('') : '<span class="in-note">Chargement de l\u2019image…</span>'}</div>
+    ${lbl('Tuile choisie')}${check('_solid', d2.isSolid(o, BRUSH.tile), 'Pleine : bloque et fait de l\u2019ombre')}
+    <div class="full in-note">Dans la scène : clic pour peindre, clic droit pour gommer. Remplir : toute la zone de la même tuile.</div>
+    ${lbl('Image des tuiles')}${selectF('tileset', o.tileset, filesBy(core.IMAGE_EXT).filter(r => !/\.svg$/i.test(r)).map(r => [r, base(r)]))}
+    ${lbl('Taille dans l\u2019image (px)', 'tile', 1)}${num('tile', o.tile, 1)}${lbl('Taille dans la scène (px)', 'size', 1)}${num('size', o.size, 1)}
+    ${lbl('Colonnes')}<input class="f" data-dim="cols" value="${o.cols}">${lbl('Rangées')}<input class="f" data-dim="rows" value="${o.rows}">
+    ${lbl('Coin haut-gauche X', 'x', 1)}${num('x', o.x, 1)}${lbl('Coin haut-gauche Y', 'y', 1)}${num('y', o.y, 1)}
+    ${lbl('Ombres')}${check('shadows', o.shadows !== false, 'Les tuiles pleines arrêtent les lumières 2D')}
+    <div class="full in-note">En jeu, la carte est un lutin : <code>touching [${esc(o.name)} v]?</code> marche. Blocs : <code>&lt;touching solid tiles of [${esc(o.name)}]?&gt;</code>, <code>set tile at column (3) row (5) of [${esc(o.name)}] to (2)</code>, <code>(tile at x: (0) y: (0) of [${esc(o.name)}])</code>, <code>scroll tile map [${esc(o.name)}] to x: (0) y: (0)</code>.</div>`);
+  html += scriptComp(o);
+  box.innerHTML = html;
+  const sol = box.querySelector('[data-k="_solid"]'); sol.removeAttribute('data-k');      // pas une propriété de la carte : géré ci-dessous
+  bindInsp(box, o, k => (k === 'name' ? 'name' : k === 'tileset' || k === 'tile' ? 'draw+insp' : 'draw'));
+  box.querySelectorAll('[data-tile]').forEach(b => b.onclick = () => { BRUSH.tile = +b.dataset.tile; if (BRUSH.tool === 'erase') BRUSH.tool = 'paint'; syncBrush(); renderInsp(); });
+  box.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => { BRUSH.tool = b.dataset.tool; syncBrush(); renderInsp(); });
+  { sol.onchange = () => { snapshot(); const s = new Set(o.solid || d2.BASE_SOLID); sol.checked ? s.add(BRUSH.tile) : s.delete(BRUSH.tile); o.solid = [...s].sort((a, b) => a - b); o.version = (o.version || 0) + 1; saveScene(); view.draw(); renderInsp(); }; }
+  box.querySelectorAll('[data-dim]').forEach(inp => inp.onchange = () => { const v = Math.round(+inp.value); if (!(v >= 1 && v <= 1000)) { inp.value = o[inp.dataset.dim]; return toast('Entre un nombre entre 1 et 1000.', true); } snapshot(); d2.resize(o, inp.dataset.dim === 'cols' ? v : o.cols, inp.dataset.dim === 'rows' ? v : o.rows); saveScene(); view.draw(); });
+  syncBrush();
+}
+const TILESETS = new Map();
+function tilesetImage(rel, onload) {
+  let im = TILESETS.get(rel);
+  if (!im) { im = new Image(); im.onload = () => onload && onload(); im.src = resolveUrl(rel); TILESETS.set(rel, im); }
+  return im.complete && im.naturalWidth ? im : null;
+}
+function syncBrush() { if (view && 'brush' in view) view.brush = { ...BRUSH }; }
+function renderLight2d(box, o) {
+  const sprites = S.scene.objects.filter(x => x.kind === 'sprite').map(x => [x.name, x.name]);
+  let html = head(o, 'light');
+  html += comp('light2d', 'light', 'Lumière 2D', `${lbl('X', 'x', 1)}${num('x', o.x, 1)}${lbl('Y', 'y', 1)}${num('y', o.y, 1)}
+    ${lbl('Suit le lutin')}${selectF('follow', o.follow || '', [['', '(aucun)'], ...sprites])}
+    ${lbl('Couleur')}${color('color', o.color)}${lbl('Portée (px)')}${range('radius', o.radius, 10, 600, 1)}
+    ${lbl('Intensité')}${range('intensity', o.intensity, 0, 2, 0.01)}${lbl('Halo')}${range('glow', o.glow, 0, 1, 0.01)}
+    ${lbl('Vacillement')}${range('flicker', o.flicker, 0, 1, 0.01)}${lbl('Ombres')}${check('shadows', o.shadows !== false, 'Arrêtée par les tuiles pleines et les lutins « Ombre »')}
+    <div class="full in-note">${S.scene.stage.lighting && S.scene.stage.lighting.enabled ? 'Vacillement : comme une torche ou un feu. Blocs : <code>light [' + esc(o.name) + '] follows [Joueur]</code>, <code>set light [' + esc(o.name) + '] [radius v] to (200)</code>.' : 'Les lumières 2D sont éteintes : coche « Lumières 2D » dans l\u2019Inspecteur de la scène (clique dans le vide de la scène).'}</div>`);
+  box.innerHTML = html;
+  bindInsp(box, o, k => (k === 'name' ? 'name' : 'draw'));
+}
 function renderStage(box) {
   const st = S.scene.stage;
   let html = `<div class="in-head"><span class="big">${icon(S.type === 'app' ? 'app' : 'image', 18)}</span><b>${S.type === 'app' ? 'Application' : 'Scène'}</b></div>`;
   html += comp('backdrops', 'image', 'Arrière-plans', `<div class="full in-list">${st.backdrops.map((rel, i) => `<div class="in-item"><img src="${esc(resolveUrl(rel))}" alt=""><span>${esc(base(rel))}</span><button class="un-ibtn" data-list="backdrop" data-up="${i}"${i ? '' : ' disabled'} title="Mettre en premier">${icon('chevronDown', 12)}</button><button class="un-ibtn" data-list="backdrop" data-del="${i}" title="Retirer">${icon('x', 12)}</button></div>`).join('') || '<span class="in-note">Fond blanc</span>'}
     <button class="un-btn sm" data-add="backdrop">${icon('plus', 12)}Ajouter</button></div>`);
+  if (S.type === '2d') {
+    const L = st.lighting = Object.assign(d2.defaultLighting(), st.lighting || {});
+    html += comp('lighting', 'light', 'Lumières 2D', `${lbl('Lumières')}${check('lighting.enabled', !!L.enabled, 'Activées')}
+      ${L.enabled ? `${lbl('Obscurité')}${range('lighting.darkness', L.darkness, 0, 1, 0.01)}${lbl('Couleur de l\u2019ombre')}${color('lighting.ambient', L.ambient)}` : ''}
+      <div class="full in-note">Ajoute des lumières avec Créer, Lumière 2D. Les tuiles pleines et les lutins « Ombre » arrêtent la lumière. Blocs : <code>turn 2D lights [on v]</code>, <code>set darkness to (80) %</code>.</div>`);
+  }
   html += scriptComp(st);
   html += projectComp();
   box.innerHTML = html;
   box.querySelectorAll('[data-up] .ic').forEach(i => { i.style.transform = 'rotate(180deg)'; });
-  bindInsp(box, st, () => 'draw');
+  bindInsp(box, st, k => (k === 'lighting.enabled' ? 'draw+insp' : 'draw'));
   bindLists(box, st);
 }
 function projectComp() {
@@ -1109,9 +1186,10 @@ async function dropAsset(rel, point, onId) {
     if ((k === 'image' || k === 'texture') && target && target.mesh) { applyChange(target, 'mesh.texture', rel, 'rebuild'); renderInsp(); return status(`Texture appliquée à « ${target.name} »`); }
     if (k === 'sc' && target) { snapshot(); target.script = rel; saveScene(); renderHier(); renderInsp(); return; }
   } else {
-    if (k === 'image' && target) { snapshot(); target.costumes.push(rel); view.updateObject(target); saveScene(); renderInsp(); return status(`Costume ajouté à « ${target.name} »`); }
+    if (k === 'image' && target && target.kind === 'tilemap') { snapshot(); target.tileset = rel; view.updateObject(target); saveScene(); renderInsp(); return status(`Jeu de tuiles de « ${target.name} » : ${base(rel)}`); }
+    if (k === 'image' && target && target.kind === 'sprite') { snapshot(); target.costumes.push(rel); view.updateObject(target); saveScene(); renderInsp(); return status(`Costume ajouté à « ${target.name} »`); }
     if (k === 'image') return createObject('sprite', { costume: rel, x: point ? point[0] : 0, y: point ? point[1] : 0 });
-    if (k === 'sound' && target) { snapshot(); target.sounds.push(rel); saveScene(); renderInsp(); return; }
+    if (k === 'sound' && target && target.kind === 'sprite') { snapshot(); target.sounds.push(rel); saveScene(); renderInsp(); return; }
     if (k === 'sc' && target) { snapshot(); target.script = rel; saveScene(); renderHier(); renderInsp(); return; }
   }
   toast('Cet asset ne peut pas être déposé ici.', true);
@@ -1404,6 +1482,7 @@ async function runScene(sc, scene, vars, name, debug = DBG.on) {
   await sc.loadExtension(EXTUI);
   await sc.loadExtension(EXTPLUS);
   if (S.type === '3d') await sc.loadExtension(EXT3D);
+  if (S.type === '2d') await sc.loadExtension(EXT2D);
   frame.contentWindow.__scProject = { type: S.type, scene: JSON.parse(JSON.stringify(scene)), base: S.base };
   frame.contentWindow.__maxySceneName = name;
   frame.contentWindow.__maxyGoToScene = goToScene;
@@ -2126,6 +2205,7 @@ async function onEngineFrameLoad(doc) {
   } catch (e) { $('#engineLoading').textContent = cleanErr(e); log('error', cleanErr(e)); }
 }
 const EXT3D = new URL('sc3d-ext.js', location.href).href;
+const EXT2D = new URL('sc2d-ext.js', location.href).href;
 const EXTUI = new URL('scui-ext.js', location.href).href;
 const EXTPLUS = new URL('maxy-ext.js', location.href).href;
 async function readScript(rel) {
@@ -2143,8 +2223,10 @@ function playSpec(scene = S.scene) {
       names.add(o.name);
       sprites.push({ name: o.name, visible: false, costumes: [] });
     } else {
+      if (o.kind === 'light2d') continue;      // une lumière n'est pas un lutin : dessinée par sc2d-ext.js
       if (names.has(o.name)) { log('warn', `Deux lutins s'appellent « ${o.name} ».`); continue; }
       names.add(o.name);
+      if (o.kind === 'tilemap') { sprites.push({ name: o.name, x: 0, y: 0, size: 100, direction: 90, visible: o.visible !== false, rotationStyle: "don't rotate", costumes: [], sounds: [] }); continue; }
       sprites.push({ name: o.name, x: o.x, y: o.y, size: o.size, direction: o.direction, visible: o.visible !== false, rotationStyle: o.rotationStyle, draggable: o.draggable, costumes: o.costumes.map(rel => ({ rel, name: stem(rel) })), sounds: o.sounds.map(rel => ({ rel, name: stem(rel) })) });
     }
   }
@@ -2588,7 +2670,7 @@ function setupMonaco() {
     if (S.type !== '3d') { $('#tools').style.display = 'none'; $('#spaceBtn').style.display = 'none'; $('#snapBtn').style.display = 'none'; $('#focusBtn').style.display = 'none'; }
     $('#sceneHint').textContent = S.type === '3d'
       ? 'Clic : sélectionner  ·  Clic droit : tourner  ·  Clic droit + ZQSD : se déplacer  ·  Molette : zoom  ·  W E R : outils'
-      : 'Glisse un lutin pour le placer  ·  Flèches : déplacer d\'un pixel  ·  Ctrl : aimanter à 10';
+      : 'Glisse un lutin pour le placer  ·  Flèches : déplacer d\'un pixel  ·  Ctrl : aimanter à 10  ·  Carte de tuiles : clic pour peindre, clic droit pour gommer';
     renderTabs(); activateTab('scene');
     renderFolders(); renderAssets(); showBottom('project');
     initUiEditor();

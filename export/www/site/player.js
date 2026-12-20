@@ -126,8 +126,10 @@ function playSpec(project, log) {
       names.add(o.name);
       sprites.push({ name: o.name, visible: false, costumes: [] });
     } else {
+      if (o.kind === 'light2d') continue;      // dessinée par sc2d-ext.js, pas un lutin
       if (names.has(o.name)) continue;
       names.add(o.name);
+      if (o.kind === 'tilemap') { sprites.push({ name: o.name, x: 0, y: 0, size: 100, direction: 90, visible: o.visible !== false, rotationStyle: "don't rotate", costumes: [], sounds: [] }); continue; }
       sprites.push({ name: o.name, x: o.x, y: o.y, size: o.size, direction: o.direction, visible: o.visible !== false, rotationStyle: o.rotationStyle, draggable: o.draggable,
         costumes: o.costumes.map(rel => ({ rel, name: stem(rel) })), sounds: o.sounds.map(rel => ({ rel, name: stem(rel) })) });
     }
@@ -258,6 +260,7 @@ export async function runGame(frame, id, archive, log = () => {}, step = () => {
     await sc.loadExtension(ext('scui-ext.js'));
     await sc.loadExtension(ext('maxy-ext.js'));
     if (project.type === '3d') await sc.loadExtension(ext('sc3d-ext.js'));
+    if (project.type === '2d') await sc.loadExtension(ext('sc2d-ext.js'));
     win.__scProject = { type: project.type, scene: JSON.parse(JSON.stringify(scene)), base: `/jeux-cache/${id}/` };
     win.__maxySceneName = name;
     win.__maxyGoToScene = goToScene;
