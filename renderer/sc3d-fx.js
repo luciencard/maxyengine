@@ -111,7 +111,7 @@ void main() {
   vQ = aQ; vC = aC; vHeat = aV.w; vU = position.xy * 2.0;
   float kind = aQ.w, size = aP.w; vRot = vec2(cos(aQ.x), sin(aQ.x));
   vec4 c = viewMatrix * vec4(aP.xyz, 1.0); vec3 m;
-  if (kind > 8.5 && kind < 9.5) { m = (viewMatrix * vec4(aP.x + position.x * size, uFloor + 0.03 + size * 0.004, aP.z + position.y * size, 1.0)).xyz; vPx = 1.0; }
+  if (kind > 8.5 && kind < 9.5) { m = (viewMatrix * vec4(aP.x + position.x * size, uFloor + 0.012, aP.z + position.y * size, 1.0)).xyz * 0.996; vPx = 1.0; }      // un rien plus près de l'œil : ni scintillement avec le sol, ni bande au pied des objets
   else {
     vec3 v = mat3(viewMatrix) * aV.xyz; float sp = length(v), px = -c.z * uPx;
     if (aV.w > 0.0 && sp > 0.02) {
@@ -180,7 +180,7 @@ void main() {
   else { float g = max(0.0, 1.0 - r); a *= g * g * g + 0.25 * exp(-r * r * 14.0); c *= 4.0; add = 1.0; }
   // ni couture avec le sol, ni image plate devant la caméra
   if ((k > 0.5 && k < 3.5) || k > 9.5) a *= smoothstep(uFloor - 0.02, uFloor + 0.10 + 0.21 * (1.0 - t), vWy);
-  if (k < 3.5 || k > 9.5) a *= smoothstep(0.15, 1.3, vZ);
+  if (k < 4.5 || k > 9.5) a *= smoothstep(0.15, 1.3, vZ); else if (k < 8.5) a *= smoothstep(0.1, 0.5, vZ);      // une étincelle qui frôle l'œil remplirait l'écran
   if (uFog.w > 0.0) { float fg = smoothstep(uFogR.x, uFogR.y, vZ); if (add > 0.5) c *= 1.0 - fg * 0.8; else c = mix(c, uFog.rgb, fg); }
   if (a < 0.003) discard;
   gl_FragColor = vec4(c, 1.0);
