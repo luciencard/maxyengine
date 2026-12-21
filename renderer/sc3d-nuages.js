@@ -15,16 +15,16 @@ export function carteCiel() {
   const val = (C, g) => { const r = alea(g), G = Float32Array.from({ length: C * C }, r); return (x, y) => { const a = x * C, b = y * C, i = Math.floor(a), j = Math.floor(b); let f = a - i, h = b - j; f = f * f * (3 - 2 * f); h = h * h * (3 - 2 * h); const p = (j % C) * C, q = ((j + 1) % C) * C, k = i % C, l = (i + 1) % C; return (G[p + k] * (1 - f) + G[p + l] * f) * (1 - h) + (G[q + k] * (1 - f) + G[q + l] * f) * h; }; };
   const cel = (C, g) => { const r = alea(g), P = Float32Array.from({ length: C * C * 2 }, r); return (x, y) => { const a = x * C, b = y * C, i = Math.floor(a), j = Math.floor(b); let m = 9; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const q = (((j + v + C) % C) * C + ((i + u + C) % C)) * 2, dx = i + u + P[q] - a, dy = j + v + P[q + 1] - b, d = dx * dx + dy * dy; if (d < m) m = d; } return 1 - Math.min(1, Math.sqrt(m)); }; };
   const a = val(5, 1), b = val(11, 2), c = val(23, 3), d = cel(11, 4), e = cel(24, 5), g = val(7, 7), h = val(15, 8), z = val(3, 9);
-  const R = new Float32Array(N), data = new Uint8Array(N * 4), H = new Uint32Array(4097);
+  const R = new Float32Array(N), data = new Uint16Array(N * 4), demi = THREE.DataUtils.toHalfFloat, H = new Uint32Array(4097);
   for (let y = 0, i = 0; y < S; y++) for (let x = 0; x < S; x++, i++) {
     const u = x / S, v = y / S;
-    R[i] = a(u, v) * 0.34 + b(u, v) * 0.20 + c(u, v) * 0.08 + d(u, v) * 0.28 + e(u, v) * 0.10; H[(R[i] * 4096) | 0]++;
-    data[i * 4 + 1] = Math.max(0, Math.min(1, (g(u, v) * 0.65 + h(u, v) * 0.35 - 0.2) / 0.6)) * 255; data[i * 4 + 2] = z(u, v) * 255; data[i * 4 + 3] = 255;
+    R[i] = a(u, v) * 0.34 + b(u, v) * 0.20 + c(u, v) * 0.08 + d(u, v) * 0.31 + e(u, v) * 0.07; H[(R[i] * 4096) | 0]++;
+    data[i * 4 + 1] = demi(Math.max(0, Math.min(1, (g(u, v) * 0.65 + h(u, v) * 0.35 - 0.2) / 0.6))); data[i * 4 + 2] = demi(z(u, v)); data[i * 4 + 3] = demi(1);
   }
   const rang = new Float32Array(4098); for (let i = 0; i < 4097; i++) rang[i + 1] = rang[i] + H[i] / N;
-  for (let i = 0; i < N; i++) { const w = R[i] * 4096, k = w | 0; data[i * 4] = (rang[k] + (rang[k + 1] - rang[k]) * (w - k)) * 255; }
-  const t = new THREE.DataTexture(data, S, S, THREE.RGBAFormat, THREE.UnsignedByteType);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+  for (let i = 0; i < N; i++) { const w = R[i] * 4096, k = w | 0; data[i * 4] = demi(rang[k] + (rang[k + 1] - rang[k]) * (w - k)); }
+  const t = new THREE.DataTexture(data, S, S, THREE.RGBAFormat, THREE.HalfFloatType);      // 16 bits : avec 8, des marches se voient sur les flancs
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
   return (CIEL = t);
 }
 
@@ -80,28 +80,35 @@ uniform float uK, uCover, uBase, uEp, uDens, uSteps, uTemps, uCirrus; uniform in
 uniform vec3 uSun, uLight, uAmbTop, uAmbBot, uHaze, uShift; uniform vec2 uTaille, uDecal;
 float hg(float mu, float g) { float a = 1.0 - g * g, b = 1.0 + g * g - 2.0 * g * mu; return a / (b * sqrt(b)); }
 // Densité au point q (en mètres, base à ${BASE}). lod : finesse ; fin : petites bosses comprises ; hf : hauteur dans le nuage
-float gTop;
+float gTop; vec3 gAl = vec3(0.0);      // gAl : décalage au hasard d'une case du bruit, différent à chaque image : moyenné, il efface les arêtes entre les cases
+// Lecture lisse de la carte (cubique) : en lecture simple, chaque case de la carte laisse une arête verticale sur les flancs
+vec4 carte(vec2 uv, float lod) {
+  if (lod > 1.6) return textureLod(uMap, uv, 0.0);
+  vec2 p = uv * ${CARTE}.0 - 0.5, i = floor(p), f = p - i, g = 1.0 - f, w0 = g * g * g / 6.0, w1 = 2.0 / 3.0 - 0.5 * f * f * (2.0 - f), w2 = 2.0 / 3.0 - 0.5 * g * g * (2.0 - g), w3 = f * f * f / 6.0, a = w0 + w1, b = w2 + w3;
+  vec2 u = (i - 0.5 + w1 / a) / ${CARTE}.0, v = (i + 1.5 + w3 / b) / ${CARTE}.0;
+  return (textureLod(uMap, u, 0.0) * a.x + textureLod(uMap, vec2(v.x, u.y), 0.0) * b.x) * a.y + (textureLod(uMap, vec2(u.x, v.y), 0.0) * a.x + textureLod(uMap, v, 0.0) * b.x) * b.y;
+}
 float dens(vec3 q, float lod, bool fin, out float hf) {
   float h = (q.y - uBase) / uEp; hf = 0.0; if (h <= 0.0 || h >= 1.0) return 0.0;
-  vec2 uv = q.xz / ${TUILE}.0; vec4 m = textureLod(uMap, uv, max(0.0, lod - 0.5));
+  vec2 uv = q.xz / ${TUILE}.0; vec4 m = carte(uv, lod);
   float zone = textureLod(uMap, uv * 0.23 + 0.37, 0.0).b - 0.5, cv = (m.r - 1.0 + uCover * (1.0 + zone * 0.7)) / 0.45;
   if (cv <= -0.25) return 0.0;
-  float couv = smoothstep(0.7, 1.0, uCover), n = textureLod(uNoise, q / 4300.0, max(0.0, lod)).r;
-  cv = clamp(cv + (n - 0.55) * 0.55 * smoothstep(0.0, 0.25, h), 0.0, 1.0); if (cv <= 0.0) return 0.0;      // la silhouette change avec la hauteur
-  float top = mix(0.16 + 0.84 * m.g * m.g, 0.55 + 0.4 * m.g, couv) * (0.30 + 0.70 * sqrt(cv));
+  float couv = smoothstep(0.7, 1.0, uCover), n = textureLod(uNoise, q / 4300.0 + gAl, max(0.0, lod)).r;
+  cv = clamp(cv + (n - 0.55) * 0.42 * smoothstep(0.0, 0.25, h), 0.0, 1.0); if (cv <= 0.0) return 0.0;      // la silhouette change avec la hauteur
+  float top = mix(0.16 + 0.84 * m.g * m.g, 0.55 + 0.4 * m.g, couv) * (0.14 + 0.86 * sqrt(smoothstep(0.0, 0.9, cv)));
   gTop = top; h -= (0.62 - n) * 210.0 / uEp; if (h <= 0.0) return 0.0;      // le dessous ondule
   hf = h / top; if (hf >= 1.0) return 0.0;
   // fond plat, flancs qui montent, sommet en dôme
   float e = 1.0 - smoothstep(0.0, mix(0.70, 0.3, couv), cv), dp = smoothstep(0.0, 60.0 / uEp, h) * mix(clamp(1.18 - sqrt(e * e + 0.85 * hf * hf), 0.0, 1.0), sqrt(1.0 - hf * hf) * (1.0 - e), couv);
   float x = dp * 1.12 - (1.0 - n) * mix(0.62, 0.60, couv); if (x <= 0.0) return 0.0;
   // bourgeons : dessous effiloché, sommet en chou-fleur, de trois tailles
-  float haut = smoothstep(0.02, 0.22, hf), garde = 1.0 - 0.75 * smoothstep(0.25, 0.9, x), k = mix(1.0 + 0.45 * e, 0.6, couv);      // un petit nuage est plus déchiqueté
+  float haut = smoothstep(-0.05, 0.10, hf), garde = 1.0 - 0.75 * smoothstep(0.25, 0.9, x), k = mix(1.0 + 0.45 * e, 0.6, couv);      // un petit nuage est plus déchiqueté
  
-  float g = textureLod(uNoise, q / 2300.0 + vec3(0.0, -uTemps * 0.0004, 0.0), max(0.0, lod + 0.9)).g; x -= mix(g * 0.5, 1.0 - g, haut) * 0.62 * k * garde;
+  float g = textureLod(uNoise, q / 2300.0 + gAl + vec3(0.0, -uTemps * 0.0004, 0.0), max(0.0, lod + 0.9)).g; x -= mix(g * 0.5, 1.0 - g, haut) * 0.62 * k * garde;
   if (x <= 0.0) return 0.0;
-  if (fin) { float g2 = textureLod(uNoise, q.zxy / 690.0 + vec3(0.0, -uTemps * 0.0012, 0.0), max(0.0, lod + 2.6)).g; x -= mix(g2, 1.0 - g2, haut) * 0.42 * k * (1.0 - smoothstep(0.0, 0.42, x)); }
+  if (fin) { float g2 = textureLod(uNoise, q.zxy / 690.0 + gAl + vec3(0.0, -uTemps * 0.0012, 0.0), max(0.0, lod + 2.6)).g; x -= mix(g2, 1.0 - g2, haut) * 0.62 * k * (1.0 - smoothstep(0.0, 0.62, x)); }
   else x -= 0.05;
-  return clamp(x * mix(7.5, 3.5, couv), 0.0, 1.0) * mix(0.55, 1.0, smoothstep(0.0, 0.5, hf)) * uDens;
+  return clamp(x * mix(3.6, 3.0, couv), 0.0, 1.0) * mix(0.55, 1.0, smoothstep(0.0, 0.5, hf)) * uDens;
 }
 void main() {
   vec2 px = gl_FragCoord.xy; vec3 rd = rayon((px + uDecal) / uTaille), ro = vec3(uOeil.x + uShift.x, uOeil.y, uOeil.z + uShift.z) * uK;
@@ -113,15 +120,16 @@ void main() {
     // Lumière qui rebondit : trois ordres, de plus en plus diffus et de moins en moins absorbés
     vec3 ph = vec3(mix(hg(mu, 0.80), hg(mu, -0.25), 0.4), mix(hg(mu, 0.42), hg(mu, -0.12), 0.4), mix(hg(mu, 0.18), 1.0, 0.5)); ph.x = min(ph.x, 9.0);
     float j = fract(52.9829189 * fract(dot(px + 5.588238 * float(uImage % 64), vec2(0.06711056, 0.00583715))));
+    gAl = (fract(vec3(j, j * 7.1317 + 0.37 * float(uImage % 64), j * 13.733 + 0.618034 * float(uImage % 64))) - 0.5) / float(textureSize(uNoise, 0).x);
     float t = t0, fin = 0.0, gros = max(42.0, t * 0.020); t += gros * j;
     for (int i = 0; i < 160; i++) {
       if (float(i) >= uSteps || t > t1 || T < 0.012) break;
-      vec3 p = ro + rd * t; float pas = max(13.0, t * 0.0060), lod = log2(max(1.0, t) * 0.0020 / 30.0), d = dens(p, lod, true, hf);
+      vec3 p = ro + rd * t; float pas = max(9.0, t * 0.0036), lod = log2(max(1.0, t) * 0.0020 / 30.0), d = dens(p, lod, true, hf);
       if (d > 0.0 && fin <= 0.0) { t = max(t0, t - gros) + pas * j; fin = gros / pas + 4.0; gros = pas; continue; }     // bord trouvé : on recule, puis on avance finement
       if (d > 0.0) {
         float od = 0.0, l = 16.0, s = 0.0, hh, base2 = hf, ep = gTop;
         for (int k = 0; k < 5; k++) { od += dens(p + uSun * (s + l * (0.3 + 0.5 * j)), max(lod, -2.0) + float(k) * 0.7, k < 2, hh) * l; s += l; l *= 2.1; }
-        od *= 0.050;
+        od *= 0.075;
         vec3 at = exp(-od * vec3(1.0, 0.32, 0.085)); float so = dot(at * ph, vec3(0.42, 0.32, 0.27));
         float ciel = mix(0.55, 1.0, base2) * mix(1.0, uCover > 0.8 ? 0.8 : 0.42, dens(p + vec3(0.0, 85.0, 0.0), max(lod, 0.0), false, hh)) * mix(1.0, 2.1 - 1.7 * ep, uCover > 0.8 ? 1.0 : 0.3);      // les creux et le dessous des nuages épais voient moins de ciel
         vec3 S = uLight * so + mix(uAmbBot, uAmbTop, smoothstep(0.0, 0.9, base2)) * ciel;
