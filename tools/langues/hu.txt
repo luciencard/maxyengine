@@ -1361,3 +1361,40 @@
 1360|Igen, segítségként (ötletek, kód, szövegek)
 1361|Igen, a játék képeihez, hangjaihoz vagy zenéihez
 1362|Nem támogatott modellformátum: .
+1363|Balra-jobbra
+1364|(nincs)
+1365|(nincs)
+1366|(nincs klip)
+1367|Föld
+1368|Kő
+1369|Tégla
+1370|Fa
+1371|Jég
+1372|Láva
+1373|Lombozat
+1374|Macskakő
+1375|Tüskék
+1376|Láda
+1377|Tömör
+1378|Méret a képen (px)
+1379|Méret a jelenetben (px)
+1380|Város: üzletek
+1381|Város: házak
+1382|Város: utak
+1383|Autók
+1384|Sugárvetők
+1385|Űr
+1386|Platformok
+1387|Túlélés
+1388|Bútorok
+1389|Ételek
+1390|Kastély
+1391|Mini szereplők
+1392|Kockaszereplők
+1393|Toronyvédelem
+1394|Fantasy falu
+1395|Kalózok
+1396|Temető
+1397|Sci-fi hangok
+1398|Prototípus textúrák
+1399|Felület (gombok, panelek)

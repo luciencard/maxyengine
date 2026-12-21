@@ -1361,3 +1361,40 @@
 1360|Ja, som hjälp (idéer, kod, texter)
 1361|Ja, för spelets bilder, ljud eller musik
 1362|Modellformatet stöds inte: .
+1363|Vänster-höger
+1364|(ingen)
+1365|(ingen)
+1366|(inget klipp)
+1367|Jord
+1368|Sten
+1369|Tegel
+1370|Trä
+1371|Is
+1372|Lava
+1373|Lövverk
+1374|Kullersten
+1375|Piggar
+1376|Låda
+1377|Solid
+1378|Storlek i bilden (px)
+1379|Storlek i scenen (px)
+1380|Stad: butiker
+1381|Stad: hus
+1382|Stad: vägar
+1383|Bilar
+1384|Blasters
+1385|Rymden
+1386|Plattformar
+1387|Överlevnad
+1388|Möbler
+1389|Mat
+1390|Slott
+1391|Minifigurer
+1392|Blockfigurer
+1393|Tornförsvar
+1394|Fantasyby
+1395|Pirater
+1396|Kyrkogård
+1397|Science fiction-ljud
+1398|Prototyptexturer
+1399|Gränssnitt (knappar, paneler)

@@ -470,7 +470,7 @@ function objectMenu(id) {
     { label: 'Supprimer', ic: 'trash', key: 'Suppr', fn: deleteSel },
     '-',
     S.type === '3d' && { label: 'Cadrer dans la vue Scène', ic: 'maximize', key: 'F', fn: () => { activateTab('scene'); view.focus(id); } },
-    o.script ? { label: `Ouvrir ${base(o.script)}`, ic: 'fileCode', fn: () => openScript(o.script) } : { label: 'Ajouter un script…', ic: 'fileCode', fn: () => newScriptFor(o) },
+    o.script ? { label: `${window.maxyLangue.tr('Ouvrir')} ${base(o.script)}`, ic: 'fileCode', fn: () => openScript(o.script) } : { label: 'Ajouter un script…', ic: 'fileCode', fn: () => newScriptFor(o) },
     '-', o.prefab ? { label: 'Appliquer au prefab', ic: 'copy', fn: () => applyPrefab(o.id) } : { label: 'Créer un prefab', ic: 'copy', fn: () => makePrefab(o.id) },
     S.type === '3d' && '-', S.type === '3d' && { label: 'Détacher du parent', ic: 'layers', disabled: !o.parent, fn: () => reparent(id, null) },
     ...(S.type === '3d' ? ['-', ...createItems(id).slice(1).filter(x => typeof x !== 'string' || x === '-').slice(0, 9).map(it => it === '-' ? null : { ...it, label: `Enfant : ${it.label}` })] : [])
@@ -678,7 +678,7 @@ function renderTilemap(box, o) {
   const t = +o.tile || 32, per = img ? Math.max(1, Math.floor(img.naturalWidth / t)) : 0, count = img ? per * Math.max(1, Math.floor(img.naturalHeight / t)) : 0, z = 34 / t;
   if (BRUSH.tile >= count && count) BRUSH.tile = 0;
   const names = o.tileset === 'assets/Tuiles.png' ? d2.TILE_NAMES : [];
-  const cell = i => `<button class="tm-cell${BRUSH.tile === i && BRUSH.tool !== 'erase' ? ' on' : ''}" data-tile="${i}" title="${esc((names[i] ? names[i] + ' · ' : '') + 'tuile ' + i + (d2.isSolid(o, i) ? ' · pleine' : ''))}" style="background:url('${esc(resolveUrl(o.tileset))}') -${(i % per) * t * z}px -${Math.floor(i / per) * t * z}px / ${img ? img.naturalWidth * z : 0}px auto">${d2.isSolid(o, i) ? '<i></i>' : ''}</button>`;
+  const cell = i => `<button class="tm-cell${BRUSH.tile === i && BRUSH.tool !== 'erase' ? ' on' : ''}" data-tile="${i}" title="${esc([names[i] && window.maxyLangue.tr(names[i]), i, d2.isSolid(o, i) && window.maxyLangue.tr('Pleine')].filter(x => x || x === 0).join(' · '))}" style="background:url('${esc(resolveUrl(o.tileset))}') -${(i % per) * t * z}px -${Math.floor(i / per) * t * z}px / ${img ? img.naturalWidth * z : 0}px auto">${d2.isSolid(o, i) ? '<i></i>' : ''}</button>`;
   const tool = (k, ic, text) => `<button class="un-btn sm${BRUSH.tool === k ? ' primary' : ''}" data-tool="${k}">${icon(ic, 12)}${text}</button>`;
   let html = head(o, 'grid');
   html += comp('tiles', 'grid', 'Carte de tuiles', `<div class="full in-row2" style="gap:6px">${tool('paint', 'edit', 'Peindre')}${tool('erase', 'x', 'Gomme')}${tool('fill', 'layers', 'Remplir')}</div>
@@ -713,7 +713,7 @@ function renderLight2d(box, o) {
   let html = head(o, 'light');
   html += comp('light2d', 'light', 'Lumière 2D', `${lbl('X', 'x', 1)}${num('x', o.x, 1)}${lbl('Y', 'y', 1)}${num('y', o.y, 1)}
     ${lbl('Suit le lutin')}${selectF('follow', o.follow || '', [['', '(aucun)'], ...sprites])}
-    ${lbl('Couleur')}${color('color', o.color)}${lbl('Portée (px)')}${range('radius', o.radius, 10, 600, 1)}
+    ${lbl('Couleur')}${color('color', o.color)}${lbl('Portée')}${range('radius', o.radius, 10, 600, 1)}
     ${lbl('Intensité')}${range('intensity', o.intensity, 0, 2, 0.01)}${lbl('Halo')}${range('glow', o.glow, 0, 1, 0.01)}
     ${lbl('Vacillement')}${range('flicker', o.flicker, 0, 1, 0.01)}${lbl('Ombres')}${check('shadows', o.shadows !== false, 'Arrêtée par les tuiles pleines et les lutins « Ombre »')}
     <div class="full in-note">${S.scene.stage.lighting && S.scene.stage.lighting.enabled ? 'Vacillement : comme une torche ou un feu. Blocs : <code>light [' + esc(o.name) + '] follows [Joueur]</code>, <code>set light [' + esc(o.name) + '] [radius v] to (200)</code>.' : 'Les lumières 2D sont éteintes : coche « Lumières 2D » dans l\u2019Inspecteur de la scène (clique dans le vide de la scène).'}</div>`);
@@ -1428,7 +1428,7 @@ function renderLibrary() {
   $('#libInfo').textContent = `${list.length} élément${list.length > 1 ? 's' : ''}${list.length ? ` · ${librarySource(list)}` : ''}`;
   if (!list.length && !LIB.q && (LIB.type === 'matiere' || LIB.type === 'ciel')) { $('#libGrid').innerHTML = `<div class="lib-none">${LIB.type === 'matiere' ? 'Aucune matière installée. Les packs contiennent des surfaces photographiées : bois, pierre, métal, tissu…' : 'Aucun ciel installé. Les packs contiennent des ciels photographiés qui éclairent toute la scène.'}<button class="un-btn sm primary" id="libNone">Voir les packs</button></div>`; $('#libNone').onclick = () => $('#libStore').click(); return libActions(); }
   const shown = list.slice(0, LIB.shown);
-  $('#libGrid').innerHTML = shown.map((it, i) => `<button class="lib-card${LIB.sel === it ? ' sel' : ''}" data-i="${i}" title="${esc(it.name)} (${esc(it.packName)})">
+  $('#libGrid').innerHTML = shown.map((it, i) => `<button class="lib-card${LIB.sel === it ? ' sel' : ''}" data-i="${i}" title="${esc(it.name)} (${esc(window.maxyLangue.tr(it.packName))})">
       ${it.thumb ? `<img src="/library/${esc(it.thumb)}" loading="lazy" alt="">` : `<span class="lib-ic">${icon(it.type === 'son' ? 'volume' : 'box', 26)}</span>`}
       <span class="nm">${esc(it.name)}</span></button>`).join('') +
     (list.length > shown.length ? `<button class="lib-more" id="libMore">Afficher plus (${list.length - shown.length})</button>` : '');
@@ -2405,11 +2405,11 @@ const MENUS = {
   component: () => {
     const o = findObj(S.sel);
     if (!o) return [{ label: 'Sélectionne d\'abord un objet', ic: 'info', disabled: true, fn: () => {} }];
-    if (S.type !== '3d') return [{ label: o.script ? `Ouvrir ${base(o.script)}` : 'Nouveau script', ic: 'fileCode', fn: () => o.script ? openScript(o.script) : newScriptFor(o) }];
+    if (S.type !== '3d') return [{ label: o.script ? `${window.maxyLangue.tr('Ouvrir')} ${base(o.script)}` : 'Nouveau script', ic: 'fileCode', fn: () => o.script ? openScript(o.script) : newScriptFor(o) }];
     return [
       { label: 'Physique', ic: 'physics', disabled: o.rigidbody && o.rigidbody.enabled, fn: () => { snapshot(); o.rigidbody = { enabled: true, gravity: 1, bounce: 0 }; o.collider = true; saveScene(); renderInsp(); } },
       { label: 'Collision', ic: 'shield', disabled: !!o.collider, fn: () => { snapshot(); o.collider = true; saveScene(); renderInsp(); } },
-      { label: o.script ? `Ouvrir ${base(o.script)}` : 'Nouveau script', ic: 'fileCode', fn: () => o.script ? openScript(o.script) : newScriptFor(o) }
+      { label: o.script ? `${window.maxyLangue.tr('Ouvrir')} ${base(o.script)}` : 'Nouveau script', ic: 'fileCode', fn: () => o.script ? openScript(o.script) : newScriptFor(o) }
     ];
   },
   window: () => [

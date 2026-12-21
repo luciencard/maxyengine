@@ -1361,3 +1361,40 @@
 1360|Evet, yardım olarak (fikirler, kod, metinler)
 1361|Evet, oyunun resimleri, sesleri veya müziği için
 1362|Desteklenmeyen model biçimi: .
+1363|Sol-sağ
+1364|(yok)
+1365|(yok)
+1366|(klip yok)
+1367|Toprak
+1368|Taş
+1369|Tuğla
+1370|Ahşap
+1371|Buz
+1372|Lav
+1373|Yapraklar
+1374|Parke taşı
+1375|Dikenler
+1376|Sandık
+1377|Katı
+1378|Resimdeki boyut (px)
+1379|Sahnedeki boyut (px)
+1380|Şehir: dükkânlar
+1381|Şehir: evler
+1382|Şehir: yollar
+1383|Arabalar
+1384|Işın silahları
+1385|Uzay
+1386|Platformlar
+1387|Hayatta kalma
+1388|Mobilyalar
+1389|Yiyecekler
+1390|Kale
+1391|Mini karakterler
+1392|Küp karakterler
+1393|Kule savunması
+1394|Fantastik köy
+1395|Korsanlar
+1396|Mezarlık
+1397|Bilim kurgu sesleri
+1398|Prototip dokuları
+1399|Arayüz (düğmeler, paneller)

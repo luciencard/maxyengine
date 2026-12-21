@@ -1361,3 +1361,40 @@
 1360|Da, ca să mă ajute (idei, cod, texte)
 1361|Da, pentru imagini, sunete sau muzici din joc
 1362|Format de model neacceptat: .
+1363|Stânga-dreapta
+1364|(niciunul)
+1365|(niciuna)
+1366|(niciun clip)
+1367|Pământ
+1368|Piatră
+1369|Cărămidă
+1370|Lemn
+1371|Gheață
+1372|Lavă
+1373|Frunziș
+1374|Pavaj
+1375|Țepi
+1376|Ladă
+1377|Solidă
+1378|Mărime în imagine (px)
+1379|Mărime în scenă (px)
+1380|Oraș: magazine
+1381|Oraș: case
+1382|Oraș: drumuri
+1383|Mașini
+1384|Blastere
+1385|Spațiu
+1386|Platforme
+1387|Supraviețuire
+1388|Mobilă
+1389|Mâncare
+1390|Castel
+1391|Mini personaje
+1392|Personaje cubice
+1393|Apărarea turnului
+1394|Sat fantastic
+1395|Pirați
+1396|Cimitir
+1397|Sunete science-fiction
+1398|Texturi de prototip
+1399|Interfață (butoane, panouri)

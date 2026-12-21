@@ -1361,3 +1361,40 @@
 1360|Tak, do pomocy (pomysły, kod, teksty)
 1361|Tak, do obrazów, dźwięków lub muzyki w grze
 1362|Nieobsługiwany format modelu: .
+1363|Lewo-prawo
+1364|(brak)
+1365|(brak)
+1366|(brak klipu)
+1367|Ziemia
+1368|Kamień
+1369|Cegła
+1370|Drewno
+1371|Lód
+1372|Lawa
+1373|Liście
+1374|Bruk
+1375|Kolce
+1376|Skrzynia
+1377|Pełny
+1378|Rozmiar na obrazie (px)
+1379|Rozmiar w scenie (px)
+1380|Miasto: sklepy
+1381|Miasto: domy
+1382|Miasto: drogi
+1383|Samochody
+1384|Blastery
+1385|Kosmos
+1386|Platformy
+1387|Przetrwanie
+1388|Meble
+1389|Jedzenie
+1390|Zamek
+1391|Mini postacie
+1392|Klockowe postacie
+1393|Obrona wieży
+1394|Wioska fantasy
+1395|Piraci
+1396|Cmentarz
+1397|Dźwięki science fiction
+1398|Tekstury prototypowe
+1399|Interfejs (przyciski, panele)

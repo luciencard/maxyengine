@@ -1361,3 +1361,40 @@
 1360|Ya, sebagai bantuan (ide, kode, teks)
 1361|Ya, untuk gambar, suara, atau musik game
 1362|Format model tidak didukung: .
+1363|Kiri-kanan
+1364|(tidak ada)
+1365|(tidak ada)
+1366|(tidak ada klip)
+1367|Tanah
+1368|Batu
+1369|Bata
+1370|Kayu
+1371|Es
+1372|Lava
+1373|Dedaunan
+1374|Batu paving
+1375|Duri
+1376|Peti
+1377|Padat
+1378|Ukuran dalam gambar (px)
+1379|Ukuran dalam adegan (px)
+1380|Kota: toko
+1381|Kota: rumah
+1382|Kota: jalan
+1383|Mobil
+1384|Senjata laser
+1385|Luar angkasa
+1386|Platform
+1387|Bertahan hidup
+1388|Perabot
+1389|Makanan
+1390|Kastel
+1391|Karakter mini
+1392|Karakter kubus
+1393|Pertahanan menara
+1394|Desa fantasi
+1395|Bajak laut
+1396|Kuburan
+1397|Suara fiksi ilmiah
+1398|Tekstur prototipe
+1399|Antarmuka (tombol, panel)

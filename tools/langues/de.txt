@@ -1361,3 +1361,40 @@
 1360|Ja, als Hilfe (Ideen, Code, Texte)
 1361|Ja, für Bilder, Töne oder Musik des Spiels
 1362|Nicht unterstütztes Modellformat: .
+1363|Links-rechts
+1364|(keiner)
+1365|(keine)
+1366|(kein Clip)
+1367|Erde
+1368|Stein
+1369|Ziegel
+1370|Holz
+1371|Eis
+1372|Lava
+1373|Laub
+1374|Pflastersteine
+1375|Stacheln
+1376|Kiste
+1377|Fest
+1378|Größe im Bild (px)
+1379|Größe in der Szene (px)
+1380|Stadt: Geschäfte
+1381|Stadt: Häuser
+1382|Stadt: Straßen
+1383|Autos
+1384|Blaster
+1385|Weltraum
+1386|Plattformen
+1387|Überleben
+1388|Möbel
+1389|Essen
+1390|Burg
+1391|Mini-Figuren
+1392|Würfelfiguren
+1393|Turmverteidigung
+1394|Fantasy-Dorf
+1395|Piraten
+1396|Friedhof
+1397|Science-Fiction-Klänge
+1398|Prototyp-Texturen
+1399|Oberfläche (Knöpfe, Tafeln)

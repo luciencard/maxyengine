@@ -1361,3 +1361,40 @@
 1360|Ano, jako pomoc (nápady, kód, texty)
 1361|Ano, na obrázky, zvuky nebo hudbu ve hře
 1362|Nepodporovaný formát modelu: .
+1363|Vlevo-vpravo
+1364|(žádný)
+1365|(žádná)
+1366|(žádný klip)
+1367|Hlína
+1368|Kámen
+1369|Cihla
+1370|Dřevo
+1371|Led
+1372|Láva
+1373|Listí
+1374|Dlažba
+1375|Bodáky
+1376|Bedna
+1377|Pevná
+1378|Velikost v obrázku (px)
+1379|Velikost ve scéně (px)
+1380|Město: obchody
+1381|Město: domy
+1382|Město: silnice
+1383|Auta
+1384|Blastery
+1385|Vesmír
+1386|Plošiny
+1387|Přežití
+1388|Nábytek
+1389|Jídlo
+1390|Hrad
+1391|Mini postavy
+1392|Kostkové postavy
+1393|Obrana věží
+1394|Fantasy vesnice
+1395|Piráti
+1396|Hřbitov
+1397|Zvuky sci-fi
+1398|Textury pro prototypy
+1399|Rozhraní (tlačítka, panely)

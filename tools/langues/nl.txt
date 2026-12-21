@@ -1361,3 +1361,40 @@
 1360|Ja, om me te helpen (ideeën, code, teksten)
 1361|Ja, voor afbeeldingen, geluiden of muziek van het spel
 1362|Niet-ondersteund modelformaat: .
+1363|Links-rechts
+1364|(geen)
+1365|(geen)
+1366|(geen clip)
+1367|Aarde
+1368|Steen
+1369|Baksteen
+1370|Hout
+1371|IJs
+1372|Lava
+1373|Gebladerte
+1374|Kasseien
+1375|Stekels
+1376|Krat
+1377|Massief
+1378|Grootte in de afbeelding (px)
+1379|Grootte in de scène (px)
+1380|Stad: winkels
+1381|Stad: huizen
+1382|Stad: wegen
+1383|Auto's
+1384|Blasters
+1385|Ruimte
+1386|Platforms
+1387|Overleven
+1388|Meubels
+1389|Eten
+1390|Kasteel
+1391|Minipersonages
+1392|Blokpersonages
+1393|Torenverdediging
+1394|Fantasiedorp
+1395|Piraten
+1396|Begraafplaats
+1397|Sciencefictiongeluiden
+1398|Prototypetexturen
+1399|Interface (knoppen, panelen)

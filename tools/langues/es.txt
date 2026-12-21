@@ -1361,3 +1361,40 @@
 1360|Sí, para ayudarme (ideas, código, textos)
 1361|Sí, para imágenes, sonidos o músicas del juego
 1362|Formato de modelo no compatible: .
+1363|Izquierda-derecha
+1364|(ninguno)
+1365|(ninguna)
+1366|(ningún clip)
+1367|Tierra
+1368|Piedra
+1369|Ladrillo
+1370|Madera
+1371|Hielo
+1372|Lava
+1373|Follaje
+1374|Adoquines
+1375|Pinchos
+1376|Caja
+1377|Sólida
+1378|Tamaño en la imagen (px)
+1379|Tamaño en la escena (px)
+1380|Ciudad: comercios
+1381|Ciudad: casas
+1382|Ciudad: carreteras
+1383|Coches
+1384|Blásteres
+1385|Espacio
+1386|Plataformas
+1387|Supervivencia
+1388|Muebles
+1389|Comida
+1390|Castillo
+1391|Mini personajes
+1392|Personajes cúbicos
+1393|Defensa de torres
+1394|Pueblo fantástico
+1395|Piratas
+1396|Cementerio
+1397|Sonidos de ciencia ficción
+1398|Texturas de prototipo
+1399|Interfaz (botones, paneles)

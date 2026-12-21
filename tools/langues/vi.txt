@@ -1361,3 +1361,40 @@
 1360|Có, để hỗ trợ (ý tưởng, mã, văn bản)
 1361|Có, cho hình ảnh, âm thanh hoặc nhạc của trò chơi
 1362|Định dạng mô hình không được hỗ trợ: .
+1363|Trái-phải
+1364|(không có)
+1365|(không có)
+1366|(không có clip)
+1367|Đất
+1368|Đá
+1369|Gạch
+1370|Gỗ
+1371|Băng
+1372|Dung nham
+1373|Tán lá
+1374|Đá lát
+1375|Gai nhọn
+1376|Thùng
+1377|Đặc
+1378|Kích thước trong ảnh (px)
+1379|Kích thước trong cảnh (px)
+1380|Thành phố: cửa hàng
+1381|Thành phố: nhà ở
+1382|Thành phố: đường sá
+1383|Xe hơi
+1384|Súng laser
+1385|Không gian
+1386|Nền tảng nhảy
+1387|Sinh tồn
+1388|Nội thất
+1389|Đồ ăn
+1390|Lâu đài
+1391|Nhân vật nhỏ
+1392|Nhân vật khối
+1393|Thủ thành
+1394|Ngôi làng kỳ ảo
+1395|Cướp biển
+1396|Nghĩa địa
+1397|Âm thanh khoa học viễn tưởng
+1398|Kết cấu nguyên mẫu
+1399|Giao diện (nút, bảng)

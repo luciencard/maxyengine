@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const KEY = 'maxy.langue', OWN = 'maxy.langue.', here = new URL('langues/', document.currentScript.src).href;
-  const SKIP = '.monaco-editor, #monaco, #hier, #folders, #assetCrumbs, #assets, #libGrid .nm, #projName, #appVer, .log-list, [data-brut], script, style, textarea, code, pre, kbd, svg, .wl-proj .p-text, .wl-proj .p-ic, .notranslate';
+  const SKIP = '.monaco-editor, #monaco, #hier, #folders, #assetCrumbs, #assets > [data-path], #libGrid .nm, #projName, #appVer, .log-list, [data-brut], script, style, textarea, code, pre, kbd, svg, .wl-proj .p-text, .wl-proj .p-ic, .notranslate';
   const read = k => { try { return localStorage.getItem(k); } catch { return null; } }, write = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* stockage indisponible */ } };
   const exact = new Map(), cache = new Map(), norm = s => s.replace(/\s+/g, ' ').trim();
   let patterns = [], lang = 'fr', list = [], busy = false, rtl = false;
