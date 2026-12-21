@@ -1398,3 +1398,111 @@
 1397|Âm thanh khoa học viễn tưởng
 1398|Kết cấu nguyên mẫu
 1399|Giao diện (nút, bảng)
+1400|Tất cả ngôn ngữ đã được dịch đầy đủ. Các khối giữ tên tiếng Anh như trong Scratch, và lỗi mã được hiển thị bằng tiếng Anh.
+1401|Tệp này không phải là tệp lưu trữ .maxycode hợp lệ.
+1402|Không đọc được plugin.json.
+1403|“id” chỉ được chứa chữ thường, chữ số và dấu gạch nối (2 đến 41 ký tự).
+1404|“name” là bắt buộc (tối đa 60 ký tự).
+1405|“main” phải trỏ tới một tệp .js của plugin.
+1406|Không có plugin.json trong tệp này.
+1407|Thư mục "{0}" đã tồn tại và không trống.
+1408|Thư mục này không chứa dự án MaxyEngine (project.maxycode).
+1409|Tệp lưu trữ này không chứa dự án MaxyEngine (thiếu project.maxycode).
+1410|Đường dẫn không hợp lệ
+1411|Chọn thư mục
+1412|Chọn vị trí dự án
+1413|Mở dự án MaxyEngine
+1414|Dự án MaxyEngine (.maxycode)
+1415|Xuất dự án
+1416|Tất cả tài nguyên
+1417|Không tìm thấy dự án trong gói.
+1418|Không tìm thấy dự án.
+1419|Dự án chưa được mở.
+1420|Plugin không xác định.
+1421|Thư mục plugin (có plugin.json)
+1422|Thêm plugin
+1423|Plugin MaxyEngine
+1424|MaxyEngine không phản hồi.
+1425|Mở một phiên Claude Code mới: các công cụ maxyengine đã có ở đó.
+1426|Khởi động lại {0} trong terminal: các công cụ maxyengine đã có ở đó (/mcp để kiểm tra).
+1427|Khởi động lại Antigravity để thấy các công cụ maxyengine.
+1428|Mở một cuộc trò chuyện mới trong Codex: các công cụ maxyengine đã có ở đó.
+1429|Tệp cấu hình này không phải JSON hợp lệ, không có gì bị thay đổi: {0}
+1430|{0} chưa được cài trên máy tính này.
+1431|Không tìm thấy trình soạn thảo.
+1432|Không đọc được biểu tượng này: hãy chọn ảnh khác.
+1433|Ký cục bộ cho ứng dụng thất bại:
+1434|Đang có một lần xuất khác.
+1435|Dự án Xcode được tạo trên máy Mac.
+1436|Ứng dụng macOS được tạo trên máy Mac.
+1437|Đang tạo ứng dụng…
+1438|Xong.
+1439|Chọn mật khẩu có ít nhất 8 ký tự.
+1440|Bản sao khóa ký
+1441|Khóa ký
+1442|Chọn khóa ký
+1443|Sai tệp hoặc mật khẩu.
+1444|Tệp này không chứa khóa RSA kèm chứng chỉ.
+1445|Xcode chỉ có trên macOS.
+1446|Không có trình giả lập iPhone: hãy cài một cái trong Xcode, Cài đặt, Thành phần.
+1447|Xcode không tạo ra .ipa.
+1448|Lỗi {0}
+1449|Đã hủy đăng nhập.
+1450|Bạn có thể đóng thẻ này và quay lại MaxyEngine.
+1451|Không thể đăng nhập
+1452|Đăng nhập mất quá nhiều thời gian. Hãy thử lại.
+1453|Không kết nối được máy chủ MaxyGame. Kiểm tra kết nối Internet.
+1454|Trước tiên hãy kết nối tài khoản MaxyGame.
+1455|Phiên đăng nhập MaxyGame đã hết hạn. Hãy kết nối lại tài khoản.
+1456|Đang chuẩn bị trò chơi
+1457|Trò chơi này nặng {0} MB: giới hạn là 60 MB. Hãy giảm dung lượng ảnh, âm thanh hoặc mô hình.
+1458|Trò chơi này không còn trên MaxyGame, hoặc không phải của bạn. Hãy đăng nó như một trò chơi mới.
+1459|Hôm nay bạn đã đăng 5 trò chơi. Hãy quay lại vào ngày mai để đăng trò tiếp theo.
+1460|Đang gửi trò chơi
+1461|Đang gửi trò chơi ({0} trên {1})
+1462|Đang gửi hình ảnh
+1463|MaxyGame đã từ chối đăng. Nguyên nhân có thể: tài khoản chưa xác nhận (Google, Microsoft hoặc email đã xác minh), trò chơi 16+ hoặc 18+ mà chưa khai ngày sinh trên MaxyGame, hoặc văn bản bị từ chối (không có địa chỉ web trong văn bản).
+1464|Để thử trò chơi trực tuyến, hãy kết nối một tài khoản: Tệp > Tài khoản chơi trực tuyến.
+1465|kết nối bị gián đoạn
+1466|máy chủ trả lời {0}
+1467|Đã tạm dừng tải xuống.
+1468|Ổ đĩa đã hết chỗ.
+1469|Mất kết nối ({0}). Hãy tiếp tục sau: phần đã tải được giữ lại.
+1470|Không tìm thấy gói trong cửa hàng.
+1471|Gói này đang được tải xuống.
+1472|Cần {0} GB trống trên ổ đĩa, còn lại {1}.
+1473|Tệp nhận được bị hỏng. Hãy tải lại.
+1474|Không đọc được tệp lưu trữ.
+1475|Tệp bị từ chối trong gói: {0}
+1476|Kiểu nén không được hỗ trợ.
+1477|Đang tải engine {0} (chỉ một lần)…
+1478|Không tải được engine {0} ({1}). Kiểm tra kết nối Internet.
+1479|Đang tải engine {0}: {1} MB trên {2} MB
+1480|Engine tải về bị hỏng. Hãy xuất lại.
+1481|Đặt tên cho trò chơi.
+1482|Phiên bản được viết như 1.0.0.
+1483|Mã định danh được viết như com.tenban.trochoi (chữ cái, chữ số và dấu chấm).
+1484|Mã định danh được viết như com.tenban.trochoi (chữ cái, chữ số, dấu gạch nối và dấu chấm).
+1485|Google Play từ chối mã định danh này: hãy dùng mã của bạn.
+1486|Số bản dựng là số nguyên, bắt đầu từ 1.
+1487|Sao chép “Package/Identity/Name” từ Partner Center.
+1488|Sao chép “Package/Identity/Publisher” (bắt đầu bằng CN=).
+1489|Sao chép tên hiển thị của nhà phát hành.
+1490|Nhập số ứng dụng Steam (App ID), con số do Steamworks cung cấp.
+1491|Đang ghi dự án Xcode…
+1492|Đang tạo {0}…
+1493|Google Play giới hạn tải xuống ở 200 MB: hãy giảm dung lượng mô hình, ảnh hoặc âm thanh.
+1494|Đang ghi trò chơi…
+1495|Đang tạo gói Microsoft Store…
+1496|Đang tạo các gói Linux…
+1497|Đang ghi trò chơi cho {0}…
+1498|Trò chơi quá lớn (hơn 4 GB).
+1499|Script {0} chưa được biên dịch.
+1500|Các script C# chưa được biên dịch.
+1501|Máy chủ trả lời {0}. Hãy thử lại sau.
+1502|Tệp nhận được không đầy đủ hoặc khác với tệp mong đợi: không có gì được cài đặt.
+1503|Cài đặt chưa hoàn tất.
+1504|Trình biên dịch {0} đã dừng.
+1505|Đã tạo cảnh: {0}. Script của cảnh được dùng chung; đổi màn trong trò chơi bằng go to scene [{1}].
+1506|nói
+1507|nghĩ

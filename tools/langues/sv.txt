@@ -1398,3 +1398,111 @@
 1397|Science fiction-ljud
 1398|Prototyptexturer
 1399|Gränssnitt (knappar, paneler)
+1400|Alla språk är helt översatta. Blocken behåller sina engelska namn, som i Scratch, och kodfel visas på engelska.
+1401|Den här filen är inte ett giltigt .maxycode-arkiv.
+1402|plugin.json går inte att läsa.
+1403|”id” får bara innehålla små bokstäver, siffror och bindestreck (2 till 41 tecken).
+1404|”name” krävs (högst 60 tecken).
+1405|”main” måste peka på en .js-fil i tillägget.
+1406|Ingen plugin.json i den här filen.
+1407|Mappen "{0}" finns redan och är inte tom.
+1408|Den här mappen innehåller inget MaxyEngine-projekt (project.maxycode).
+1409|Det här arkivet innehåller inget MaxyEngine-projekt (project.maxycode saknas).
+1410|Ogiltig sökväg
+1411|Välj en mapp
+1412|Välj projektets plats
+1413|Öppna ett MaxyEngine-projekt
+1414|MaxyEngine-projekt (.maxycode)
+1415|Exportera projektet
+1416|Alla resurser
+1417|Projektet hittades inte i paketet.
+1418|Projektet hittades inte.
+1419|Projektet är inte öppet.
+1420|Okänt tillägg.
+1421|Tilläggets mapp (med plugin.json)
+1422|Lägg till ett tillägg
+1423|MaxyEngine-tillägg
+1424|MaxyEngine svarar inte.
+1425|Öppna en ny Claude Code-session: maxyengine-verktygen finns där.
+1426|Starta om {0} i din terminal: maxyengine-verktygen finns där (/mcp för att kontrollera).
+1427|Starta om Antigravity för att se maxyengine-verktygen.
+1428|Öppna en ny konversation i Codex: maxyengine-verktygen finns där.
+1429|Den här inställningsfilen är inte giltig JSON, inget har ändrats: {0}
+1430|{0} är inte installerat på den här datorn.
+1431|Redigeraren hittades inte.
+1432|Den här ikonen går inte att läsa: välj en annan bild.
+1433|Den lokala signeringen av appen misslyckades:
+1434|En export pågår redan.
+1435|Xcode-projektet skapas på en Mac.
+1436|macOS-appen skapas på en Mac.
+1437|Appen skapas…
+1438|Klart.
+1439|Välj ett lösenord med minst 8 tecken.
+1440|Kopia av signeringsnyckeln
+1441|Signeringsnyckel
+1442|Välj signeringsnyckeln
+1443|Fel fil eller lösenord.
+1444|Den här filen innehåller ingen RSA-nyckel med certifikat.
+1445|Xcode finns bara på macOS.
+1446|Ingen iPhone-simulator: installera en i Xcode, Inställningar, Komponenter.
+1447|Xcode skapade ingen .ipa.
+1448|Fel {0}
+1449|Inloggningen avbröts.
+1450|Du kan stänga den här fliken och gå tillbaka till MaxyEngine.
+1451|Det går inte att logga in
+1452|Inloggningen tog för lång tid. Försök igen.
+1453|MaxyGame-servern kan inte nås. Kontrollera din internetanslutning.
+1454|Anslut först ditt MaxyGame-konto.
+1455|Din inloggning på MaxyGame har gått ut. Anslut kontot igen.
+1456|Spelet förbereds
+1457|Det här spelet är {0} MB: gränsen är 60 MB. Gör bilderna, ljuden eller modellerna lättare.
+1458|Det här spelet finns inte längre på MaxyGame, eller är inte ditt. Publicera det som ett nytt spel.
+1459|Du har redan publicerat 5 spel i dag. Kom tillbaka i morgon för att publicera nästa.
+1460|Spelet skickas
+1461|Spelet skickas ({0} av {1})
+1462|Bilderna skickas
+1463|MaxyGame nekade publiceringen. Möjliga orsaker: obekräftat konto (Google, Microsoft eller verifierad e-postadress), spel 16+ eller 18+ utan födelsedatum angivet på MaxyGame, eller nekad text (inga webbadresser i texterna).
+1464|Anslut ett konto för att testa onlinespelet: Arkiv > Konto för onlinespel.
+1465|anslutningen avbröts
+1466|serversvar {0}
+1467|Nedladdningen är pausad.
+1468|Det finns inget utrymme kvar på disken.
+1469|Anslutningen förlorades ({0}). Fortsätt senare: det som laddats ner sparas.
+1470|Paketet hittades inte i butiken.
+1471|Det här paketet laddas redan ner.
+1472|{0} GB ledigt diskutrymme krävs, {1} återstår.
+1473|Den mottagna filen är skadad. Starta nedladdningen igen.
+1474|Arkivet går inte att läsa.
+1475|Nekad fil i paketet: {0}
+1476|Komprimeringen stöds inte.
+1477|Motorn för {0} laddas ner (en enda gång)…
+1478|Motorn för {0} kunde inte laddas ner ({1}). Kontrollera din internetanslutning.
+1479|Motorn för {0} laddas ner: {1} MB av {2} MB
+1480|Den nedladdade motorn är skadad. Starta exporten igen.
+1481|Ge spelet ett namn.
+1482|Versionen skrivs som 1.0.0.
+1483|Identifieraren skrivs som com.dittnamn.dittspel (bokstäver, siffror och punkter).
+1484|Identifieraren skrivs som com.dittnamn.dittspel (bokstäver, siffror, bindestreck och punkter).
+1485|Google Play nekar den här identifieraren: ange din egen.
+1486|Byggnumret är ett heltal, från 1.
+1487|Kopiera ”Package/Identity/Name” från Partner Center.
+1488|Kopiera ”Package/Identity/Publisher” (börjar med CN=).
+1489|Kopiera utgivarens visningsnamn.
+1490|Ange Steam-appens nummer (App ID), ett nummer från Steamworks.
+1491|Xcode-projektet skrivs…
+1492|{0} skapas…
+1493|Google Play begränsar nedladdningen till 200 MB: gör modellerna, bilderna eller ljuden lättare.
+1494|Spelet skrivs…
+1495|Microsoft Store-paketet skapas…
+1496|Linux-paketen skapas…
+1497|Spelet för {0} skrivs…
+1498|Spelet är för stort (mer än 4 GB).
+1499|Skriptet {0} har inte kompilerats.
+1500|C#-skripten har inte kompilerats.
+1501|Servern svarade {0}. Försök igen senare.
+1502|Den mottagna filen är ofullständig eller en annan än väntat: inget har installerats.
+1503|Installationen är ofullständig.
+1504|Kompilatorn för {0} stannade.
+1505|Scen skapad: {0}. Scenens skript är gemensamt; byt nivå i spelet med go to scene [{1}].
+1506|säger
+1507|tänker

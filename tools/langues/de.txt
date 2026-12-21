@@ -1398,3 +1398,111 @@
 1397|Science-Fiction-Klänge
 1398|Prototyp-Texturen
 1399|Oberfläche (Knöpfe, Tafeln)
+1400|Alle Sprachen sind vollständig übersetzt. Die Blöcke behalten wie in Scratch ihre englischen Namen, und Codefehler werden auf Englisch angezeigt.
+1401|Diese Datei ist kein gültiges .maxycode-Archiv.
+1402|plugin.json ist nicht lesbar.
+1403|„id“ darf nur Kleinbuchstaben, Ziffern und Bindestriche enthalten (2 bis 41 Zeichen).
+1404|„name“ ist erforderlich (höchstens 60 Zeichen).
+1405|„main“ muss auf eine .js-Datei des Plugins zeigen.
+1406|Keine plugin.json in dieser Datei.
+1407|Der Ordner "{0}" existiert bereits und ist nicht leer.
+1408|Dieser Ordner enthält kein MaxyEngine-Projekt (project.maxycode).
+1409|Dieses Archiv enthält kein MaxyEngine-Projekt (project.maxycode fehlt).
+1410|Ungültiger Pfad
+1411|Ordner auswählen
+1412|Speicherort des Projekts auswählen
+1413|MaxyEngine-Projekt öffnen
+1414|MaxyEngine-Projekt (.maxycode)
+1415|Projekt exportieren
+1416|Alle Assets
+1417|Projekt im Paket nicht gefunden.
+1418|Projekt nicht gefunden.
+1419|Projekt nicht geöffnet.
+1420|Unbekanntes Plugin.
+1421|Plugin-Ordner (mit plugin.json)
+1422|Plugin hinzufügen
+1423|MaxyEngine-Plugin
+1424|MaxyEngine antwortet nicht.
+1425|Öffne eine neue Claude-Code-Sitzung: Die maxyengine-Werkzeuge sind dort.
+1426|Starte {0} in deinem Terminal neu: Die maxyengine-Werkzeuge sind dort (/mcp zum Prüfen).
+1427|Starte Antigravity neu, um die maxyengine-Werkzeuge zu sehen.
+1428|Öffne eine neue Unterhaltung in Codex: Die maxyengine-Werkzeuge sind dort.
+1429|Diese Konfigurationsdatei ist kein gültiges JSON, nichts wurde geändert: {0}
+1430|{0} ist auf diesem Computer nicht installiert.
+1431|Editor nicht gefunden.
+1432|Dieses Symbol ist nicht lesbar: Wähle ein anderes Bild.
+1433|Die lokale Signatur der App ist fehlgeschlagen:
+1434|Ein Export läuft bereits.
+1435|Das Xcode-Projekt wird auf einem Mac erstellt.
+1436|Die macOS-App wird auf einem Mac erstellt.
+1437|App wird erstellt…
+1438|Fertig.
+1439|Wähle ein Passwort mit mindestens 8 Zeichen.
+1440|Kopie des Signaturschlüssels
+1441|Signaturschlüssel
+1442|Signaturschlüssel auswählen
+1443|Falsche Datei oder falsches Passwort.
+1444|Diese Datei enthält keinen RSA-Schlüssel mit Zertifikat.
+1445|Xcode gibt es nur unter macOS.
+1446|Kein iPhone-Simulator: Installiere einen in Xcode, Einstellungen, Komponenten.
+1447|Xcode hat keine .ipa erstellt.
+1448|Fehler {0}
+1449|Anmeldung abgebrochen.
+1450|Du kannst diesen Tab schließen und zu MaxyEngine zurückkehren.
+1451|Anmeldung nicht möglich
+1452|Die Anmeldung hat zu lange gedauert. Versuche es erneut.
+1453|MaxyGame-Server nicht erreichbar. Prüfe deine Internetverbindung.
+1454|Verbinde zuerst dein MaxyGame-Konto.
+1455|Deine MaxyGame-Anmeldung ist abgelaufen. Verbinde dein Konto erneut.
+1456|Spiel wird vorbereitet
+1457|Dieses Spiel ist {0} MB groß: Die Grenze liegt bei 60 MB. Verkleinere Bilder, Sounds oder Modelle.
+1458|Dieses Spiel gibt es auf MaxyGame nicht mehr, oder es gehört dir nicht. Veröffentliche es als neues Spiel.
+1459|Du hast heute schon 5 Spiele veröffentlicht. Komm morgen wieder, um das nächste zu veröffentlichen.
+1460|Spiel wird gesendet
+1461|Spiel wird gesendet ({0} von {1})
+1462|Bilder werden gesendet
+1463|MaxyGame hat die Veröffentlichung abgelehnt. Mögliche Gründe: Konto nicht bestätigt (Google, Microsoft oder geprüfte E-Mail-Adresse), Spiel ab 16 oder 18 ohne angegebenes Geburtsdatum auf MaxyGame, oder abgelehnter Text (keine Webadressen in den Texten).
+1464|Um das Online-Spiel zu testen, verbinde ein Konto: Datei > Konto für Online-Spiele.
+1465|Verbindung unterbrochen
+1466|Serverantwort {0}
+1467|Download pausiert.
+1468|Kein Speicherplatz mehr auf der Festplatte.
+1469|Verbindung verloren ({0}). Setze später fort: Bereits Geladenes bleibt erhalten.
+1470|Paket im Store nicht gefunden.
+1471|Dieses Paket wird bereits heruntergeladen.
+1472|{0} GB freier Speicherplatz nötig, {1} sind übrig.
+1473|Die empfangene Datei ist beschädigt. Starte den Download erneut.
+1474|Archiv nicht lesbar.
+1475|Datei im Paket abgelehnt: {0}
+1476|Komprimierung nicht unterstützt.
+1477|Engine für {0} wird heruntergeladen (nur einmal)…
+1478|Die Engine für {0} konnte nicht heruntergeladen werden ({1}). Prüfe deine Internetverbindung.
+1479|Engine für {0} wird heruntergeladen: {1} MB von {2} MB
+1480|Die heruntergeladene Engine ist beschädigt. Starte den Export erneut.
+1481|Gib dem Spiel einen Namen.
+1482|Die Version wird wie 1.0.0 geschrieben.
+1483|Die Kennung wird wie com.deinname.deinspiel geschrieben (Buchstaben, Ziffern und Punkte).
+1484|Die Kennung wird wie com.deinname.deinspiel geschrieben (Buchstaben, Ziffern, Bindestriche und Punkte).
+1485|Google Play lehnt diese Kennung ab: Verwende deine eigene.
+1486|Die Build-Nummer ist eine ganze Zahl ab 1.
+1487|Kopiere „Package/Identity/Name“ aus dem Partner Center.
+1488|Kopiere „Package/Identity/Publisher“ (beginnt mit CN=).
+1489|Kopiere den Anzeigenamen des Herausgebers.
+1490|Gib die Steam-Anwendungsnummer (App ID) ein, eine Zahl aus Steamworks.
+1491|Xcode-Projekt wird geschrieben…
+1492|{0} wird erstellt…
+1493|Google Play begrenzt den Download auf 200 MB: Verkleinere Modelle, Bilder oder Sounds.
+1494|Spiel wird geschrieben…
+1495|Microsoft-Store-Paket wird erstellt…
+1496|Linux-Pakete werden erstellt…
+1497|Spiel für {0} wird geschrieben…
+1498|Das Spiel ist zu groß (mehr als 4 GB).
+1499|Das Skript {0} wurde nicht kompiliert.
+1500|Die C#-Skripte wurden nicht kompiliert.
+1501|Der Server hat mit {0} geantwortet. Versuche es später erneut.
+1502|Die empfangene Datei ist unvollständig oder anders als erwartet: Nichts wurde installiert.
+1503|Die Installation ist unvollständig.
+1504|Der {0}-Compiler wurde beendet.
+1505|Szene erstellt: {0}. Das Szenenskript wird geteilt; wechsle im Spiel das Level mit go to scene [{1}].
+1506|sagt
+1507|denkt

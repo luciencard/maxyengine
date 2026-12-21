@@ -1398,3 +1398,111 @@
 1397|Sciencefictiongeluiden
 1398|Prototypetexturen
 1399|Interface (knoppen, panelen)
+1400|Alle talen zijn volledig vertaald. De blokken houden hun Engelse namen, zoals in Scratch, en codefouten worden in het Engels getoond.
+1401|Dit bestand is geen geldig .maxycode-archief.
+1402|plugin.json is onleesbaar.
+1403|„id” mag alleen kleine letters, cijfers en streepjes bevatten (2 tot 41 tekens).
+1404|„name” is verplicht (maximaal 60 tekens).
+1405|„main” moet naar een .js-bestand van de plug-in verwijzen.
+1406|Geen plugin.json in dit bestand.
+1407|De map "{0}" bestaat al en is niet leeg.
+1408|Deze map bevat geen MaxyEngine-project (project.maxycode).
+1409|Dit archief bevat geen MaxyEngine-project (project.maxycode ontbreekt).
+1410|Ongeldig pad
+1411|Kies een map
+1412|Kies de locatie van het project
+1413|Een MaxyEngine-project openen
+1414|MaxyEngine-project (.maxycode)
+1415|Project exporteren
+1416|Alle assets
+1417|Project niet gevonden in het pakket.
+1418|Project niet gevonden.
+1419|Project niet geopend.
+1420|Onbekende plug-in.
+1421|Map van de plug-in (met plugin.json)
+1422|Plug-in toevoegen
+1423|MaxyEngine-plug-in
+1424|MaxyEngine reageert niet.
+1425|Open een nieuwe Claude Code-sessie: de maxyengine-tools staan er.
+1426|Start {0} opnieuw in je terminal: de maxyengine-tools staan er (/mcp om te controleren).
+1427|Start Antigravity opnieuw om de maxyengine-tools te zien.
+1428|Open een nieuw gesprek in Codex: de maxyengine-tools staan er.
+1429|Dit configuratiebestand is geen geldige JSON, er is niets gewijzigd: {0}
+1430|{0} is niet geïnstalleerd op deze computer.
+1431|Editor niet gevonden.
+1432|Dit pictogram is niet leesbaar: kies een andere afbeelding.
+1433|De lokale ondertekening van de app is mislukt:
+1434|Er loopt al een export.
+1435|Het Xcode-project wordt op een Mac gemaakt.
+1436|De macOS-app wordt op een Mac gemaakt.
+1437|App wordt gemaakt…
+1438|Klaar.
+1439|Kies een wachtwoord van minstens 8 tekens.
+1440|Kopie van de ondertekeningssleutel
+1441|Ondertekeningssleutel
+1442|Kies de ondertekeningssleutel
+1443|Verkeerd bestand of wachtwoord.
+1444|Dit bestand bevat geen RSA-sleutel met certificaat.
+1445|Xcode bestaat alleen op macOS.
+1446|Geen iPhone-simulator: installeer er een in Xcode, Instellingen, Onderdelen.
+1447|Xcode heeft geen .ipa gemaakt.
+1448|Fout {0}
+1449|Aanmelden geannuleerd.
+1450|Je kunt dit tabblad sluiten en teruggaan naar MaxyEngine.
+1451|Aanmelden niet mogelijk
+1452|Het aanmelden duurde te lang. Probeer het opnieuw.
+1453|MaxyGame-server onbereikbaar. Controleer je internetverbinding.
+1454|Koppel eerst je MaxyGame-account.
+1455|Je aanmelding bij MaxyGame is verlopen. Koppel je account opnieuw.
+1456|Spel wordt voorbereid
+1457|Dit spel is {0} MB: de limiet is 60 MB. Maak de afbeeldingen, geluiden of modellen lichter.
+1458|Dit spel bestaat niet meer op MaxyGame of is niet van jou. Publiceer het als een nieuw spel.
+1459|Je hebt vandaag al 5 spellen gepubliceerd. Kom morgen terug om het volgende te publiceren.
+1460|Spel wordt verzonden
+1461|Spel wordt verzonden ({0} van {1})
+1462|Afbeeldingen worden verzonden
+1463|MaxyGame heeft de publicatie geweigerd. Mogelijke oorzaken: account niet bevestigd (Google, Microsoft of geverifieerd e-mailadres), spel 16+ of 18+ zonder geboortedatum op MaxyGame, of geweigerde tekst (geen webadressen in de teksten).
+1464|Koppel een account om het online spel te testen: Bestand > Account voor online spelen.
+1465|verbinding verbroken
+1466|serverantwoord {0}
+1467|Download gepauzeerd.
+1468|Geen ruimte meer op de schijf.
+1469|Verbinding verloren ({0}). Ga later verder: wat gedownload is, blijft bewaard.
+1470|Pakket niet gevonden in de winkel.
+1471|Dit pakket wordt al gedownload.
+1472|Er is {0} GB vrije schijfruimte nodig, er is nog {1}.
+1473|Het ontvangen bestand is beschadigd. Start de download opnieuw.
+1474|Onleesbaar archief.
+1475|Bestand geweigerd in het pakket: {0}
+1476|Compressie niet ondersteund.
+1477|Engine voor {0} downloaden (eenmalig)…
+1478|De engine voor {0} kon niet worden gedownload ({1}). Controleer je internetverbinding.
+1479|Engine voor {0} downloaden: {1} MB van {2} MB
+1480|De gedownloade engine is beschadigd. Start de export opnieuw.
+1481|Geef het spel een naam.
+1482|De versie schrijf je als 1.0.0.
+1483|De id schrijf je als com.jouwnaam.jouwspel (letters, cijfers en punten).
+1484|De id schrijf je als com.jouwnaam.jouwspel (letters, cijfers, streepjes en punten).
+1485|Google Play weigert deze id: gebruik je eigen id.
+1486|Het buildnummer is een geheel getal, vanaf 1.
+1487|Kopieer „Package/Identity/Name” uit het Partner Center.
+1488|Kopieer „Package/Identity/Publisher” (begint met CN=).
+1489|Kopieer de weergavenaam van de uitgever.
+1490|Vul het Steam-toepassingsnummer (App ID) in, een nummer van Steamworks.
+1491|Xcode-project wordt geschreven…
+1492|{0} wordt gemaakt…
+1493|Google Play beperkt de download tot 200 MB: maak de modellen, afbeeldingen of geluiden lichter.
+1494|Spel wordt geschreven…
+1495|Microsoft Store-pakket wordt gemaakt…
+1496|Linux-pakketten worden gemaakt…
+1497|Spel voor {0} wordt geschreven…
+1498|Het spel is te groot (meer dan 4 GB).
+1499|Het script {0} is niet gecompileerd.
+1500|De C#-scripts zijn niet gecompileerd.
+1501|De server antwoordde {0}. Probeer het later opnieuw.
+1502|Het ontvangen bestand is onvolledig of anders dan verwacht: er is niets geïnstalleerd.
+1503|De installatie is onvolledig.
+1504|De {0}-compiler is gestopt.
+1505|Scène gemaakt: {0}. Het script van de scène is gedeeld; wissel in het spel van level met go to scene [{1}].
+1506|zegt
+1507|denkt

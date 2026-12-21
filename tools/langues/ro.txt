@@ -1398,3 +1398,111 @@
 1397|Sunete science-fiction
 1398|Texturi de prototip
 1399|Interfață (butoane, panouri)
+1400|Toate limbile sunt traduse complet. Blocurile își păstrează numele în engleză, ca în Scratch, iar erorile de cod sunt afișate în engleză.
+1401|Acest fișier nu este o arhivă .maxycode validă.
+1402|plugin.json nu poate fi citit.
+1403|„id” trebuie să conțină doar litere mici, cifre și cratime (între 2 și 41 de caractere).
+1404|„name” este obligatoriu (cel mult 60 de caractere).
+1405|„main” trebuie să indice un fișier .js al pluginului.
+1406|Niciun plugin.json în acest fișier.
+1407|Dosarul "{0}" există deja și nu este gol.
+1408|Acest dosar nu conține un proiect MaxyEngine (project.maxycode).
+1409|Această arhivă nu conține un proiect MaxyEngine (lipsește project.maxycode).
+1410|Cale nevalidă
+1411|Alege un dosar
+1412|Alege locația proiectului
+1413|Deschide un proiect MaxyEngine
+1414|Proiect MaxyEngine (.maxycode)
+1415|Exportă proiectul
+1416|Toate resursele
+1417|Proiectul nu a fost găsit în pachet.
+1418|Proiectul nu a fost găsit.
+1419|Proiectul nu este deschis.
+1420|Plugin necunoscut.
+1421|Dosarul pluginului (cu plugin.json)
+1422|Adaugă un plugin
+1423|Plugin MaxyEngine
+1424|MaxyEngine nu răspunde.
+1425|Deschide o sesiune nouă Claude Code: uneltele maxyengine sunt acolo.
+1426|Repornește {0} în terminal: uneltele maxyengine sunt acolo (/mcp pentru verificare).
+1427|Repornește Antigravity pentru a vedea uneltele maxyengine.
+1428|Deschide o conversație nouă în Codex: uneltele maxyengine sunt acolo.
+1429|Acest fișier de configurare nu este un JSON valid, nu s-a modificat nimic: {0}
+1430|{0} nu este instalat pe acest calculator.
+1431|Editorul nu a fost găsit.
+1432|Această pictogramă nu poate fi citită: alege altă imagine.
+1433|Semnarea locală a aplicației a eșuat:
+1434|Un export este deja în curs.
+1435|Proiectul Xcode se creează pe un Mac.
+1436|Aplicația macOS se creează pe un Mac.
+1437|Se creează aplicația…
+1438|Gata.
+1439|Alege o parolă de cel puțin 8 caractere.
+1440|Copie a cheii de semnare
+1441|Cheie de semnare
+1442|Alege cheia de semnare
+1443|Fișier sau parolă incorecte.
+1444|Acest fișier nu conține o cheie RSA cu certificatul ei.
+1445|Xcode există doar pe macOS.
+1446|Niciun simulator de iPhone: instalează unul în Xcode, Setări, Componente.
+1447|Xcode nu a produs niciun .ipa.
+1448|Eroare {0}
+1449|Conectare anulată.
+1450|Poți închide această filă și te poți întoarce în MaxyEngine.
+1451|Conectare imposibilă
+1452|Conectarea a durat prea mult. Încearcă din nou.
+1453|Serverul MaxyGame nu poate fi contactat. Verifică conexiunea la Internet.
+1454|Conectează mai întâi contul tău MaxyGame.
+1455|Conectarea ta la MaxyGame a expirat. Reconectează contul.
+1456|Se pregătește jocul
+1457|Acest joc are {0} MB: limita este de 60 MB. Micșorează imaginile, sunetele sau modelele.
+1458|Acest joc nu mai există pe MaxyGame sau nu este al tău. Publică-l ca joc nou.
+1459|Ai publicat deja 5 jocuri astăzi. Revino mâine pentru a-l publica pe următorul.
+1460|Se trimite jocul
+1461|Se trimite jocul ({0} din {1})
+1462|Se trimit imaginile
+1463|MaxyGame a refuzat publicarea. Cauze posibile: cont neconfirmat (Google, Microsoft sau adresă de e-mail verificată), joc 16+ sau 18+ fără data nașterii declarată pe MaxyGame, sau text refuzat (fără adrese web în texte).
+1464|Pentru a testa jocul online, conectează un cont: Fișier > Cont pentru joc online.
+1465|conexiune întreruptă
+1466|răspunsul {0} al serverului
+1467|Descărcare în pauză.
+1468|Nu mai este spațiu pe disc.
+1469|Conexiune pierdută ({0}). Reia mai târziu: ce s-a descărcat se păstrează.
+1470|Pachetul nu a fost găsit în magazin.
+1471|Acest pachet se descarcă deja.
+1472|Sunt necesari {0} GB liberi pe disc, au rămas {1}.
+1473|Fișierul primit este deteriorat. Pornește din nou descărcarea.
+1474|Arhivă ilizibilă.
+1475|Fișier refuzat în pachet: {0}
+1476|Compresie neacceptată.
+1477|Se descarcă motorul {0} (o singură dată)…
+1478|Motorul {0} nu a putut fi descărcat ({1}). Verifică conexiunea la Internet.
+1479|Se descarcă motorul {0}: {1} MB din {2} MB
+1480|Motorul descărcat este deteriorat. Pornește din nou exportul.
+1481|Dă un nume jocului.
+1482|Versiunea se scrie ca 1.0.0.
+1483|Identificatorul se scrie ca com.numeletau.jocultau (litere, cifre și puncte).
+1484|Identificatorul se scrie ca com.numeletau.jocultau (litere, cifre, cratime și puncte).
+1485|Google Play refuză acest identificator: pune-l pe al tău.
+1486|Numărul compilării este un număr întreg, începând de la 1.
+1487|Copiază „Package/Identity/Name” din Partner Center.
+1488|Copiază „Package/Identity/Publisher” (începe cu CN=).
+1489|Copiază numele afișat al editorului.
+1490|Scrie numărul aplicației Steam (App ID), un număr dat de Steamworks.
+1491|Se scrie proiectul Xcode…
+1492|Se creează fișierul {0}…
+1493|Google Play limitează descărcarea la 200 MB: micșorează modelele, imaginile sau sunetele.
+1494|Se scrie jocul…
+1495|Se creează pachetul Microsoft Store…
+1496|Se creează pachetele Linux…
+1497|Se scrie jocul pentru {0}…
+1498|Jocul este prea mare (peste 4 GB).
+1499|Scriptul {0} nu a fost compilat.
+1500|Scripturile C# nu au fost compilate.
+1501|Serverul a răspuns {0}. Încearcă mai târziu.
+1502|Fișierul primit este incomplet sau diferit de cel așteptat: nu s-a instalat nimic.
+1503|Instalarea este incompletă.
+1504|Compilatorul {0} s-a oprit.
+1505|Scenă creată: {0}. Scriptul scenei este comun; schimbă nivelul în joc cu go to scene [{1}].
+1506|spune
+1507|gândește

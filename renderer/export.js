@@ -65,7 +65,7 @@ export function initExport({ esc, icon, studio, S, DIR, cleanErr, saveAll, saveC
     etat(''); apercu(); cle();
   }
   function etat(t, cls = '', pct = null) {
-    const s = $('.xp-st'); s.className = 'xp-st ' + cls; s.textContent = t; s.title = t;
+    t = window.maxyLangue.message(t); const s = $('.xp-st'); s.className = 'xp-st ' + cls; s.textContent = t; s.title = t;
     $('.xp-bar').style.visibility = pct == null ? 'hidden' : ''; if (pct != null) $('.xp-bar i').style.width = pct + '%';
     $('.xp-open').hidden = !(fait && (cls === 'ok' || cls === 'warn'));
   }

@@ -8,7 +8,8 @@
 //     MAXYCODE.md           guide de syntaxe (utile aux assistants IA) ; SCRATCHCODE.md avant la 2.1
 // Un projet entier peut aussi être échangé en un seul fichier .maxycode (archive zip ; .scratchcode avant la 2.1).
 
-const { app, BrowserWindow, ipcMain, dialog, protocol, shell, Menu, safeStorage, nativeImage } = require('electron');
+const electron = require('electron'), langue = require('./langue.js');
+const { app, BrowserWindow, ipcMain, protocol, shell, Menu, safeStorage, nativeImage } = electron, dialog = langue.dialogs(electron.dialog);
 
 // Carte graphique puissante : sur les PC à deux cartes (NVIDIA RTX, AMD), on demande la carte dédiée plutôt que celle du processeur
 app.commandLine.appendSwitch('force_high_performance_gpu');
@@ -591,6 +592,7 @@ ipcMain.handle('dialog:pickFolder', async (e, title) => {
 });
 ipcMain.handle('app:defaultLocation', () => defaultLocation());
 ipcMain.handle('app:version', () => app.getVersion());
+ipcMain.on('app:langue', (_e, code) => langue.set(code));
 ipcMain.handle('project:create', async (_e, opts) => {
   await fsp.mkdir(opts.parentDir, { recursive: true });
   const dir = await createProject(opts);

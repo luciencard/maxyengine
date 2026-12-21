@@ -1398,3 +1398,111 @@
 1397|Sci-fi hangok
 1398|Prototípus textúrák
 1399|Felület (gombok, panelek)
+1400|Minden nyelv teljesen le van fordítva. A blokkok megtartják angol nevüket, mint a Scratchben, a kódhibák pedig angolul jelennek meg.
+1401|Ez a fájl nem érvényes .maxycode archívum.
+1402|A plugin.json nem olvasható.
+1403|Az „id” csak kisbetűket, számjegyeket és kötőjeleket tartalmazhat (2–41 karakter).
+1404|A „name” kötelező (legfeljebb 60 karakter).
+1405|A „main” a bővítmény egyik .js fájljára kell mutasson.
+1406|Nincs plugin.json ebben a fájlban.
+1407|A(z) "{0}" mappa már létezik, és nem üres.
+1408|Ez a mappa nem tartalmaz MaxyEngine-projektet (project.maxycode).
+1409|Ez az archívum nem tartalmaz MaxyEngine-projektet (hiányzik a project.maxycode).
+1410|Érvénytelen útvonal
+1411|Mappa kiválasztása
+1412|A projekt helyének kiválasztása
+1413|MaxyEngine-projekt megnyitása
+1414|MaxyEngine-projekt (.maxycode)
+1415|Projekt exportálása
+1416|Minden erőforrás
+1417|A projekt nem található a csomagban.
+1418|A projekt nem található.
+1419|A projekt nincs megnyitva.
+1420|Ismeretlen bővítmény.
+1421|A bővítmény mappája (plugin.json fájllal)
+1422|Bővítmény hozzáadása
+1423|MaxyEngine-bővítmény
+1424|A MaxyEngine nem válaszol.
+1425|Nyiss egy új Claude Code-munkamenetet: a maxyengine eszközök ott vannak.
+1426|Indítsd újra a terminálban ezt: {0}. A maxyengine eszközök ott vannak (/mcp az ellenőrzéshez).
+1427|Indítsd újra az Antigravityt, hogy lásd a maxyengine eszközöket.
+1428|Nyiss egy új beszélgetést a Codexben: a maxyengine eszközök ott vannak.
+1429|Ez a beállításfájl nem érvényes JSON, semmi sem változott: {0}
+1430|{0} nincs telepítve ezen a számítógépen.
+1431|A szerkesztő nem található.
+1432|Ez az ikon nem olvasható: válassz másik képet.
+1433|Az alkalmazás helyi aláírása nem sikerült:
+1434|Már folyamatban van egy exportálás.
+1435|Az Xcode-projekt Macen készül.
+1436|A macOS-alkalmazás Macen készül.
+1437|Az alkalmazás készítése…
+1438|Kész.
+1439|Válassz legalább 8 karakteres jelszót.
+1440|Az aláírókulcs másolata
+1441|Aláírókulcs
+1442|Aláírókulcs kiválasztása
+1443|Hibás fájl vagy jelszó.
+1444|Ez a fájl nem tartalmaz RSA-kulcsot a tanúsítványával.
+1445|Az Xcode csak macOS-en létezik.
+1446|Nincs iPhone-szimulátor: telepíts egyet az Xcode-ban, Beállítások, Összetevők.
+1447|Az Xcode nem készített .ipa fájlt.
+1448|Hiba {0}
+1449|Bejelentkezés megszakítva.
+1450|Bezárhatod ezt a lapot, és visszatérhetsz a MaxyEngine-hez.
+1451|A bejelentkezés nem lehetséges
+1452|A bejelentkezés túl sokáig tartott. Próbáld újra.
+1453|A MaxyGame szervere nem érhető el. Ellenőrizd az internetkapcsolatot.
+1454|Először csatlakoztasd a MaxyGame-fiókodat.
+1455|A MaxyGame-bejelentkezésed lejárt. Csatlakoztasd újra a fiókodat.
+1456|A játék előkészítése
+1457|Ez a játék {0} MB: a korlát 60 MB. Csökkentsd a képek, hangok vagy modellek méretét.
+1458|Ez a játék már nincs a MaxyGame-en, vagy nem a tiéd. Tedd közzé új játékként.
+1459|Ma már 5 játékot közzétettél. Gyere vissza holnap a következővel.
+1460|A játék küldése
+1461|A játék küldése ({0} / {1})
+1462|A képek küldése
+1463|A MaxyGame elutasította a közzétételt. Lehetséges okok: nem megerősített fiók (Google, Microsoft vagy ellenőrzött e-mail-cím), 16+ vagy 18+ játék a MaxyGame-en megadott születési dátum nélkül, vagy elutasított szöveg (nem lehet webcím a szövegekben).
+1464|Az online játék kipróbálásához csatlakoztass egy fiókot: Fájl > Fiók online játékhoz.
+1465|a kapcsolat megszakadt
+1466|a szerver válasza: {0}
+1467|Letöltés szüneteltetve.
+1468|Nincs több hely a lemezen.
+1469|A kapcsolat megszakadt ({0}). Folytasd később: ami letöltődött, megmarad.
+1470|A csomag nem található az áruházban.
+1471|Ez a csomag már letöltés alatt áll.
+1472|{0} GB szabad lemezterület kell, {1} maradt.
+1473|A kapott fájl sérült. Indítsd újra a letöltést.
+1474|Olvashatatlan archívum.
+1475|Elutasított fájl a csomagban: {0}
+1476|Nem támogatott tömörítés.
+1477|A(z) {0} motor letöltése (csak egyszer)…
+1478|A(z) {0} motort nem sikerült letölteni ({1}). Ellenőrizd az internetkapcsolatot.
+1479|A(z) {0} motor letöltése: {1} MB / {2} MB
+1480|A letöltött motor sérült. Indítsd újra az exportálást.
+1481|Adj nevet a játéknak.
+1482|A verzió formája: 1.0.0.
+1483|Az azonosító formája: com.neved.jatekod (betűk, számjegyek és pontok).
+1484|Az azonosító formája: com.neved.jatekod (betűk, számjegyek, kötőjelek és pontok).
+1485|A Google Play elutasítja ezt az azonosítót: add meg a sajátodat.
+1486|A buildszám egész szám, 1-től kezdve.
+1487|Másold be a „Package/Identity/Name” értéket a Partner Centerből.
+1488|Másold be a „Package/Identity/Publisher” értéket (CN= kezdetű).
+1489|Másold be a kiadó megjelenített nevét.
+1490|Add meg a Steam-alkalmazás számát (App ID), amelyet a Steamworks ad.
+1491|Az Xcode-projekt írása…
+1492|{0} készítése…
+1493|A Google Play 200 MB-ra korlátozza a letöltést: csökkentsd a modellek, képek vagy hangok méretét.
+1494|A játék írása…
+1495|A Microsoft Store-csomag készítése…
+1496|A Linux-csomagok készítése…
+1497|A játék írása ({0})…
+1498|A játék túl nagy (több mint 4 GB).
+1499|A(z) {0} szkript nincs lefordítva.
+1500|A C#-szkriptek nincsenek lefordítva.
+1501|A szerver válasza: {0}. Próbáld újra később.
+1502|A kapott fájl hiányos vagy eltér a várttól: semmi sem lett telepítve.
+1503|A telepítés hiányos.
+1504|A(z) {0} fordító leállt.
+1505|Jelenet létrehozva: {0}. A jelenet szkriptje közös; a játékban szintet váltani így lehet: go to scene [{1}].
+1506|mondja
+1507|gondolja

@@ -43,6 +43,7 @@
       "maxy-tools.js",
       "maxy-packs.js",
       "maxy-guard.js",
+      "langue.js",
       "compilers/**",
       "packs.json",
       "maxy-publish.js",

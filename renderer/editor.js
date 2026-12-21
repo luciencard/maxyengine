@@ -16,7 +16,7 @@ function toast(msg, err) {
   const t = $('#toast');
   t.className = 'toast show' + (err ? ' err' : '');
   t.innerHTML = icon(err ? 'alert' : 'check') + '<span></span>';
-  t.querySelector('span').textContent = msg;
+  t.querySelector('span').textContent = window.maxyLangue.message(msg);
   clearTimeout(t._h); t._h = setTimeout(() => t.className = 'toast', 4000);
 }
 function setState(text, ic = 'check') { $('#sState').innerHTML = icon(ic, 13) + `<span>${esc(text)}</span>`; }

@@ -44,7 +44,7 @@ function toast(msg, err) {
   const t = $('#toast');
   t.className = 'un-toast show' + (err ? ' err' : '');
   t.innerHTML = icon(err ? 'alert' : 'check', 15) + '<span></span>';
-  t.querySelector('span').textContent = msg;
+  t.querySelector('span').textContent = window.maxyLangue.message(msg);
   clearTimeout(t._h); t._h = setTimeout(() => { t.className = 'un-toast'; }, 3800);
 }
 const status = msg => { $('#statusMsg').textContent = msg; };
@@ -1338,6 +1338,7 @@ function activateTab(t) {
 
 // ---------------- Console ----------------
 function log(level, text, opts = {}) {
+  if (!opts.brut) text = window.maxyLangue.message(text, !opts.jeu);
   S.logs.push({ level, text: String(text), who: opts.who || '', loc: opts.loc || null, t: new Date().toLocaleTimeString('fr-FR') });
   if (S.logs.length > 1500) S.logs.shift();
   renderConsoleSoon();
@@ -2199,8 +2200,8 @@ async function onEngineFrameLoad(doc) {
     const sc = await waitEngine();
     await settleEngine(sc);
     $('#engineLoading').style.display = 'none';
-    sc.vm.runtime.on('SAY', (target, type, text) => { if (S.mode !== 'edit' && text !== '' && text != null) log('log', `${type === 'think' ? 'pense' : 'dit'} : ${text}`, { who: target.getName() }); });
-    sc.vm.runtime.on('SC_PRINT', m => log(m.level === 'error' ? 'error' : 'log', m.text, { who: m.who }));
+    sc.vm.runtime.on('SAY', (target, type, text) => { if (S.mode !== 'edit' && text !== '' && text != null) log('log', `${window.maxyLangue.tr(type === 'think' ? 'pense' : 'dit')} : ${text}`, { who: target.getName(), brut: true }); });
+    sc.vm.runtime.on('SC_PRINT', m => log(m.level === 'error' ? 'error' : 'log', m.text, { who: m.who, brut: !m.level || m.level === 'log', jeu: true }));      // ce que le joueur écrit avec print n'est jamais traduit
     log('log', 'Moteur de jeu prêt.');
   } catch (e) { $('#engineLoading').textContent = cleanErr(e); log('error', cleanErr(e)); }
 }
@@ -2334,7 +2335,7 @@ $('#measureBtn').onclick = measurePerf;
 function applyMarkers(rel) {
   const m = S.models.get(rel); if (!m || !monaco) return;
   monaco.editor.setModelMarkers(m, 'scratchcode', (S.problems[rel] || []).map(e => ({
-    severity: e.warning ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error, message: e.message,
+    severity: e.warning ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error, message: window.maxyLangue.message(e.message),
     startLineNumber: e.line, endLineNumber: e.line, startColumn: e.col || 1, endColumn: m.getLineMaxColumn(Math.min(e.line, m.getLineCount()))
   })));
 }
@@ -2442,9 +2443,10 @@ document.querySelectorAll('.un-menu').forEach(b => {
 /** Choix de la langue : l'éditeur se recharge, donc tout est enregistré avant. */
 async function languageDialog() {
   const L = window.maxyLangue; await L.ready;
-  const partielles = L.list.filter(l => l.mots < 1000).map(l => esc(l.nom)).join(', ');
+  const partielles = L.list.filter(l => l.mots < 1000).map(l => esc(l.nom)).join(', '), note = partielles ? `Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : ${partielles}. Les blocs gardent leurs noms anglais, comme dans Scratch.`
+    : 'Toutes les langues sont traduites en entier. Les blocs gardent leurs noms anglais, comme dans Scratch, et les erreurs de code s\'affichent en anglais.';
   const chosen = modal('Langue de MaxyEngine', `<select id="mLang" class="field notranslate">${L.list.map(l => `<option value="${esc(l.code)}"${l.code === L.code ? ' selected' : ''}>${esc(l.nom)}</option>`).join('')}</select>
-    <p class="in-note">Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : ${partielles}. Les blocs gardent leurs noms anglais, comme dans Scratch.</p>
+    <p class="in-note">${note}</p>
     <div class="in-row2"><button class="un-btn sm" id="mLangAdd">Ajouter une langue…</button><button class="un-btn sm" id="mLangModel">Créer un modèle à traduire…</button></div>`);
   $('#mLangAdd').onclick = async () => { try { await saveAll(); await L.add(); } catch (e) { toast(e.message, true); } };
   $('#mLangModel').onclick = () => L.model();

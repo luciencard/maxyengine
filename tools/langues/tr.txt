@@ -1398,3 +1398,111 @@
 1397|Bilim kurgu sesleri
 1398|Prototip dokuları
 1399|Arayüz (düğmeler, paneller)
+1400|Tüm diller eksiksiz çevrildi. Bloklar Scratch'te olduğu gibi İngilizce adlarını korur, kod hataları da İngilizce gösterilir.
+1401|Bu dosya geçerli bir .maxycode arşivi değil.
+1402|plugin.json okunamıyor.
+1403|“id” yalnızca küçük harf, rakam ve tire içermelidir (2 ila 41 karakter).
+1404|“name” zorunludur (en fazla 60 karakter).
+1405|“main”, eklentinin bir .js dosyasını göstermelidir.
+1406|Bu dosyada plugin.json yok.
+1407|"{0}" klasörü zaten var ve boş değil.
+1408|Bu klasörde bir MaxyEngine projesi yok (project.maxycode).
+1409|Bu arşivde bir MaxyEngine projesi yok (project.maxycode eksik).
+1410|Geçersiz yol
+1411|Klasör seç
+1412|Projenin konumunu seç
+1413|MaxyEngine projesi aç
+1414|MaxyEngine projesi (.maxycode)
+1415|Projeyi dışa aktar
+1416|Tüm varlıklar
+1417|Proje pakette bulunamadı.
+1418|Proje bulunamadı.
+1419|Proje açık değil.
+1420|Bilinmeyen eklenti.
+1421|Eklenti klasörü (plugin.json ile)
+1422|Eklenti ekle
+1423|MaxyEngine eklentisi
+1424|MaxyEngine yanıt vermiyor.
+1425|Yeni bir Claude Code oturumu aç: maxyengine araçları orada.
+1426|Terminalinde {0} programını yeniden başlat: maxyengine araçları orada (denetlemek için /mcp).
+1427|maxyengine araçlarını görmek için Antigravity'yi yeniden başlat.
+1428|Codex'te yeni bir konuşma aç: maxyengine araçları orada.
+1429|Bu yapılandırma dosyası geçerli bir JSON değil, hiçbir şey değiştirilmedi: {0}
+1430|{0} bu bilgisayarda yüklü değil.
+1431|Düzenleyici bulunamadı.
+1432|Bu simge okunamıyor: başka bir görsel seç.
+1433|Uygulamanın yerel imzası başarısız oldu:
+1434|Zaten bir dışa aktarma sürüyor.
+1435|Xcode projesi bir Mac'te oluşturulur.
+1436|macOS uygulaması bir Mac'te oluşturulur.
+1437|Uygulama oluşturuluyor…
+1438|Bitti.
+1439|En az 8 karakterlik bir parola seç.
+1440|İmza anahtarının kopyası
+1441|İmza anahtarı
+1442|İmza anahtarını seç
+1443|Dosya veya parola yanlış.
+1444|Bu dosyada sertifikasıyla birlikte bir RSA anahtarı yok.
+1445|Xcode yalnızca macOS'ta vardır.
+1446|iPhone simülatörü yok: Xcode, Ayarlar, Bileşenler bölümünden bir tane yükle.
+1447|Xcode bir .ipa üretmedi.
+1448|Hata {0}
+1449|Giriş iptal edildi.
+1450|Bu sekmeyi kapatıp MaxyEngine'e dönebilirsin.
+1451|Giriş yapılamıyor
+1452|Giriş çok uzun sürdü. Tekrar dene.
+1453|MaxyGame sunucusuna ulaşılamıyor. İnternet bağlantını denetle.
+1454|Önce MaxyGame hesabını bağla.
+1455|MaxyGame girişinin süresi doldu. Hesabını yeniden bağla.
+1456|Oyun hazırlanıyor
+1457|Bu oyun {0} MB: sınır 60 MB. Görselleri, sesleri veya modelleri hafiflet.
+1458|Bu oyun artık MaxyGame'de yok ya da sana ait değil. Yeni oyun olarak yayımla.
+1459|Bugün zaten 5 oyun yayımladın. Sıradakini yayımlamak için yarın gel.
+1460|Oyun gönderiliyor
+1461|Oyun gönderiliyor ({0} / {1})
+1462|Görseller gönderiliyor
+1463|MaxyGame yayımlamayı reddetti. Olası nedenler: onaylanmamış hesap (Google, Microsoft veya doğrulanmış e-posta adresi), MaxyGame'de doğum tarihi bildirilmemiş 16+ veya 18+ oyun, ya da reddedilen metin (metinlerde web adresi olmamalı).
+1464|Çevrimiçi oyunu denemek için bir hesap bağla: Dosya > Çevrimiçi oyun hesabı.
+1465|bağlantı kesildi
+1466|sunucu yanıtı {0}
+1467|İndirme duraklatıldı.
+1468|Diskte yer kalmadı.
+1469|Bağlantı koptu ({0}). Daha sonra sürdür: indirilenler saklanır.
+1470|Paket mağazada bulunamadı.
+1471|Bu paket zaten indiriliyor.
+1472|Diskte {0} GB boş yer gerekiyor, {1} kaldı.
+1473|Alınan dosya hasarlı. İndirmeyi yeniden başlat.
+1474|Arşiv okunamıyor.
+1475|Pakette reddedilen dosya: {0}
+1476|Sıkıştırma desteklenmiyor.
+1477|{0} motoru indiriliyor (yalnızca bir kez)…
+1478|{0} motoru indirilemedi ({1}). İnternet bağlantını denetle.
+1479|{0} motoru indiriliyor: {1} MB / {2} MB
+1480|İndirilen motor hasarlı. Dışa aktarmayı yeniden başlat.
+1481|Oyuna bir ad ver.
+1482|Sürüm 1.0.0 biçiminde yazılır.
+1483|Kimlik com.adin.oyunun biçiminde yazılır (harf, rakam ve nokta).
+1484|Kimlik com.adin.oyunun biçiminde yazılır (harf, rakam, tire ve nokta).
+1485|Google Play bu kimliği reddediyor: kendi kimliğini yaz.
+1486|Derleme numarası 1'den başlayan bir tam sayıdır.
+1487|Partner Center'dan “Package/Identity/Name” değerini kopyala.
+1488|“Package/Identity/Publisher” değerini kopyala (CN= ile başlar).
+1489|Yayıncının görünen adını kopyala.
+1490|Steam uygulama numarasını (App ID) gir, bu sayıyı Steamworks verir.
+1491|Xcode projesi yazılıyor…
+1492|{0} oluşturuluyor…
+1493|Google Play indirmeyi 200 MB ile sınırlar: modelleri, görselleri veya sesleri hafiflet.
+1494|Oyun yazılıyor…
+1495|Microsoft Store paketi oluşturuluyor…
+1496|Linux paketleri oluşturuluyor…
+1497|{0} için oyun yazılıyor…
+1498|Oyun çok büyük (4 GB'den fazla).
+1499|{0} betiği derlenmedi.
+1500|C# betikleri derlenmedi.
+1501|Sunucu {0} yanıtını verdi. Daha sonra tekrar dene.
+1502|Alınan dosya eksik veya beklenenden farklı: hiçbir şey yüklenmedi.
+1503|Kurulum eksik.
+1504|{0} derleyicisi durdu.
+1505|Sahne oluşturuldu: {0}. Sahne betiği ortaktır; oyunda go to scene [{1}] ile bölüm değiştir.
+1506|diyor
+1507|düşünüyor

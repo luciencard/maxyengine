@@ -3,6 +3,7 @@
 // Les écritures se font avec la session du membre : les règles de MaxyGame s'appliquent comme sur le Dev Portal
 // (5 jeux par jour, questionnaire d'âge, pas d'adresse web dans les textes).
 'use strict';
+const langue = require('./langue.js'), { T } = langue;
 const crypto = require('crypto');
 const fs = require('fs');
 const fsp = fs.promises;
@@ -55,7 +56,7 @@ module.exports = function setupPublish({ app, ipcMain, shell, safeStorage, Brows
     const verifier = b64url(crypto.randomBytes(32));
     const challenge = b64url(crypto.createHash('sha256').update(verifier).digest());
     let redirect = '', clientId = '';
-    const page = (title, text) => `<!doctype html><html lang="fr"><meta charset="utf-8"><title>MaxyEngine</title><body style="font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;background:#f4f6fb;color:#1f2430"><main style="background:#fff;border-radius:16px;padding:32px 36px;max-width:420px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08)"><h1 style="font-size:22px;margin:0 0 10px">${title}</h1><p style="margin:0">${text}</p></main></body></html>`;
+    const page = (title, text) => `<!doctype html><html lang="${langue.code}" dir="auto"><meta charset="utf-8"><title>MaxyEngine</title><body style="font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;background:#f4f6fb;color:#1f2430"><main style="background:#fff;border-radius:16px;padding:32px 36px;max-width:420px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08)"><h1 style="font-size:22px;margin:0 0 10px">${title}</h1><p style="margin:0">${text}</p></main></body></html>`;
     const server = http.createServer(async (req, res) => {
       const u = new URL(req.url, 'http://127.0.0.1');
       if (u.pathname !== '/retour') { res.writeHead(404); return res.end(); }
@@ -67,10 +68,10 @@ module.exports = function setupPublish({ app, ipcMain, shell, safeStorage, Brows
         const s = await post(`${SERVER}/session`, null, { Authorization: `Bearer ${t.access_token}` });
         save({ rt: t.refresh_token, name: s.name || '' });
         session = s;
-        html('Compte connecté', 'Tu peux fermer cet onglet et retourner dans MaxyEngine.');
+        html(T('Compte connecté'), T('Tu peux fermer cet onglet et retourner dans MaxyEngine.'));
         done(null, { name: s.name || '' });
       } catch (e) {
-        html('Connexion impossible', String(e.message || e).replace(/[<&]/g, ''));
+        html(T('Connexion impossible'), T(String(e.message || e)).replace(/[<&]/g, ''));
         done(e);
       }
     });

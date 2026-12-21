@@ -1398,3 +1398,111 @@
 1397|Sauti za sayansi ya kubuni
 1398|Maumbile ya majaribio
 1399|Kiolesura (vitufe, paneli)
+1400|Lugha zote zimetafsiriwa kikamilifu. Bloku hubaki na majina yake ya Kiingereza, kama katika Scratch, na hitilafu za msimbo huonyeshwa kwa Kiingereza.
+1401|Faili hii si kumbukumbu sahihi ya .maxycode.
+1402|plugin.json haisomeki.
+1403|“id” lazima iwe na herufi ndogo, tarakimu na vistari pekee (herufi 2 hadi 41).
+1404|“name” ni ya lazima (herufi 60 zaidi).
+1405|“main” lazima ielekeze faili ya .js ya programu-jalizi.
+1406|Hakuna plugin.json katika faili hii.
+1407|Folda "{0}" tayari ipo na si tupu.
+1408|Folda hii haina mradi wa MaxyEngine (project.maxycode).
+1409|Kumbukumbu hii haina mradi wa MaxyEngine (project.maxycode haipo).
+1410|Njia si sahihi
+1411|Chagua folda
+1412|Chagua mahali pa mradi
+1413|Fungua mradi wa MaxyEngine
+1414|Mradi wa MaxyEngine (.maxycode)
+1415|Hamisha mradi nje
+1416|Rasilimali zote
+1417|Mradi haukupatikana katika kifurushi.
+1418|Mradi haukupatikana.
+1419|Mradi haujafunguliwa.
+1420|Programu-jalizi haijulikani.
+1421|Folda ya programu-jalizi (yenye plugin.json)
+1422|Ongeza programu-jalizi
+1423|Programu-jalizi ya MaxyEngine
+1424|MaxyEngine haijibu.
+1425|Fungua kipindi kipya cha Claude Code: zana za maxyengine zipo hapo.
+1426|Anzisha tena {0} katika terminali yako: zana za maxyengine zipo hapo (/mcp ili kukagua).
+1427|Anzisha tena Antigravity ili kuona zana za maxyengine.
+1428|Fungua mazungumzo mapya katika Codex: zana za maxyengine zipo hapo.
+1429|Faili hii ya usanidi si JSON sahihi, hakuna kilichobadilishwa: {0}
+1430|{0} haijasakinishwa kwenye kompyuta hii.
+1431|Kihariri hakikupatikana.
+1432|Ikoni hii haisomeki: chagua picha nyingine.
+1433|Kutia sahihi programu kwenye kompyuta hii kumeshindwa:
+1434|Uhamishaji mwingine tayari unaendelea.
+1435|Mradi wa Xcode hutengenezwa kwenye Mac.
+1436|Programu ya macOS hutengenezwa kwenye Mac.
+1437|Programu inatengenezwa…
+1438|Imekamilika.
+1439|Chagua nenosiri la angalau herufi 8.
+1440|Nakala ya ufunguo wa sahihi
+1441|Ufunguo wa sahihi
+1442|Chagua ufunguo wa sahihi
+1443|Faili au nenosiri si sahihi.
+1444|Faili hii haina ufunguo wa RSA pamoja na cheti chake.
+1445|Xcode ipo kwenye macOS pekee.
+1446|Hakuna kiigaji cha iPhone: sakinisha kimoja katika Xcode, Settings, Components.
+1447|Xcode haikutengeneza .ipa.
+1448|Hitilafu {0}
+1449|Kuingia kumeghairiwa.
+1450|Unaweza kufunga kichupo hiki na kurudi MaxyEngine.
+1451|Haiwezekani kuingia
+1452|Kuingia kumechukua muda mrefu sana. Jaribu tena.
+1453|Seva ya MaxyGame haifikiki. Angalia muunganisho wako wa Intaneti.
+1454|Kwanza unganisha akaunti yako ya MaxyGame.
+1455|Muda wa kuingia kwako MaxyGame umekwisha. Unganisha tena akaunti yako.
+1456|Mchezo unaandaliwa
+1457|Mchezo huu una MB {0}: kikomo ni MB 60. Punguza ukubwa wa picha, sauti au modeli.
+1458|Mchezo huu haupo tena kwenye MaxyGame, au si wako. Uchapishe kama mchezo mpya.
+1459|Tayari umechapisha michezo 5 leo. Rudi kesho kuchapisha unaofuata.
+1460|Mchezo unatumwa
+1461|Mchezo unatumwa ({0} kati ya {1})
+1462|Picha zinatumwa
+1463|MaxyGame imekataa uchapishaji. Sababu zinazowezekana: akaunti haijathibitishwa (Google, Microsoft au barua pepe iliyothibitishwa), mchezo wa 16+ au 18+ bila tarehe ya kuzaliwa kwenye MaxyGame, au maandishi yaliyokataliwa (hakuna anwani za wavuti katika maandishi).
+1464|Ili kujaribu mchezo wa mtandaoni, unganisha akaunti: Faili > Akaunti ya michezo ya mtandaoni.
+1465|muunganisho umekatika
+1466|jibu la seva {0}
+1467|Upakuaji umesitishwa.
+1468|Hakuna nafasi tena kwenye diski.
+1469|Muunganisho umepotea ({0}). Endelea baadaye: kilichopakuliwa kinahifadhiwa.
+1470|Kifurushi hakikupatikana dukani.
+1471|Kifurushi hiki tayari kinapakuliwa.
+1472|Zinahitajika GB {0} za nafasi kwenye diski, zimebaki {1}.
+1473|Faili iliyopokelewa imeharibika. Anza upakuaji tena.
+1474|Kumbukumbu haisomeki.
+1475|Faili iliyokataliwa katika kifurushi: {0}
+1476|Mbano huu hautumiki.
+1477|Injini ya {0} inapakuliwa (mara moja tu)…
+1478|Injini ya {0} haikuweza kupakuliwa ({1}). Angalia muunganisho wako wa Intaneti.
+1479|Injini ya {0} inapakuliwa: MB {1} kati ya MB {2}
+1480|Injini iliyopakuliwa imeharibika. Anza kuhamisha nje tena.
+1481|Upe mchezo jina.
+1482|Toleo huandikwa kama 1.0.0.
+1483|Kitambulisho huandikwa kama com.jinalako.mchezowako (herufi, tarakimu na nukta).
+1484|Kitambulisho huandikwa kama com.jinalako.mchezowako (herufi, tarakimu, vistari na nukta).
+1485|Google Play inakataa kitambulisho hiki: weka chako.
+1486|Namba ya ujenzi ni namba nzima, kuanzia 1.
+1487|Nakili “Package/Identity/Name” kutoka Partner Center.
+1488|Nakili “Package/Identity/Publisher” (huanza na CN=).
+1489|Nakili jina la mchapishaji linaloonyeshwa.
+1490|Weka namba ya programu ya Steam (App ID), namba inayotolewa na Steamworks.
+1491|Mradi wa Xcode unaandikwa…
+1492|{0} inatengenezwa…
+1493|Google Play huweka kikomo cha upakuaji cha MB 200: punguza ukubwa wa modeli, picha au sauti.
+1494|Mchezo unaandikwa…
+1495|Kifurushi cha Microsoft Store kinatengenezwa…
+1496|Vifurushi vya Linux vinatengenezwa…
+1497|Mchezo wa {0} unaandikwa…
+1498|Mchezo ni mkubwa mno (zaidi ya GB 4).
+1499|Hati {0} haikukusanywa.
+1500|Hati za C# hazikukusanywa.
+1501|Seva imejibu {0}. Jaribu tena baadaye.
+1502|Faili iliyopokelewa haijakamilika au ni tofauti na iliyotarajiwa: hakuna kilichosakinishwa.
+1503|Usakinishaji haujakamilika.
+1504|Kikusanyaji cha {0} kimesimama.
+1505|Onyesho limeundwa: {0}. Hati ya onyesho ni ya pamoja; badilisha kiwango katika mchezo kwa go to scene [{1}].
+1506|anasema
+1507|anawaza

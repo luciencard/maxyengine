@@ -1398,3 +1398,111 @@
 1397|Zvuky sci-fi
 1398|Textury pro prototypy
 1399|Rozhraní (tlačítka, panely)
+1400|Všechny jazyky jsou přeloženy úplně. Bloky si ponechávají anglické názvy jako ve Scratchi a chyby v kódu se zobrazují anglicky.
+1401|Tento soubor není platný archiv .maxycode.
+1402|plugin.json nelze přečíst.
+1403|„id“ smí obsahovat jen malá písmena, číslice a pomlčky (2 až 41 znaků).
+1404|„name“ je povinné (nejvýše 60 znaků).
+1405|„main“ musí odkazovat na soubor .js pluginu.
+1406|V tomto souboru není plugin.json.
+1407|Složka "{0}" už existuje a není prázdná.
+1408|Tato složka neobsahuje projekt MaxyEngine (project.maxycode).
+1409|Tento archiv neobsahuje projekt MaxyEngine (chybí project.maxycode).
+1410|Neplatná cesta
+1411|Vybrat složku
+1412|Vybrat umístění projektu
+1413|Otevřít projekt MaxyEngine
+1414|Projekt MaxyEngine (.maxycode)
+1415|Exportovat projekt
+1416|Všechny assety
+1417|Projekt nebyl v balíčku nalezen.
+1418|Projekt nebyl nalezen.
+1419|Projekt není otevřený.
+1420|Neznámý plugin.
+1421|Složka pluginu (s plugin.json)
+1422|Přidat plugin
+1423|Plugin MaxyEngine
+1424|MaxyEngine neodpovídá.
+1425|Otevři novou relaci Claude Code: nástroje maxyengine tam jsou.
+1426|Spusť znovu {0} v terminálu: nástroje maxyengine tam jsou (/mcp pro kontrolu).
+1427|Restartuj Antigravity, abys viděl nástroje maxyengine.
+1428|Otevři novou konverzaci v Codexu: nástroje maxyengine tam jsou.
+1429|Tento konfigurační soubor není platný JSON, nic nebylo změněno: {0}
+1430|{0} není na tomto počítači nainstalován.
+1431|Editor nebyl nalezen.
+1432|Tuto ikonu nelze přečíst: vyber jiný obrázek.
+1433|Místní podepsání aplikace selhalo:
+1434|Export už probíhá.
+1435|Projekt Xcode se vytváří na Macu.
+1436|Aplikace pro macOS se vytváří na Macu.
+1437|Vytváření aplikace…
+1438|Hotovo.
+1439|Zvol heslo o délce alespoň 8 znaků.
+1440|Kopie podpisového klíče
+1441|Podpisový klíč
+1442|Vybrat podpisový klíč
+1443|Nesprávný soubor nebo heslo.
+1444|Tento soubor neobsahuje klíč RSA s certifikátem.
+1445|Xcode existuje jen na macOS.
+1446|Žádný simulátor iPhonu: nainstaluj ho v Xcode, Nastavení, Komponenty.
+1447|Xcode nevytvořil žádný soubor .ipa.
+1448|Chyba {0}
+1449|Přihlášení zrušeno.
+1450|Tuto kartu můžeš zavřít a vrátit se do MaxyEngine.
+1451|Přihlášení není možné
+1452|Přihlášení trvalo příliš dlouho. Zkus to znovu.
+1453|Server MaxyGame je nedostupný. Zkontroluj připojení k internetu.
+1454|Nejdřív připoj svůj účet MaxyGame.
+1455|Tvoje přihlášení k MaxyGame vypršelo. Připoj účet znovu.
+1456|Příprava hry
+1457|Tato hra má {0} MB: limit je 60 MB. Zmenši obrázky, zvuky nebo modely.
+1458|Tato hra už na MaxyGame neexistuje, nebo není tvoje. Zveřejni ji jako novou hru.
+1459|Dnes už jsi zveřejnil 5 her. Vrať se zítra a zveřejni další.
+1460|Odesílání hry
+1461|Odesílání hry ({0} z {1})
+1462|Odesílání obrázků
+1463|MaxyGame zveřejnění odmítl. Možné příčiny: nepotvrzený účet (Google, Microsoft nebo ověřená e-mailová adresa), hra 16+ nebo 18+ bez data narození uvedeného na MaxyGame, nebo odmítnutý text (žádné webové adresy v textech).
+1464|Pro vyzkoušení online hry připoj účet: Soubor > Účet pro hraní online.
+1465|připojení přerušeno
+1466|odpověď serveru {0}
+1467|Stahování pozastaveno.
+1468|Na disku už není místo.
+1469|Spojení ztraceno ({0}). Pokračuj později: co je staženo, zůstane.
+1470|Balíček nebyl v obchodě nalezen.
+1471|Tento balíček se už stahuje.
+1472|Je potřeba {0} GB volného místa na disku, zbývá {1}.
+1473|Přijatý soubor je poškozený. Spusť stahování znovu.
+1474|Nečitelný archiv.
+1475|Odmítnutý soubor v balíčku: {0}
+1476|Nepodporovaná komprese.
+1477|Stahování enginu {0} (jen jednou)…
+1478|Engine {0} se nepodařilo stáhnout ({1}). Zkontroluj připojení k internetu.
+1479|Stahování enginu {0}: {1} MB z {2} MB
+1480|Stažený engine je poškozený. Spusť export znovu.
+1481|Pojmenuj hru.
+1482|Verze se píše jako 1.0.0.
+1483|Identifikátor se píše jako com.tvojejmeno.tvojehra (písmena, číslice a tečky).
+1484|Identifikátor se píše jako com.tvojejmeno.tvojehra (písmena, číslice, pomlčky a tečky).
+1485|Google Play tento identifikátor odmítá: zadej vlastní.
+1486|Číslo sestavení je celé číslo od 1.
+1487|Zkopíruj „Package/Identity/Name“ z Partner Center.
+1488|Zkopíruj „Package/Identity/Publisher“ (začíná CN=).
+1489|Zkopíruj zobrazovaný název vydavatele.
+1490|Zadej číslo aplikace Steam (App ID), které dává Steamworks.
+1491|Zápis projektu Xcode…
+1492|Vytváření souboru {0}…
+1493|Google Play omezuje stahování na 200 MB: zmenši modely, obrázky nebo zvuky.
+1494|Zápis hry…
+1495|Vytváření balíčku Microsoft Store…
+1496|Vytváření balíčků pro Linux…
+1497|Zápis hry pro {0}…
+1498|Hra je příliš velká (více než 4 GB).
+1499|Skript {0} nebyl zkompilován.
+1500|Skripty C# nebyly zkompilovány.
+1501|Server odpověděl {0}. Zkus to později.
+1502|Přijatý soubor je neúplný nebo jiný, než se čekalo: nic nebylo nainstalováno.
+1503|Instalace je neúplná.
+1504|Kompilátor {0} se zastavil.
+1505|Scéna vytvořena: {0}. Skript scény je společný; úroveň ve hře změníš pomocí go to scene [{1}].
+1506|říká
+1507|myslí si

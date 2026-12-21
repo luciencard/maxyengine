@@ -1398,3 +1398,111 @@
 1397|Suara fiksi ilmiah
 1398|Tekstur prototipe
 1399|Antarmuka (tombol, panel)
+1400|Semua bahasa sudah diterjemahkan sepenuhnya. Blok tetap memakai nama bahasa Inggris, seperti di Scratch, dan kesalahan kode ditampilkan dalam bahasa Inggris.
+1401|File ini bukan arsip .maxycode yang valid.
+1402|plugin.json tidak dapat dibaca.
+1403|“id” hanya boleh berisi huruf kecil, angka, dan tanda hubung (2 sampai 41 karakter).
+1404|“name” wajib diisi (paling banyak 60 karakter).
+1405|“main” harus menunjuk ke file .js milik plugin.
+1406|Tidak ada plugin.json dalam file ini.
+1407|Folder "{0}" sudah ada dan tidak kosong.
+1408|Folder ini tidak berisi proyek MaxyEngine (project.maxycode).
+1409|Arsip ini tidak berisi proyek MaxyEngine (project.maxycode tidak ada).
+1410|Jalur tidak valid
+1411|Pilih folder
+1412|Pilih lokasi proyek
+1413|Buka proyek MaxyEngine
+1414|Proyek MaxyEngine (.maxycode)
+1415|Ekspor proyek
+1416|Semua aset
+1417|Proyek tidak ditemukan dalam paket.
+1418|Proyek tidak ditemukan.
+1419|Proyek tidak terbuka.
+1420|Plugin tidak dikenal.
+1421|Folder plugin (dengan plugin.json)
+1422|Tambah plugin
+1423|Plugin MaxyEngine
+1424|MaxyEngine tidak merespons.
+1425|Buka sesi Claude Code baru: alat maxyengine ada di sana.
+1426|Jalankan ulang {0} di terminal: alat maxyengine ada di sana (/mcp untuk memeriksa).
+1427|Mulai ulang Antigravity untuk melihat alat maxyengine.
+1428|Buka percakapan baru di Codex: alat maxyengine ada di sana.
+1429|File konfigurasi ini bukan JSON yang valid, tidak ada yang diubah: {0}
+1430|{0} tidak terpasang di komputer ini.
+1431|Editor tidak ditemukan.
+1432|Ikon ini tidak dapat dibaca: pilih gambar lain.
+1433|Penandatanganan lokal aplikasi gagal:
+1434|Ekspor sedang berjalan.
+1435|Proyek Xcode dibuat di Mac.
+1436|Aplikasi macOS dibuat di Mac.
+1437|Membuat aplikasi…
+1438|Selesai.
+1439|Pilih kata sandi minimal 8 karakter.
+1440|Salinan kunci tanda tangan
+1441|Kunci tanda tangan
+1442|Pilih kunci tanda tangan
+1443|File atau kata sandi salah.
+1444|File ini tidak berisi kunci RSA beserta sertifikatnya.
+1445|Xcode hanya ada di macOS.
+1446|Tidak ada simulator iPhone: pasang satu di Xcode, Pengaturan, Komponen.
+1447|Xcode tidak menghasilkan .ipa.
+1448|Kesalahan {0}
+1449|Proses masuk dibatalkan.
+1450|Kamu bisa menutup tab ini dan kembali ke MaxyEngine.
+1451|Tidak dapat masuk
+1452|Proses masuk terlalu lama. Coba lagi.
+1453|Server MaxyGame tidak terjangkau. Periksa koneksi internetmu.
+1454|Hubungkan dulu akun MaxyGame milikmu.
+1455|Sesi MaxyGame milikmu sudah kedaluwarsa. Hubungkan lagi akunmu.
+1456|Menyiapkan game
+1457|Game ini berukuran {0} MB: batasnya 60 MB. Perkecil gambar, suara, atau model.
+1458|Game ini sudah tidak ada di MaxyGame, atau bukan milikmu. Terbitkan sebagai game baru.
+1459|Kamu sudah menerbitkan 5 game hari ini. Kembali besok untuk menerbitkan berikutnya.
+1460|Mengirim game
+1461|Mengirim game ({0} dari {1})
+1462|Mengirim gambar
+1463|MaxyGame menolak penerbitan. Kemungkinan penyebab: akun belum dikonfirmasi (Google, Microsoft, atau email terverifikasi), game 16+ atau 18+ tanpa tanggal lahir yang dinyatakan di MaxyGame, atau teks ditolak (tanpa alamat web dalam teks).
+1464|Untuk mencoba game online, hubungkan akun: Berkas > Akun game online.
+1465|koneksi terputus
+1466|jawaban server {0}
+1467|Unduhan dijeda.
+1468|Ruang disk habis.
+1469|Koneksi terputus ({0}). Lanjutkan nanti: yang sudah diunduh tetap disimpan.
+1470|Paket tidak ditemukan di toko.
+1471|Paket ini sedang diunduh.
+1472|Perlu {0} GB ruang disk kosong, tersisa {1}.
+1473|File yang diterima rusak. Ulangi unduhan.
+1474|Arsip tidak dapat dibaca.
+1475|File ditolak dalam paket: {0}
+1476|Kompresi tidak didukung.
+1477|Mengunduh mesin {0} (hanya sekali)…
+1478|Mesin {0} tidak dapat diunduh ({1}). Periksa koneksi internetmu.
+1479|Mengunduh mesin {0}: {1} MB dari {2} MB
+1480|Mesin yang diunduh rusak. Ulangi ekspor.
+1481|Beri nama game.
+1482|Versi ditulis seperti 1.0.0.
+1483|Pengenal ditulis seperti com.namamu.gamemu (huruf, angka, dan titik).
+1484|Pengenal ditulis seperti com.namamu.gamemu (huruf, angka, tanda hubung, dan titik).
+1485|Google Play menolak pengenal ini: gunakan milikmu sendiri.
+1486|Nomor build adalah bilangan bulat, mulai dari 1.
+1487|Salin “Package/Identity/Name” dari Partner Center.
+1488|Salin “Package/Identity/Publisher” (diawali CN=).
+1489|Salin nama tampilan penerbit.
+1490|Isi nomor aplikasi Steam (App ID), angka yang diberikan Steamworks.
+1491|Menulis proyek Xcode…
+1492|Membuat {0}…
+1493|Google Play membatasi unduhan hingga 200 MB: perkecil model, gambar, atau suara.
+1494|Menulis game…
+1495|Membuat paket Microsoft Store…
+1496|Membuat paket Linux…
+1497|Menulis game untuk {0}…
+1498|Game terlalu besar (lebih dari 4 GB).
+1499|Skrip {0} tidak dikompilasi.
+1500|Skrip C# tidak dikompilasi.
+1501|Server menjawab {0}. Coba lagi nanti.
+1502|File yang diterima tidak lengkap atau berbeda dari yang diharapkan: tidak ada yang dipasang.
+1503|Pemasangan tidak lengkap.
+1504|Kompilator {0} berhenti.
+1505|Adegan dibuat: {0}. Skrip adegan dipakai bersama; ganti level dalam game dengan go to scene [{1}].
+1506|berkata
+1507|berpikir

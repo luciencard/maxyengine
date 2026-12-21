@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const { buildWww } = require('./www'), { buildAndroid } = require('./android'), { newKey, certDer } = require('./signature'), { pngRGBA, pngRGB } = require('./png');
 const { desktopFiles, asciiName } = require('./bureau'), { tgz, deb } = require('./linux'), { buildMsix } = require('./msix'), { steamFiles } = require('./steam'), { xcodeProject, buildSteps } = require('./xcode');
-const { writeZip } = require('./zip');
+const { writeZip } = require('./zip'), langue = require('../../langue.js');
 
 // ---------- Icônes : une seule image carrée, toutes les tailles ----------
 /** Redimensionne une image RGBA (moyenne des pixels en réduction, lissage en agrandissement). */
@@ -98,8 +98,8 @@ async function exportTo(ctx, target, { files, game, icon, keys, out, send = () =
       await writeTree(path.join(dir, 'contenu', os), F); dep.push({ os, id: id + k, exe: os === 'windows' ? safe + '.exe' : exeL });
     }
     if (ctx.macApp && sys.includes('macos')) { await ctx.macApp(path.join(dir, 'contenu', 'macos')); dep.push({ os: 'macos', id: id + 3, exe: `${safe}.app` }); }
-    await writeTree(dir, Object.fromEntries(Object.entries(steamFiles(game, id, dep)).map(([n, d]) => [n, { data: Buffer.from(d), mode: n.endsWith('.sh') ? 0o755 : 0o644 }])));
-    return { folder: dir, main: path.join(dir, 'LISEZ-MOI.txt') };
+    await writeTree(dir, Object.fromEntries(Object.entries(steamFiles(game, id, dep, langue.code === 'fr')).map(([n, d]) => [n, { data: Buffer.from(d), mode: n.endsWith('.sh') ? 0o755 : 0o644 }])));
+    return { folder: dir, main: path.join(dir, langue.code === 'fr' ? 'LISEZ-MOI.txt' : 'README.txt') };
   }
   throw new Error('Plateforme inconnue.');
 }
