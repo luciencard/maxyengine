@@ -1,4 +1,4 @@
-// Essaie les exports sans ouvrir MaxyEngine : node tools/essai-export.js <projet, « demo » ou « langages »> <dossier de sortie> <cibles…>
+// Essaie les exports sans ouvrir MaxyEngine : node tools/essai-export.js <projet, « demo », « mer » ou « langages »> <dossier de sortie> <cibles…>
 'use strict';
 const fs = require('fs'), path = require('path'), X = require('../export/stores');
 const R = path.join(__dirname, '..'), [src, out, ...targets] = process.argv.slice(2), files = {}; let dir = src;
@@ -11,6 +11,15 @@ if (src === 'demo') Object.assign(files, {
   const t = require('../templates.js').build('3d', 'langages').files, sc = JSON.parse(t['scenes/Main.scene']); sc.environment = {}; sc.objects.find(o => o.name === 'Sol').mesh.color = '#2f9e44'; sc.objects.push({ ...sc.objects.find(o => o.name === 'Sol'), id: 'decor', name: 'Décor', position: [0, 2, -4], scale: [6, 4, 1], mesh: { color: '#e01010', roughness: 0.9 } }); sc.worldScript = 'scripts/Temoin.js';
   Object.assign(t, { 'scenes/Main.scene': JSON.stringify(sc), 'project.maxycode': JSON.stringify({ name: 'Démo Été', type: '3d', mainScene: 'scenes/Main.scene' }), 'scripts/Temoin.js': "export default class Temoin extends Maxy.Script {\n  update() { if (!this.dit && +Maxy.vars.tours >= 2) { this.dit = true; console.log('RELAIS_OK'); } }\n}\n" });
   dir = path.join(out, 'projet'); for (const k in t) { files[k] = Buffer.from(t[k]); fs.mkdirSync(path.dirname(path.join(dir, k)), { recursive: true }); fs.writeFileSync(path.join(dir, k), t[k]); }      // les compilateurs lisent sur le disque
+} else if (src === 'mer') {      // la mer et les nuages en volume : MER_OK après quelques images, si la carte graphique a tout accepté
+  const o = (id, name, kind, position, plus) => ({ id, name, kind, position, rotation: [0, 0, 0], scale: [1, 1, 1], active: true, parent: null, script: '', ...plus });
+  Object.assign(files, {
+    'project.maxycode': Buffer.from(JSON.stringify({ name: 'Démo Été', type: '3d', mainScene: 'scenes/Main.scene' })),
+    'scripts/Temoin.js': Buffer.from("export default class Temoin extends Maxy.Script {\n  update() { this.n = (this.n || 0) + 1; if (this.n === 20) console.log('MER_OK'); }\n}\n"),
+    'scenes/Main.scene': Buffer.from(JSON.stringify({ worldScript: 'scripts/Temoin.js', environment: { nature: { realistic: true, time: 15, clouds: true, volumetric: true, wind: 8 } }, objects: [
+      o('c', 'Main Camera', 'camera', [0, 4, 0], { rotation: [8, 180, 0], camera: { fov: 65, main: true } }), o('m', 'Mer', 'water', [0, 0, 0], { water: {} }),
+      o('b', 'Bouée', 'cube', [0, 1.5, 12], { scale: [2, 2, 2], mesh: { color: '#e8622c', roughness: 0.7 } })] }))
+  });
 } else (function w(d, r) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); e.isDirectory() ? w(f, r + e.name + '/') : (files[r + e.name] = fs.readFileSync(f)); } })(src, '');
 const cfg = JSON.parse(files['project.maxycode']), n = 256, rgba = Buffer.alloc(n * n * 4);
 for (let i = 0; i < n * n; i++) { const x = i % n, y = (i / n) | 0, d = Math.hypot(x - 128, y - 128) < 70; rgba.set(d ? [245, 200, 70, 255] : [30, 90 + (y >> 2), 160, 255], i * 4); }

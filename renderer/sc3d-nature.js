@@ -204,7 +204,9 @@ void mxSurface() {
     float ok = 1.0 - smoothstep(0.0, 0.4, max(mo.x, mo.y));
     m1 = clamp(m1, 0.004, 0.996);
     if (mxMirD(m1, mP, mR) < 0.0) ok = 0.0;   // objet placé devant l'eau, pas derrière : il ne s'y reflète pas
-    mxSky = mix(mxSky, textureLod(uRefl, m1, clamp(log2(1.0 + sqrt(mxVar) * 260.0) - 1.0, 0.0, 5.0)).rgb, ok);
+    // reflet flou selon les rides trop fines et selon l'étendue de ciel que voit un seul pixel
+    vec2 me = fwidth(m1) * vec2(textureSize(uRefl, 0)); float ml = max(log2(1.0 + sqrt(mxVar) * 260.0) - 1.0, log2(max(1.0, max(me.x, me.y))) + (md > 59.0 ? 0.8 : 0.0));
+    mxSky = mix(mxSky, textureLod(uRefl, m1, clamp(ml, 0.0, 6.0)).rgb, ok);
   }
   #endif`)
       .replace('#include <opaque_fragment>', `

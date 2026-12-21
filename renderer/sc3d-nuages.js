@@ -92,10 +92,11 @@ float dens(vec3 q, float lod, bool fin, out float hf) {
   gTop = top; h -= (0.62 - n) * 210.0 / uEp; if (h <= 0.0) return 0.0;      // le dessous ondule
   hf = h / top; if (hf >= 1.0) return 0.0;
   // fond plat, flancs qui montent, sommet en dôme
-  float pr = smoothstep(0.0, 60.0 / uEp, h) * sqrt(1.0 - hf * hf), dp = pr * smoothstep(0.0, mix(0.62, 0.3, couv), cv + 0.10 * (1.0 - hf));
+  float e = 1.0 - smoothstep(0.0, mix(0.70, 0.3, couv), cv), dp = smoothstep(0.0, 60.0 / uEp, h) * mix(clamp(1.18 - sqrt(e * e + 0.85 * hf * hf), 0.0, 1.0), sqrt(1.0 - hf * hf) * (1.0 - e), couv);
   float x = dp * 1.12 - (1.0 - n) * mix(0.62, 0.60, couv); if (x <= 0.0) return 0.0;
   // bourgeons : dessous effiloché, sommet en chou-fleur, de trois tailles
-  float haut = smoothstep(0.02, 0.22, hf), garde = 1.0 - 0.75 * smoothstep(0.25, 0.9, x), k = mix(1.0, 0.6, couv);
+  float haut = smoothstep(0.02, 0.22, hf), garde = 1.0 - 0.75 * smoothstep(0.25, 0.9, x), k = mix(1.0 + 0.45 * e, 0.6, couv);      // un petit nuage est plus déchiqueté
+ 
   float g = textureLod(uNoise, q / 2300.0 + vec3(0.0, -uTemps * 0.0004, 0.0), max(0.0, lod + 0.9)).g; x -= mix(g * 0.5, 1.0 - g, haut) * 0.62 * k * garde;
   if (x <= 0.0) return 0.0;
   if (fin) { float g2 = textureLod(uNoise, q.zxy / 690.0 + vec3(0.0, -uTemps * 0.0012, 0.0), max(0.0, lod + 2.6)).g; x -= mix(g2, 1.0 - g2, haut) * 0.42 * k * (1.0 - smoothstep(0.0, 0.42, x)); }
