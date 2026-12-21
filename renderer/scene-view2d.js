@@ -142,7 +142,7 @@ export class SceneView2D {
       g.beginPath(); g.arc(x, y, 7, 0, Math.PI * 2); g.fill(); g.stroke(); g.globalAlpha = 1;
     }
     g.fillStyle = 'rgba(255,255,255,.5)'; g.font = '11px Segoe UI, sans-serif';
-    g.fillText('480 × 360', ox - 240 * k, oy - 180 * k - 6);
+    g.textAlign = 'right'; g.fillText('480 × 360', ox + 240 * k, oy - 180 * k - 6); g.textAlign = 'left';
   }
 
   /** Aperçu des lumières 2D, comme dans le jeu (mêmes calculs que sc2d-ext.js). */
