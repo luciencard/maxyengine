@@ -4,7 +4,9 @@
 import { buildPrecip, updatePrecip } from './sc3d-weather.js';
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
-import { oceanUniforms, oceanSetup, oceanHeight, shoreField, disturb, updateSim, SIMU, GLSL_OCEAN, GLSL_SIM, N_CAP } from './sc3d-ocean.js';
+import { oceanUniforms, oceanSetup, oceanHeight, shoreField, disturb, updateSim, SIMU, GLSL_OCEAN, GLSL_SIM } from './sc3d-ocean.js';
+import { fftImage, fftLibere, GLSL_FFT } from './sc3d-fft.js';
+import { makeVolClouds, reglerNuages, CSH, GLSL_OMBRE } from './sc3d-nuages.js';
 import { Lensflare, LensflareElement } from 'three/addons/objects/Lensflare.js';
 
 export { disturb };
@@ -64,37 +66,7 @@ function polarGrid(seg) {
   geo.setIndex(new THREE.BufferAttribute(idx, 1));
   return (GRIDS[seg] = geo);
 }
-const SEGMENTS = { bas: 160, moyen: 256, eleve: 384, ultra: 560 };
-
-/** Détail de la surface : un relevé de mer (spectre de vagues de vent) calculé une fois, qui se répète sans couture. */
-let DETAIL = null;
-function detailTexture() {
-  if (DETAIL) return DETAIL;
-  const S = 256, sx = new Float32Array(S * S), sz = new Float32Array(S * S), COS = new Float32Array(S);
-  for (let i = 0; i < S; i++) COS[i] = Math.cos((i / S) * Math.PI * 2);
-  const rnd = rand(91), gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
-  for (let m = -12; m <= 12; m++) for (let n = 0; n <= 12; n++) {
-    if (n === 0 && m <= 0) continue;
-    const kl = Math.hypot(m, n), along = n / kl;
-    const P = (Math.exp(-1 / (kl * 0.32) ** 2) / kl ** 3.6) * (0.2 + along * along);
-    const amp = Math.sqrt(P) * gauss(), ph = Math.floor(rnd() * S), am = amp * m, an = amp * n;
-    for (let y = 0; y < S; y++) {
-      const b = n * y + ph, row = y * S;
-      for (let x = 0; x < S; x++) { const c = COS[(m * x + b) & (S - 1)]; sx[row + x] += am * c; sz[row + x] += an * c; }
-    }
-  }
-  let e = 0; for (let i = 0; i < sx.length; i++) e += sx[i] * sx[i] + sz[i] * sz[i];
-  const scale = 0.12 / Math.sqrt(e / sx.length / 2), data = new Uint8Array(S * S * 4);
-  for (let i = 0; i < sx.length; i++) {
-    data[i * 4] = Math.max(0, Math.min(255, 128 + sx[i] * scale * 255));
-    data[i * 4 + 1] = Math.max(0, Math.min(255, 128 + sz[i] * scale * 255));
-    data[i * 4 + 2] = 128; data[i * 4 + 3] = 255;
-  }
-  const t = new THREE.DataTexture(data, S, S, THREE.RGBAFormat, THREE.UnsignedByteType);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
-  t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true;
-  return (DETAIL = t);
-}
+const SEGMENTS = 440;
 
 const _vp = new THREE.Vector4(), _cc = new THREE.Color(), _lvl = new THREE.Vector3(), _lv2 = new THREE.Vector3();
 const _shC = new THREE.Vector3(), _shF = new THREE.Vector3();
@@ -106,7 +78,7 @@ const _defDeep = new THREE.Color('#06324f'), _defShal = new THREE.Color('#1b8a8f
 export function buildWater(def) {
   const w = (def.water = Object.assign(defaultWater(), def.water || {}));
   const size = Math.max(10, Math.min(2000, +w.size || 300));
-  const geo = polarGrid(SEGMENTS.ultra);   // une seule qualité : Realistic Water
+  const geo = polarGrid(SEGMENTS);   // une seule qualité : Realistic Water
   // Couleurs choisies : teintes par rapport à l'eau de mer naturelle
   const tint = (hex, ref) => { const c = new THREE.Color(hex || '#1b8a8f'); return new THREE.Vector3(...['r', 'g', 'b'].map(k => Math.max(0.3, Math.min(3, (c[k] + 0.02) / (ref[k] + 0.02))))); };
   const op = Math.max(0.3, Math.min(1, +w.opacity || 0.95));
@@ -115,7 +87,6 @@ export function buildWater(def) {
     uGridOff: { value: new THREE.Vector2() },
     uHalf: { value: w.horizon ? 0 : size / 2 },
     uTrail: { value: Array.from({ length: 24 }, () => new THREE.Vector4(0, 0, -99, 0)) },
-    uDetail: { value: detailTexture() }, uDetO: { value: new THREE.Vector4() },
     uRefl: { value: null }, uReflD: { value: null }, uReflInv: { value: new THREE.Matrix4() }, uReflMat: { value: new THREE.Matrix4() }, uReflOn: { value: 0 },
     uRefr: { value: null }, uRefrD: { value: null }, uRefrOn: { value: 0 }, uPV: { value: new THREE.Matrix4() }, uPVi: { value: new THREE.Matrix4() },
     uTintD: { value: tint(w.deep, _defDeep) }, uTintS: { value: tint(w.shallow, _defShal) },
@@ -125,31 +96,25 @@ export function buildWater(def) {
   const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, metalness: 0, ior: 1.333, envMapIntensity: 1, transparent: true, side: THREE.DoubleSide });
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uniforms);
-    sh.vertexShader = GLSL_OCEAN + GLSL_SIM + `
-uniform vec2 uGridOff; varying vec3 vWorldWater; varying vec2 vLocalW;
+    sh.vertexShader = GLSL_OCEAN + GLSL_FFT + GLSL_SIM + `
+uniform vec2 uGridOff; varying vec3 vWorldWater; varying vec2 vLocalW, vPlat;
 ` + sh.vertexShader
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = vec3(0.0, 1.0, 0.0);')
       .replace('#include <begin_vertex>', `vec3 gp = position; gp.xz += uGridOff; vLocalW = gp.xz;
   vec3 wp0 = (modelMatrix * vec4(gp, 1.0)).xyz; float rw = distance(cameraPosition.xz, wp0.xz), hw = ocTide;
+  vec2 dec = vec2(0.0);
   if (rw < 6000.0) {
-    ocField(wp0.xz);
-    hw = ocWave(wp0.xz, ocS, ocAl(wp0.xz), ocBed, 0.0112 * max(1.0, rw));
+    ocField(wp0.xz); float maille = 0.0143 * max(1.0, rw);
+    hw = ocWave(wp0.xz, ocS, ocAl(wp0.xz), ocBed, maille);
+    vec3 D = ocDep(wp0.xz, maille, ocParts(ocS, ocTide - ocBed)); hw += D.y; dec = D.xz;
     if (rw < 60.0) hw += ocSimAt(wp0.xz).r * 0.26 * smoothstep(-0.02, 0.18, hw - ocBed);
   }
-  vec3 transformed = gp; transformed.y += hw - wp0.y; vWorldWater = vec3(wp0.x, hw, wp0.z);`);
-    sh.fragmentShader = 'precision highp sampler3D;\n' + GLSL_OCEAN + GLSL_SIM + `
-varying vec3 vWorldWater; varying vec2 vLocalW;
-uniform vec4 uTrail[24], uDetO; uniform float ocGris, uHalf, uFoam, uReflOn, uRefrOn; uniform vec3 uTintD, uTintS;
-uniform sampler2D uDetail, uRefl, uRefr; uniform highp sampler2D uRefrD, uReflD; uniform mat4 uReflInv, uReflMat, uPV, uPVi;
-uniform sampler3D uCsNoise; uniform float uCsOn, uCsCover, uCsBase; uniform vec3 uCsSun, uCsShift;
-// Ombre des nuages en volume : le point de la couche de nuages au-dessus, dans la direction du soleil
-float ombreNuage(vec3 w) {
-  if (uCsOn < 0.5) return 1.0;
-  vec3 p = w + uCsSun * ((uCsBase - w.y) / max(uCsSun.y, 0.12));
-  vec2 q = p.xz + uCsShift.xz;
-  float wm = clamp((texture(uCsNoise, vec3(q / 2500.0, 0.37)).r - 0.5) / 0.34, 0.0, 1.0) * 0.75 + clamp((texture(uCsNoise, vec3(q / 900.0, 0.71)).r - 0.5) / 0.34, 0.0, 1.0) * 0.25;
-  return 1.0 - 0.62 * smoothstep(1.0 - uCsCover + 0.05, 1.0 - uCsCover + 0.3, wm);
-}
+  vPlat = wp0.xz; vec3 transformed = gp; transformed += vec3(dec.x, hw - wp0.y, dec.y); vWorldWater = vec3(wp0.x + dec.x, hw, wp0.z + dec.y);`);
+    sh.fragmentShader = GLSL_OCEAN + GLSL_FFT + GLSL_SIM + `
+varying vec3 vWorldWater; varying vec2 vLocalW, vPlat;
+uniform vec4 uTrail[24]; uniform float ocGris, uHalf, uFoam, uReflOn, uRefrOn; uniform vec3 uTintD, uTintS;
+uniform sampler2D uRefl, uRefr; uniform highp sampler2D uRefrD, uReflD; uniform mat4 uReflInv, uReflMat, uPV, uPVi;
+${GLSL_OMBRE}
 // Gouttes de pluie : un cercle qui s'ouvre dans chaque case, à un moment au hasard
 vec2 mxRain(vec2 p, float t) {
   vec2 s = vec2(0.0);
@@ -166,45 +131,46 @@ vec2 mxRain(vec2 p, float t) {
 vec2 mxUv(vec3 p) { vec4 c = uPV * vec4(p, 1.0); return c.xy / max(c.w, 1e-4) * 0.5 + 0.5; }
 vec4 mxFond(vec2 uv) { float z = texture2D(uRefrD, uv).r; vec4 p = uPVi * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); return vec4(p.xyz / p.w, z < 0.9999999 ? 1.0 : 0.0); }
 vec2 mxMir(vec3 p) { vec4 c = uReflMat * vec4(p, 1.0); return c.xy / max(c.w, 1e-3); }
-float mxMirD(vec2 uv, vec3 P, vec3 R) { uv = clamp(uv, 0.002, 0.998); float z = texture2D(uReflD, uv).r; if (z > 0.99999) return 60.0; vec4 q = uReflInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 d = q.xyz / q.w - P; return length(d) * sign(dot(d.xz, R.xz) + 0.35); }
+float mxMirD(vec2 uv, vec3 P, vec3 R) { uv = clamp(uv, 0.002, 0.998); float z = texture2D(uReflD, uv).r; if (z > 0.99999) return 60.0; vec4 q = uReflInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 d = q.xyz / q.w - P; if (dot(d, d) > 14400.0) return 60.0; return length(d) * sign(dot(d.xz, R.xz) + 0.35); }
 float mxGgx(vec3 N, vec3 V, vec3 L, float a) {
   vec3 H = normalize(V + L); float nh = max(0.0, dot(N, H)), nv = max(1e-4, dot(N, V)), nl = max(0.0, dot(N, L));
   if (nl <= 0.0) return 0.0;
   float a2 = a * a, d = nh * nh * (a2 - 1.0) + 1.0, k = (a + 1.0) * (a + 1.0) * 0.125;
   return min(45.0, a2 / max(1e-6, 3.14159265 * d * d) * (nv / (nv * (1.0 - k) + k)) * (nl / (nl * (1.0 - k) + k)) / (4.0 * nv));
 }
-vec3 mxN; float mxVd, mxRough, mxDep, mxPx, mxPxB, mxOmbre, mxSimB;
+vec3 mxN; float mxVd, mxRough, mxVar, mxDep, mxPx, mxPxB, mxOmbre, mxSimB, mxMousse, mxCrete;
 // Normale de la surface : vraies vagues + rides fines, filtrées selon la taille du pixel (aucun scintillement)
 void mxSurface() {
   vec3 P = vWorldWater; mxVd = distance(P, cameraPosition);
-  ocField(P.xz);
-  float al = ocAl(P.xz), s = ocS, bed = ocBed; vec2 g = ocG;
-  vec2 fw = fwidth(P.xz); mxPx = max(length(fw), 1e-4); mxPxB = max(min(length(dFdx(P)), length(dFdy(P))), 1e-4);
-  float e = clamp(mxPx * 0.85, 0.035, 1.25);
-  float hX = ocWave(P.xz + vec2(e, 0.0), s + e * g.x, al + e * ocAlong.x, bed, mxPx), hZ = ocWave(P.xz + vec2(0.0, e), s + e * g.y, al + e * ocAlong.y, bed, mxPx);
-  float h0 = ocWave(P.xz, s, al, bed, mxPx);   // en dernier : garde l'écume du point lui-même
-  vec2 sl = vec2(hX - h0, hZ - h0) / e; float var = ocVar;
+  vec2 p0 = vPlat; ocField(p0);
+  float al = ocAl(p0), s = ocS, bed = ocBed, dep = max(0.0, ocTide - bed); vec2 g = ocG;
+  vec2 fw = fwidth(p0); mxPx = max(length(fw), 1e-4); mxPxB = max(min(length(dFdx(P)), length(dFdy(P))), 1e-4);
+  vec2 sl = vec2(0.0), part = ocParts(s, dep); ocBore = 0.0; ocLace = 0.0; ocThin = 0.0;
+  if (ocTerOn > 0.5 && s < 105.0) {   // houle qui déferle sur la plage
+    float e = clamp(mxPx * 0.85, 0.035, 1.25);
+    float hX = ocWave(p0 + vec2(e, 0.0), s + e * g.x, al + e * ocAlong.x, bed, mxPx), hZ = ocWave(p0 + vec2(0.0, e), s + e * g.y, al + e * ocAlong.y, bed, mxPx);
+    float h0 = ocWave(p0, s, al, bed, mxPx);   // en dernier : garde l'écume du point lui-même
+    sl = vec2(hX - h0, hZ - h0) / e;
+  }
   if (ocSimC.z > 0.5 && distance(cameraPosition.xz, P.xz) < 60.0) {
     vec4 q = ocSimAt(P.xz); float k = 0.26 * smoothstep(-0.02, 0.18, P.y - bed);
     sl += vec2(ocSimAt(P.xz + vec2(0.14, 0.0)).r - q.r, ocSimAt(P.xz + vec2(0.0, 0.14)).r - q.r) / 0.14 * k; mxSimB = q.b;
   }
-  float dep = max(0.0, ocTide - bed), calm = smoothstep(0.02, 0.45, dep), wz = ocWind.z;
-  vec2 w = P.xz + ocOrig, gu = w * 0.032 - ocWind.xy * (ocT * (0.08 + wz * 0.015));
-  float gust = smoothstep(0.24, 0.76, ocN(gu) * 0.65 + ocN(gu * 2.3) * 0.35), amp = (0.52 + 0.68 * gust) * calm;
-  vec2 rP = P.xz + (vec2(ocN(w * 0.31 + ocT * 0.05), ocN(w * 0.31 + 5.7 - ocT * 0.04)) - 0.5) * 1.5 + (vec2(ocN(w * 1.1 - ocT * 0.1), ocN(w * 1.1 + 3.3)) - 0.5) * 0.45;
-  for (int i = 0; i < ${N_CAP}; i++) {
-    float lam = 6.2832 / ocC[i].z, vis = smoothstep(mxPx * 1.7, mxPx * 4.6, lam), A = ocC[i].w * amp * 0.72;
-    if (vis > 0.002) { float ph = ocC[i].z * dot(ocC[i].xy, rP) + ocCp[i].y - ocT * ocCp[i].x; sl += ocC[i].xy * ((sin(ph) + 0.28 * ocChop * sin(2.0 * ph)) * A * vis); }
-    var += (1.0 - vis * vis) * A * A * 0.55;
-  }
-  // Relevé de mer (irrégulier) : casse la régularité des sinus, du premier plan jusqu'à l'horizon
-  float ka = 1.0 - smoothstep(0.05, 0.2, mxPx), kb = 1.0 - smoothstep(0.2, 0.8, mxPx), kc = 1.0 - smoothstep(1.2, 5.0, mxPx), kw = 0.35 + 0.65 * min(1.6, wz / 6.0);
-  vec2 q2 = mat2(0.8, -0.6, 0.6, 0.8) * P.xz;
-  vec2 da = texture2D(uDetail, P.xz / 7.3 + uDetO.xy + vec2(ocT * 0.021, ocT * 0.013)).rg - 0.5, db = texture2D(uDetail, q2 / 27.0 - vec2(ocT * 0.011, -ocT * 0.017)).rg - 0.5, dc = texture2D(uDetail, q2.yx / 171.0 + vec2(ocT * 0.003, -ocT * 0.002)).rg - 0.5;
-  sl += (da * 0.50 * ka + db * 0.42 * kb + dc * 0.34 * kc * smoothstep(40.0, 300.0, mxVd)) * kw * calm * (0.6 + 0.55 * gust);
-  var += ((1.0 - ka) * 0.0028 + (1.0 - kb) * 0.0020 + (1.0 - kc) * 0.0012) * kw * kw * calm;
+  float calm = smoothstep(0.02, 0.45, dep), wz = ocWind.z; vec2 w = p0 + ocOrig, gu = w * 0.021 - ocWind.xy * (ocT * (0.05 + wz * 0.010));
+  float gust = 0.72 + 0.56 * smoothstep(0.24, 0.76, ocN(gu) * 0.62 + ocN(gu * 2.7) * 0.38);   // risées : le vent marque la mer par plaques
+  // Le spectre : houle, petites vagues, rides
+  vec2 u0 = p0 * ocK.x + ocDec[0], u1 = p0 * ocK.y + ocDec[1], u2 = p0 * ocK.z + ocDec[2];
+  vec4 e0 = texture2D(ocE[0], u0) * part.x, e1 = texture2D(ocE[1], u1) * part.y * gust, e2 = texture2D(ocE[2], u2) * part.y * gust, d0 = texture2D(ocD[0], u0), d1 = texture2D(ocD[1], u1);
+  // Au loin, un deuxième relevé tourné se mêle au premier : aucun motif répété, même vu d'avion
+  float tour = smoothstep(200.0, 900.0, mxVd) * 0.785; vec2 r0 = texture2D(ocE[0], mat2(0.8, 0.6, -0.6, 0.8) * w * (ocK.x * 1.31)).xy, r1 = texture2D(ocE[1], mat2(0.6, 0.8, -0.8, 0.6) * w * (ocK.y * 0.77)).xy;
+  e0.xy = e0.xy * cos(tour) + mat2(0.8, -0.6, 0.6, 0.8) * r0 * (sin(tour) * part.x); e1.xy = e1.xy * cos(tour) + mat2(0.6, -0.8, 0.8, 0.6) * r1 * (sin(tour) * part.y * gust);
+  vec4 se = e0 + e1 + e2; vec2 pli = 1.0 + se.zw;
+  sl += se.xy / max(vec2(0.4), pli);
+  float J = pli.x * pli.y; mxCrete = max(0.0, d0.y * part.x + d1.y * part.y);
+  mxMousse = clamp((d0.a * part.x + d1.a * part.y) * (0.55 + 0.6 * gust) + smoothstep(0.42, 0.12, J) * part.y, 0.0, 1.0);
+  float var = ocRestePentes(mxPx) * part.y * part.y * gust * gust;
   if (ocRain > 0.0) { sl += mxRain(w, ocT) * ocRain * exp(-mxVd / 45.0) * (1.0 - smoothstep(0.01, 0.035, mxPx)) * 0.32; var += ocRain * 0.0012; }
-  float br = 0.018 + ocRain * 0.018 + (1.0 - calm) * 0.008;
+  mxVar = var; float br = 0.018 + ocRain * 0.018 + (1.0 - calm) * 0.008;
   mxRough = clamp(sqrt(br * br + var), 0.016, 0.36); 
   vec2 vh = cameraPosition.xz - P.xz; float loin = smoothstep(15.0, 220.0, mxVd), graz = 1.0 - smoothstep(0.1, 0.6, (cameraPosition.y - P.y) / mxVd);
   sl -= normalize(vh + 1e-5) * sqrt(max(var, (0.003 + 0.0045 * min(wz, 20.0)) * loin * calm)) * 0.95 * graz;   // au loin, on ne voit que les faces tournées vers nous
@@ -238,18 +204,18 @@ void mxSurface() {
     float ok = 1.0 - smoothstep(0.0, 0.4, max(mo.x, mo.y));
     m1 = clamp(m1, 0.004, 0.996);
     if (mxMirD(m1, mP, mR) < 0.0) ok = 0.0;   // objet placé devant l'eau, pas derrière : il ne s'y reflète pas
-    mxSky = mix(mxSky, texture2D(uRefl, m1).rgb, ok);
+    mxSky = mix(mxSky, textureLod(uRefl, m1, clamp(log2(1.0 + sqrt(mxVar) * 260.0) - 1.0, 0.0, 5.0)).rgb, ok);
   }
   #endif`)
       .replace('#include <opaque_fragment>', `
   {
     vec3 P = vWorldWater, V = mxV, N = mxN, L = ocLDir, rad = ocLight * mxOmbre, amb = RECIPROCAL_PI * (irradiance + iblIrradiance);
     float jour = clamp(dot(ocLight, vec3(0.6)), 0.0, 1.0);
-    vec3 sig = ocSig, scat = mix(vec3(0.012, 0.19, 0.26) * uTintS, vec3(0.018, 0.14, 0.125) * uTintD, 0.2);
+    vec3 sig = ocSig, scat = mix(vec3(0.0035, 0.034, 0.062) * uTintD, vec3(0.010, 0.13, 0.16) * uTintS, smoothstep(9.0, 0.5, mxDep) * 0.7 * (1.0 - ocEdge) * (1.0 - 0.7 * smoothstep(40.0, 105.0, ocS)));   // au large : bleu profond ; près du bord : bleu-vert
     scat = mix(scat, vec3(0.060, 0.098, 0.088), ocGris * 0.75); sig = mix(sig, vec3(0.62, 0.24, 0.22), ocGris * 0.7);   // gros temps : eau grise, chargée de sable
     vec2 uv = uRefrOn > 0.5 ? mxUv(P) : gl_FragCoord.xy;
     if (gl_FrontFacing) {
-      float nv = clamp(dot(N, V), 0.001, 1.0), F = 0.0204 + (max(1.0 - mxRough * 0.85, 0.0204) - 0.0204) * pow(1.0 - nv, 5.0);
+      float nv = clamp(dot(N, V), 0.001, 1.0), sv = sqrt(mxVar), F = 0.0204 + 0.9796 * pow(1.0 - nv, 5.0 * exp(-2.69 * sv)) / (1.0 + 22.7 * pow(sv, 1.5));
       vec3 R = reflect(-V, N);
       vec3 refl = mix(mix(scat * (amb * 1.1 + rad * 0.22) * 0.72, mxSky, 0.45), mxSky, smoothstep(-0.30, 0.04, R.y));
       // Éclat du soleil (ou de la lune) sur les facettes
@@ -267,8 +233,11 @@ void mxSurface() {
         if (b1.w > 0.5 && (b1.y > P.y + 0.01 || distance(b1.xyz, cameraPosition) < distance(P, cameraPosition) - 0.05)) { u1 = uv; b1 = b0; }
         path = b1.w > 0.5 ? distance(b1.xyz, P) : 400.0;
         bedC = texture2D(uRefr, u1).rgb;
+        // Fond caché par une bosse plus proche : on prend la profondeur connue du terrain, et la couleur du sable
+        float pk = dep / max(0.20, -rr.y);
+        if (ocTerOn > 0.5 && dep < 30.0 && path > pk * 1.5 + 1.0) { path = pk; b1.xyz = P + rr * pk; bedC = vec3(0.30, 0.24, 0.165) * (amb + rad * 0.5) * exp(-sig * dep * 0.8); }
         // Bord du terrain et bord de l'image : le fond s'efface dans le bleu
-        ocField(b1.xyz.xz); path += ocEdge * smoothstep(1.0, 4.0, P.y - b1.y) * 60.0;
+        ocField(b1.xyz.xz); { float bord = ocEdge * smoothstep(0.4, 2.0, P.y - b1.y); path += bord * bord * 260.0; }
       } else bedC = vec3(0.26, 0.21, 0.15) * (amb + rad * 0.5);
       vec3 T = exp(-sig * path);
       float turb = smoothstep(4.5, 0.2, dep) * (ocBore * 0.45 + ocLace * 0.2);
@@ -277,7 +246,7 @@ void mxSurface() {
       vec3 refrC = bedC * T + sc * (amb * 1.15 + rad * 0.42 * hg) * (1.0 - T);
       // Lumière qui traverse les crêtes
       vec3 back = normalize(L + N * 0.46);
-      vec3 sss = vec3(0.026, 0.443, 0.338) * uTintS * rad * (pow(max(0.0, dot(V, -back)), 3.4) * 0.88 + pow(1.0 - nv, 2.4) * max(0.0, L.y + 0.22) * 0.28) * clamp(ocThin * 1.45, 0.0, 2.0) * smoothstep(0.05, 0.6, dep) * 0.8;
+      vec3 sss = vec3(0.012, 0.21, 0.19) * uTintS * rad * (pow(max(0.0, dot(V, -back)), 3.4) * 1.5 + pow(1.0 - nv, 2.4) * max(0.0, L.y + 0.22) * 0.16 * exp(-mxVd / 90.0)) * clamp(ocThin * 1.45 + mxCrete * 1.1, 0.0, 2.0) * smoothstep(0.05, 0.6, dep) * 0.8;
       vec3 col = mix(refrC + sss, refl, F) + spec;
       // Écume : rouleaux, dentelle derrière la vague, liseré de la nappe, contour des objets, sillages
       float thin = min(dep, dObj), rim = smoothstep(0.045, 0.002, thin) * smoothstep(0.0004, 0.005, thin);
@@ -290,16 +259,16 @@ void mxSurface() {
         wake += exp(-d * d / (tw * tw)) * (1.0 - age / 7.0);
       }
       wake = min(1.0, wake) + min(0.7, mxSimB * 0.8);
-      float pot = ocBore + ocLace + rim + obj + wake;
+      float pot = ocBore + ocLace + rim + obj + wake + mxMousse;
       if (uFoam > 0.01 && pot > 0.004) {
         float fin = smoothstep(1.8, 0.04, mxPxB); vec2 fp = P.xz + ocOrig;
         // l'écume avance avec la vague vers la plage
-        vec2 dr = (length(ocG) > 0.2 ? normalize(ocG) : -ocWind.xy) * ocT * 0.52;
-        float bil = ocFbm(fp * 3.2 + dr * 1.6), bore = smoothstep(0.12, 0.68, ocBore * (0.60 + 0.58 * bil));
-        float fr = (ocLace + rim + obj + wake) > 0.004 ? ocFroth(fp * 1.65 + dr, fin) : 0.0;
+        vec2 dr = (length(ocG) > 0.2 && ocS < 60.0 ? normalize(ocG) * 0.52 : -ocWind.xy * 0.12) * ocT;
+        float bil = mix(0.48, ocFbm(fp * 3.2 + dr * 1.6), smoothstep(0.60, 0.10, mxPx)), bore = smoothstep(0.12, 0.68, ocBore * (0.60 + 0.58 * bil));
+        float fr = (ocLace + rim + obj + wake + mxMousse) > 0.004 ? mix(0.36, ocFroth(fp * 1.65 + dr, fin), smoothstep(1.1, 0.22, mxPx)) : 0.0;
         // au cœur du rouleau : bulles et trous, jamais un blanc uni
         bore *= mix(0.86, 0.66 + 0.34 * smoothstep(0.25, 0.65, ocN(fp * 9.0 + dr * 3.0) * 0.6 + ocN(fp * 23.0 + dr * 4.0) * 0.4), fin);
-        float tf = clamp((bore * 0.95 + ocLace * fr * 0.92 + rim * (0.38 + 0.62 * fr) * 0.85 + obj * (0.2 + 0.8 * fr) * 0.8 + wake * fr * 0.9) * uFoam, 0.0, 0.95);
+        float tf = clamp((bore * 0.95 + smoothstep(0.62, 1.0, mxMousse * 0.75 + bil * 0.55) * 0.9 + mxMousse * fr * 0.8 + ocLace * fr * 0.92 + rim * (0.38 + 0.62 * fr) * 0.85 + obj * (0.2 + 0.8 * fr) * 0.8 + wake * fr * 0.9) * uFoam, 0.0, 0.95);
         if (tf > 0.003) {
           vec3 fn = normalize(N + vec3((bil - 0.5) * 0.6, 0.45, (fr - 0.5) * 0.4));
           vec3 fc = mix(vec3(0.76, 0.88, 0.90), vec3(0.97, 0.975, 0.98), bore) * (0.82 + 0.18 * bil);
@@ -339,7 +308,7 @@ void mxSurface() {
   };
   mat.forceSinglePass = true;   // sinon three dessine les deux côtés en deux fois et la vue de dessous se croit au-dessus
   mat.defines = { ...mat.defines, MAXY_SEC: '' };
-  mat.customProgramCacheKey = () => 'maxy-ocean-2';
+  mat.customProgramCacheKey = () => 'maxy-ocean-3';
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = false;
   mesh.frustumCulled = false;
@@ -397,12 +366,13 @@ void mxSurface() {
     uniforms.uGridOff.value.set(ox, oz);
     const under = _c.y < _o.y + 3 && _c.y < oceanHeight(mesh.userData.water, _c.x, _c.z, _o.y);
     uniforms.uReflOn.value = 0; uniforms.ocTide.value = _o.y;
+    fftImage(mesh.userData.water, renderer, ORIGIN);
     behind(renderer, scene, camera, under);
     mesh.getWorldPosition(_o); _c.setFromMatrixPosition(camera.matrixWorld);
     if (under || w.reflections === false || !camera.isPerspectiveCamera || _c.y < _o.y + 0.02) return;
     renderer.getDrawingBufferSize(_size);
     const rk = Math.min(0.7, 1100 / Math.max(1, _size.x)), rw = Math.max(64, Math.round(_size.x * rk)), rh = Math.max(64, Math.round(_size.y * rk));
-    if (!refl.rt) { refl.rt = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, samples: 4 }); refl.rt.depthTexture = new THREE.DepthTexture(rw, rh, THREE.FloatType); }
+    if (!refl.rt) { refl.rt = new THREE.WebGLRenderTarget(rw, rh, { type: THREE.HalfFloatType, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); refl.rt.depthTexture = new THREE.DepthTexture(rw, rh, THREE.FloatType); }
     else if (refl.rt.width !== rw || refl.rt.height !== rh) refl.rt.setSize(rw, rh);
     const vc = refl.cam;
     // Caméra miroir (comme un reflet dans un lac), coupée sous la surface
@@ -449,7 +419,7 @@ void mxSurface() {
     uniforms.uReflOn.value = 1;
     if (Math.abs(_lvl.y - uniforms.ocTide.value) < 1e-3) { MIRROR.uMir.value = refl.rt.texture; MIRROR.uMirMat.value.copy(refl.mat); MIRROR.uMirOn.value = 1; }   // le sable mouillé reflète la même image
   };
-  mesh.userData.freeGpu = () => { for (const k of ['rt', 'rf']) if (refl[k]) { refl[k].dispose(); refl[k].depthTexture.dispose(); refl[k] = null; } };
+  mesh.userData.freeGpu = () => { fftLibere(mesh.userData.water); for (const k of ['rt', 'rf']) if (refl[k]) { refl[k].dispose(); refl[k].depthTexture.dispose(); refl[k] = null; } };
   setWaves(mesh, 1);
   return mesh;
 }
@@ -457,8 +427,6 @@ function setWaves(mesh, factor, wind = mesh.userData.water.wind || null) {
   const st = mesh.userData.water;
   st.factor = factor; st.wind = wind;
   oceanSetup(st, st.field, ORIGIN);
-  const fr = v => v - Math.floor(v);
-  st.uniforms.uDetO.value.set(fr(ORIGIN.x / 7.3), fr(ORIGIN.z / 7.3), 0, 0);
 }
 
 /** Origine du monde (jeux sur de très grandes cartes, avec une origine qui suit le joueur) : l'eau continue sans saut. */
@@ -466,7 +434,6 @@ const ORIGIN = { x: 0, z: 0 };
 export function setOrigin(world, x, z) {
   ORIGIN.x = +x || 0; ORIGIN.z = +z || 0;
   for (const m of waters(world)) setWaves(m, m.userData.water.factor);
-  if (world.vol) world.vol.material.uniforms.uOrigin.value.set(ORIGIN.x, 0, ORIGIN.z);
   return true;
 }
 /** Hauteur de la surface de cette eau au point (x, z) du monde. */
@@ -746,198 +713,6 @@ function makeMoon() {
   return m;
 }
 
-/** Bruit 3D qui se répète (Perlin-Worley) : la matière des nuages en volume. Calculé une fois. */
-let CLOUD3D = null;
-function cloudNoise3D() {
-  if (CLOUD3D) return CLOUD3D;
-  const S = 64, data = new Uint8Array(S * S * S * 4);
-  const worley = (C, seed) => {
-    const rnd = rand(seed), P = new Float32Array(C * C * C * 3);
-    for (let i = 0; i < P.length; i++) P[i] = rnd();
-    return (x, y, z) => {
-      const gx = x * C, gy = y * C, gz = z * C, ix = Math.floor(gx), iy = Math.floor(gy), iz = Math.floor(gz);
-      let best = 9;
-      for (let k = -1; k <= 1; k++) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
-        const cx = ix + i, cy = iy + j, cz = iz + k;
-        const q = ((((cz % C) + C) % C) * C * C + (((cy % C) + C) % C) * C + (((cx % C) + C) % C)) * 3;
-        const dx = cx + P[q] - gx, dy = cy + P[q + 1] - gy, dz = cz + P[q + 2] - gz, d = dx * dx + dy * dy + dz * dz;
-        if (d < best) best = d;
-      }
-      return 1 - Math.min(1, Math.sqrt(best));
-    };
-  };
-  const value3 = (C, seed) => {
-    const rnd = rand(seed), G = new Float32Array(C * C * C);
-    for (let i = 0; i < G.length; i++) G[i] = rnd();
-    const at = (a, b, c) => G[(((c % C) + C) % C) * C * C + (((b % C) + C) % C) * C + (((a % C) + C) % C)];
-    const l = (a, b, t) => a + (b - a) * t;
-    return (x, y, z) => {
-      const gx = x * C, gy = y * C, gz = z * C, ix = Math.floor(gx), iy = Math.floor(gy), iz = Math.floor(gz);
-      let fx = gx - ix, fy = gy - iy, fz = gz - iz; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
-      return l(l(l(at(ix, iy, iz), at(ix + 1, iy, iz), fx), l(at(ix, iy + 1, iz), at(ix + 1, iy + 1, iz), fx), fy),
-        l(l(at(ix, iy, iz + 1), at(ix + 1, iy, iz + 1), fx), l(at(ix, iy + 1, iz + 1), at(ix + 1, iy + 1, iz + 1), fx), fy), fz);
-    };
-  };
-  const p1 = value3(4, 3), p2 = value3(8, 4), p3 = value3(16, 5), w1 = worley(4, 6), w2 = worley(8, 7), w3 = worley(16, 8), w4 = worley(24, 9);
-  for (let z = 0, i = 0; z < S; z++) for (let y = 0; y < S; y++) for (let x = 0; x < S; x++, i += 4) {
-    const u = x / S, v = y / S, w = z / S;
-    const per = p1(u, v, w) * 0.55 + p2(u, v, w) * 0.3 + p3(u, v, w) * 0.15;
-    const ww2 = w2(u, v, w), ww3 = w3(u, v, w);
-    const wor = w1(u, v, w) * 0.625 + ww2 * 0.25 + ww3 * 0.125;
-    const pw = Math.max(0, Math.min(1, (per - (wor - 1)) / (2 - wor) * 1.1 - 0.05)); // Perlin « gonflé » par Worley
-    const det = ww2 * 0.5 + ww3 * 0.3 + w4(u, v, w) * 0.2;
-    data[i] = pw * 255; data[i + 1] = det * 255; data[i + 2] = wor * 255; data[i + 3] = 255;
-  }
-  const t = new THREE.Data3DTexture(data, S, S, S);
-  t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType;
-  t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.unpackAlignment = 1;
-  t.needsUpdate = true;
-  return (CLOUD3D = t);
-}
-/**
- * Nuages en volume : une vraie couche entre cloudBase et cloudBase + épaisseur, qu'on peut traverser en avion.
- * Calcul par pas dans la couche (lumière du soleil absorbée, diffusion vers l'avant, bleu du ciel dans les ombres),
- * et profondeur écrite là où le nuage devient opaque : un avion devant un nuage reste devant, celui dedans disparaît.
- */
-function makeVolClouds() {
-  const uniforms = {
-      uNoise: { value: cloudNoise3D() }, uTime: { value: 0 }, uCover: { value: 0.2 }, uBase: { value: 380 }, uTop: { value: 1000 }, uDens: { value: 1 },
-      uSun: { value: new THREE.Vector3(0, 1, 0) }, uLight: { value: new THREE.Color(1, 1, 1) }, uAmbTop: { value: new THREE.Color(0.4, 0.5, 0.7) }, uAmbBot: { value: new THREE.Color(0.2, 0.22, 0.27) },
-      uHaze: { value: new THREE.Color(0.7, 0.78, 0.86) }, uWind: { value: new THREE.Vector2(3, 2) }, uSteps: { value: 150 }, uMaxD: { value: 16000 },
-      uCol: { value: null }, uDst: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, uOrigin: { value: new THREE.Vector3() }
-  };
-  const march = new THREE.ShaderMaterial({
-    glslVersion: THREE.GLSL3, uniforms, depthWrite: false, depthTest: false, side: THREE.BackSide, blending: THREE.NoBlending, fog: false,
-    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `precision highp sampler3D;
-      layout(location = 0) out highp vec4 oCol;
-      layout(location = 1) out highp vec4 oDst;
-      uniform sampler3D uNoise; uniform float uTime, uCover, uBase, uTop, uDens, uSteps, uMaxD;
-      uniform vec3 uSun, uLight, uAmbTop, uAmbBot, uHaze, uOrigin; uniform vec2 uWind; varying vec3 vW;
-      float gFar;
-      float hg(float mu, float g) { float g2 = g * g; return (1.0 - g2) / pow(1.0 + g2 - 2.0 * g * mu, 1.5); }
-      float dens(vec3 p, bool fine) {
-        vec3 q = p + uOrigin + vec3(uWind.x, 0.0, uWind.y) * uTime;
-        // chaque nuage a sa propre base (±30 % de la couche) et sa hauteur : certains restent bas, d'autres montent en tours
-        float T = uTop - uBase;
-        float vb = clamp((texture(uNoise, vec3(q.xz / 5200.0, 0.13)).r - 0.5) / 0.34, 0.0, 1.0);
-        float vt = clamp((texture(uNoise, vec3(q.xz / 3100.0, 0.61)).r - 0.5) / 0.34, 0.0, 1.0);
-        float hf = (p.y - (uBase + (vb - 0.5) * T * 0.6)) / (T * mix(0.45, 1.7, vt * vt));
-        if (hf <= 0.0 || hf >= 1.0) return 0.0;
-        // Carte des nuages vue du ciel (2D) : où il y a un nuage et sa hauteur ; le bruit 3D sculpte ensuite les bosses
-        // (les valeurs du bruit vont de 0,5 à 0,84 : ramenées entre 0 et 1)
-        float wm = clamp((texture(uNoise, vec3(q.xz / 2500.0, 0.37)).r - 0.5) / 0.34, 0.0, 1.0);
-        wm = wm * 0.75 + clamp((texture(uNoise, vec3(q.xz / 900.0, 0.71)).r - 0.5) / 0.34, 0.0, 1.0) * 0.25;
-        float cl = smoothstep(1.0 - uCover, 1.0 - uCover + 0.35, wm);
-        if (cl <= 0.0) return 0.0;
-        // cumulus : dessous plat, sommet en dôme (plus haut au centre du nuage qu'au bord), plus large que haut
-        float topF = mix(0.15, 1.0, sqrt(cl) * mix(0.6 + 0.4 * wm, 1.0, uCover * uCover));   // dôme arrondi, pas de pointe
-        float prof = smoothstep(0.0, 0.05, hf) * (1.0 - smoothstep(topF * 0.55, topF, hf));
-        float n3 = clamp((texture(uNoise, q / 900.0 + vec3(0.0, hf * 0.1, 0.0)).r - 0.5) / 0.34, 0.0, 1.0);
-        float d = cl * prof - (1.0 - n3) * (0.35 + 0.35 * (1.0 - cl)) * (1.0 - hf * 0.3);
-        if (d <= 0.0) return 0.0;
-        if (fine) { float e1 = 1.0 - clamp((texture(uNoise, q / 320.0 + vec3(0.0, -uTime * 0.0006, 0.0)).g - 0.3) / 0.36, 0.0, 1.0), e2 = 1.0 - clamp((texture(uNoise, q / 95.0).g - 0.3) / 0.36, 0.0, 1.0);
-          d -= (e1 * 0.75 + e2 * 0.25 * gFar) * mix(0.45, 0.2, hf) * (1.0 - d) * mix(1.0, 0.6, 1.0 - gFar); }
-        return clamp(d, 0.0, 1.0) * uDens;
-      }
-      void main(){
-        vec3 ro = cameraPosition, rd = normalize(vW - cameraPosition);
-        float t0, t1;
-        oCol = vec4(0.0); oDst = vec4(0.0);
-        float sLo = uBase - 0.3 * (uTop - uBase), sHi = uBase + 2.0 * (uTop - uBase);   // la couche entière (bases et tours comprises)
-        if (abs(rd.y) < 1e-4) { if (ro.y < sLo || ro.y > sHi) return; t0 = 0.0; t1 = uMaxD; }
-        else { float a = (sLo - ro.y) / rd.y, b = (sHi - ro.y) / rd.y; t0 = max(min(a, b), 0.0); t1 = min(max(a, b), uMaxD); }
-        if (t1 <= t0) return;
-        float mu = dot(rd, uSun);
-        float ph = min(6.0, mix(hg(mu, 0.7), hg(mu, -0.2), 0.35));
-        float jit = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-        float t = t0, T = 1.0, tD = -1.0, fineLeft = 0.0; vec3 L = vec3(0.0);
-        float dt = max(12.0, t0 * 0.012); t += dt * jit;
-        for (int i = 0; i < 160; i++) {
-          if (float(i) >= uSteps || t > t1) break;
-          vec3 p = ro + rd * t;
-          gFar = 1.0 - smoothstep(4000.0, 12000.0, t);   // au loin, pas de détail plus fin qu'un pixel (pas de grain)
-          float d = dens(p, true);
-          // Entrée dans un nuage après un grand pas : on recule et on avance finement (pas de rayures)
-          bool back = d > 0.002 && fineLeft <= 0.0 && dt > 30.0 && t > t0 + dt;
-          if (back) { t -= dt * (0.6 + 0.35 * jit); fineLeft = 6.0; dt = max(9.0, t * 0.0065); }
-          else {
-            if (d > 0.002) {
-              // Lumière du soleil à travers le nuage (de plus en plus loin)
-              float od = 0.0, s = 0.0, lk = t > 2000.0 ? 2.0 : 1.0;
-              for (int j = 1; j <= 4; j++) { float l = float(j * j) * 18.0 * lk; od += dens(p + uSun * (s + l * 0.5), false) * l; s += l; }
-              float hf = clamp((p.y - uBase) / (1.6 * (uTop - uBase)), 0.0, 1.0);
-              float sig = 0.062 * d;
-              float beer = exp(-od * 0.006) * 0.75 + exp(-od * 0.0015) * 0.25;
-              float powder = 1.0 - exp(-d * 8.0);
-              vec3 S = uLight * beer * ph * mix(0.5, 1.0, powder) * 3.2 + mix(uAmbBot, uAmbTop, hf) * 1.4;
-              float tr = exp(-sig * dt);
-              L += T * S * (1.0 - tr);
-              T *= tr;
-              if (tD < 0.0 && T < 0.55) tD = t;
-            }
-            t += dt; fineLeft -= 1.0;
-            dt = (d > 0.002 || fineLeft > 0.0 ? max(9.0, t * 0.0065) : max(30.0, t * 0.035)) * (0.7 + 0.6 * fract(jit + float(i) * 0.618034));
-          }
-          if (T < 0.015) break;
-        }
-        float alpha = 1.0 - T;
-        if (alpha < 0.003) return;
-        float tm = tD > 0.0 ? tD : t0;
-        // Air entre l'œil et le nuage : les nuages lointains se fondent dans l'horizon
-        float hz = 1.0 - exp(-tm / 6500.0);
-        vec3 col = mix(L / alpha, uHaze, hz * 0.85);
-        alpha *= 1.0 - smoothstep(0.3, 1.0, tm / uMaxD);
-        oCol = vec4(col * alpha, alpha); oDst = vec4(tm, 0.0, 0.0, 1.0);
-      }`
-  });
-  // Affichage : l'image calculée à moitié de la taille, agrandie, avec la profondeur du nuage (devant/derrière les objets)
-  const mat = new THREE.ShaderMaterial({
-    uniforms, transparent: true, depthWrite: false, depthTest: true, fog: false, side: THREE.BackSide,
-    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
-    vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: `uniform sampler2D uCol; uniform sampler2D uDst; uniform vec2 uRes; uniform mat4 projectionMatrix; varying vec3 vW;
-      void main(){
-        vec2 uv = gl_FragCoord.xy / uRes, o = 0.35 / max(uRes, vec2(1.0));
-        vec4 c = texture2D(uCol, uv) * 0.4 + (texture2D(uCol, uv + vec2(o.x, o.y)) + texture2D(uCol, uv + vec2(-o.x, o.y)) + texture2D(uCol, uv + vec2(o.x, -o.y)) + texture2D(uCol, uv + vec2(-o.x, -o.y))) * 0.15;
-        if (c.a < 0.004) discard;
-        float dist = texture2D(uDst, uv).r;
-        vec3 rd = normalize(vW - cameraPosition);
-        vec4 cp = projectionMatrix * viewMatrix * vec4(cameraPosition + rd * max(dist, 0.5), 1.0);
-        gl_FragDepth = clamp(cp.z / cp.w * 0.5 + 0.5, 0.0, 0.9999999);
-        gl_FragColor = vec4(c.rgb / c.a, 1.0);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-        gl_FragColor = vec4(gl_FragColor.rgb * c.a, c.a);
-      }`
-  });
-  const geo = new THREE.SphereGeometry(700, 48, 24);
-  const m = new THREE.Mesh(geo, mat);
-  m.name = '__volClouds'; m.renderOrder = 2; m.frustumCulled = false;
-  const mm = new THREE.Mesh(geo, march); mm.frustumCulled = false; mm.matrixAutoUpdate = false; mm.matrixWorldAutoUpdate = false;
-  const ms = new THREE.Scene(); ms.add(mm); m.userData.march = march;
-  const rts = {}, prevClear = new THREE.Color(), size = new THREE.Vector2();
-  m.onBeforeRender = (renderer, scene, camera) => {
-    const cur = renderer.getRenderTarget();
-    if (cur) size.set(cur.width, cur.height); else renderer.getDrawingBufferSize(size);
-    const key = cur ? 'rt' : 'screen', k = cur ? 2 : 1, w = Math.max(32, Math.ceil(size.x / k)), h = Math.max(32, Math.ceil(size.y / k));   // pleine résolution à l'écran (carte graphique dédiée)
-    let rt = rts[key];
-    if (!rt) rt = rts[key] = new THREE.WebGLRenderTarget(w, h, { count: 2, type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
-    else if (rt.width !== w || rt.height !== h) rt.setSize(w, h);
-    mm.matrixWorld.copy(m.matrixWorld);
-    const prevAlpha = renderer.getClearAlpha(); renderer.getClearColor(prevClear);
-    const prevAuto = renderer.autoClear;
-    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(true, false, false);
-    renderer.autoClear = false;
-    try { renderer.render(ms, camera); } finally {
-      renderer.autoClear = prevAuto; renderer.setClearColor(prevClear, prevAlpha); renderer.setRenderTarget(cur);
-      if (camera.viewport !== undefined) renderer.state.viewport(camera.viewport);
-    }
-    uniforms.uCol.value = rt.textures[0]; uniforms.uDst.value = rt.textures[1]; uniforms.uRes.value.copy(size);
-  };
-  m.userData.freeGpu = () => { for (const k in rts) { rts[k].dispose(); delete rts[k]; } };
-  return m;
-}
 /** Applique les réglages « Nature » (appelé par applyEnvironment, à chaque changement de l'environnement). */
 export function applyNature(world, env) {
   const nat = (env.nature = Object.assign(defaultNature(), env.nature || {}));
@@ -993,11 +768,12 @@ function sunVector(timeH, azimuthDeg) {
 function gradeSky(sky) {
   const m = sky.material;
   if (m.userData.graded) return;
-  m.uniforms.uGrade = { value: new THREE.Vector3(1, 1, 1) };
-  m.fragmentShader = 'uniform vec3 uGrade;\n' + m.fragmentShader.replace('gl_FragColor = vec4( retColor, 1.0 );',
-    'retColor *= mix(vec3(1.0), uGrade, 1.0 - smoothstep(-0.08, 0.55, direction.y));\n\t\t\tgl_FragColor = vec4( min( retColor, vec3( 60000.0 ) ), 1.0 );');      // au-delà, une image à virgule flottante donne l'infini
+  m.uniforms.uGrade = { value: new THREE.Vector3(1, 1, 1) }; m.uniforms.uBleu = { value: 0 };      // plein jour, air clair : le zénith est d'un bleu profond
+  m.fragmentShader = 'uniform vec3 uGrade; uniform float uBleu;\n' + m.fragmentShader.replace('gl_FragColor = vec4( retColor, 1.0 );',
+    'retColor *= mix(vec3(1.0), uGrade, 1.0 - smoothstep(-0.08, 0.55, direction.y)) * mix(vec3(1.0), vec3(0.50, 0.70, 0.94), uBleu * smoothstep(0.0, 0.55, direction.y));\n\t\t\tgl_FragColor = vec4( min( retColor, vec3( 60000.0 ) ), 1.0 );');      // au-delà, une image à virgule flottante donne l'infini
   m.needsUpdate = true; m.userData.graded = true;
 }
+const _nl = new THREE.Color(), _na = new THREE.Color(), _nb = new THREE.Color();
 function updateSky(world) {
   const N = world.nature; if (!N) return;
   const nat = N.nat, W = WEATHER[nat.weather] || WEATHER.clair;
@@ -1007,6 +783,7 @@ function updateSky(world) {
   gradeSky(world.physSky);
   {
     const g = THREE.MathUtils.smoothstep(sun.y, -0.04, 0.03) * (1 - THREE.MathUtils.smoothstep(sun.y, 0.08, 0.32)) * (1 - W.clouds);
+    u.uBleu.value = THREE.MathUtils.smoothstep(sun.y, 0.1, 0.5) * (1 - W.clouds);
     u.uGrade.value.set(1 + 0.28 * g, 1 - 0.16 * g, 1 - 0.42 * g);
   }
   const dusk = (1 - THREE.MathUtils.smoothstep(sun.y, 0.0, 0.3)) * (1 - W.clouds); // air plus chargé au coucher : ciel orangé
@@ -1069,21 +846,17 @@ function updateSky(world) {
   N.wind = { speed: wSpeed, dir: wDir, x: Math.sin(wDir) * wSpeed, z: Math.cos(wDir) * wSpeed };
   // Nuages en volume
   const volOn = nat.clouds !== false && nat.volumetric !== false;
-  world.vol.visible = volOn; cu.uVol.value = volOn ? 1 : 0;
-  const vu = world.vol.material.uniforms, base = (+nat.cloudBase || 380) * (1 - 0.3 * Math.max(0, W.clouds - 0.6) / 0.4);
-  vu.uCover.value = Math.min(0.97, 0.22 + W.clouds * 0.66); vu.uBase.value = base; vu.uTop.value = base + 300 + 560 * W.clouds;
-  vu.uDens.value = 0.8 + 0.9 * W.clouds; vu.uSun.value.copy(dayK > 0.02 ? sun : moonDir);
-  vu.uLight.value.copy(cu.uLight.value).multiplyScalar(dayK > 0.02 ? 1 : 0.35);
-  vu.uAmbTop.value.set(0.42, 0.54, 0.76).lerp(new THREE.Color(0.36, 0.39, 0.44), W.clouds).multiplyScalar((0.04 + 0.96 * dayK) * (0.45 + 0.55 * W.light) + N.flash * 1.5);
-  vu.uAmbBot.value.copy(vu.uAmbTop.value).multiplyScalar(0.3);
-  vu.uWind.value.set(N.wind.x * 1.6, N.wind.z * 1.6);
-  CSH.uCsNoise.value = vu.uNoise.value; CSH.uCsOn.value = volOn && dayK > 0.05 ? 1 : 0; CSH.uCsCover.value = vu.uCover.value;
-  CSH.uCsBase.value = vu.uBase.value + (vu.uTop.value - vu.uBase.value) * 0.25; CSH.uCsSun.value.copy(sun);
+  world.vol.visible = volOn; cu.uVol.value = 0; if (volOn) world.clouds.visible = false;
+  CSH.uCsOn.value = volOn && dayK > 0.05 ? 1 : 0; CSH.uCsSun.value.copy(sun);
   // Brouillard de la météo (sauf si la scène a son propre brouillard)
   const envFog = world.env && world.env.fog && world.env.fog.enabled;
   const fc = new THREE.Color('#aebfd0').lerp(new THREE.Color('#d9a27a'), lowK * (1 - W.clouds)).lerp(new THREE.Color('#8d969f'), W.clouds * 0.8)
     .multiplyScalar((0.06 + 0.94 * dayK) * (0.3 + 0.7 * W.light));
-  vu.uHaze.value.copy(fc);
+  if (volOn) reglerNuages(world.vol, {
+    base: (+nat.cloudBase || 380) * (1 - 0.3 * Math.max(0, W.clouds - 0.6) / 0.4), clouds: W.clouds, soleil: dayK > 0.02 ? sun : moonDir, origine: ORIGIN, jour: dayK, brume: fc,
+    lumiere: _nl.copy(warm).lerp(_nb.set('#dfe6f0'), W.clouds * 0.8).multiplyScalar(dayK > 0.02 ? 2.9 * dayK * (0.35 + 0.65 * W.light) : 0.05),
+    ambiance: _na.setRGB(0.36, 0.47, 0.66).lerp(_nb.setRGB(0.36, 0.39, 0.44), W.clouds).lerp(_nb.setRGB(0.42, 0.34, 0.40), lowK * dayK * (1 - W.clouds) * 0.6).multiplyScalar((0.03 + 0.97 * dayK) * (0.75 + 0.35 * W.light) + N.flash * 1.5)
+  });
   if (!envFog) {
     if (W.fogFar > 0) {
       if (!(world.scene.fog instanceof THREE.Fog)) world.scene.fog = new THREE.Fog(fc, W.fogNear, W.fogFar);
@@ -1149,8 +922,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   }
   N.flash = Math.max(0, N.flash - dt * 6);
   world.clouds.material.uniforms.uTime.value = world.waterTime;
-  world.vol.material.uniforms.uTime.value = world.waterTime;
-  { const vu = world.vol.material.uniforms; CSH.uCsShift.value.set(vu.uOrigin.value.x + vu.uWind.value.x * world.waterTime, 0, vu.uOrigin.value.z + vu.uWind.value.y * world.waterTime); }
+  world.vol.userData.temps = world.waterTime; if (N.wind) { const g = world.vol.userData.glisse, k = 1.6 * dt; g.x += N.wind.x * k; g.z += N.wind.z * k; }
   if (camera && world.skyRoot) { camera.getWorldPosition(world.skyRoot.position); world.skyRoot.updateMatrixWorld(true); }
   if (camera && camera.isPerspectiveCamera) world.camFar = camera.far;
   updateSky(world);
@@ -1325,7 +1097,6 @@ function updateSeabed(world, sea, list) {
   }
 }
 export const FLORA_SUN = { value: 1 };
-const CSH = { uCsNoise: { value: null }, uCsOn: { value: 0 }, uCsCover: { value: 0.3 }, uCsBase: { value: 500 }, uCsSun: { value: new THREE.Vector3(0, 1, 0) }, uCsShift: { value: new THREE.Vector3() } };
 export const FLORA = {
   uTime: { value: 0 }, uWind: { value: new THREE.Vector3(1.2, 1.2, 0.35) },
   uShoreOn: { value: 0 }, uShoreLevel: { value: 0 }
@@ -1603,18 +1374,9 @@ export function terrainMaterial(t = {}, ochre = 0) {
     sh.vertexShader = 'attribute vec4 aMat; varying vec4 vMat; varying vec3 vTW; varying vec3 vWN;\n' + sh.vertexShader
       .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n  vMat = aMat; vTW = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = mat3(modelMatrix) * objectNormal;');
     sh.fragmentShader = `varying vec4 vMat; varying vec3 vTW; varying vec3 vWN; uniform vec3 uTc[4]; uniform float uSunK; vec3 mxCaus;
-precision highp sampler3D;
 ${GLSL_OCEAN}
 uniform sampler2D uMir; uniform mat4 uMirMat; uniform float uMirOn;
-uniform sampler3D uCsNoise; uniform float uCsOn; uniform float uCsCover; uniform float uCsBase; uniform vec3 uCsSun; uniform vec3 uCsShift;
-// Ombre des nuages en volume : le point de la couche de nuages au-dessus, dans la direction du soleil
-float ombreNuage(vec3 w) {
-  if (uCsOn < 0.5) return 1.0;
-  vec3 p = w + uCsSun * ((uCsBase - w.y) / max(uCsSun.y, 0.12));
-  vec2 q = p.xz + uCsShift.xz;
-  float wm = clamp((texture(uCsNoise, vec3(q / 2500.0, 0.37)).r - 0.5) / 0.34, 0.0, 1.0) * 0.75 + clamp((texture(uCsNoise, vec3(q / 900.0, 0.71)).r - 0.5) / 0.34, 0.0, 1.0) * 0.25;
-  return 1.0 - 0.62 * smoothstep(1.0 - uCsCover + 0.05, 1.0 - uCsCover + 0.3, wm);
-}
+${GLSL_OMBRE}
 
 float tH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float tN(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);

@@ -2,22 +2,16 @@
 // absorption de la lumière dans l'eau, écume, caustiques, sable mouillé. Les mêmes calculs sont faits par la carte
 // graphique (relief, reflets) et par le processeur (flottaison), pour que les objets suivent exactement les vagues.
 import * as THREE from 'three';
+import { spectre, fftUniforms, fftHauteur } from './sc3d-fft.js';
 
-export const N_WIND = 7, N_CAP = 10;
 const OMEGA = [0.76, 0.96, 0.58, 1.22], AMP = [0.32, 0.19, 0.23, 0.11], PEEL = [-0.055, 0.072, 0.038, -0.095], PH0 = [0.4, 2.3, 4.1, 1.2];
-const WIND_K = [0.48, 0.63, 0.83, 1.09, 1.43, 1.87, 2.45], WIND_A = [0.30, -0.42, 0.11, 0.72, -0.18, -0.66, 0.46];
-const CAP_A = [0.24, -0.62, 0.95, -0.15, 0.55, -1.05, 0.02, 0.8, -0.45, 0.35];
-const TAU = Math.PI * 2, mod = v => ((v % TAU) + TAU) % TAU;
-const phase = i => mod(Math.sin(i * 12.9898 + 1) * 43758.5453);
 
 // ---------------------------------------------------------------- Réglages (partagés par l'eau et le sable)
 export function oceanUniforms() {
   return {
     ocOn: { value: 1 }, ocT: { value: 0 }, ocTide: { value: 0 }, ocSwell: { value: 1 }, ocChop: { value: 1.05 }, ocRun: { value: 0.4 },
     ocWind: { value: new THREE.Vector3(0, 1, 5) }, ocAlong: { value: new THREE.Vector3(1, 0, 0) }, ocOrig: { value: new THREE.Vector2() },
-    ocOm: { value: new THREE.Vector4() }, ocAmp: { value: new THREE.Vector4() }, ocFx: { value: new THREE.Vector4() }, ocFz: { value: new THREE.Vector4() }, ocFp: { value: new THREE.Vector4() },
-    ocW: { value: Array.from({ length: N_WIND }, () => new THREE.Vector4()) }, ocWp: { value: Array.from({ length: N_WIND }, () => new THREE.Vector2()) },
-    ocC: { value: Array.from({ length: N_CAP }, () => new THREE.Vector4()) }, ocCp: { value: Array.from({ length: N_CAP }, () => new THREE.Vector2()) },
+    ocOm: { value: new THREE.Vector4() }, ocAmp: { value: new THREE.Vector4() }, ...fftUniforms(),
     ocTer: { value: null }, ocTerOn: { value: 0 }, ocTerInv: { value: new THREE.Matrix4() }, ocTerInfo: { value: new THREE.Vector4(60, 96, 0, 1) },
     ocLight: { value: new THREE.Vector3(1.6, 1.55, 1.45) }, ocLDir: { value: new THREE.Vector3(0.3, 0.8, 0.4).normalize() }, ocRain: { value: 0 },
     ocSig: { value: new THREE.Vector3(0.468, 0.083, 0.054) }
@@ -36,33 +30,15 @@ export function oceanSetup(st, shore, origin) {
   const off = shore && shore.off ? shore.off : [-user[0], -user[1]], T = [-off[1], off[0]];
   O.T = T; O.al0 = T[0] * origin.x + T[1] * origin.z; O.ox = origin.x; O.oz = origin.z;
   O.om = OMEGA.map(v => v * om); O.a = AMP.map(v => v * amp);
-  const k0 = shore && shore.off ? 0.55 : 1;
-  O.far = PEEL.map((p, i) => {
-    let x = -off[0] * (1 - k0) + user[0] * k0 + T[0] * p * 3.5, z = -off[1] * (1 - k0) + user[1] * k0 + T[1] * p * 3.5;
-    let l = Math.hypot(x, z); if (l < 0.2) { x = user[0]; z = user[1]; l = 1; }
-    const k = (O.om[i] * O.om[i]) / 9.81; x *= k / l; z *= k / l;
-    return [x, z, mod(-(x * origin.x + z * origin.z))];
-  });
-  // Mer du vent : 7 vagues courtes autour du vent
-  O.wv = WIND_K.map((k, i) => {
-    const a = wind.dir + WIND_A[i], A = 0.065 * 0.8 * Math.min(2.2, ws * 0.115) * swell * Math.pow(k / 0.48, -1.07);
-    const dx = Math.sin(a), dz = Math.cos(a);
-    return { dx, dz, k, A, om: Math.sqrt(9.81 * k), ph: mod(phase(i) + k * (dx * origin.x + dz * origin.z)) };
-  });
-  // Rides fines (seulement dans la lumière, pas dans le relief)
-  let s = (0.052 + Math.min(0.17, ws * 0.009)) * 0.93 * (w.waves === false ? 0.35 : Math.min(1, 0.35 + swell)), k = 2.9;
-  O.cap = CAP_A.map((da, i) => {
-    const a = wind.dir + da, dx = Math.sin(a), dz = Math.cos(a), r = { dx, dz, k, s, om: Math.sqrt(9.81 * k + 0.000074 * k * k * k), ph: mod(phase(i + 20) + k * (dx * origin.x + dz * origin.z)) };
-    k *= 1.6; s *= 0.74; return r;
-  });
+  // Au large : houle vers la côte (ou la direction réglée), et mer du vent
+  const k0 = shore && shore.off ? 0.55 : 1; let hx = -off[0] * (1 - k0) + user[0] * k0, hz = -off[1] * (1 - k0) + user[1] * k0; const hl = Math.hypot(hx, hz);
+  if (hl < 0.2) { hx = user[0]; hz = user[1]; } else { hx /= hl; hz /= hl; }
+  O.spectre = spectre({ hs: 1.28 * amp, longueur: L, houle: [hx, hz], vent: [Math.sin(wind.dir), Math.cos(wind.dir)], vitesse: ws, force: swell, chop });
   O.wd = [Math.sin(wind.dir), Math.cos(wind.dir)];
   st.oc = O;
   u.ocSwell.value = swell; u.ocChop.value = chop; u.ocRun.value = O.run; u.ocWind.value.set(O.wd[0], O.wd[1], ws);
   u.ocAlong.value.set(T[0], T[1], O.al0); u.ocOrig.value.set(origin.x, origin.z);
   u.ocOm.value.set(...O.om); u.ocAmp.value.set(...O.a);
-  u.ocFx.value.set(...O.far.map(v => v[0])); u.ocFz.value.set(...O.far.map(v => v[1])); u.ocFp.value.set(...O.far.map(v => v[2]));
-  O.wv.forEach((v, i) => { u.ocW.value[i].set(v.dx, v.dz, v.k, v.A); u.ocWp.value[i].set(v.om, v.ph); });
-  O.cap.forEach((v, i) => { u.ocC.value[i].set(v.dx, v.dz, v.k, v.s); u.ocCp.value[i].set(v.om, v.ph); });
 }
 
 // ---------------------------------------------------------------- Rivage : distance à la côte, calculée depuis le terrain
@@ -147,18 +123,15 @@ export function oceanHeight(st, x, z, level, fine = true) {
   const far = ss(22, 105, s), eik = (Math.sqrt(0.24 + 0.085 * Math.max(0, s)) - Math.sqrt(0.24)) * (2 / (Math.sqrt(9.81) * 0.085)) + Math.min(0, s) / Math.sqrt(0.24 * 9.81);
   const warp = (noise(xw * 0.022 + t * 0.03, zw * 0.022) - 0.5) * 1.45 * ss(2, 22, s), grp = 0.72 + 0.56 * noise(xw * 0.011 - t * 0.021, zw * 0.011 + t * 0.013);
   let y = 0;
-  for (let m = 0; m < 4; m++) {
-    const psi = mix(O.om[m] * eik + along * PEEL[m] + warp * (0.7 + 0.2 * m), -(x * O.far[m][0] + z * O.far[m][1]) + O.far[m][2] + warp, far);
+  if (far < 1) for (let m = 0; m < 4; m++) {
+    const psi = O.om[m] * eik + along * PEEL[m] + warp * (0.7 + 0.2 * m);
     const phi = psi + O.om[m] * t + PH0[m], c = Math.cos(phi + skew * Math.cos(phi)), raw = O.a[m] * shoal * grp;
-    y += Math.min(raw, maxA * (m ? 0.52 : 0.8)) * (c + 0.22 * skew * (2 * c * c - 1));
+    y += (1 - far) * Math.min(raw, maxA * (m ? 0.52 : 0.8)) * (c + 0.22 * skew * (2 * c * c - 1));
   }
-  if (fine && depth > 0.08) {
-    const deep = ss(0.08, 2.5, depth);
-    for (const v of O.wv) { const ph = v.k * (v.dx * x + v.dz * z) + v.ph - v.om * t; y += v.A * deep * Math.cos(ph + 0.3 * O.chop * Math.cos(ph)); }
-  }
+  const mer = depth > 0.25 ? fftHauteur(st, xw, zw, far * ss(0.25, 6, depth), fine ? ss(0.25, 2.5, depth) : 0) : 0;
   const offH = level + y * ss(-0.8, 1.8, depth);
-  if (sw <= 0.001) return offH;
-  return mix(offH, Math.max(offH, swash(O, xw, zw, along, t, level)), ss(5.5, 1.5, s));
+  if (sw <= 0.001) return offH + mer;
+  return mer + mix(offH, Math.max(offH, swash(O, xw, zw, along, t, level)), ss(5.5, 1.5, s));
 }
 function swash(O, xw, zw, u, t, level) {
   const p = (a, e) => Math.pow(Math.max(0, Math.sin(a + 0.5 * Math.cos(a))), e);
@@ -170,8 +143,7 @@ function swash(O, xw, zw, u, t, level) {
 // ---------------------------------------------------------------- Code commun des shaders
 export const GLSL_OCEAN = /* glsl */`
 uniform float ocOn, ocT, ocTide, ocSwell, ocChop, ocRun, ocRain, ocTerOn;
-uniform vec3 ocWind, ocAlong, ocLight, ocLDir, ocSig; uniform vec2 ocOrig; uniform vec4 ocOm, ocAmp, ocTerInfo, ocFx, ocFz, ocFp;
-uniform vec4 ocW[${N_WIND}]; uniform vec2 ocWp[${N_WIND}]; uniform vec4 ocC[${N_CAP}]; uniform vec2 ocCp[${N_CAP}];
+uniform vec3 ocWind, ocAlong, ocLight, ocLDir, ocSig; uniform vec2 ocOrig; uniform vec4 ocOm, ocAmp, ocTerInfo;
 uniform highp sampler2D ocTer; uniform mat4 ocTerInv;
 float ocH1(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float ocN(vec2 p) {
@@ -207,6 +179,8 @@ void ocField(vec2 p) {
   ocEdge = 1.0 - smoothstep(0.0, ocTerInfo.x * 0.14, min(e.x, e.y));
   if (dOut > 0.01) { ocEdge = 1.0; ocS = mix(ocS, 120.0, smoothstep(0.0, 80.0, dOut)); ocBed = mix(ocBed, min(ocBed, ocTide - 30.0), smoothstep(0.0, 30.0, dOut)); ocG *= 1.0 - smoothstep(0.0, 20.0, dOut); }
 }
+/* Part de la houle du large et part des petites vagues, selon la distance à la côte et la profondeur */
+vec2 ocParts(float s, float dep) { return vec2(smoothstep(22.0, 105.0, s) * smoothstep(0.25, 6.0, dep), smoothstep(0.25, 2.5, dep)); }
 float ocAl(vec2 p) { return dot(p, ocAlong.xy) + ocAlong.z; }
 // Nappe d'eau qui monte vite sur la plage et redescend lentement ; bord irrégulier
 float ocPulse(float a, float e) { return pow(max(0.0, sin(a + 0.5 * cos(a))), e); }
@@ -216,9 +190,9 @@ float ocSwash(float u, float t, float jag) {
   return ocTide - 0.03 + ocRun * pulse * jag;
 }
 // Hauteur de l'eau au point p. fp : taille du pixel (ou de la maille) : une vague plus petite s'efface au lieu de scintiller
-float ocBore, ocLace, ocThin, ocVar;
+float ocBore, ocLace, ocThin;
 float ocWave(vec2 p, float s, float u, float bed, float fp) {
-  ocBore = 0.0; ocLace = 0.0; ocThin = 0.0; ocVar = 0.0;
+  ocBore = 0.0; ocLace = 0.0; ocThin = 0.0;
   float depth = ocTide - bed, dd = max(0.26, depth);
   float sw = smoothstep(6.2, -0.4, s);
   float shoal = clamp(pow(6.2 / max(0.55, dd), 0.25), 0.95, 1.52);
@@ -228,28 +202,17 @@ float ocWave(vec2 p, float s, float u, float bed, float fp) {
   vec2 w = p + ocOrig;
   float warp = (ocN(w * 0.022 + vec2(ocT * 0.03, 0.0)) - 0.5) * 1.45 * smoothstep(2.0, 22.0, s);
   float grp = 0.72 + 0.56 * ocN(w * 0.011 + vec2(-ocT * 0.021, ocT * 0.013));   // les vagues arrivent par séries
-  // Quatre trains de houle calculés ensemble
-  vec4 phi = mix(ocOm * eik + u * vec4(-0.055, 0.072, 0.038, -0.095) + warp * vec4(0.7, 0.9, 1.1, 1.3), -(p.x * ocFx + p.y * ocFz) + ocFp + warp, far) + ocOm * ocT + vec4(0.4, 2.3, 4.1, 1.2);
-  vec4 tp = phi + skew * cos(phi), c4 = cos(tp), s4 = sin(tp), raw = ocAmp * (shoal * grp), A4 = min(raw, maxA * vec4(0.80, 0.52, 0.52, 0.52));
+  // Près de la côte : quatre trains de houle calculés ensemble (au large, le spectre de sc3d-fft.js prend le relais)
+  vec4 phi = ocOm * eik + u * vec4(-0.055, 0.072, 0.038, -0.095) + warp * vec4(0.7, 0.9, 1.1, 1.3) + ocOm * ocT + vec4(0.4, 2.3, 4.1, 1.2);
+  vec4 tp = phi + skew * cos(phi), c4 = cos(tp), s4 = sin(tp), raw = ocAmp * (shoal * grp), A4 = min(raw, maxA * vec4(0.80, 0.52, 0.52, 0.52)) * (1.0 - far);
   vec4 vis4 = smoothstep(vec4(fp * 1.7), vec4(fp * 4.6), 61.6 / (ocOm * ocOm)), cp = max(c4, 0.0);
   sum = dot(A4 * vis4, c4 + 0.22 * skew * (2.0 * c4 * c4 - 1.0));
   if (depth > -0.10) {
-    vec4 ex = max(raw - A4, 0.0) / max(raw, vec4(0.04)); ex *= step(0.02, ex);
+    vec4 ex = max(raw * (1.0 - far) - A4, 0.0) / max(raw, vec4(0.04)); ex *= step(0.02, ex);
     ocBore = dot(ex * pow(clamp(-s4, 0.0, 1.0), vec4(1.3)) * smoothstep(0.02, 0.72, c4), vec4(1.15, 0.65, 0.65, 0.65));   // rouleau blanc sur la face raide
     ocLace = dot(ex, smoothstep(0.28, 0.94, c4)) * smoothstep(18.0, 0.5, s) * 0.36;                                     // écume qui traîne derrière
   }
   ocThin = dot(cp * sqrt(cp), A4) * (1.1 + skew);
-  if (depth > 0.08) {
-    float deep = smoothstep(0.08, 2.5, depth), gale = smoothstep(8.5, 25.0, ocWind.z);
-    for (int i = 0; i < ${N_WIND}; i++) {
-      float lam = 6.2832 / ocW[i].z, vis = smoothstep(fp * 1.7, fp * 4.6, lam), A = ocW[i].w * deep;
-      ocVar += (1.0 - vis * vis) * A * A * ocW[i].z * ocW[i].z * 0.5;
-      if (vis < 0.002) continue;
-      float ph = ocW[i].z * dot(ocW[i].xy, p) + ocWp[i].y - ocWp[i].x * ocT, c = cos(ph + 0.30 * ocChop * cos(ph));
-      sum += A * vis * c; ocThin += max(0.0, c) * A * 1.15;
-      if (gale > 0.0 && i < 3) ocBore += gale * smoothstep(0.72, 0.99, c) * smoothstep(4.0, 16.0, s) * 0.5 * smoothstep(0.52, 0.74, ocN(w * 0.045 + vec2(ocT * 0.05, float(i) * 7.0)));
-    }
-  }
   float offH = ocTide + sum * smoothstep(-0.8, 1.8, depth), y = offH;
   if (sw > 0.001) y = mix(offH, max(offH, ocSwash(u, ocT, ocJag(p))), smoothstep(5.5, 1.5, s));
   ocBore = clamp(ocBore, 0.0, 1.2); ocLace = clamp(ocLace, 0.0, 1.0);

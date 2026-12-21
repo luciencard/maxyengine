@@ -1,0 +1,245 @@
+// Nuages en volume, qu'on peut traverser en avion : cumulus à fond plat et sommet bourgeonnant, ciel couvert, cirrus en altitude.
+// Une carte du ciel dit où sont les nuages, un bruit en 3D sculpte les bosses, et la lumière du soleil est suivie dans le nuage
+// (plusieurs rebonds : cœur blanc, dessous gris, liseré brillant à contre-jour). L'image est affinée d'une image à l'autre.
+// Tout est calculé pour une base à 1100 m ; des nuages réglés plus bas sont plus petits d'autant : vus du sol, ils se ressemblent.
+import * as THREE from 'three';
+
+const BASE = 1100, TUILE = 15000, CARTE = 512, MOBILE = typeof navigator !== 'undefined' && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+const alea = s => () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+/** Carte du ciel, qui se répète : R = présence (valeurs réparties également : un seuil de 0,3 couvre 30 % du ciel), G = hauteur, B = grandes zones. */
+let CIEL = null;
+export function carteCiel() {
+  if (CIEL) return CIEL;
+  const S = CARTE, N = S * S;
+  const val = (C, g) => { const r = alea(g), G = Float32Array.from({ length: C * C }, r); return (x, y) => { const a = x * C, b = y * C, i = Math.floor(a), j = Math.floor(b); let f = a - i, h = b - j; f = f * f * (3 - 2 * f); h = h * h * (3 - 2 * h); const p = (j % C) * C, q = ((j + 1) % C) * C, k = i % C, l = (i + 1) % C; return (G[p + k] * (1 - f) + G[p + l] * f) * (1 - h) + (G[q + k] * (1 - f) + G[q + l] * f) * h; }; };
+  const cel = (C, g) => { const r = alea(g), P = Float32Array.from({ length: C * C * 2 }, r); return (x, y) => { const a = x * C, b = y * C, i = Math.floor(a), j = Math.floor(b); let m = 9; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const q = (((j + v + C) % C) * C + ((i + u + C) % C)) * 2, dx = i + u + P[q] - a, dy = j + v + P[q + 1] - b, d = dx * dx + dy * dy; if (d < m) m = d; } return 1 - Math.min(1, Math.sqrt(m)); }; };
+  const a = val(5, 1), b = val(11, 2), c = val(23, 3), d = cel(11, 4), e = cel(24, 5), g = val(7, 7), h = val(15, 8), z = val(3, 9);
+  const R = new Float32Array(N), data = new Uint8Array(N * 4), H = new Uint32Array(4097);
+  for (let y = 0, i = 0; y < S; y++) for (let x = 0; x < S; x++, i++) {
+    const u = x / S, v = y / S;
+    R[i] = a(u, v) * 0.34 + b(u, v) * 0.20 + c(u, v) * 0.08 + d(u, v) * 0.28 + e(u, v) * 0.10; H[(R[i] * 4096) | 0]++;
+    data[i * 4 + 1] = Math.max(0, Math.min(1, (g(u, v) * 0.65 + h(u, v) * 0.35 - 0.2) / 0.6)) * 255; data[i * 4 + 2] = z(u, v) * 255; data[i * 4 + 3] = 255;
+  }
+  const rang = new Float32Array(4098); for (let i = 0; i < 4097; i++) rang[i + 1] = rang[i] + H[i] / N;
+  for (let i = 0; i < N; i++) { const w = R[i] * 4096, k = w | 0; data[i * 4] = (rang[k] + (rang[k + 1] - rang[k]) * (w - k)) * 255; }
+  const t = new THREE.DataTexture(data, S, S, THREE.RGBAFormat, THREE.UnsignedByteType);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+  return (CIEL = t);
+}
+
+/** Ombre des nuages sur le sol et la mer. */
+export const CSH = { uCsMap: { value: null }, uCsOn: { value: 0 }, uCsCover: { value: 0.3 }, uCsBase: { value: 500 }, uCsK: { value: 1 }, uCsSun: { value: new THREE.Vector3(0, 1, 0) }, uCsShift: { value: new THREE.Vector3() } };
+export const GLSL_OMBRE = /* glsl */`
+uniform sampler2D uCsMap; uniform float uCsOn, uCsCover, uCsBase, uCsK; uniform vec3 uCsSun, uCsShift;
+// Le point de la couche de nuages au-dessus, dans la direction du soleil
+float ombreNuage(vec3 w) {
+  if (uCsOn < 0.5) return 1.0;
+  vec3 p = w + uCsSun * ((uCsBase - w.y) / max(uCsSun.y, 0.12));
+  float c = (textureLod(uCsMap, (p.xz + uCsShift.xz) * uCsK, 0.0).r - 1.0 + uCsCover) / 0.45;
+  return 1.0 - 0.62 * smoothstep(0.08, 0.55, c);
+}`;
+
+const TETE = 'precision highp float; precision highp int; precision highp sampler2D; precision highp sampler3D;\n';
+const PLEIN = 'in vec3 position; void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }';
+/** Bruit en 3D qui se répète, dessiné tranche par tranche : R = masses gonflées, G = petites bosses rondes, B = filaments. Un par carte graphique. */
+const BRUITS = new WeakMap();
+function bruit3D(renderer) {
+  let rt = BRUITS.get(renderer); if (rt) return rt.texture;
+  const S = MOBILE ? 64 : 128; rt = new THREE.WebGL3DRenderTarget(S, S, S, { depthBuffer: false });
+  const t = rt.texture; t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: { uZ: { value: 0 } }, vertexShader: PLEIN, fragmentShader: TETE + `
+    uniform float uZ; out vec4 o;
+    uvec3 pcg(uvec3 v) { v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; v ^= v >> 16u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; return v; }
+    vec3 h3(ivec3 i, int c, int g) { return vec3(pcg(uvec3(((i % c) + c) % c) + uvec3(g * 71, g * 13, g * 37))) / 4294967295.0; }
+    float per(vec3 p, int c, int g) { p *= float(c); ivec3 i = ivec3(floor(p)); vec3 f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0); float r = 0.0;
+      for (int k = 0; k < 8; k++) { ivec3 e = ivec3(k & 1, (k >> 1) & 1, k >> 2); vec3 w = mix(1.0 - u, u, vec3(e)); r += w.x * w.y * w.z * dot(normalize(h3(i + e, c, g) * 2.0 - 1.0), f - vec3(e)); } return r; }
+    float wor(vec3 p, int c, int g) { p *= float(c); ivec3 i = ivec3(floor(p)); vec3 f = fract(p); float m = 9.0;
+      for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec3 d = vec3(x, y, z) + h3(i + ivec3(x, y, z), c, g) - f; m = min(m, dot(d, d)); } return 1.0 - min(1.0, sqrt(m)); }
+    void main() { vec3 p = vec3(gl_FragCoord.xy / ${S}.0, uZ);
+      float a = per(p, 4, 1) + per(p, 8, 2) * 0.5 + per(p, 16, 3) * 0.25 + per(p, 32, 4) * 0.12; a = clamp(a * 0.62 + 0.5, 0.0, 1.0);
+      float w8 = wor(p, 8, 6), w16 = wor(p, 16, 7), w32 = wor(p, 32, 8), w = wor(p, 4, 5) * 0.55 + w8 * 0.3 + w16 * 0.15;
+      float m = clamp((a - (w - 1.0) * 0.9) / (1.0 - (w - 1.0) * 0.9), 0.0, 1.0);          // masses rondes, regroupées
+      float f = 1.0 - abs(per(p, 8, 9) + per(p, 16, 10) * 0.5 + per(p, 32, 11) * 0.25) * 2.2;
+      o = vec4(clamp((m - 0.38) / 0.5, 0.0, 1.0), clamp((w8 * 0.5 + w16 * 0.32 + w32 * 0.18 - 0.22) / 0.6, 0.0, 1.0), clamp(f, 0.0, 1.0), 1.0); }` });
+  const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), sc = new THREE.Scene(), cam = new THREE.Camera(); q.frustumCulled = false; sc.add(q);
+  for (let z = 0; z < S; z++) { m.uniforms.uZ.value = (z + 0.5) / S; renderer.setRenderTarget(rt, z); renderer.render(sc, cam); }
+  // Versions réduites pour le lointain : three.js ne les fait pas pour une image en 3D
+  const gl = renderer.getContext(), g = renderer.properties.get(t).__webglTexture;
+  if (g) { renderer.state.bindTexture(gl.TEXTURE_3D, g); gl.generateMipmap(gl.TEXTURE_3D); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); renderer.state.unbindTexture(); }
+  m.dispose(); q.geometry.dispose(); BRUITS.set(renderer, rt);
+  return t;
+}
+
+const RAYON = `uniform mat4 uVue; uniform vec4 uPj; uniform vec3 uOeil;
+vec3 rayon(vec2 uv) { vec2 n = uv * 2.0 - 1.0; return normalize(mat3(uVue) * vec3((n + uPj.zw) / uPj.xy, -1.0)); }`;
+const MARCHE = TETE + `
+layout(location = 0) out vec4 oCol; layout(location = 1) out vec4 oDst;
+uniform sampler3D uNoise; uniform sampler2D uMap; ${RAYON}
+uniform float uK, uCover, uBase, uEp, uDens, uSteps, uTemps, uCirrus; uniform int uImage;
+uniform vec3 uSun, uLight, uAmbTop, uAmbBot, uHaze, uShift; uniform vec2 uTaille, uDecal;
+float hg(float mu, float g) { float a = 1.0 - g * g, b = 1.0 + g * g - 2.0 * g * mu; return a / (b * sqrt(b)); }
+// Densité au point q (en mètres, base à ${BASE}). lod : finesse ; fin : petites bosses comprises ; hf : hauteur dans le nuage
+float gTop;
+float dens(vec3 q, float lod, bool fin, out float hf) {
+  float h = (q.y - uBase) / uEp; hf = 0.0; if (h <= 0.0 || h >= 1.0) return 0.0;
+  vec2 uv = q.xz / ${TUILE}.0; vec4 m = textureLod(uMap, uv, max(0.0, lod - 0.5));
+  float zone = textureLod(uMap, uv * 0.23 + 0.37, 0.0).b - 0.5, cv = (m.r - 1.0 + uCover * (1.0 + zone * 0.7)) / 0.45;
+  if (cv <= -0.25) return 0.0;
+  float couv = smoothstep(0.7, 1.0, uCover), n = textureLod(uNoise, q / 4300.0, max(0.0, lod)).r;
+  cv = clamp(cv + (n - 0.55) * 0.55 * smoothstep(0.0, 0.25, h), 0.0, 1.0); if (cv <= 0.0) return 0.0;      // la silhouette change avec la hauteur
+  float top = mix(0.16 + 0.84 * m.g * m.g, 0.55 + 0.4 * m.g, couv) * (0.30 + 0.70 * sqrt(cv));
+  gTop = top; h -= (0.62 - n) * 210.0 / uEp; if (h <= 0.0) return 0.0;      // le dessous ondule
+  hf = h / top; if (hf >= 1.0) return 0.0;
+  // fond plat, flancs qui montent, sommet en dôme
+  float pr = smoothstep(0.0, 60.0 / uEp, h) * sqrt(1.0 - hf * hf), dp = pr * smoothstep(0.0, mix(0.62, 0.3, couv), cv + 0.10 * (1.0 - hf));
+  float x = dp * 1.12 - (1.0 - n) * mix(0.62, 0.60, couv); if (x <= 0.0) return 0.0;
+  // bourgeons : dessous effiloché, sommet en chou-fleur, de trois tailles
+  float haut = smoothstep(0.02, 0.22, hf), garde = 1.0 - 0.75 * smoothstep(0.25, 0.9, x), k = mix(1.0, 0.6, couv);
+  float g = textureLod(uNoise, q / 2300.0 + vec3(0.0, -uTemps * 0.0004, 0.0), max(0.0, lod + 0.9)).g; x -= mix(g * 0.5, 1.0 - g, haut) * 0.62 * k * garde;
+  if (x <= 0.0) return 0.0;
+  if (fin) { float g2 = textureLod(uNoise, q.zxy / 690.0 + vec3(0.0, -uTemps * 0.0012, 0.0), max(0.0, lod + 2.6)).g; x -= mix(g2, 1.0 - g2, haut) * 0.42 * k * (1.0 - smoothstep(0.0, 0.42, x)); }
+  else x -= 0.05;
+  return clamp(x * mix(7.5, 3.5, couv), 0.0, 1.0) * mix(0.55, 1.0, smoothstep(0.0, 0.5, hf)) * uDens;
+}
+void main() {
+  vec2 px = gl_FragCoord.xy; vec3 rd = rayon((px + uDecal) / uTaille), ro = vec3(uOeil.x + uShift.x, uOeil.y, uOeil.z + uShift.z) * uK;
+  oCol = vec4(0.0); oDst = vec4(0.0);
+  float t0, t1, haut = uBase + uEp, MAXD = 46000.0, mu = dot(rd, uSun), hf;
+  if (abs(rd.y) < 1e-4) { t0 = 0.0; t1 = ro.y > uBase && ro.y < haut ? MAXD : -1.0; } else { float a = (uBase - ro.y) / rd.y, b = (haut - ro.y) / rd.y; t0 = max(min(a, b), 0.0); t1 = min(max(a, b), MAXD); }
+  vec3 L = vec3(0.0); float T = 1.0, sD = 0.0, sW = 0.0;
+  if (t1 > t0) {
+    // Lumière qui rebondit : trois ordres, de plus en plus diffus et de moins en moins absorbés
+    vec3 ph = vec3(mix(hg(mu, 0.80), hg(mu, -0.25), 0.4), mix(hg(mu, 0.42), hg(mu, -0.12), 0.4), mix(hg(mu, 0.18), 1.0, 0.5)); ph.x = min(ph.x, 9.0);
+    float j = fract(52.9829189 * fract(dot(px + 5.588238 * float(uImage % 64), vec2(0.06711056, 0.00583715))));
+    float t = t0, fin = 0.0, gros = max(42.0, t * 0.020); t += gros * j;
+    for (int i = 0; i < 160; i++) {
+      if (float(i) >= uSteps || t > t1 || T < 0.012) break;
+      vec3 p = ro + rd * t; float pas = max(13.0, t * 0.0060), lod = log2(max(1.0, t) * 0.0020 / 30.0), d = dens(p, lod, true, hf);
+      if (d > 0.0 && fin <= 0.0) { t = max(t0, t - gros) + pas * j; fin = gros / pas + 4.0; gros = pas; continue; }     // bord trouvé : on recule, puis on avance finement
+      if (d > 0.0) {
+        float od = 0.0, l = 16.0, s = 0.0, hh, base2 = hf, ep = gTop;
+        for (int k = 0; k < 5; k++) { od += dens(p + uSun * (s + l * (0.3 + 0.5 * j)), max(lod, -2.0) + float(k) * 0.7, k < 2, hh) * l; s += l; l *= 2.1; }
+        od *= 0.050;
+        vec3 at = exp(-od * vec3(1.0, 0.32, 0.085)); float so = dot(at * ph, vec3(0.42, 0.32, 0.27));
+        float ciel = mix(0.55, 1.0, base2) * mix(1.0, uCover > 0.8 ? 0.8 : 0.42, dens(p + vec3(0.0, 85.0, 0.0), max(lod, 0.0), false, hh)) * mix(1.0, 2.1 - 1.7 * ep, uCover > 0.8 ? 1.0 : 0.3);      // les creux et le dessous des nuages épais voient moins de ciel
+        vec3 S = uLight * so + mix(uAmbBot, uAmbTop, smoothstep(0.0, 0.9, base2)) * ciel;
+        float tr = exp(-0.050 * d * pas), w = T * (1.0 - tr);
+        L += S * w; sD += t * w; sW += w; T *= tr; fin = 5.0;
+      }
+      if (fin > 0.0) { t += pas; fin -= 1.0; gros = pas; } else { gros = max(42.0, t * 0.020); t += gros; }
+    }
+  }
+  float tm = sW > 0.0 ? sD / sW : 0.0, A = 1.0 - T;
+  if (uCover > 0.8 && ro.y < uBase && rd.y > -0.02) { float b = smoothstep(0.8, 1.0, uCover) * smoothstep(20000.0, 44000.0, rd.y < 1e-4 ? MAXD : t0); L = mix(L, uHaze, b); A = mix(A, 1.0, b); T = 1.0 - A; if (tm == 0.0) tm = MAXD * 0.6; }   // couvert jusqu'à l'horizon
+  if (A > 0.0) {
+    // Air entre l'œil et le nuage : au loin il se fond dans la couleur du ciel derrière lui (ou dans la brume si tout est couvert)
+    float f = exp(-pow(tm / 24000.0, 1.35)), couv = smoothstep(0.8, 1.0, uCover); vec3 c = L / A;
+    A *= mix(f, 1.0, couv); L = mix(uHaze, c, mix(0.35 + 0.65 * f, f, couv)) * A; T = 1.0 - A;
+  }
+  // Cirrus : voiles de glace étirés par le vent, très haut
+  if (uCirrus > 0.0 && rd.y > 0.015 && ro.y < 7000.0 && T > 0.02) {
+    float tc = (8200.0 - ro.y) / rd.y; vec2 c = (ro.xz + rd.xz * tc) * mat2(0.86, 0.5, -0.5, 0.86), g = c + (textureLod(uNoise, vec3(c / 30000.0, 0.2), 0.0).rb - 0.5) * 1700.0;
+    float lc = max(0.0, log2(tc / 26000.0)), v = textureLod(uNoise, vec3(g.x / 46000.0, g.y / 15000.0, 0.45), lc).r, st = textureLod(uNoise, vec3(g.x / 21000.0, g.y / 3400.0, 0.7), lc).b * 0.35 + textureLod(uNoise, vec3(g.x / 16000.0, g.y / 1500.0, 0.1), lc).r * 0.65;
+    float a = smoothstep(0.42, 0.95, v) * (0.25 + 0.75 * smoothstep(0.35, 0.95, st)) * uCirrus * smoothstep(0.015, 0.16, rd.y);
+    vec3 cc = uLight * (0.55 + 0.22 * min(4.0, hg(mu, 0.6))) + uAmbTop * 0.5; L += cc * a * T; T *= 1.0 - a; if (tm == 0.0) tm = tc;
+  }
+  if (T > 0.998) return;
+  oCol = vec4(L, 1.0 - T); oDst = vec4(tm / uK, 0.0, 0.0, 1.0);
+}`;
+// Affinage : l'image d'avant, replacée selon le mouvement de la caméra et du vent, se mêle à la nouvelle
+const AFFINE = TETE + `
+layout(location = 0) out vec4 oCol; layout(location = 1) out vec4 oDst;
+uniform sampler2D uCur, uCurD, uHist, uHistD; ${RAYON}
+uniform mat4 uAvant; uniform vec3 uGlisse; uniform vec2 uTaille, uDecal, uGrand; uniform float uPart, uLoin;
+void main() {
+  vec2 uv = gl_FragCoord.xy / uGrand, uc = uv - uDecal / uTaille; vec4 c = texture(uCur, uc); float d = texture(uCurD, uc).r;
+  ivec2 b = ivec2(uc * uTaille), M = ivec2(uTaille) - 1; vec4 m = vec4(0.0), q = vec4(0.0); float dm = 0.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { ivec2 i = clamp(b + ivec2(x, y), ivec2(0), M); vec4 s = texelFetch(uCur, i, 0); m += s; q += s * s; dm = max(dm, texelFetch(uCurD, i, 0).r); }
+  m /= 9.0; q = sqrt(max(q / 9.0 - m * m, 0.0));
+  oCol = c; oDst = vec4(dm, 0.0, 0.0, 1.0); if (uPart >= 1.0) return;
+  vec4 a = uAvant * vec4(uOeil + rayon(uv) * (dm > 0.0 ? dm : uLoin) + uGlisse, 1.0); vec2 u = a.xy / a.w * 0.5 + 0.5;
+  if (a.w <= 0.0 || any(lessThan(u, vec2(0.0))) || any(greaterThan(u, vec2(1.0)))) return;
+  vec4 h = texture(uHist, u); h = clamp(h, m - q * 1.6 - 0.004, m + q * 1.6 + 0.004);
+  vec2 e = (fract(uc * uTaille) - 0.5) * 2.0; float pres = exp(-dot(e, e) * 1.6);          // un point mesuré tout près compte davantage
+  oCol = mix(h, c, clamp(uPart * mix(0.45, 1.7, pres), 0.0, 1.0));
+}`;
+const HALTON = Array.from({ length: 16 }, (_, i) => [2, 3].map(b => { let f = 1, r = 0, n = i + 1; while (n) { f /= b; r += f * (n % b); n = Math.floor(n / b); } return r - 0.5; }));
+
+/** L'objet du ciel. material.uniforms : réglages (voir reglerNuages) ; userData.glisse : décalage du vent, en mètres. */
+export function makeVolClouds() {
+  const v3 = (x = 0, y = 0, z = 0) => ({ value: new THREE.Vector3(x, y, z) }), v2 = () => ({ value: new THREE.Vector2(1, 1) });
+  const cadre = { uVue: { value: new THREE.Matrix4() }, uPj: { value: new THREE.Vector4() }, uOeil: v3(), uTaille: v2(), uDecal: v2() };
+  const uniforms = {
+    uNoise: { value: null }, uMap: { value: null }, uTemps: { value: 0 }, uImage: { value: 0 }, uK: { value: 1 }, uCover: { value: 0.3 }, uBase: { value: BASE }, uEp: { value: 1500 }, uDens: { value: 1 }, uCirrus: { value: 0.5 },
+    uSteps: { value: MOBILE ? 64 : 128 }, uSun: v3(0, 1, 0), uLight: { value: new THREE.Color(1, 1, 1) }, uAmbTop: { value: new THREE.Color(0.4, 0.5, 0.7) }, uAmbBot: { value: new THREE.Color(0.2, 0.22, 0.27) }, uHaze: { value: new THREE.Color(0.7, 0.78, 0.86) }, uShift: v3(), ...cadre
+  };
+  const brut = (u, fragmentShader) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: u, vertexShader: PLEIN, fragmentShader });
+  const marche = brut(uniforms, MARCHE), affine = brut({ ...cadre, uCur: { value: null }, uCurD: { value: null }, uHist: { value: null }, uHistD: { value: null }, uAvant: { value: new THREE.Matrix4() }, uGlisse: v3(), uGrand: v2(), uPart: { value: 1 }, uLoin: { value: 30000 } }, AFFINE);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uCol: { value: null }, uDst: { value: null } }, transparent: true, depthWrite: false, depthTest: true, fog: false,
+    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
+    vertexShader: 'varying vec2 vUv2; varying vec3 vR; void main(){ vUv2 = position.xy * 0.5 + 0.5; vR = vec3((position.x + projectionMatrix[2][0]) / projectionMatrix[0][0], (position.y + projectionMatrix[2][1]) / projectionMatrix[1][1], -1.0); gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `uniform sampler2D uCol, uDst; uniform mat4 projectionMatrix; varying vec2 vUv2; varying vec3 vR;
+      void main(){
+        vec4 c = texture2D(uCol, vUv2); if (c.a < 0.003) discard;
+        vec4 cp = projectionMatrix * vec4(normalize(vR) * max(texture2D(uDst, vUv2).r, 0.5), 1.0);   // devant ou derrière les objets
+        gl_FragDepth = clamp(cp.z / cp.w * 0.5 + 0.5, 0.0, 0.9999999);
+        gl_FragColor = vec4(c.rgb / c.a, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        gl_FragColor = vec4(gl_FragColor.rgb * c.a, c.a);
+      }`
+  });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+  m.name = '__volClouds'; m.renderOrder = 2; m.frustumCulled = false; m.raycast = () => {};
+  Object.assign(m.userData, { march: marche, reglages: uniforms, glisse: new THREE.Vector3() });
+  const quad = new THREE.Mesh(m.geometry, marche), sc = new THREE.Scene(), cam0 = new THREE.Camera(); quad.frustumCulled = false; sc.add(quad);
+  const vues = new Map(), prevClear = new THREE.Color(), size = new THREE.Vector2(), pv = new THREE.Matrix4(), oeil = new THREE.Vector3(), dir = new THREE.Vector3();
+  const cible = (w, h) => new THREE.WebGLRenderTarget(w, h, { count: 2, type: THREE.HalfFloatType, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const jette = v => { v.cur.dispose(); v.a.dispose(); v.b.dispose(); };
+  m.onBeforeRender = (renderer, scene, camera) => {
+    const cur = renderer.getRenderTarget(), miroir = !!(cur && cur.depthTexture && cur.texture.generateMipmaps);
+    if (camera.viewport) size.set(camera.viewport.z, camera.viewport.w); else if (cur) size.set(cur.width, cur.height); else renderer.getDrawingBufferSize(size);
+    const k = Math.min(1, (miroir ? 700 : 1920) / Math.max(1, size.x)), W = Math.max(32, Math.round(size.x * k)), H = Math.max(32, Math.round(size.y * k)), r = MOBILE ? 3 : 2, w = Math.ceil(W / r), h = Math.ceil(H / r);
+    let v = vues.get(camera.uuid);
+    if (!v) { if (vues.size > 3) { const [c, x] = vues.entries().next().value; jette(x); vues.delete(c); } v = { cur: cible(w, h), a: cible(W, H), b: cible(W, H), n: 0, pv: new THREE.Matrix4(), oeil: new THREE.Vector3(), dir: new THREE.Vector3(), glisse: new THREE.Vector3(), f: 0 }; }
+    else vues.delete(camera.uuid);
+    vues.set(camera.uuid, v);      // la plus récente en dernier
+    if (v.a.width !== W || v.a.height !== H) { v.cur.setSize(w, h); v.a.setSize(W, H); v.b.setSize(W, H); v.n = 0; }
+    const e = camera.projectionMatrix.elements; oeil.setFromMatrixPosition(camera.matrixWorld); dir.set(-camera.matrixWorld.elements[8], -camera.matrixWorld.elements[9], -camera.matrixWorld.elements[10]);
+    if (dir.dot(v.dir) < 0.9 || oeil.distanceToSquared(v.oeil) > 90000 || m.userData.glisse.distanceToSquared(v.glisse) > 90000) v.n = 0;      // la caméra a sauté ailleurs
+    uniforms.uVue.value.copy(camera.matrixWorld); uniforms.uPj.value.set(e[0], e[5], e[8], e[9]); uniforms.uOeil.value.copy(oeil); uniforms.uTaille.value.set(w, h); uniforms.uTemps.value = m.userData.temps || 0;
+    pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    const A = affine.uniforms; A.uGrand.value.set(W, H); A.uAvant.value.copy(v.pv); A.uGlisse.value.subVectors(m.userData.glisse, v.glisse); A.uLoin.value = 30000 / uniforms.uK.value;
+    const prevAlpha = renderer.getClearAlpha(), prevAuto = renderer.autoClear, xr = renderer.xr.enabled, om = renderer.shadowMap.autoUpdate; renderer.getClearColor(prevClear);
+    renderer.autoClear = false; renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+    try {
+      uniforms.uNoise.value = bruit3D(renderer); uniforms.uMap.value = carteCiel();
+      for (let i = v.n ? 1 : 8; i > 0; i--) {
+        const [x, y] = HALTON[v.f % 16]; uniforms.uDecal.value.set(x, y); uniforms.uImage.value = v.f++;
+        quad.material = marche; renderer.setRenderTarget(v.cur); renderer.render(sc, cam0);
+        A.uCur.value = v.cur.textures[0]; A.uCurD.value = v.cur.textures[1]; A.uHist.value = v.a.textures[0]; A.uHistD.value = v.a.textures[1]; A.uPart.value = Math.max(1 / (v.n + 1), 0.09);
+        quad.material = affine; renderer.setRenderTarget(v.b); renderer.render(sc, cam0);
+        const t = v.a; v.a = v.b; v.b = t; v.n++; A.uAvant.value.copy(pv); A.uGlisse.value.set(0, 0, 0);
+      }
+    } finally {
+      renderer.autoClear = prevAuto; renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = om; renderer.setClearColor(prevClear, prevAlpha); renderer.setRenderTarget(cur);
+      if (camera.viewport !== undefined) renderer.state.viewport(camera.viewport);
+    }
+    v.pv.copy(pv); v.oeil.copy(oeil); v.dir.copy(dir); v.glisse.copy(m.userData.glisse);
+    mat.uniforms.uCol.value = v.a.textures[0]; mat.uniforms.uDst.value = v.a.textures[1];
+  };
+  m.userData.freeGpu = () => { for (const v of vues.values()) jette(v); vues.clear(); };
+  return m;
+}
+
+/** Règle les nuages selon la météo. base : hauteur du dessous (m) ; clouds : 0 (clair) à 1 (couvert) ; lumiere, ambiance : couleurs. */
+export function reglerNuages(m, { base, clouds, soleil, lumiere, ambiance, brume, origine, jour }) {
+  const u = m.userData.reglages, S = Math.min(4, Math.max(0.25, base / BASE)), g = m.userData.glisse;
+  u.uK.value = 1 / S; u.uBase.value = base / S; u.uEp.value = 1500 + 1100 * clouds * clouds; u.uCover.value = clouds < 0.6 ? 0.20 + clouds * 0.78 : 0.67 + (clouds - 0.6) * 1.25;
+  u.uDens.value = 0.85 + 0.35 * clouds; u.uCirrus.value = 0.62 * (1 - clouds) * (0.3 + 0.7 * jour);
+  u.uSun.value.copy(soleil); u.uLight.value.copy(lumiere); u.uAmbTop.value.copy(ambiance); u.uAmbBot.value.copy(ambiance).multiplyScalar(0.72); u.uHaze.value.copy(brume);
+  u.uShift.value.set(origine.x + g.x, 0, origine.z + g.z);
+  CSH.uCsMap.value = carteCiel(); CSH.uCsCover.value = u.uCover.value; CSH.uCsBase.value = base + u.uEp.value * S * 0.2; CSH.uCsK.value = 1 / (S * TUILE); CSH.uCsShift.value.copy(u.uShift.value);
+}
