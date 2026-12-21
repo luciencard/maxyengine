@@ -1137,7 +1137,7 @@
 1136|Usuń z listy (folder nie jest usuwany)
 1137|Otwórz folder projektu…
 1138|Otwórz plik .maxycode…
-1139|Wszystkie języki są przetłumaczone w całości, oprócz kilku komunikatów o błędach. Bloki zachowują angielskie nazwy, jak w Scratchu.
+1139|Języki są przetłumaczone w całości, oprócz kilku komunikatów o błędach. Tylko menu i przyciski: {0}. Bloki zachowują angielskie nazwy, jak w Scratchu.
 1140|. Wiatr pcha deszcz, chmury i drzewa i burzy morze. Faza księżyca: 0 nów, 0.25 pierwsza kwadra, 0.5 pełnia.
 1141|Mierzy 600 klatek zawsze tej samej trasy; wynik pojawia się w Konsoli
 1142|Mierzy 600 klatek zawsze tej samej trasy; wynik pojawia się w Konsoli

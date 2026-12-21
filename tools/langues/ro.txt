@@ -1137,7 +1137,7 @@
 1136|Scoate din listă (dosarul nu este șters)
 1137|Deschide un dosar de proiect…
 1138|Deschide un fișier .maxycode…
-1139|Toate limbile sunt traduse complet, în afară de câteva mesaje de eroare. Blocurile își păstrează numele englezești, ca în Scratch.
+1139|Limbile sunt traduse complet, în afară de câteva mesaje de eroare. Doar meniuri și butoane: {0}. Blocurile își păstrează numele englezești, ca în Scratch.
 1140|. Vântul împinge ploaia, norii și copacii și agită marea. Faza lunii: 0 lună nouă, 0.25 primul pătrar, 0.5 lună plină.
 1141|Măsoară 600 de cadre pe un traseu mereu același; rezultatul apare în Consolă
 1142|Măsoară 600 de cadre pe un traseu mereu același; rezultatul apare în Consolă

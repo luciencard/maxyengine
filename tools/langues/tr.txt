@@ -1137,7 +1137,7 @@
 1136|Listeden kaldır (klasör silinmez)
 1137|Bir proje klasörü aç…
 1138|Bir .maxycode dosyası aç…
-1139|Tüm diller, birkaç hata mesajı dışında tamamen çevrildi. Bloklar, Scratch'teki gibi İngilizce adlarını korur.
+1139|Diller, birkaç hata mesajı dışında tamamen çevrildi. Yalnızca menüler ve düğmeler: {0}. Bloklar, Scratch'teki gibi İngilizce adlarını korur.
 1140|. Rüzgâr yağmuru, bulutları ve ağaçları sürükler ve denizi dalgalandırır. Ay evresi: 0 yeni ay, 0.25 ilk dördün, 0.5 dolunay.
 1141|Hep aynı bir yolun 600 karesini ölçer; sonuç Konsol'da görünür
 1142|Hep aynı bir yolun 600 karesini ölçer; sonuç Konsol'da görünür

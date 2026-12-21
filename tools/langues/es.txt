@@ -1137,7 +1137,7 @@
 1136|Quitar de la lista (la carpeta no se elimina)
 1137|Abrir una carpeta de proyecto…
 1138|Abrir un archivo .maxycode…
-1139|Todos los idiomas están traducidos por completo, salvo algunos mensajes de error. Los bloques conservan sus nombres en inglés, como en Scratch.
+1139|Los idiomas están traducidos por completo, salvo algunos mensajes de error. Solo menús y botones: {0}. Los bloques conservan sus nombres en inglés, como en Scratch.
 1140|. El viento empuja la lluvia, las nubes y los árboles y agita el mar. Fase de la luna: 0 nueva, 0.25 cuarto creciente, 0.5 llena.
 1141|Mide 600 fotogramas de un recorrido siempre igual; el resultado aparece en la Consola
 1142|Mide 600 fotogramas de un recorrido siempre igual; el resultado aparece en la Consola

@@ -1139,7 +1139,7 @@
 "Retirer de la liste (le dossier n'est pas supprimé)":"Eltávolítás a listából (a mappa nem törlődik)",
 "Ouvrir un dossier de projet…":"Projektmappa megnyitása…",
 "Ouvrir un fichier .maxycode…":".maxycode fájl megnyitása…",
-"Toutes les langues sont traduites en entier, sauf quelques messages d'erreur. Les blocs gardent leurs noms anglais, comme dans Scratch.":"Minden nyelv teljesen le van fordítva, néhány hibaüzenet kivételével. A blokkok angol nevüket tartják meg, mint a Scratchben.",
+"Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : {0}. Les blocs gardent leurs noms anglais, comme dans Scratch.":"A nyelvek teljesen le vannak fordítva, néhány hibaüzenet kivételével. Csak a menük és a gombok: {0}. A blokkok angol nevüket tartják meg, mint a Scratchben.",
 ". Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.":". A szél hajtja az esőt, a felhőket és a fákat, és felkorbácsolja a tengert. Holdfázis: 0 újhold, 0.25 első negyed, 0.5 telihold.",
 "Mesurer 600 images d'un trajet toujours identique ; le résultat s'affiche dans la Console":"600 képkockát mér egy mindig azonos útvonalon; az eredmény a Konzolon jelenik meg",
 "Mesurer 600 images sur un trajet toujours identique ; le résultat s'affiche dans la Console":"600 képkockát mér egy mindig azonos útvonalon; az eredmény a Konzolon jelenik meg",

@@ -1137,7 +1137,7 @@
 1136|Eltávolítás a listából (a mappa nem törlődik)
 1137|Projektmappa megnyitása…
 1138|.maxycode fájl megnyitása…
-1139|Minden nyelv teljesen le van fordítva, néhány hibaüzenet kivételével. A blokkok angol nevüket tartják meg, mint a Scratchben.
+1139|A nyelvek teljesen le vannak fordítva, néhány hibaüzenet kivételével. Csak a menük és a gombok: {0}. A blokkok angol nevüket tartják meg, mint a Scratchben.
 1140|. A szél hajtja az esőt, a felhőket és a fákat, és felkorbácsolja a tengert. Holdfázis: 0 újhold, 0.25 első negyed, 0.5 telihold.
 1141|600 képkockát mér egy mindig azonos útvonalon; az eredmény a Konzolon jelenik meg
 1142|600 képkockát mér egy mindig azonos útvonalon; az eredmény a Konzolon jelenik meg

@@ -1137,7 +1137,7 @@
 1136|Odebrat ze seznamu (složka se nesmaže)
 1137|Otevřít složku projektu…
 1138|Otevřít soubor .maxycode…
-1139|Všechny jazyky jsou přeložené celé, kromě několika chybových zpráv. Bloky si nechávají anglické názvy, jako ve Scratchi.
+1139|Jazyky jsou přeložené celé, kromě několika chybových zpráv. Jen nabídky a tlačítka: {0}. Bloky si nechávají anglické názvy, jako ve Scratchi.
 1140|. Vítr žene déšť, mraky a stromy a čeří moře. Fáze měsíce: 0 nov, 0.25 první čtvrť, 0.5 úplněk.
 1141|Změří 600 snímků stále stejné trasy; výsledek se objeví v Konzoli
 1142|Změří 600 snímků stále stejné trasy; výsledek se objeví v Konzoli

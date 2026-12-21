@@ -2442,8 +2442,9 @@ document.querySelectorAll('.un-menu').forEach(b => {
 /** Choix de la langue : l'éditeur se recharge, donc tout est enregistré avant. */
 async function languageDialog() {
   const L = window.maxyLangue; await L.ready;
+  const partielles = L.list.filter(l => l.mots < 1000).map(l => esc(l.nom)).join(', ');
   const chosen = modal('Langue de MaxyEngine', `<select id="mLang" class="field notranslate">${L.list.map(l => `<option value="${esc(l.code)}"${l.code === L.code ? ' selected' : ''}>${esc(l.nom)}</option>`).join('')}</select>
-    <p class="in-note">L'anglais est traduit en entier, sauf quelques messages d'erreur. Les autres langues couvrent les menus, les objets et les réglages courants ; le reste s'affiche en anglais.</p>
+    <p class="in-note">Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : ${partielles}. Les blocs gardent leurs noms anglais, comme dans Scratch.</p>
     <div class="in-row2"><button class="un-btn sm" id="mLangAdd">Ajouter une langue…</button><button class="un-btn sm" id="mLangModel">Créer un modèle à traduire…</button></div>`);
   $('#mLangAdd').onclick = async () => { try { await saveAll(); await L.add(); } catch (e) { toast(e.message, true); } };
   $('#mLangModel').onclick = () => L.model();

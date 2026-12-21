@@ -1139,7 +1139,7 @@
 "Retirer de la liste (le dossier n'est pas supprimé)":"सूची से हटाएँ (फ़ोल्डर नहीं हटता)",
 "Ouvrir un dossier de projet…":"प्रोजेक्ट फ़ोल्डर खोलें…",
 "Ouvrir un fichier .maxycode…":".maxycode फ़ाइल खोलें…",
-"Toutes les langues sont traduites en entier, sauf quelques messages d'erreur. Les blocs gardent leurs noms anglais, comme dans Scratch.":"सभी भाषाओं का पूरा अनुवाद है, कुछ त्रुटि संदेशों को छोड़कर। ब्लॉक Scratch की तरह अपने अंग्रेज़ी नाम रखते हैं।",
+"Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : {0}. Les blocs gardent leurs noms anglais, comme dans Scratch.":"भाषाओं का पूरा अनुवाद है, कुछ त्रुटि संदेशों को छोड़कर। केवल मेनू और बटन: {0}। ब्लॉक Scratch की तरह अपने अंग्रेज़ी नाम रखते हैं।",
 ". Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.":"। हवा बारिश, बादलों और पेड़ों को धकेलती है और समुद्र को उग्र करती है। चाँद की कला: 0 अमावस्या, 0.25 पहली चौथाई, 0.5 पूर्णिमा।",
 "Mesurer 600 images d'un trajet toujours identique ; le résultat s'affiche dans la Console":"हमेशा एक जैसे रास्ते के 600 फ़्रेम मापता है; नतीजा कंसोल में आता है",
 "Mesurer 600 images sur un trajet toujours identique ; le résultat s'affiche dans la Console":"हमेशा एक जैसे रास्ते के 600 फ़्रेम मापता है; नतीजा कंसोल में आता है",

@@ -1,0 +1,1363 @@
+0|Tìm dự án
+1|Duyệt
+2|Dự án
+3|Học
+4|Mở
+5|Dự án mới
+6|Học MaxyEngine
+7|Ba loại dự án
+8|: sân khấu Scratch, với các nhân vật và trang phục của chúng.
+9|: một cảnh ba chiều với vật thể, ánh sáng, máy quay, vật lý và mô hình nhập vào.
+10|Ứng dụng
+11|: nút, văn bản và ô nhập.
+12|Bố trí như một công cụ làm game
+13|Bên trái
+14|Phân cấp
+15|(các vật thể của cảnh), ở giữa là các khung nhìn
+16|Cảnh
+17|Trò chơi
+18|, bên phải
+19|Bảng thuộc tính
+20|Dự án
+21|Bảng điều khiển
+22|Mã
+23|Mỗi vật thể có thể có một kịch bản, bằng ngôn ngữ bạn thích:
+24|(gần giống Rust, nên dùng khi sáng tạo cùng AI). Trong MaxyCode, khối đầu tiên thường là
+25|, thay cho lá cờ xanh. Trong 3D, các khối mới di chuyển vật thể:
+26|Nhập tài nguyên
+27|Kéo tệp của bạn vào bảng Dự án hoặc bấm Nhập: mô hình 3D
+28|, hình ảnh và âm thanh. Sau đó kéo mô hình vào khung nhìn Cảnh để thêm nó.
+29|Phím tắt cần nhớ
+30|Chạy hoặc dừng ·
+31|Lưu ·
+32|Hoàn tác ·
+33|Nhân đôi ·
+34|Di chuyển, xoay, đổi cỡ ·
+35|Lấy nét vào vùng chọn
+36|Chia sẻ dự án
+37|Tệp > Xuất tạo ra một tệp duy nhất
+38|chứa toàn bộ dự án. Để mở trên máy khác: nút Mở, hoặc bấm đúp vào tệp.
+39|Loại dự án
+40|Tên
+41|Vị trí
+42|Dự án là một thư mục: cảnh, kịch bản
+43|và tài nguyên. Nó được xuất thành một tệp duy nhất
+44|Hủy
+45|Tạo dự án
+46|Chạy (Ctrl+P)
+47|Tạm dừng (Ctrl+Shift+P)
+48|Khung hình tiếp theo (Ctrl+Alt+P)
+49|Chạy ở chế độ gỡ lỗi (F5): điểm dừng, từng bước, biến
+50|Thanh plugin
+51|Dự án gần đây
+52|Xuất toàn bộ dự án thành tệp .maxycode
+53|Tạo vật thể
+54|Tìm kiếm
+55|Bàn tay (Q)
+56|Di chuyển (W)
+57|Xoay (E)
+58|Đổi cỡ (R)
+59|Hệ trục của gizmo
+60|Bắt dính (giữ Ctrl khi di chuyển)
+61|Hiện lưới
+62|Lấy nét vào vùng chọn (F)
+63|Thời gian khung hình, CPU, GPU, bộ nhớ (F3)
+64|Phóng to khi chơi
+65|Tắt tiếng
+66|Đưa phần tử ra sau các phần tử khác
+67|Đưa phần tử lên trước các phần tử khác
+68|Tìm (cây, xe, vụ nổ…)
+69|Tiếp tục (F8)
+70|Dòng tiếp theo (F10)
+71|Dừng trò chơi
+72|Gộp các thông báo giống nhau
+73|Xóa bảng điều khiển khi chạy
+74|Tải gói: vật liệu, bầu trời, mô hình, dự án
+75|Tệp
+76|Sửa
+77|Tài nguyên
+78|Vật thể
+79|Thành phần
+80|Cửa sổ
+81|Plugin
+82|Trợ giúp
+83|Xuất
+84|Toàn cục
+85|Bắt dính
+86|Lưới
+87|Lấy nét
+88|Màn hình 4:3 (480 × 360)
+89|Trình đo hiệu năng
+90|Đo
+91|Phóng to khi chạy
+92|Âm thanh
+93|Đang tải công cụ…
+94|Trò chơi của bạn sẽ hiện ở đây
+95|Bấm Chạy (Ctrl+P) để bắt đầu.
+96|Chạy trò chơi
+97|Thêm:
+98|Văn bản
+99|Nút
+100|Hình ảnh
+101|Thanh
+102|Khung
+103|Ra sau
+104|Lên trước
+105|Kéo để di chuyển · góc: đổi kích thước · bấm đúp: sửa văn bản · Del: xóa
+106|Trình gỡ lỗi
+107|Hoạt ảnh
+108|Thư viện
+109|Nhập
+110|Tạo
+111|Tiếp tục
+112|Dòng tiếp theo
+113|Dừng
+114|Xóa sạch
+115|Gộp
+116|Xóa khi chạy
+117|Thả tệp vào đây để nhập
+118|Đang tải thư viện…
+119|Thêm gói…
+120|Sẵn sàng
+121|Menu chính
+122|Dự án gần đây, dự án mới, mở
+123|Cấu hình chạy
+124|Chạy «Trò chơi» (Shift+F10)
+125|Dừng (Ctrl+F2)
+126|Xuất sang .sb3
+127|Tìm khắp nơi (hai lần Shift)
+128|Cài đặt
+129|Dự án (Alt+1)
+130|Cấu trúc (Alt+7)
+131|Chạy (Alt+4)
+132|Vấn đề (Alt+6)
+133|Nhật ký (Alt+F12)
+134|Nhân vật mới
+135|Tải lại từ đĩa
+136|Ẩn
+137|Kiểm tra tệp
+138|Chạy
+139|Mở thư mục dự án
+140|Gõ để tìm kiếm
+141|Tìm khắp nơi
+142|Shift
+143|Đi tới tệp
+144|Tệp gần đây
+145|Ins
+146|Đang tải công cụ Scratch…
+147|Lần chạy
+148|Vấn đề
+149|Nhật ký
+150|Đã đồng bộ với đĩa
+151|4 dấu cách
+152|Tất cả
+153|Tệp
+154|Kịch bản
+155|Hành động
+156|Xóa
+157|Phòng thu âm thanh có trong ứng dụng máy tính MaxyEngine.
+158|Đã lưu cảnh
+159|Đã hoàn tác
+160|Đã làm lại
+161|Khối lập phương
+162|Khối cầu
+163|Khối trụ
+164|Khối nón
+165|Khối con nhộng
+166|Mặt phẳng
+167|Khối xuyến
+168|Hãy dừng trò chơi để sửa cảnh.
+169|Vật thể trống
+170|Ánh sáng
+171|Máy quay
+172|Mô hình
+173|Địa hình
+174|Hạt
+175|Đại dương
+176|Cây
+177|Nhân vật
+178|Đã tạo «{0}»
+179|Đã xóa «{0}»
+180|Không thể: vật thể này là cha của đích.
+181|Phần tử
+182|Mã của ứng dụng nằm trong kịch bản «Ứng dụng». Bạn cũng có thể thêm nhân vật.
+183|Cảnh đang trống.
+184|Bấm + để tạo vật thể.
+185|Nhân vật với {0}
+186|Vật thể 3D
+187|Ánh sáng
+188|Đèn điểm
+189|Đèn rọi
+190|Ánh sáng định hướng
+191|Mô hình 3D (từ tài nguyên)…
+192|Thế giới
+193|Đá (đá cuội hoặc đá vỡ)
+194|Đá
+195|Cây (tạo tự động)
+196|Đại dương (sóng chân thực)
+197|Hồ (nước lặng)
+198|Hồ
+199|Trước tiên hãy nhập một mô hình (.glb, .gltf, .obj, .fbx...) vào bảng Dự án.
+200|Thêm mô hình 3D
+201|Thêm
+202|Mở kịch bản
+203|Đổi tên
+204|Nhân đôi
+205|Del
+206|Lấy nét trong khung nhìn Cảnh
+207|Mở {0}
+208|Thêm kịch bản…
+209|Áp dụng vào mẫu dựng sẵn
+210|Tạo mẫu dựng sẵn
+211|Tách khỏi vật thể cha
+212|Con: {0}
+213|Bỏ thành phần
+214|Hoạt động
+215|Hiển thị
+216|Kịch bản
+217|{0}Mở
+218|{0}Kịch bản mới
+219|Mở trong {0}
+220|Kịch bản JavaScript: chạy trực tiếp trong công cụ, không cần dịch.
+221|Kịch bản Python 3: gói maxycode đã được cài sẵn (from maxycode import Script, maxy).
+222|Kịch bản Rattle: kiểu được kiểm tra trước khi chạy, hợp đồng được kiểm tra khi chơi.
+223|Kịch bản C++: được biên dịch sang WebAssembly khi chạy trò chơi.
+224|Kịch bản C#: được biên dịch khi chạy trò chơi, rồi do .NET thực thi.
+225|Biến đổi
+226|Vị trí
+227|Góc xoay
+228|Tỉ lệ
+229|Kết xuất
+230|Hình dạng
+231|Màu
+232|Họa tiết
+233|Độ đục
+234|Độ nổi
+235|Cường độ nổi
+236|Bản đồ độ nhám
+237|Bản đồ kim loại
+238|Lặp (m)
+239|Kim loại
+240|Độ nhám
+241|Bóng đổ
+242|Đổ bóng
+243|Nhận bóng
+244|Chưa đặt tên
+245|Mô hình 3D
+246|Định dạng: glb, gltf, obj, fbx, stl, ply, dae. Dùng
+247|để phát hoạt ảnh.
+248|Hoạt ảnh
+249|Loại
+250|Điểm
+251|Định hướng
+252|Cường độ
+253|Tầm xa
+254|Nâng
+255|Hạ
+256|Làm mịn
+257|Làm phẳng
+258|{0}Cái khác
+259|Thay đổi địa hình, hạt giống hoặc độ cao sẽ tạo lại địa hình (Ctrl+Z để quay lại).
+260|Điêu khắc
+261|Độ bão hòa
+262|Vật thể có vật lý đi trên địa hình. Khối:
+263|Hạt giống
+264|Một phong cảnh hoàn toàn khác
+265|Một địa hình khác cùng loại
+266|Phong cảnh nhận được: {0}. Bấm «Cái khác» để đổi.
+267|Độ cao
+268|Kích thước
+269|Chi tiết
+270|Thấp
+271|Trung bình
+272|Cao
+273|Rất cao
+274|Cực cao
+275|Xói mòn
+276|Chân trời
+277|Phong cảnh kéo dài ra xa (trang trí)
+278|Đất biến dạng được
+279|Cát lún xuống (vết, dấu chân)
+280|Bán kính
+281|Lực
+282|Bấm và kéo trên địa hình trong khung nhìn Cảnh. Esc để ngừng điêu khắc.
+283|Chọn một công cụ, rồi vẽ địa hình trong khung nhìn Cảnh.
+284|Cát
+285|Cỏ
+286|Đá
+287|Tuyết
+288|Mức cát
+289|Mức tuyết
+290|Có vật lý, đá lăn và trượt, và lún vào cát của các nền đất «biến dạng được». Để làm vỡ nó: khối
+291|, hoặc trong JavaScript
+292|Kích thước (m)
+293|Vỡ được
+294|Tách làm đôi khi chơi
+295|Mỗi hạt giống cho một cây khác cùng loài. Cây lay động theo gió của bầu trời chân thực. Plugin «Thiên nhiên»: cả khu rừng và địa hình.
+296|Loài
+297|Nước
+298|Sóng
+299|Diện mạo
+300|Vật lý
+301|Thời tiết (Môi trường > Thiên nhiên) làm sóng lớn lên hoặc lặng đi. Khối:
+302|Bật
+303|Độ cao (m)
+304|Độ dài (m)
+305|Tốc độ
+306|Hướng (°)
+307|Đỉnh nhọn
+308|Nước sâu
+309|Đỉnh sóng
+310|Bọt
+311|Trên đỉnh sóng
+312|Phản chiếu
+313|Mây và vật thể trong nước
+314|Biển đến tận rìa thế giới
+315|Độ nổi
+316|Vật thể có vật lý sẽ nổi
+317|Nước bắn
+318|Giọt nước khi bắn hoặc rơi
+319|Khi bắt đầu
+320|Nước bắn từ vật thể rơi xuống nước khi bắt đầu
+321|Mặt nước phản ứng
+322|Gợn sóng khi va chạm
+323|Trọng lực âm làm hạt bay lên (lửa, khói). Khối:
+324|Mẫu có sẵn
+325|(tùy chỉnh)
+326|Theo mẫu có sẵn
+327|Chấm mềm
+328|Khói được chiếu sáng
+329|Ngọn lửa
+330|Cầu lửa
+331|Tia lửa
+332|Giọt nước
+333|Bông tuyết
+334|Máu
+335|Mảnh vụn
+336|Phát
+337|Khi bắt đầu
+338|Lặp lại
+339|Mỗi giây
+340|Loạt
+341|Tuổi thọ
+342|Hướng
+343|Lên trên
+344|Xuống dưới
+345|Độ tỏa
+346|Kích thước đầu
+347|Kích thước cuối
+348|Màu đầu
+349|Màu cuối
+350|Trọng lực
+351|Lực cản
+352|Điểm
+353|Đĩa
+354|Vùng vuông
+355|Phát sáng
+356|Thường
+357|Trường nhìn
+358|Chính
+359|Trò chơi dùng máy quay này
+360|Va chạm
+361|Vật thể có vật lý không đi xuyên qua vật thể này. Hộp bao của nó được dùng bởi các khối
+362|Vật thể rơi và đáp lên những vật thể có va chạm. Khối hữu ích:
+363|Độ nảy
+364|Khối lượng 0: tính theo kích thước. Vật thể do kịch bản di chuyển sẽ tự đứng vững.
+365|Khối lượng (kg)
+366|Ma sát
+367|Luôn đứng thẳng
+368|Không bao giờ đổ
+369|{0}Thêm thành phần
+370|{0}Thêm
+371|Đưa lên
+372|Bỏ
+373|Không có
+374|Biến đổi 2D
+375|Kích thước %
+376|Xoay mọi hướng
+377|Không xoay
+378|Kéo được
+379|Khi đang chơi
+380|Trang phục
+381|Âm thanh
+382|{0}Thêm hoạt ảnh
+383|Phông nền
+384|Đặt lên đầu
+385|Nền trắng
+386|Thư mục
+387|Định dạng
+388|Cài đặt cảnh
+389|Môi trường
+390|Bầu trời (trên)
+391|Bầu trời (chân trời)
+392|Ánh sáng xung quanh
+393|Mặt trời
+394|Bóng đổ xa
+395|Nhìn thấy đến 120 m thay vì 30
+396|Mô hình ở xa
+397|Được đơn giản hóa, không khác quá một điểm ảnh
+398|Sương mù
+399|Bật
+400|Bắt đầu
+401|Kết thúc
+402|Bộ máy vật lý
+403|Cổ điển
+404|Rapier: vật thể đổ, lăn và xếp chồng theo đúng hình dạng thật. Kết quả giống nhau trên máy chậm hay nhanh.
+405|Cổ điển: hộp đứng không đổ. Các trò chơi đã có giữ cài đặt này.
+406|Bầu trời ảnh
+407|Hình ảnh
+408|Độ sáng
+409|Góc xoay (°)
+410|Nền mờ
+411|Đặt như trên ảnh chụp
+412|Bầu trời chân thực (Thiên nhiên) đang bật: nó thay cho hình ảnh.
+413|Hình ảnh chiếu sáng toàn cảnh và hiện trong các phản chiếu.
+414|Cài gói bầu trời qua Plugin, Cửa hàng, hoặc thả tệp .hdr vào dự án.
+415|Thiên nhiên
+416|Ngày và đêm trôi qua: số giờ mỗi phút chơi (0 = thời gian đứng yên). Bão mang theo sét và sóng lớn, mưa và tuyết rơi quanh máy quay. Khối:
+417|Bầu trời chân thực
+418|Mặt trời, mặt trăng, sao và mây thật
+419|Giờ
+420|Ngày và đêm trôi qua
+421|Thời tiết
+422|Hướng mặt trời (°)
+423|Hiện
+424|Mây
+425|Sao
+426|Mặt trăng
+427|Mây thể tích
+428|Mây thật có thể bay xuyên qua
+429|Chân mây (m)
+430|Gió (m/s)
+431|Hướng gió (°)
+432|Đất ướt, tuyết trên mặt đất
+433|Mưa tạo vũng nước, tuyết phủ mặt đất
+434|Tuần trăng
+435|Kịch bản thế giới
+436|Kịch bản này không thuộc vật thể nào: lý tưởng cho biến dùng chung và luật chơi.
+437|Thêm thành phần
+438|Kịch bản có sẵn…
+439|Kịch bản mới
+440|Âm thanh của dự án
+441|Hình ảnh của dự án
+442|Không có tệp: hãy nhập một tệp
+443|Nhập…
+444|MB
+445|KB
+446|Đường dẫn
+447|Đang tải…
+448|Thêm vào cảnh
+449|Phông nền
+450|Hiện trong trình quản lý tệp
+451|Tài nguyên
+452|Không đọc được mô hình này:
+453|Không tìm thấy tệp nào.
+454|Thư mục trống. Thả tệp vào đây hoặc bấm Nhập.
+455|Mô hình 3D: glb, gltf, obj, fbx, stl, ply, dae. Hình ảnh: png, jpg, svg. Âm thanh: mp3, wav, ogg.
+456|Đang chuyển {0} sang KTX2…
+457|Đã áp dụng cho {0} vật thể trong cảnh.
+458|Chọn nó ở «Họa tiết».
+459|Không chuyển được {0}: {1}
+460|Nhân vật mới với hình này
+461|Tạo bản KTX2
+462|Đổi tên…
+463|Sao chép đường dẫn
+464|Đã sao chép đường dẫn:
+465|Đã chuyển: {0} → {1}
+466|Chuyển «{0}» vào thùng rác?
+467|Đã chuyển vào thùng rác: {0}
+468|Đã nhập: {0}
+469|Đã nhập {0} tệp
+470|Kịch bản MaxyCode
+471|Nhạc hoặc hiệu ứng âm thanh
+472|Tên thư mục
+473|Thư mục mới
+474|Đã áp dụng bầu trời: {0}
+475|Đã gắn vật liệu «{0}» lên «{1}»
+476|Đã áp dụng họa tiết cho «{0}»
+477|Đã thêm trang phục vào «{0}»
+478|Không thể thả tài nguyên này ở đây.
+479|Ngôn ngữ
+480|MaxyCode (.mc, khối dạng văn bản, đơn giản)
+481|JavaScript (.js, nhanh nhất, VS Code)
+482|Python (.py, Python 3, maxycode đã cài sẵn)
+483|Rattle (.rt, kiểu và hợp đồng được kiểm tra, lý tưởng với AI)
+484|C++ (.cpp, biên dịch, cho tính toán số thập phân nặng)
+485|C# (.cs, .NET, hình thức giống như trong Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++ và C# dùng chung được trong một trò chơi: biến của cảnh, thông điệp và giao diện là chung.
+487|Đã có kịch bản mang tên đó: nó sẽ được dùng lại.
+488|Trình soạn mã vẫn đang tải.
+489|Không tìm thấy tệp: {0}
+490|Kịch bản C++ cần trình biên dịch Clang: tải một lần 27 MB từ npm, chiếm 104 MB trên đĩa.
+491|Kịch bản C# cần .NET và trình biên dịch của Microsoft: tải một lần 47 MB từ nuget.org, chiếm 35 MB trên đĩa. Trò chơi có C# nặng thêm khoảng 9 MB.
+492|Đang cài {0}
+493|Cài {0}
+494|{0} Windows không bị thay đổi: mọi thứ nằm trong dữ liệu của MaxyEngine.
+495|Tải xuống
+496|Để sau
+497|Đã cài {0}.
+498|Đã lưu tất cả
+499|Giao diện
+500|Mô hình 3D
+501|Vật liệu
+502|Bầu trời
+503|Họa tiết
+504|Không tìm thấy thư viện:
+505|Tất cả các gói
+506|{0}, giấy phép CC0: dùng tự do, kể cả trong trò chơi đã phát hành.
+507|{0} mục{2}
+508|Xem các gói
+509|Chưa cài vật liệu nào. Các gói chứa bề mặt chụp thật: gỗ, đá, kim loại, vải…
+510|Chưa cài bầu trời nào. Các gói chứa bầu trời chụp thật, chiếu sáng toàn cảnh.
+511|Hiện thêm ({0})
+512|Bấm vào một mục, bấm đúp để thêm nó.
+513|Dùng làm bầu trời
+514|Gắn lên «{0}»
+515|{0}Nghe
+516|Thêm vào dự án
+517|Hãy dừng trò chơi để sửa dự án.
+518|Đã thêm vật liệu vào dự án. Chọn khối lập phương, mặt phẳng hoặc hình khác để gắn nó.
+519|Đã thêm «{0}» vào cảnh.
+520|Đã thêm nhân vật «{0}».
+521|Đã thêm «{0}» vào dự án: {1}
+522|Thư viện: {0}
+523|Kịch bản C# đã biên dịch
+524|{0} đã biên dịch
+525|{0} trong {1} giây.
+526|{0} lỗi: các kịch bản liên quan không được tải.
+527|Biên dịch thành công, không có lỗi.
+528|Không tìm thấy cảnh: «{0}». Các cảnh của dự án: {1}.
+529|Cảnh «{0}»
+530|Không thể đổi cảnh:
+531|Hãy dừng trò chơi để đổi cảnh.
+532|Đã mở cảnh «{0}»
+533|Hãy dừng trò chơi để tạo cảnh.
+534|Tên cảnh mới
+535|Màn {0}
+536|Đã có cảnh mang tên đó.
+537|(bắt đầu)
+538|Không có cảnh nào khác
+539|«{0}» là cảnh bắt đầu.
+540|Mẫu dựng sẵn
+541|Bản sao của
+542|{0}Áp dụng vào mẫu dựng sẵn
+543|{0}Cập nhật các bản sao
+544|{0}Tách khỏi mẫu dựng sẵn
+545|Tên mẫu dựng sẵn
+546|Đã tạo mẫu dựng sẵn: {0}. Bấm đúp vào nó (bảng Dự án) để đặt thêm.
+547|Không đọc được mẫu dựng sẵn.
+548|Mẫu dựng sẵn này được làm cho dự án {0}.
+549|Đã đặt bản sao của «{0}»
+550|Đã cập nhật mẫu «{0}». «Cập nhật các bản sao» sẽ đưa các thay đổi này sang những bản khác.
+551|Đã cập nhật {0} bản sao của «{2}».
+552|Khung nhìn Trò chơi (đang chạy)
+553|Khung nhìn Cảnh (trò chơi đã dừng)
+554|Trò chơi đã dừng.
+555|Có trong ứng dụng máy tính MaxyEngine.
+556|Chưa cài trên máy này
+557|Đã kết nối với MaxyEngine
+558|Đã cài, chưa kết nối
+559|Ngắt kết nối
+560|Kết nối
+561|Máy chủ MCP của MaxyEngine
+562|Claude Code (ứng dụng và CLI) dùng chung cấu hình, Codex (ứng dụng và CLI) cũng vậy: kết nối một bên là kết nối cả hai.
+563|Sau khi bấm «Kết nối», hãy mở phiên mới trong trợ lý và yêu cầu, ví dụ: «Trong MaxyEngine, thêm một kẻ địch đuổi theo người chơi». MaxyEngine phải mở để chạy trò chơi và chụp màn hình.
+564|Công cụ khác hỗ trợ MCP:
+565|Sao chép cấu hình
+566|Đóng
+567|{0} đã kết nối. {1}
+568|Đã sao chép cấu hình MCP.
+569|Chưa cài VS Code: Tệp > Cài VS Code.
+570|Đã mở trong {0}. Thay đổi lưu ở đó sẽ tự về lại đây.
+571|Biến của cảnh
+572|Vật thể mang kịch bản này
+573|Hãy dừng trò chơi để sửa giao diện.
+574|Đã thêm «{0}» vào giao diện
+575|Hiện lúc bắt đầu
+576|Vị trí và kích thước
+577|Tính theo phần trăm màn hình trò chơi: giao diện giữ nguyên vị trí với mọi kích thước cửa sổ.
+578|Tâm X (%)
+579|Tâm Y (%)
+580|Chiều rộng (%)
+581|Chiều cao (%)
+582|Cỡ chữ
+583|Màu chữ
+584|Kiểu
+585|Đậm
+586|Bóng
+587|Căn lề
+588|Trái
+589|Giữa
+590|Phải
+591|Giá trị (%)
+592|Màu thanh
+593|Nền
+594|Bo góc
+595|Diện mạo
+596|Trong mã
+597|Văn bản của «{0}»
+598|{0}Sửa clip
+599|Khối:
+600|Clip
+601|Bắt đầu
+602|Phát khi trò chơi bắt đầu
+603|Không đọc được clip: {0}
+604|Đã lưu clip
+605|Tên clip mới
+606|Đã tạo clip: {0}. Đặt con trỏ, di chuyển vật thể, rồi «Khóa» (K).
+607|Điêu khắc: bấm và kéo trên địa hình. Esc để kết thúc.
+608|{0} điểm dừng
+609|Điểm dừng: bấm để bỏ
+610|Tạm dừng: {0}, dòng {1} ({2})
+611|Trò chơi đang dừng.
+612|Bấm vào lề của kịch bản (bên trái số dòng) để đặt điểm dừng, rồi chạy bằng {0} Gỡ lỗi (F5).
+613|Trò chơi đang chạy không có chế độ gỡ lỗi.
+614|Hãy dừng nó và chạy lại bằng Gỡ lỗi (F5) để dùng điểm dừng.
+615|Tạm dừng
+616|Đang chạy
+617|· {0} khung hình/s · {1} dòng/s · {2} điểm dừng
+618|Chưa có biến nào.
+619|{0}, dòng {1}
+620|Chạy ở chế độ gỡ lỗi để xem những dòng chạy nhiều nhất.
+621|Biến
+622|Trình đo: những dòng chạy nhiều nhất
+623|Biến hiện ra khi trò chơi đang chạy.
+624|Không có gì để hiện.
+625|Giá trị mới cho «{0}»
+626|Công cụ trò chơi không phản hồi.
+627|Công cụ trò chơi đã sẵn sàng.
+628|Không tìm thấy kịch bản: {0}
+629|Hai vật thể cùng tên «{0}»: chỉ cái đầu tiên chạy kịch bản của nó. Hãy đổi tên cái thứ hai.
+630|Hai nhân vật cùng tên «{0}».
+631|Đang biên dịch…
+632|Chế độ gỡ lỗi: {0} điểm dừng. F8 tiếp tục, F10 dòng tiếp theo.
+633|Không chạy được:
+634|Dừng (Ctrl+P)
+635|Đang chạy
+636|Đã tắt tiếng
+637|Công cụ trò chơi vẫn đang tải.
+638|Đang đo…
+639|Đang đo hiệu năng…
+640|Không đo được:
+641|{0} lỗi {2}
+642|ở lần chạy gần nhất
+643|không có lỗi
+644|Không có lỗi ở lần chạy gần nhất
+645|Cục bộ
+646|Dự án mới…
+647|Mở dự án…
+648|Cảnh mới…
+649|Mở cảnh
+650|Đặt làm cảnh bắt đầu
+651|Lưu tất cả
+652|Tài khoản chơi trực tuyến…
+653|Xuất dự án (.maxycode)…
+654|Xuất trò chơi…
+655|Cài VS Code (miễn phí)…
+656|Màn hình bắt đầu
+657|Làm lại
+658|Lấy nét vào vùng chọn
+659|Tạm dừng
+660|Ctrl+Shift+P
+661|Khung hình tiếp theo
+662|Nhập tài nguyên…
+663|Tạo kịch bản
+664|Phòng thu âm thanh (nhạc, hiệu ứng)…
+665|Hiện thư mục tài nguyên
+666|Làm mới
+667|Đã làm mới tệp
+668|Trước tiên hãy chọn một vật thể
+669|Ctrl+Shift+C
+670|Phòng thu âm thanh
+671|Ctrl+Shift+M
+672|Bố cục mặc định
+673|Máy chủ MCP (Claude Code, Codex, Gemini)…
+674|Hướng dẫn cú pháp (MAXYCODE.md)
+675|Phím tắt
+676|Trang web của MaxyEngine
+677|Giới thiệu MaxyEngine
+678|Công cụ 2D: Scratch 3 (máy ảo TurboWarp, giấy phép MPL-2.0). Công cụ 3D: three.js.
+679|Dự án ở định dạng .maxycode.
+680|Chạy / dừng
+681|Trình đo hiệu năng trò chơi
+682|Hoàn tác / làm lại
+683|Công cụ bàn tay / di chuyển / xoay / đổi cỡ
+684|Xoay máy quay của cảnh
+685|Chuột phải
+686|Di chuyển trong cảnh
+687|Chuột phải + WASD
+688|Trượt khung nhìn
+689|Chuột giữa
+690|Bắt dính khi di chuyển
+691|Vật thể trống mới
+692|Đã xuất dự án:
+693|Không có dự án nào khác
+694|Mở thư mục
+695|Đã tải lại từ đĩa: {0}
+696|Đã tải lại cảnh từ đĩa.
+697|Không đọc được cảnh:
+698|Khối 3D
+699|Khối giao diện
+700|Vật thể của cảnh
+701|Dòng {0}, cột {1}
+702|Dự án {0}.x đã được chuyển sang định dạng 1.2 (đã tạo một cảnh 2D).
+703|Bấm: chọn · chuột phải: xoay · chuột phải + WASD: di chuyển · con lăn: thu phóng · W E R: công cụ
+704|Kéo nhân vật để đặt nó · mũi tên: dịch một điểm ảnh · Ctrl: bắt dính theo 10
+705|Đã mở dự án: {0}
+706|Cấu trúc
+707|Mở một tệp .sc để xem các kịch bản của nó.
+708|Không có kịch bản nào trong tệp này.
+709|Chưa lưu
+710|Đóng (Ctrl+F4)
+711|Đã lưu: {0}
+712|Đã lưu {0}
+713|Đã lưu {0} tệp
+714|đã thay đổi trên đĩa, đã tải lại
+715|Công cụ Scratch không phản hồi.
+716|Công cụ Scratch đã sẵn sàng.
+717|Đã chạy xong.
+718|Không ghi được tệp .sb3:
+719|Biên dịch thành công:
+720|{0} lỗi trong tệp này
+721|Không có vấn đề nào trong tệp này
+722|{0} Không có vấn đề nào. Chạy trò chơi để kiểm tra toàn bộ dự án.
+723|{0} Đang chạy «Trò chơi» ({1})…
+724|{0} lỗi
+725|lỗi
+726|{0}Biến đổi
+727|{0}Kết xuất
+728|Trang phục
+729|Bản sao
+730|Chạy trò chơi để tạo nhân vật này trong cảnh.
+731|{0}Cảnh
+732|Nhân vật
+733|có
+734|không
+735|Tên nhân vật mới
+736|Nhân vật này đã có rồi.
+737|Đã tạo nhân vật: {0}
+738|Xóa vĩnh viễn «{0}»?
+739|Đã xóa: {0}
+740|Đã xuất: {0}
+741|Đã xuất sang .sb3: {0}
+742|Đã bật chế độ turbo
+743|Đã tắt chế độ turbo
+744|Lưu
+745|Xuất sang .sb3…
+746|Dự án (màn hình bắt đầu)
+747|Đóng thẻ
+748|Điều hướng
+749|Đi tới tệp…
+750|Đi tới dòng…
+751|Đi tới dòng
+752|Chạy «Trò chơi»
+753|Bật hoặc tắt chế độ turbo
+754|Hiển thị
+755|Cửa sổ trò chơi
+756|Chữ to hơn
+757|Chữ nhỏ hơn
+758|Hiện hoặc ẩn bản đồ thu nhỏ
+759|Hướng dẫn cú pháp ScratchCode
+760|Mở…
+761|Mở thư mục trong trình quản lý tệp
+762|Các cấu hình chạy
+763|Trò chơi (cờ xanh)
+764|Tắt chế độ turbo
+765|Bật chế độ turbo
+766|Cỡ chữ: {0} (to hơn)
+767|Ẩn bản đồ thu nhỏ
+768|Hiện bản đồ thu nhỏ
+769|Không có kết quả.
+770|Hãy dừng trò chơi trước khi sửa cảnh.
+771|Plugin: không đọc được danh sách.
+772|Đã bỏ qua plugin «{0}»: {1}
+773|Đã tải plugin: {0} {1}
+774|Không tải được plugin «{0}»: {1}
+775|Vấn đề trước khi xuất
+776|Các plugin tìm thấy {0} vấn đề:
+777|Vẫn xuất
+778|Plugin đã cài
+779|Không có plugin nào hoạt động
+780|Cửa hàng…
+781|Quản lý plugin…
+782|Mở thư mục plugin
+783|Tạo plugin (trình hướng dẫn)
+784|Tài khoản chơi trực tuyến
+785|Phòng nhiều người chơi cần một tài khoản (Google hoặc Microsoft). Một trang sẽ mở trong trình duyệt của bạn: hãy đăng nhập, rồi bấm «Cho phép MaxyEngine». Chỉ cần làm một lần.
+786|Mở trang đăng nhập
+787|Đang chờ đăng nhập trong trình duyệt…
+788|Hoàn tất đăng nhập trong trình duyệt, rồi quay lại đây.
+789|Đã kết nối tài khoản.
+790|Tên trò chơi
+791|Điều khiển
+792|Thể loại
+793|Chọn…
+794|Phiên bản
+795|Thiết bị
+796|Tài khoản đã kết nối
+797|Ngắt kết nối tài khoản này
+798|Đã ngắt kết nối tài khoản.
+799|Nhạc cụ phím
+800|Piano điện
+801|Đàn harpsichord
+802|Châu Âu
+803|Đàn organ
+804|Đàn organ nhà thờ
+805|Đàn accordion
+806|Đàn celesta
+807|Synth giai điệu
+808|Synth
+809|Điện tử
+810|Synth bass
+811|Pad
+812|Guitar cổ điển
+813|Nhạc cụ dây gảy
+814|Guitar dân gian
+815|Châu Mỹ
+816|Guitar điện
+817|Guitar méo tiếng
+818|Guitar bass
+819|Contrabass (gảy)
+820|Đàn hạc
+821|Đàn mandolin
+822|Đàn ukulele
+823|Châu Đại Dương
+824|Nam Á
+825|Đông Á
+826|Châu Phi
+827|Nhạc cụ gõ có cao độ và chuông
+828|Violin
+829|Nhạc cụ dây kéo
+830|Viola
+831|Cello
+832|Dàn dây
+833|Trung Á
+834|Đàn hurdy-gurdy
+835|Sáo
+836|Nhạc cụ hơi
+837|Sáo Pan
+838|Sáo recorder
+839|Clarinet
+840|Oboe
+841|Bassoon
+842|Saxophone
+843|Kèn túi
+844|Trumpet
+845|Kèn đồng
+846|Kèn cor
+847|Dàn kèn đồng
+848|Đông Nam Á
+849|Chuông ống
+850|Glockenspiel
+851|Chuông bát Tây Tạng
+852|Châu Á
+853|Hợp xướng (a)
+854|Giọng hát
+855|Hợp xướng (ô)
+856|Giọng đơn
+857|Hát đồng song thanh
+858|Bộ trống
+859|Bộ gõ
+860|Máy trống 808
+861|Trống nói
+862|Trống định âm
+863|Bộ gõ nhỏ
+864|Trống trầm
+865|Trống snare
+866|Hi-hat đóng
+867|Hi-hat mở
+868|Trống tom cao
+869|Trống tom thấp
+870|Trầm
+871|Chuông
+872|Thấp
+873|Lên
+874|Xuống
+875|Cao
+876|Vê trống
+877|Lục lạc
+878|Trống lắc
+879|Chuông bò
+880|Đô
+881|Rê
+882|Rê♯
+883|Mi
+884|Pha
+885|Son
+886|La
+887|Si
+888|Đồng xu, thưởng
+889|Nhảy
+890|Bắn, laser
+891|Vụ nổ
+892|Đòn đánh, sát thương
+893|Bấm, menu
+894|Bước chân
+895|Phép thuật
+896|Luồng gió
+897|Thua
+898|Thắng
+899|Nhạc
+900|Giai điệu
+901|Hiệu ứng âm thanh
+902|Nhạc cụ ({0})
+903|Hợp âm, bass, giai điệu và nhịp theo giọng
+904|+ Kênh
+905|Xóa kênh
+906|Tên kênh
+907|Nhạc cụ
+908|Âm lượng
+909|Bấm: thêm hoặc bỏ nốt. Shift + bấm: kéo dài nốt. Các nốt của âm giai có màu sáng hơn.
+910|Lặp lại
+911|Nhịp độ
+912|Ô nhịp
+913|Giọng
+914|Âm giai
+915|Soạn nhạc giúp tôi
+916|Lưu (WAV + dự án)
+917|Kênh {0}
+918|Xóa kênh «{0}»?
+919|Thay các nốt của ba kênh đầu bằng một bản soạn sẵn?
+920|Đang tạo nhạc…
+921|Đã lưu nhạc: assets/sons/{0}.wav ({1} s). Tệp .maxysong mở lại nó trong Phòng thu âm thanh.
+922|Không lưu được nhạc:
+923|Dự án này chưa lưu bản nhạc nào.
+924|Mở bản nhạc nào? {0}
+925|Không đọc được tệp nhạc này.
+926|Cao độ đầu (Hz)
+927|Cao độ cuối (Hz, 0: cố định)
+928|Khởi âm (s)
+929|Giữ (s)
+930|Tắt dần (s)
+931|Rung: tốc độ (Hz)
+932|Rung: độ sâu
+933|Nhảy cao độ ở (s)
+934|Nhảy cao độ: tỉ lệ
+935|Lặp (s, 0: không)
+936|Nhiễu
+937|Bộ lọc thông thấp (Hz)
+938|Bộ lọc thông cao (Hz)
+939|Biến đổi nhẹ
+940|Ngẫu nhiên
+941|Nghe
+942|Lưu (WAV)
+943|Đã lưu hiệu ứng: assets/sons/{0}.wav. Thêm nó vào vật thể (Âm thanh) hoặc phát bằng «start sound [{1}]».
+944|Không lưu được hiệu ứng:
+945|Tỉ lệ X
+946|Tỉ lệ Y
+947|Tỉ lệ Z
+948|Clip hoạt ảnh
+949|Ghi tư thế của vật thể đang chọn tại thời điểm con trỏ (K)
+950|Xóa khóa đang chọn
+951|{0}Clip mới
+952|{0}Khóa
+953|Chưa mở clip nào.
+954|Chọn một vật thể và bấm «Clip mới». Đặt con trỏ thời gian, di chuyển vật thể trong khung nhìn Cảnh và bấm «Khóa» (K): MaxyEngine tạo chuyển động giữa các tư thế.
+955|Thời lượng (s)
+956|Mượt
+957|{0} khóa
+958|Vật thể:
+959|Chọn một vật thể để ghi tư thế
+960|Phát khi trò chơi bắt đầu
+961|Gắn clip này với «{0}»
+962|Phát
+963|Thêm văn bản, nút, hình ảnh, thanh hoặc khung bằng các nút phía trên. Chúng hiện bên trên trò chơi.
+964|Không có phần tử nào
+965|đã cài
+966|Mất kết nối, đang thử lại
+967|Đang kiểm tra
+968|Đang cài đặt
+969|GB
+970|Đã cài gói: {0}
+971|· còn {0} giờ
+972|· còn {0} phút
+973|· gần xong
+974|{0} trên {1}{2}{3}
+975|· {0} MB/s
+976|Tạo dự án…
+977|Cập nhật
+978|Tiếp tục lại
+979|Cài đặt
+980|Bỏ cuộc
+981|{0} mục ·
+982|· đã nhận {0}
+983|Plugin không hợp lệ:
+984|Không có kết nối: danh sách đã lưu.
+985|Gói đã cài: {0}
+986|Chưa cài gói nào
+987|Plugin là một chương trình: nó có thể đọc và sửa dự án của bạn. Chỉ cài plugin của người bạn tin tưởng.
+988|Tệp .maxyplugin…
+989|Thư mục…
+990|Đang đọc cửa hàng…
+991|Chưa cài gì cả.
+992|Không có gì để hiện ở đây. Kiểm tra kết nối của bạn, rồi bấm Làm mới.
+993|Tải lại trình soạn thảo
+994|Đã cài plugin: {0}
+995|Đã gỡ «{0}». Các tệp đã sao chép vào dự án của bạn vẫn giữ nguyên.
+996|Cửa hàng
+997|Máy tính
+998|Điện thoại
+999|Kho ứng dụng
+1000|Một thư mục chứa trò chơi dạng .exe. Để chia sẻ, hãy nén thư mục thành zip.
+1001|Một gói .deb (Ubuntu, Debian, Mint) và một tệp nén .tar.gz cho các hệ khác. Bộ máy Linux (110 MB) được tải ở lần đầu.
+1002|Một .app cho loại Mac này. Để phát hành không bị cảnh báo, hãy ký nó bằng tài khoản nhà phát triển Apple.
+1003|Tệp để cài trực tiếp trên điện thoại hoặc máy tính bảng, với Android 8 trở lên.
+1004|Tệp mà Play Console yêu cầu. Số bản dựng tự tăng sau mỗi lần xuất.
+1005|Gói để gửi lên Partner Center: Microsoft tự ký nó. Sao chép ba tên từ trang «Danh tính sản phẩm».
+1006|Thư mục sẵn sàng cho SteamPipe: trò chơi, kịch bản tải lên và hướng dẫn. Chỉ SteamCMD hỏi mật khẩu Steam của bạn.
+1007|Tạo dự án Xcode cho trò chơi, thử nó trong trình giả lập và tạo .ipa cho App Store.
+1008|Mã định danh
+1009|Duy nhất trên thế giới. Đừng đổi nữa sau lần phát hành đầu tiên.
+1010|Số bản dựng
+1011|Số lớn hơn sau mỗi lần gửi lên cửa hàng
+1012|Màn hình
+1013|Ngang
+1014|Dọc
+1015|Cả hai
+1016|Cần điều khiển cảm ứng
+1017|Tự động (nếu trò chơi đọc bàn phím)
+1018|Luôn luôn
+1019|Không bao giờ
+1020|Tác giả
+1021|Lấp đầy màn hình
+1022|Toàn màn hình (F11 để đổi)
+1023|Biểu tượng
+1024|Chữ cái đầu của trò chơi
+1025|Chữ ký
+1026|Lưu một bản sao…
+1027|Dùng khóa có sẵn…
+1028|Tên nhà phát hành
+1029|Hệ thống
+1030|Mở trong Xcode
+1031|Thử trong trình giả lập
+1032|Tạo .ipa
+1033|Không tìm thấy: hãy cài Xcode từ App Store và mở nó một lần.
+1034|Nhóm Apple
+1035|Tạo dự án Xcode
+1036|Khóa đã sẵn sàng, được lưu mã hóa trên máy này (SHA-256 {0}…). Hãy giữ một bản sao ở nơi khác: không có nó, trò chơi sẽ không bao giờ cập nhật được nữa.
+1037|Khóa được tạo ở lần xuất đầu tiên. Sau đó hãy giữ một bản sao ở nơi khác: không có nó, trò chơi sẽ không bao giờ cập nhật được nữa.
+1038|Xuất: không đọc được hình {0}, biểu tượng giữ chữ cái đầu của trò chơi.
+1039|Đang chuẩn bị…
+1040|Đã xuất: {0}{1}
+1041|Trước tiên hãy tạo dự án Xcode.
+1042|Nhập nhóm Apple của bạn (Team ID, 10 ký tự), rồi tạo lại dự án Xcode.
+1043|Xcode đang làm việc…
+1044|Hoàn tất:
+1045|Đã chạy trò chơi trên {0}.
+1046|Đã mở dự án trong Xcode.
+1047|Xuất trò chơi
+1048|Đóng (Esc)
+1049|Thư mục xuất
+1050|Duyệt…
+1051|Hiện trong thư mục
+1052|Mật khẩu của bản sao (ít nhất 8 ký tự)
+1053|Đã lưu bản sao:
+1054|Mật khẩu của khóa
+1055|Đã thay khóa.
+1056|Ngắm bằng chuột
+1057|Nước, thời tiết, hiệu ứng
+1058|Khác
+1059|Thời gian khung hình
+1060|CPU
+1061|GPU
+1062|Shader / vật liệu
+1063|VRAM ước tính
+1064|RAM (trình soạn thảo và trò chơi)
+1065|trong đó JavaScript
+1066|Đang có một lần đo diễn ra.
+1067|Đo trên {0} khung hình, {1}, {2}
+1068|FPS {0} · 1% thấp nhất {1} · {2} ms mỗi khung hình
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Lệnh vẽ {0} · tam giác {1} · VRAM ước tính {2}
+1071|Chi phí CPU đã hiệu chỉnh: {0}. Để so sánh hai lần đo, hãy dùng số này thay vì FPS: nó ít phụ thuộc vào tốc độ tức thời của bộ xử lý.
+1072|Lửa
+1073|Khói
+1074|Mưa
+1075|Bụi
+1076|Trời quang
+1077|Nhiều mây
+1078|Bão
+1079|Sồi
+1080|Bạch dương
+1081|Thông
+1082|Linh sam
+1083|Cọ
+1084|Không tìm thấy hoặc không đọc được bầu trời: {0} ({1})
+1085|Không tìm thấy hoặc không đọc được mô hình: {0} ({1})
+1086|Đồng bằng
+1087|Đồi
+1088|Núi
+1089|Núi cao
+1090|Thung lũng và sông
+1091|Hẻm núi
+1092|Sa mạc núi mặt bàn
+1093|Cồn cát
+1094|Bãi biển và biển
+1095|Đảo
+1096|Quần đảo
+1097|Vách đá
+1098|Núi lửa
+1099|Ngôn ngữ
+1100|Ngôn ngữ…
+1101|Thêm ngôn ngữ…
+1102|Tạo mẫu dịch…
+1103|Không đọc được tệp ngôn ngữ này.
+1104|Ngôn ngữ của MaxyEngine
+1105|Dự án 2D trống
+1106|Sân khấu trắng, không nhân vật, không mã: bạn bắt đầu từ con số không.
+1107|Trò chơi nhảy bệ
+1108|Người chơi có trọng lực, nhảy và di chuyển.
+1109|Con tàu đi theo chuột và bắn laser.
+1110|Dự án 3D trống
+1111|Một máy quay và một mặt sàn, không mã: bạn bắt đầu từ con số không.
+1112|Phiêu lưu 3D
+1113|Nhân vật góc nhìn thứ ba, các bệ và 5 đồng xu để nhặt.
+1114|Góc nhìn thứ nhất
+1115|Máy quay góc nhìn thứ nhất, ngắm bằng chuột và mục tiêu để bắn.
+1116|Thực tế ảo
+1117|Kính VR (WebXR): đi bằng cần điều khiển, xoay theo nấc, chạm khối bằng cò.
+1118|Trò chơi di động
+1119|Cần điều khiển trên màn hình và nút nhảy, rung: chơi được trên điện thoại và máy tính bảng.
+1120|Bãi biển chân thực
+1121|Hoàng hôn, sóng trên cát, đá để đẩy và làm vỡ, cát để đào.
+1122|Thế giới mở
+1123|Thung lũng xói mòn, rừng và chu kỳ ngày đêm, ở góc nhìn thứ nhất.
+1124|Sáu ngôn ngữ
+1125|Sáu khối lập phương, mỗi ngôn ngữ một kịch bản, lần lượt chuyền lượt cho nhau. C++ và C# cần tải thêm (27 và 47 MB).
+1126|Ứng dụng trống
+1127|Nền trắng, không mã: bạn bắt đầu từ con số không.
+1128|Một câu hỏi, ba câu trả lời và điểm số.
+1129|vừa xong
+1130|{0} phút trước
+1131|{0} giờ trước
+1132|{0} ngày trước
+1133|Chào mừng đến với MaxyEngine
+1134|Tạo một dự án 2D, dự án 3D hoặc ứng dụng để bắt đầu,
+1135|hoặc mở một dự án có sẵn.
+1136|Bỏ khỏi danh sách (không xóa thư mục)
+1137|Mở thư mục dự án…
+1138|Mở tệp .maxycode…
+1139|Các ngôn ngữ được dịch đầy đủ, trừ vài thông báo lỗi. Chỉ có menu và nút: {0}. Các khối giữ tên tiếng Anh, như trong Scratch.
+1140|. Gió đẩy mưa, mây và cây, và làm biển động. Tuần trăng: 0 trăng non, 0.25 thượng huyền, 0.5 trăng tròn.
+1141|Đo 600 khung hình trên một đường đi luôn giống nhau; kết quả hiện trong Bảng điều khiển
+1142|Đo 600 khung hình trên một đường đi luôn giống nhau; kết quả hiện trong Bảng điều khiển
+1143|Bấm vào lề của kịch bản (bên trái số dòng) để đặt điểm dừng, rồi chạy bằng
+1144|Gỡ lỗi (F5).
+1145|Gỡ lỗi (F5)
+1146|Hiệu ứng hình ảnh
+1147|Hiệu ứng
+1148|Bật
+1149|Hào quang
+1150|Ngưỡng hào quang
+1151|Bóng tiếp xúc
+1152|Kích thước bóng (m)
+1153|Tia nắng
+1154|Độ sâu trường ảnh
+1155|Khoảng cách lấy nét (m)
+1156|Phơi sáng
+1157|Độ tương phản
+1158|Nhiệt độ màu
+1159|Tối góc
+1160|Hạt nhiễu
+1161|Ánh sáng phát ra
+1162|Màu phát sáng
+1163|Thấy được ở đây và trong trò chơi. Chúng làm card đồ họa làm việc nhiều hơn: để 0 những gì bạn không cần. Khối:
+1164|Ô gạch
+1165|Đã tạo «{0}»: chọn một ô trong Bảng thuộc tính, rồi vẽ trong cảnh
+1166|Đã bật ánh sáng 2D cho cảnh này (Bảng thuộc tính của cảnh).
+1167|Bản đồ ô gạch
+1168|Ánh sáng 2D
+1169|Chặn ánh sáng 2D
+1170|· đặc
+1171|Trong cảnh: bấm để vẽ, chuột phải để xóa. Tô đầy: toàn bộ vùng cùng một ô.
+1172|Trong trò chơi, bản đồ là một nhân vật:
+1173|hoạt động. Khối:
+1174|Vẽ
+1175|Tẩy
+1176|Tô đầy
+1177|Đang tải hình…
+1178|Ô đang chọn
+1179|Đặc: chặn và đổ bóng
+1180|Hình các ô gạch
+1181|Cột
+1182|Hàng
+1183|Góc trên trái X
+1184|Góc trên trái Y
+1185|Ô đặc chặn ánh sáng 2D
+1186|Nhập một số từ 1 đến 1000.
+1187|Đi theo nhân vật
+1188|Quầng sáng
+1189|Nhấp nháy
+1190|Bị chặn bởi ô đặc và các nhân vật «Bóng»
+1191|Nhấp nháy: như đuốc hoặc lửa. Khối:
+1192|Ánh sáng 2D đang tắt: hãy đánh dấu «Chiếu sáng 2D» trong Bảng thuộc tính của cảnh (bấm vào chỗ trống trong cảnh).
+1193|Chiếu sáng 2D
+1194|Thêm ánh sáng bằng Tạo, Ánh sáng 2D. Ô đặc và các nhân vật «Bóng» chặn ánh sáng. Khối:
+1195|Độ tối
+1196|Màu bóng tối
+1197|bộ mã hóa đã dừng
+1198|{0}: {1} MB trên card đồ họa thay vì {2} (tệp: {3} MB thay vì {4}){5}. {6}
+1199|, kích thước chỉnh thành {0} × {1}
+1200|Bộ ô gạch của «{0}»: {1}
+1201|Phương thức không xác định.
+1202|{0} hoạt ảnh
+1203|: {0}, dòng {1} · vật thể
+1204|{0} - MaxyEngine
+1205|Kéo nhân vật để đặt nó · mũi tên: dịch một điểm ảnh · Ctrl: bắt dính theo 10 · bản đồ ô gạch: bấm để vẽ, chuột phải để xóa
+1206|«{0}» là dự án đã biên dịch: hãy mở nó trong ScratchCode, Scratch hoặc TurboWarp.
+1207|Sự kiện không xác định: {0}
+1208|Mô-đun phải xuất một hàm activate(api).
+1209|Phát hành: {0} ({1} %)
+1210|Bảng hỏi độ tuổi: trả lời theo nội dung thật của trò chơi.
+1211|MaxyEngine sẽ chạy trò chơi của bạn vài giây để chụp màn hình. Trò chơi sẽ lên mạng ngay sau đó.
+1212|Phát hành
+1213|Trò chơi mới
+1214|Mô tả (làm gì trong trò chơi)
+1215|Mũi tên: di chuyển, phím cách: nhảy
+1216|Bạn có dùng AI cho trò chơi này không?
+1217|Ghi công (nhạc, hình ảnh, mô hình)
+1218|Hãy đặt tên cho trò chơi.
+1219|Mô tả trò chơi trong một hai câu.
+1220|Chọn một thể loại.
+1221|Chọn ít nhất một thiết bị.
+1222|Tên
+1223|Mô tả
+1224|Điều khiển
+1225|Ghi công
+1226|{0} không được chứa địa chỉ web.
+1227|Trả lời mọi câu hỏi của bảng hỏi độ tuổi.
+1228|Không thể phát hành trò chơi này trên MaxyGame:
+1229|Phát hành trên MaxyGame
+1230|Phát hành trò chơi của tôi
+1231|Phát hành: ảnh trò chơi…
+1232|Đã cập nhật trò chơi trên MaxyGame
+1233|Đã phát hành trò chơi trên MaxyGame
+1234|{0} trên MaxyGame ({1}): {2}
+1235|Đã cập nhật trò chơi
+1236|Đã phát hành trò chơi
+1237|Trò chơi của bạn đã mới nhất
+1238|Trò chơi của bạn đã lên mạng
+1239|«{0}» có trên MaxyGame, {1}.
+1240|Để cập nhật sau này: Tệp, rồi Phát hành trên MaxyGame.
+1241|Mở trang trò chơi
+1242|Không phát hành được:
+1243|Phát hành trên MaxyGame:
+1244|Không phát hành được
+1245|Đã kết nối tài khoản{0}. Nó dùng cho phòng nhiều người chơi khi bạn thử trò chơi.
+1246|Synth gảy
+1247|Đàn balalaika
+1248|Trống conga và bongo
+1249|Hi-hat đóng
+1250|Hi-hat mở
+1251|Tiếng mở
+1252|Tiếng vỗ
+1253|Conga mở
+1254|Conga vỗ
+1255|Bongo cao
+1256|Bongo thấp
+1257|Cào
+1258|Timbales thấp
+1259|Timbales cao
+1260|Chuông treo (mark tree)
+1261|{0} · {1} nốt
+1262|Vị trí X
+1263|Vị trí Y
+1264|Vị trí Z
+1265|Góc xoay X
+1266|Góc xoay Y
+1267|Góc xoay Z
+1268|Gói «{0}»: {1}
+1269|Plugin · phiên bản {0}{1}
+1270|Team ID, trên developer.apple.com, trang Membership
+1271|Xuất:
+1272|Trong MaxyEngine: Tệp, rồi Xuất dự án. Bạn nhận được một tệp .maxycode.
+1273|Hành động
+1274|Phiêu lưu
+1275|Hộp cát
+1276|Đối kháng
+1277|Bắn súng
+1278|Đua xe
+1279|Kinh dị
+1280|Chiến thuật
+1281|Xếp hình
+1282|Giải đố
+1283|Mô phỏng
+1284|Thể thao
+1285|Giáo dục
+1286|Khác
+1287|Trò chơi của bạn có bạo lực không?
+1288|Không, hoàn toàn không
+1289|Rất nhẹ và không thật: bắn robot, quái vật hoặc đồ vật, không có máu
+1290|Bạo lực nhẹ
+1291|Mạnh hơn: đánh nhau nhiều với sinh vật, hoặc nhân vật người không giống thật
+1292|Bạo lực
+1293|Giống thật: nhân vật người bị thương hoặc bị giết, có ít máu
+1294|Bạo lực giống thật
+1295|Rất thật và mạnh: nhiều máu, bạo lực chi tiết hoặc vô cớ
+1296|Bạo lực nặng
+1297|Người chơi có phạm tội không (trộm cắp, xe ăn cắp, trốn cảnh sát)?
+1298|Một chút, theo kiểu hài hoặc không thật
+1299|Tội nhẹ
+1300|Có, theo kiểu giống thật
+1301|Tội phạm
+1302|Có, đó là trọng tâm của trò chơi
+1303|Thế giới tội phạm
+1304|Trò chơi của bạn có thể gây sợ không?
+1305|Một chút: không khí u tối, giật mình nhẹ
+1306|Có thể gây sợ
+1307|Có: quái vật đáng sợ, giật mình nhiều lần, không khí rùng rợn
+1308|Kinh dị nặng, có cảnh máu me
+1309|Kinh dị nặng
+1310|Trò chơi của bạn dùng những từ nào?
+1311|Chỉ từ lịch sự
+1312|Vài câu trêu nhẹ («dở tệ», «ngốc»)
+1313|Trêu chọc
+1314|Vài từ thô tục
+1315|Từ thô tục
+1316|Nhiều từ tục tĩu
+1317|Ngôn ngữ thô tục
+1318|Lời lăng mạ thù ghét nhắm vào một nhóm người
+1319|Lời lẽ thù ghét không được chấp nhận, dù ở độ tuổi nào.
+1320|Có thấy rượu bia, thuốc lá hay ma túy không?
+1321|Có, trong bối cảnh hoặc cốt truyện
+1322|Rượu bia, thuốc lá hoặc ma túy
+1323|Có, và trò chơi thể hiện việc dùng chúng một cách tích cực
+1324|Dùng ma túy
+1325|Có cảnh yêu đương hay tán tỉnh không?
+1326|Một chút: một nụ hôn, nhân vật yêu nhau
+1327|Ám chỉ tình dục, trang phục gợi cảm
+1328|Ám chỉ tình dục
+1329|Khỏa thân hoặc cảnh tình dục
+1330|Khỏa thân và cảnh tình dục không được chấp nhận trên MaxyGame.
+1331|Trò chơi của bạn có mô phỏng cờ bạc không (sòng bạc, cá cược, máy đánh bạc)?
+1332|Có, chỉ với tiền giả
+1333|Cờ bạc mô phỏng
+1334|Có, và sòng bạc là trọng tâm của trò chơi
+1335|Sòng bạc
+1336|Có, bằng tiền thật
+1337|Cờ bạc bằng tiền thật không được chấp nhận.
+1338|Trò chơi của bạn có hỏi thông tin cá nhân không (tên thật, địa chỉ, điện thoại, ảnh)?
+1339|Trò chơi không được hỏi thông tin cá nhân.
+1340|Người chơi có thể nhắn tin hoặc nói chuyện với nhau trong trò chơi không?
+1341|Người chơi giao tiếp với nhau
+1342|Trò chơi của bạn có hiện quảng cáo hay liên kết mua hàng không?
+1343|Quảng cáo hoặc mua hàng
+1344|Cho mọi lứa tuổi
+1345|Từ 7 tuổi
+1346|Từ 12 tuổi
+1347|Từ 16 tuổi
+1348|Chỉ dành cho người lớn
+1349|Trang web chính thức của trò chơi
+1350|Trang wiki của trò chơi
+1351|Ủng hộ
+1352|Cửa hàng khác
+1353|Ngôn ngữ khác
+1354|Một người chơi
+1355|Nhiều người chơi trên cùng màn hình
+1356|Dưới 5 phút
+1357|5 đến 15 phút
+1358|15 phút đến 1 giờ
+1359|Hơn một giờ
+1360|Có, để hỗ trợ (ý tưởng, mã, văn bản)
+1361|Có, cho hình ảnh, âm thanh hoặc nhạc của trò chơi
+1362|Định dạng mô hình không được hỗ trợ: .

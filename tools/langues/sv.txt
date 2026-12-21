@@ -1137,7 +1137,7 @@
 1136|Ta bort från listan (mappen tas inte bort)
 1137|Öppna en projektmapp…
 1138|Öppna en .maxycode-fil…
-1139|Alla språk är helt översatta, utom några felmeddelanden. Blocken behåller sina engelska namn, som i Scratch.
+1139|Språken är helt översatta, utom några felmeddelanden. Endast menyer och knappar: {0}. Blocken behåller sina engelska namn, som i Scratch.
 1140|. Vinden driver regnet, molnen och träden och rör upp havet. Månfas: 0 nymåne, 0.25 första kvarteret, 0.5 fullmåne.
 1141|Mäter 600 bildrutor av en alltid likadan väg; resultatet visas i Konsolen
 1142|Mäter 600 bildrutor av en alltid likadan väg; resultatet visas i Konsolen

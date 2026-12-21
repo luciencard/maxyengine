@@ -1137,7 +1137,7 @@
 1136|Uit de lijst verwijderen (de map wordt niet verwijderd)
 1137|Een projectmap openen…
 1138|Een .maxycode-bestand openen…
-1139|Alle talen zijn volledig vertaald, op een paar foutmeldingen na. De blokken houden hun Engelse namen, zoals in Scratch.
+1139|De talen zijn volledig vertaald, op een paar foutmeldingen na. Alleen menu's en knoppen: {0}. De blokken houden hun Engelse namen, zoals in Scratch.
 1140|. De wind duwt de regen, de wolken en de bomen en maakt de zee woelig. Maanfase: 0 nieuw, 0.25 eerste kwartier, 0.5 vol.
 1141|Meet 600 beelden van een steeds gelijke route; het resultaat verschijnt in de Console
 1142|Meet 600 beelden van een steeds gelijke route; het resultaat verschijnt in de Console

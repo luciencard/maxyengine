@@ -1,0 +1,1363 @@
+0|Cari proyek
+1|Jelajahi
+2|Proyek
+3|Belajar
+4|Buka
+5|Proyek baru
+6|Belajar MaxyEngine
+7|Tiga jenis proyek
+8|: panggung Scratch, dengan karakter dan kostumnya.
+9|: adegan tiga dimensi dengan objek, cahaya, kamera, fisika, dan model impor.
+10|Aplikasi
+11|: tombol, teks, dan kolom isian.
+12|Ditata seperti mesin game
+13|Di kiri
+14|Hierarki
+15|(objek dalam adegan), di tengah tampilan
+16|Adegan
+17|Game
+18|, di kanan
+19|Inspektur
+20|Proyek
+21|Konsol
+22|Kode
+23|Setiap objek bisa punya skrip, dalam bahasa pilihanmu:
+24|(mirip Rust, disarankan untuk berkarya dengan AI). Di MaxyCode, blok pertama biasanya
+25|, yang menggantikan bendera hijau. Di 3D, blok baru menggerakkan objek:
+26|Mengimpor aset
+27|Seret berkasmu ke panel Proyek atau klik Impor: model 3D
+28|, gambar, dan suara. Lalu seret model ke tampilan Adegan untuk menambahkannya.
+29|Pintasan penting
+30|Jalankan atau hentikan ·
+31|Simpan ·
+32|Urungkan ·
+33|Gandakan ·
+34|Pindah, putar, skala ·
+35|Fokus ke pilihan
+36|Membagikan proyek
+37|Berkas > Ekspor membuat satu berkas
+38|berisi seluruh proyek. Untuk membukanya di komputer lain: tombol Buka, atau klik ganda berkasnya.
+39|Jenis proyek
+40|Nama
+41|Lokasi
+42|Proyek adalah sebuah folder: adegan, skrip
+43|dan aset. Proyek diekspor menjadi satu berkas
+44|Batal
+45|Buat proyek
+46|Putar (Ctrl+P)
+47|Jeda (Ctrl+Shift+P)
+48|Frame berikutnya (Ctrl+Alt+P)
+49|Jalankan dalam mode debug (F5): titik henti, langkah demi langkah, variabel
+50|Bilah plugin
+51|Proyek terbaru
+52|Ekspor seluruh proyek ke berkas .maxycode
+53|Buat objek
+54|Cari
+55|Tangan (Q)
+56|Pindah (W)
+57|Putar (E)
+58|Skala (R)
+59|Ruang gizmo
+60|Magnet (tahan Ctrl saat memindahkan)
+61|Tampilkan grid
+62|Fokus ke pilihan (F)
+63|Waktu frame, CPU, GPU, memori (F3)
+64|Perbesar saat bermain
+65|Bisukan suara
+66|Taruh elemen di belakang yang lain
+67|Taruh elemen di depan yang lain
+68|Cari (pohon, mobil, ledakan…)
+69|Lanjutkan (F8)
+70|Baris berikutnya (F10)
+71|Hentikan game
+72|Kelompokkan pesan yang sama
+73|Bersihkan konsol saat mulai
+74|Unduh paket: material, langit, model, proyek
+75|Berkas
+76|Edit
+77|Aset
+78|Objek
+79|Komponen
+80|Jendela
+81|Plugin
+82|Bantuan
+83|Ekspor
+84|Global
+85|Magnet
+86|Grid
+87|Fokus
+88|Layar 4:3 (480 × 360)
+89|Profiler
+90|Ukur
+91|Perbesar saat mulai
+92|Suara
+93|Memuat mesin…
+94|Game-mu akan muncul di sini
+95|Tekan Putar (Ctrl+P) untuk menjalankannya.
+96|Jalankan game
+97|Tambah:
+98|Teks
+99|Tombol
+100|Gambar
+101|Bilah
+102|Panel
+103|Mundur
+104|Maju
+105|Seret untuk memindahkan · sudut: ubah ukuran · klik ganda: ubah teks · Del: hapus
+106|Debugger
+107|Animasi
+108|Pustaka
+109|Impor
+110|Buat
+111|Lanjutkan
+112|Baris berikutnya
+113|Berhenti
+114|Bersihkan
+115|Kelompokkan
+116|Bersihkan saat mulai
+117|Jatuhkan berkas di sini untuk mengimpor
+118|Memuat pustaka…
+119|Paket lainnya…
+120|Siap
+121|Menu utama
+122|Proyek terbaru, proyek baru, buka
+123|Konfigurasi jalankan
+124|Jalankan «Game» (Shift+F10)
+125|Berhenti (Ctrl+F2)
+126|Ekspor ke .sb3
+127|Cari di mana saja (dua kali Shift)
+128|Pengaturan
+129|Proyek (Alt+1)
+130|Struktur (Alt+7)
+131|Jalankan (Alt+4)
+132|Masalah (Alt+6)
+133|Log (Alt+F12)
+134|Karakter baru
+135|Muat ulang dari disk
+136|Sembunyikan
+137|Pemeriksaan berkas
+138|Jalankan
+139|Buka folder proyek
+140|Ketik untuk mencari
+141|Cari di mana saja
+142|Shift
+143|Pergi ke berkas
+144|Berkas terbaru
+145|Ins
+146|Memuat mesin Scratch…
+147|Jalankan
+148|Masalah
+149|Log
+150|Sinkron dengan disk
+151|4 spasi
+152|Semua
+153|Berkas
+154|Skrip
+155|Tindakan
+156|Hapus
+157|Studio suara tersedia di aplikasi desktop MaxyEngine.
+158|Adegan tersimpan
+159|Diurungkan
+160|Diulangi
+161|Kubus
+162|Bola
+163|Silinder
+164|Kerucut
+165|Kapsul
+166|Bidang
+167|Torus
+168|Hentikan game untuk mengubah adegan.
+169|Objek kosong
+170|Cahaya
+171|Kamera
+172|Model
+173|Medan
+174|Partikel
+175|Samudra
+176|Pohon
+177|Karakter
+178|«{0}» dibuat
+179|«{0}» dihapus
+180|Tidak bisa: objek ini adalah induk dari tujuannya.
+181|Elemen
+182|Kode aplikasi ada di skrip «Aplikasi». Kamu juga bisa menambahkan karakter.
+183|Adegan ini kosong.
+184|Klik + untuk membuat objek.
+185|Karakter dengan {0}
+186|Objek 3D
+187|Cahaya
+188|Cahaya titik
+189|Lampu sorot
+190|Cahaya terarah
+191|Model 3D (dari aset)…
+192|Dunia
+193|Batu (kerikil atau pecahan)
+194|Batu
+195|Pohon (dibuat otomatis)
+196|Samudra (ombak realistis)
+197|Danau (air tenang)
+198|Danau
+199|Impor dulu sebuah model (.glb, .gltf, .obj, .fbx...) di panel Proyek.
+200|Tambah model 3D
+201|Tambah
+202|Buka skrip
+203|Ganti nama
+204|Gandakan
+205|Del
+206|Fokus di tampilan Adegan
+207|Buka {0}
+208|Tambah skrip…
+209|Terapkan ke prefab
+210|Buat prefab
+211|Lepas dari induk
+212|Anak: {0}
+213|Hapus komponen
+214|Aktif
+215|Terlihat
+216|Skrip
+217|{0}Buka
+218|{0}Skrip baru
+219|Buka di {0}
+220|Skrip JavaScript: berjalan langsung di mesin, tanpa penerjemahan.
+221|Skrip Python 3: paket maxycode sudah terpasang (from maxycode import Script, maxy).
+222|Skrip Rattle: tipe diperiksa sebelum mulai, kontrak diperiksa saat bermain.
+223|Skrip C++: dikompilasi ke WebAssembly saat game dijalankan.
+224|Skrip C#: dikompilasi saat game dijalankan, lalu dijalankan oleh .NET.
+225|Transformasi
+226|Posisi
+227|Rotasi
+228|Skala
+229|Render
+230|Bentuk
+231|Warna
+232|Tekstur
+233|Opasitas
+234|Relief
+235|Kekuatan relief
+236|Peta kekasaran
+237|Peta logam
+238|Ulangi (m)
+239|Logam
+240|Kekasaran
+241|Bayangan
+242|Membuat
+243|Menerima
+244|Tanpa nama
+245|Model 3D
+246|Format: glb, gltf, obj, fbx, stl, ply, dae. Gunakan
+247|untuk memutar animasi.
+248|Animasi
+249|Jenis
+250|Titik
+251|Terarah
+252|Intensitas
+253|Jangkauan
+254|Naikkan
+255|Turunkan
+256|Haluskan
+257|Ratakan
+258|{0}Lainnya
+259|Mengubah relief, seed, atau tinggi akan membuat ulang medan (Ctrl+Z untuk kembali).
+260|Pahat
+261|Saturasi
+262|Objek dengan fisika berjalan di atas relief. Blok:
+263|Seed
+264|Pemandangan yang sama sekali berbeda
+265|Relief lain dari jenis yang sama
+266|Pemandangan yang didapat: {0}. Klik «Lainnya» untuk menggantinya.
+267|Tinggi
+268|Ukuran
+269|Detail
+270|Rendah
+271|Sedang
+272|Tinggi
+273|Sangat tinggi
+274|Ekstrem
+275|Erosi
+276|Cakrawala
+277|Pemandangan berlanjut di kejauhan (dekorasi)
+278|Tanah yang berubah bentuk
+279|Pasir melesak (jejak, bekas kaki)
+280|Radius
+281|Kekuatan
+282|Klik dan seret di medan pada tampilan Adegan. Esc untuk berhenti memahat.
+283|Pilih alat, lalu lukis relief di tampilan Adegan.
+284|Pasir
+285|Rumput
+286|Batuan
+287|Salju
+288|Batas pasir
+289|Batas salju
+290|Dengan fisika, batu menggelinding dan tergelincir, dan melesak ke pasir pada tanah «yang berubah bentuk». Untuk memecahkannya: blok
+291|, atau di JavaScript
+292|Ukuran (m)
+293|Bisa pecah
+294|Terbelah dua saat bermain
+295|Setiap seed menghasilkan pohon lain dari spesies yang sama. Pohon bergerak tertiup angin langit realistis. Plugin «Alam»: hutan dan medan utuh.
+296|Spesies
+297|Air
+298|Ombak
+299|Tampilan
+300|Fisika
+301|Cuaca (Lingkungan > Alam) membesarkan atau menenangkan ombak. Blok:
+302|Aktif
+303|Tinggi (m)
+304|Panjang (m)
+305|Kecepatan
+306|Arah (°)
+307|Puncak tajam
+308|Air dalam
+309|Puncak
+310|Buih
+311|Di puncak ombak
+312|Pantulan
+313|Awan dan objek di air
+314|Laut sampai ujung dunia
+315|Daya apung
+316|Objek dengan fisika mengapung
+317|Cipratan
+318|Tetesan saat tembakan atau jatuh
+319|Saat mulai
+320|Cipratan objek yang jatuh ke air saat mulai
+321|Permukaan reaktif
+322|Riak saat benturan
+323|Gravitasi negatif membuat partikel naik (api, asap). Blok:
+324|Prasetel
+325|(khusus)
+326|Dari prasetel
+327|Titik lembut
+328|Asap bercahaya
+329|Nyala api
+330|Bola api
+331|Percikan api
+332|Tetes air
+333|Kepingan salju
+334|Darah
+335|Puing
+336|Pemutaran
+337|Saat mulai
+338|Berulang
+339|Per detik
+340|Semburan
+341|Masa hidup
+342|Arah
+343|Ke atas
+344|Ke bawah
+345|Sebaran
+346|Ukuran awal
+347|Ukuran akhir
+348|Warna awal
+349|Warna akhir
+350|Gravitasi
+351|Hambatan
+352|Titik
+353|Cakram
+354|Area persegi
+355|Bercahaya
+356|Normal
+357|Bidang pandang
+358|Utama
+359|Game memakai kamera ini
+360|Tabrakan
+361|Objek dengan fisika tidak menembus objek ini. Kotak pembatasnya dipakai oleh blok
+362|Objek jatuh dan mendarat di objek yang punya tabrakan. Blok yang berguna:
+363|Pantulan
+364|Massa 0: dihitung dari ukuran. Objek yang digerakkan skrip tetap berdiri dengan sendirinya.
+365|Massa (kg)
+366|Gesekan
+367|Tetap berdiri
+368|Tidak pernah terguling
+369|{0}Tambah komponen
+370|{0}Tambah
+371|Naikkan
+372|Singkirkan
+373|Tidak ada
+374|Transformasi 2D
+375|Ukuran %
+376|Ke segala arah
+377|Tidak berputar
+378|Bisa diseret
+379|Saat bermain
+380|Kostum
+381|Suara
+382|{0}Tambah animasi
+383|Latar
+384|Taruh paling awal
+385|Latar putih
+386|Folder
+387|Format
+388|Pengaturan adegan
+389|Lingkungan
+390|Langit (atas)
+391|Langit (cakrawala)
+392|Cahaya sekitar
+393|Matahari
+394|Bayangan jauh
+395|Terlihat sampai 120 m, bukan 30
+396|Model jauh
+397|Disederhanakan, tanpa beda lebih dari satu piksel
+398|Kabut
+399|Aktif
+400|Awal
+401|Akhir
+402|Mesin fisika
+403|Klasik
+404|Rapier: objek terguling, menggelinding, dan bertumpuk sesuai bentuk aslinya. Hasilnya sama di komputer lambat atau cepat.
+405|Klasik: kotak tegak yang tidak terguling. Game yang sudah ada tetap memakai pengaturan ini.
+406|Langit gambar
+407|Gambar
+408|Kecerahan
+409|Rotasi (°)
+410|Latar buram
+411|Ditempatkan seperti di foto
+412|Langit realistis (Alam) aktif: ia menggantikan gambar.
+413|Gambar menerangi seluruh adegan dan terlihat di pantulan.
+414|Pasang paket langit dengan Plugin, Toko, atau jatuhkan berkas .hdr ke dalam proyek.
+415|Alam
+416|Siang dan malam berganti: jam per menit permainan (0 = waktu berhenti). Badai membawa petir dan ombak besar, hujan dan salju turun di sekitar kamera. Blok:
+417|Langit realistis
+418|Matahari, bulan, bintang, dan awan sungguhan
+419|Jam
+420|Siang dan malam berganti
+421|Cuaca
+422|Arah matahari (°)
+423|Tampilkan
+424|Awan
+425|Bintang
+426|Bulan
+427|Awan volumetrik
+428|Awan sungguhan yang bisa diterbangi
+429|Dasar awan (m)
+430|Angin (m/s)
+431|Arah angin (°)
+432|Tanah basah, salju di tanah
+433|Hujan membuat genangan, salju menutupi tanah
+434|Fase bulan
+435|Skrip dunia
+436|Skrip ini tidak dimiliki objek mana pun: ideal untuk variabel bersama dan aturan game.
+437|Tambah komponen
+438|Skrip yang ada…
+439|Skrip baru
+440|Suara proyek
+441|Gambar proyek
+442|Tidak ada berkas: impor satu
+443|Impor…
+444|MB
+445|KB
+446|Jalur
+447|Memuat…
+448|Tambah ke adegan
+449|Latar
+450|Tampilkan di penjelajah berkas
+451|Aset
+452|Model ini tidak bisa dibaca:
+453|Tidak ada berkas ditemukan.
+454|Folder kosong. Jatuhkan berkas di sini atau klik Impor.
+455|Model 3D: glb, gltf, obj, fbx, stl, ply, dae. Gambar: png, jpg, svg. Suara: mp3, wav, ogg.
+456|Mengonversi {0} ke KTX2…
+457|Diterapkan ke {0} objek di adegan.
+458|Pilih di «Tekstur».
+459|Tidak bisa mengonversi {0}: {1}
+460|Karakter baru dengan gambar ini
+461|Buat versi KTX2
+462|Ganti nama…
+463|Salin jalur
+464|Jalur disalin:
+465|Dipindahkan: {0} → {1}
+466|Buang «{0}» ke tempat sampah?
+467|Dibuang ke tempat sampah: {0}
+468|Diimpor: {0}
+469|{0} berkas diimpor
+470|Skrip MaxyCode
+471|Musik atau efek suara
+472|Nama folder
+473|Folder baru
+474|Langit diterapkan: {0}
+475|Material «{0}» dipasang di «{1}»
+476|Tekstur diterapkan ke «{0}»
+477|Kostum ditambahkan ke «{0}»
+478|Aset ini tidak bisa dijatuhkan di sini.
+479|Bahasa
+480|MaxyCode (.mc, blok dalam teks, sederhana)
+481|JavaScript (.js, paling cepat, VS Code)
+482|Python (.py, Python 3, maxycode sudah terpasang)
+483|Rattle (.rt, tipe dan kontrak diperiksa, ideal dengan AI)
+484|C++ (.cpp, dikompilasi, untuk hitungan desimal berat)
+485|C# (.cs, .NET, bentuknya sama seperti di Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++, dan C# bisa dicampur dalam satu game: variabel adegan, pesan, dan antarmuka dipakai bersama.
+487|Skrip dengan nama itu sudah ada: skrip itu yang dipakai lagi.
+488|Editor kode masih dimuat.
+489|Berkas tidak ditemukan: {0}
+490|Skrip C++ perlu kompiler Clang: 27 MB diunduh sekali dari npm, 104 MB di disk.
+491|Skrip C# perlu .NET dan kompiler Microsoft: 47 MB diunduh sekali dari nuget.org, 35 MB di disk. Game dengan C# bertambah sekitar 9 MB.
+492|Memasang {0}
+493|Pasang {0}
+494|{0} Windows tidak diubah: semuanya tetap di data MaxyEngine.
+495|Unduh
+496|Nanti
+497|{0} terpasang.
+498|Semua tersimpan
+499|Antarmuka
+500|Model 3D
+501|Material
+502|Langit
+503|Tekstur
+504|Pustaka tidak ditemukan:
+505|Semua paket
+506|{0}, lisensi CC0: bebas dipakai, juga di game yang diterbitkan.
+507|{0} item{2}
+508|Lihat paket
+509|Belum ada material terpasang. Paket berisi permukaan hasil foto: kayu, batu, logam, kain…
+510|Belum ada langit terpasang. Paket berisi langit hasil foto yang menerangi seluruh adegan.
+511|Tampilkan lagi ({0})
+512|Klik sebuah item, klik ganda untuk menambahkannya.
+513|Pakai sebagai langit
+514|Pasang di «{0}»
+515|{0}Dengarkan
+516|Tambah ke proyek
+517|Hentikan game untuk mengubah proyek.
+518|Material ditambahkan ke proyek. Pilih kubus, bidang, atau bentuk lain untuk memasangnya.
+519|«{0}» ditambahkan ke adegan.
+520|Karakter «{0}» ditambahkan.
+521|«{0}» ditambahkan ke proyek: {1}
+522|Pustaka: {0}
+523|Skrip C# dikompilasi
+524|{0} dikompilasi
+525|{0} dalam {1} dtk.
+526|{0} kesalahan: skrip yang bersangkutan tidak dimuat.
+527|Kompilasi berhasil, tanpa kesalahan.
+528|Adegan tidak ditemukan: «{0}». Adegan proyek: {1}.
+529|Adegan «{0}»
+530|Tidak bisa ganti adegan:
+531|Hentikan game untuk berpindah adegan.
+532|Adegan «{0}» dibuka
+533|Hentikan game untuk membuat adegan.
+534|Nama adegan baru
+535|Level {0}
+536|Adegan dengan nama itu sudah ada.
+537|(awal)
+538|Tidak ada adegan lain
+539|«{0}» adalah adegan awal.
+540|Prefab
+541|Salinan dari
+542|{0}Terapkan ke prefab
+543|{0}Perbarui salinan
+544|{0}Lepas dari prefab
+545|Nama prefab
+546|Prefab dibuat: {0}. Klik ganda padanya (panel Proyek) untuk menaruh lagi.
+547|Prefab tidak bisa dibaca.
+548|Prefab ini dibuat untuk proyek {0}.
+549|Salinan «{0}» ditaruh
+550|Prefab «{0}» diperbarui. «Perbarui salinan» meneruskan perubahan ini ke yang lain.
+551|{0} salinan «{2}» diperbarui.
+552|Tampilan Game (game berjalan)
+553|Tampilan Adegan (game berhenti)
+554|Game berhenti.
+555|Tersedia di aplikasi desktop MaxyEngine.
+556|Tidak terpasang di komputer ini
+557|Terhubung ke MaxyEngine
+558|Terpasang, belum terhubung
+559|Putuskan
+560|Hubungkan
+561|Server MCP MaxyEngine
+562|Claude Code (aplikasi dan CLI) berbagi konfigurasi, begitu juga Codex (aplikasi dan CLI): menghubungkan satu akan menghubungkan keduanya.
+563|Setelah «Hubungkan», buka sesi baru di asisten dan minta misalnya: «Di MaxyEngine, tambahkan musuh yang mengikuti pemain». MaxyEngine harus tetap terbuka untuk menjalankan game dan mengambil tangkapan layar.
+564|Alat lain yang mendukung MCP:
+565|Salin konfigurasi
+566|Tutup
+567|{0} terhubung. {1}
+568|Konfigurasi MCP disalin.
+569|VS Code tidak terpasang: Berkas > Pasang VS Code.
+570|Dibuka di {0}. Perubahan yang disimpan di sana kembali ke sini dengan sendirinya.
+571|Variabel adegan
+572|Objek yang membawa skrip ini
+573|Hentikan game untuk mengubah antarmuka.
+574|«{0}» ditambahkan ke antarmuka
+575|Terlihat saat mulai
+576|Posisi dan ukuran
+577|Dalam persen layar game: antarmuka tetap di tempatnya, berapa pun ukuran jendelanya.
+578|Pusat X (%)
+579|Pusat Y (%)
+580|Lebar (%)
+581|Tinggi (%)
+582|Ukuran teks
+583|Warna teks
+584|Gaya
+585|Tebal
+586|Bayangan
+587|Perataan
+588|Kiri
+589|Tengah
+590|Kanan
+591|Nilai (%)
+592|Warna bilah
+593|Latar
+594|Sudut membulat
+595|Tampilan
+596|Di dalam kode
+597|Teks «{0}»
+598|{0}Edit klip
+599|Blok:
+600|Klip
+601|Mulai
+602|Diputar saat game dimulai
+603|Klip tidak bisa dibaca: {0}
+604|Klip tersimpan
+605|Nama klip baru
+606|Klip dibuat: {0}. Taruh kursor, gerakkan objek, lalu «Kunci» (K).
+607|Memahat: klik dan seret di medan. Esc untuk selesai.
+608|{0} titik henti
+609|Titik henti: klik untuk menghapusnya
+610|Dijeda: {0}, baris {1} ({2})
+611|Game sedang berhenti.
+612|Klik di tepi skrip (di kiri nomor baris) untuk memasang titik henti, lalu jalankan dengan {0} Debug (F5).
+613|Game berjalan tanpa mode debug.
+614|Hentikan, lalu jalankan lagi dengan Debug (F5) untuk memakai titik henti.
+615|Dijeda
+616|Berjalan
+617|· {0} frame/s · {1} baris/s · {2} titik henti
+618|Belum ada variabel.
+619|{0}, baris {1}
+620|Jalankan dalam mode debug untuk melihat baris yang paling sering dijalankan.
+621|Variabel
+622|Profiler: baris yang paling sering dijalankan
+623|Variabel muncul saat game berjalan.
+624|Tidak ada yang ditampilkan.
+625|Nilai baru untuk «{0}»
+626|Mesin game tidak merespons.
+627|Mesin game siap.
+628|Skrip tidak ditemukan: {0}
+629|Dua objek bernama «{0}»: hanya yang pertama menjalankan skripnya. Ganti nama yang kedua.
+630|Dua karakter bernama «{0}».
+631|Mengompilasi…
+632|Mode debug: {0} titik henti. F8 lanjutkan, F10 baris berikutnya.
+633|Tidak bisa dijalankan:
+634|Berhenti (Ctrl+P)
+635|Berjalan
+636|Suara dibisukan
+637|Mesin game masih dimuat.
+638|Mengukur…
+639|Mengukur performa…
+640|Tidak bisa mengukur:
+641|{0} kesalahan {2}
+642|pada saat terakhir dijalankan
+643|tidak ada kesalahan
+644|Tidak ada kesalahan pada saat terakhir dijalankan
+645|Lokal
+646|Proyek baru…
+647|Buka proyek…
+648|Adegan baru…
+649|Buka adegan
+650|Jadikan adegan awal
+651|Simpan semua
+652|Akun game online…
+653|Ekspor proyek (.maxycode)…
+654|Ekspor game…
+655|Pasang VS Code (gratis)…
+656|Layar awal
+657|Ulangi
+658|Fokus ke pilihan
+659|Jeda
+660|Ctrl+Shift+P
+661|Frame berikutnya
+662|Impor aset…
+663|Buat skrip
+664|Studio suara (musik, efek)…
+665|Tampilkan folder aset
+666|Segarkan
+667|Berkas disegarkan
+668|Pilih dulu sebuah objek
+669|Ctrl+Shift+C
+670|Studio suara
+671|Ctrl+Shift+M
+672|Tata letak bawaan
+673|Server MCP (Claude Code, Codex, Gemini)…
+674|Panduan sintaks (MAXYCODE.md)
+675|Pintasan papan ketik
+676|Situs web MaxyEngine
+677|Tentang MaxyEngine
+678|Mesin 2D: Scratch 3 (mesin virtual TurboWarp, lisensi MPL-2.0). Mesin 3D: three.js.
+679|Proyek berformat .maxycode.
+680|Jalankan / hentikan
+681|Profiler game
+682|Urungkan / ulangi
+683|Alat tangan / pindah / putar / skala
+684|Putar kamera adegan
+685|Klik kanan
+686|Bergerak di adegan
+687|Klik kanan + WASD
+688|Geser tampilan
+689|Klik tengah
+690|Magnet saat memindahkan
+691|Objek kosong baru
+692|Proyek diekspor:
+693|Tidak ada proyek lain
+694|Buka folder
+695|Dimuat ulang dari disk: {0}
+696|Adegan dimuat ulang dari disk.
+697|Adegan tidak bisa dibaca:
+698|Blok 3D
+699|Blok antarmuka
+700|Objek adegan
+701|Brs {0}, Kol {1}
+702|Proyek {0}.x dikonversi ke format 1.2 (sebuah adegan 2D dibuat).
+703|Klik: pilih · klik kanan: putar · klik kanan + WASD: bergerak · roda: zoom · W E R: alat
+704|Seret karakter untuk menaruhnya · panah: geser satu piksel · Ctrl: magnet ke 10
+705|Proyek dibuka: {0}
+706|Struktur
+707|Buka berkas .sc untuk melihat skripnya.
+708|Tidak ada skrip di berkas ini.
+709|Belum disimpan
+710|Tutup (Ctrl+F4)
+711|Disimpan: {0}
+712|{0} disimpan
+713|{0} berkas disimpan
+714|berubah di disk, dimuat ulang
+715|Mesin Scratch tidak merespons.
+716|Mesin Scratch siap.
+717|Selesai dijalankan.
+718|Tidak bisa menulis berkas .sb3:
+719|Kompilasi berhasil:
+720|{0} kesalahan di berkas ini
+721|Tidak ada masalah di berkas ini
+722|{0} Tidak ada masalah. Jalankan game untuk memeriksa seluruh proyek.
+723|{0} Menjalankan «Game» ({1})…
+724|{0} kesalahan
+725|kesalahan
+726|{0}Transformasi
+727|{0}Render
+728|Kostum
+729|Klon
+730|Jalankan game untuk membuat karakter ini di adegan.
+731|{0}Adegan
+732|Karakter
+733|ya
+734|tidak
+735|Nama karakter baru
+736|Karakter ini sudah ada.
+737|Karakter dibuat: {0}
+738|Hapus «{0}» secara permanen?
+739|Dihapus: {0}
+740|Diekspor: {0}
+741|Diekspor ke .sb3: {0}
+742|Mode turbo aktif
+743|Mode turbo mati
+744|Simpan
+745|Ekspor ke .sb3…
+746|Proyek (layar awal)
+747|Tutup tab
+748|Navigasi
+749|Pergi ke berkas…
+750|Pergi ke baris…
+751|Pergi ke baris
+752|Jalankan «Game»
+753|Aktifkan atau matikan mode turbo
+754|Tampilan
+755|Jendela game
+756|Teks lebih besar
+757|Teks lebih kecil
+758|Tampilkan atau sembunyikan peta mini
+759|Panduan sintaks ScratchCode
+760|Buka…
+761|Buka folder di penjelajah berkas
+762|Konfigurasi jalankan
+763|Game (bendera hijau)
+764|Matikan mode turbo
+765|Aktifkan mode turbo
+766|Ukuran teks: {0} (lebih besar)
+767|Sembunyikan peta mini
+768|Tampilkan peta mini
+769|Tidak ada hasil.
+770|Hentikan game sebelum mengubah adegan.
+771|Plugin: daftar tidak bisa dibaca.
+772|Plugin «{0}» diabaikan: {1}
+773|Plugin dimuat: {0} {1}
+774|Plugin «{0}» gagal dimuat: {1}
+775|Masalah sebelum ekspor
+776|{0} masalah ditemukan oleh plugin:
+777|Tetap ekspor
+778|Plugin terpasang
+779|Tidak ada plugin aktif
+780|Toko…
+781|Kelola plugin…
+782|Buka folder plugin
+783|Buat plugin (panduan)
+784|Akun game online
+785|Ruang multipemain memerlukan akun (Google atau Microsoft). Sebuah halaman akan terbuka di perambanmu: masuk, lalu klik «Izinkan MaxyEngine». Ini cukup dilakukan sekali.
+786|Buka halaman masuk
+787|Menunggu masuk di peramban…
+788|Selesaikan proses masuk di peramban, lalu kembali ke sini.
+789|Akun terhubung.
+790|Nama game
+791|Kontrol
+792|Kategori
+793|Pilih…
+794|Versi
+795|Perangkat
+796|Akun terhubung
+797|Putuskan akun ini
+798|Akun diputuskan.
+799|Alat musik papan nada
+800|Piano listrik
+801|Harpsichord
+802|Eropa
+803|Organ
+804|Organ gereja
+805|Akordeon
+806|Celesta
+807|Synth lead
+808|Synth
+809|Elektronik
+810|Synth bas
+811|Pad
+812|Gitar klasik
+813|Alat musik petik
+814|Gitar folk
+815|Amerika
+816|Gitar listrik
+817|Gitar distorsi
+818|Gitar bas
+819|Kontrabas (pizzicato)
+820|Harpa
+821|Mandolin
+822|Ukulele
+823|Oseania
+824|Asia Selatan
+825|Asia Timur
+826|Afrika
+827|Alat pukul bernada dan lonceng
+828|Biola
+829|Alat musik gesek
+830|Viola
+831|Cello
+832|Ansambel gesek
+833|Asia Tengah
+834|Hurdy-gurdy
+835|Suling
+836|Alat musik tiup
+837|Suling pan
+838|Rekorder
+839|Klarinet
+840|Obo
+841|Fagot
+842|Saksofon
+843|Bagpipe
+844|Trompet
+845|Alat musik tiup logam
+846|Horn
+847|Seksi tiup logam
+848|Asia Tenggara
+849|Lonceng tabung
+850|Glockenspiel
+851|Mangkuk Tibet
+852|Asia
+853|Paduan suara (ah)
+854|Vokal
+855|Paduan suara (oh)
+856|Suara solo
+857|Nyanyian tenggorokan
+858|Drum set
+859|Perkusi
+860|Mesin drum 808
+861|Gendang bicara
+862|Timpani
+863|Perkusi kecil
+864|Bass drum
+865|Snare
+866|Hi-hat tertutup
+867|Hi-hat terbuka
+868|Tom tinggi
+869|Tom rendah
+870|Bas
+871|Lonceng
+872|Rendah
+873|Atas
+874|Bawah
+875|Tinggi
+876|Gulungan
+877|Kerincing
+878|Tamborin
+879|Cowbell
+880|C
+881|D
+882|D#
+883|E
+884|F
+885|G
+886|A
+887|B
+888|Koin, bonus
+889|Lompat
+890|Tembakan, laser
+891|Ledakan
+892|Pukulan, kerusakan
+893|Klik, menu
+894|Langkah kaki
+895|Sihir
+896|Embusan, angin
+897|Kalah
+898|Menang
+899|Musik
+900|Melodi
+901|Efek suara
+902|Alat musik ({0})
+903|Akor, bas, melodi, dan irama sesuai kunci nada
+904|+ Trek
+905|Hapus trek
+906|Nama trek
+907|Alat musik
+908|Volume
+909|Klik: tambah atau hapus not. Shift + klik: panjangkan not. Not dalam tangga nada berwarna lebih terang.
+910|Ulangi
+911|Tempo
+912|Birama
+913|Kunci
+914|Tangga nada
+915|Buatkan lagu untukku
+916|Simpan (WAV + proyek)
+917|Trek {0}
+918|Hapus trek «{0}»?
+919|Ganti not di tiga trek pertama dengan komposisi?
+920|Membuat musik…
+921|Musik disimpan: assets/sons/{0}.wav ({1} s). Berkas .maxysong membukanya lagi di Studio suara.
+922|Musik tidak bisa disimpan:
+923|Tidak ada musik tersimpan di proyek ini.
+924|Musik mana yang dibuka? {0}
+925|Berkas musik ini tidak bisa dibaca.
+926|Nada awal (Hz)
+927|Nada akhir (Hz, 0: tetap)
+928|Serangan (s)
+929|Tahan (s)
+930|Memudar (s)
+931|Vibrato: kecepatan (Hz)
+932|Vibrato: kedalaman
+933|Lompatan nada pada (s)
+934|Lompatan nada: rasio
+935|Ulangi (s, 0: tidak)
+936|Derau
+937|Filter low-pass (Hz)
+938|Filter high-pass (Hz)
+939|Ubah sedikit
+940|Acak
+941|Dengarkan
+942|Simpan (WAV)
+943|Efek disimpan: assets/sons/{0}.wav. Tambahkan ke objek (Suara) atau putar dengan «start sound [{1}]».
+944|Efek tidak bisa disimpan:
+945|Skala X
+946|Skala Y
+947|Skala Z
+948|Klip animasi
+949|Merekam pose objek yang dipilih pada waktu kursor (K)
+950|Hapus kunci yang dipilih
+951|{0}Klip baru
+952|{0}Kunci
+953|Tidak ada klip yang terbuka.
+954|Pilih objek dan klik «Klip baru». Taruh kursor waktu, gerakkan objek di tampilan Adegan, dan klik «Kunci» (K): MaxyEngine membuat gerakan di antara pose.
+955|Durasi (s)
+956|Halus
+957|{0} kunci
+958|Objek:
+959|Pilih objek untuk merekam pose
+960|Diputar saat game dimulai
+961|Tautkan klip ini ke «{0}»
+962|Putar
+963|Tambahkan teks, tombol, gambar, bilah, atau panel dengan tombol di atas. Semuanya tampil di atas game.
+964|Tidak ada elemen
+965|terpasang
+966|Koneksi terputus, mencoba lagi
+967|Memeriksa
+968|Memasang
+969|GB
+970|Paket terpasang: {0}
+971|· sisa {0} jam
+972|· sisa {0} mnt
+973|· hampir selesai
+974|{0} dari {1}{2}{3}
+975|· {0} MB/s
+976|Buat proyek…
+977|Perbarui
+978|Lanjutkan
+979|Pasang
+980|Batalkan
+981|{0} item ·
+982|· {0} sudah diterima
+983|Plugin tidak valid:
+984|Tanpa koneksi: daftar tersimpan.
+985|Paket terpasang: {0}
+986|Tidak ada paket terpasang
+987|Plugin adalah program: ia bisa membaca dan mengubah proyekmu. Hanya pasang plugin dari orang yang kamu percaya.
+988|Berkas .maxyplugin…
+989|Folder…
+990|Membaca toko…
+991|Belum ada yang terpasang.
+992|Tidak ada yang ditampilkan di sini. Periksa koneksimu, lalu klik Segarkan.
+993|Muat ulang editor
+994|Plugin terpasang: {0}
+995|«{0}» dihapus. Berkas yang sudah disalin ke proyekmu tetap di tempatnya.
+996|Toko
+997|Komputer
+998|Ponsel
+999|Toko aplikasi
+1000|Folder berisi game sebagai .exe. Untuk membagikannya, kompres folder menjadi zip.
+1001|Paket .deb (Ubuntu, Debian, Mint) dan arsip .tar.gz untuk yang lain. Mesin Linux (110 MB) diunduh pada pertama kali.
+1002|Sebuah .app untuk jenis Mac ini. Untuk membagikannya tanpa peringatan, tanda tangani dengan akun pengembang Apple.
+1003|Berkas untuk dipasang langsung di ponsel atau tablet dengan Android 8 atau lebih baru.
+1004|Berkas yang diminta Play Console. Nomor build naik sendiri setelah setiap ekspor.
+1005|Paket untuk dikirim ke Partner Center: Microsoft menandatanganinya sendiri. Salin ketiga nama dari halaman «Identitas produk».
+1006|Folder siap untuk SteamPipe: game, skrip unggah, dan petunjuk. Hanya SteamCMD yang meminta kata sandi Steam-mu.
+1007|Membuat proyek Xcode game-mu, mengujinya di simulator, dan membuat .ipa untuk App Store.
+1008|Pengenal
+1009|Unik di dunia. Jangan diubah lagi setelah terbitan pertama.
+1010|Nomor build
+1011|Nomor lebih besar setiap kali dikirim ke toko
+1012|Layar
+1013|Lanskap
+1014|Potret
+1015|Keduanya
+1016|Joystick sentuh
+1017|Otomatis (jika game membaca papan ketik)
+1018|Selalu
+1019|Tidak pernah
+1020|Pembuat
+1021|Penuhi seluruh layar
+1022|Layar penuh (F11 untuk mengganti)
+1023|Ikon
+1024|Huruf pertama game
+1025|Tanda tangan
+1026|Simpan salinan…
+1027|Pakai kunci yang ada…
+1028|Nama penerbit
+1029|Sistem
+1030|Buka di Xcode
+1031|Uji di simulator
+1032|Buat .ipa
+1033|Tidak ditemukan: pasang Xcode dari App Store dan buka sekali.
+1034|Tim Apple
+1035|Buat proyek Xcode
+1036|Kunci siap, disimpan terenkripsi di komputer ini (SHA-256 {0}…). Simpan salinannya di tempat lain: tanpanya, game tidak akan pernah bisa diperbarui.
+1037|Kunci dibuat pada ekspor pertama. Setelah itu simpan salinannya di tempat lain: tanpanya, game tidak akan pernah bisa diperbarui.
+1038|Ekspor: gambar {0} tidak bisa dibaca, ikon tetap memakai huruf pertama game.
+1039|Menyiapkan…
+1040|Diekspor: {0}{1}
+1041|Buat dulu proyek Xcode.
+1042|Masukkan tim Apple-mu (Team ID, 10 karakter), lalu buat ulang proyek Xcode.
+1043|Xcode sedang bekerja…
+1044|Selesai:
+1045|Game dijalankan di {0}.
+1046|Proyek dibuka di Xcode.
+1047|Ekspor game
+1048|Tutup (Esc)
+1049|Folder ekspor
+1050|Jelajahi…
+1051|Tampilkan di folder
+1052|Kata sandi salinan (minimal 8 karakter)
+1053|Salinan disimpan:
+1054|Kata sandi kunci
+1055|Kunci diganti.
+1056|Bidikan mouse
+1057|Air, cuaca, efek
+1058|Lainnya
+1059|Waktu frame
+1060|CPU
+1061|GPU
+1062|Shader / material
+1063|Perkiraan VRAM
+1064|RAM (editor dan game)
+1065|termasuk JavaScript
+1066|Pengukuran sudah berlangsung.
+1067|Diukur pada {0} frame, {1}, {2}
+1068|FPS {0} · 1% terendah {1} · {2} ms per frame
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw call {0} · segitiga {1} · perkiraan VRAM {2}
+1071|Biaya CPU terkoreksi: {0}. Untuk membandingkan dua pengukuran, pakai angka ini, bukan FPS: angka ini hampir tidak bergantung pada kecepatan sesaat prosesor.
+1072|Api
+1073|Asap
+1074|Hujan
+1075|Debu
+1076|Langit cerah
+1077|Berawan
+1078|Badai
+1079|Ek
+1080|Birch
+1081|Pinus
+1082|Cemara
+1083|Palem
+1084|Langit tidak ditemukan atau tidak terbaca: {0} ({1})
+1085|Model tidak ditemukan atau tidak terbaca: {0} ({1})
+1086|Dataran
+1087|Perbukitan
+1088|Pegunungan
+1089|Pegunungan tinggi
+1090|Lembah dan sungai
+1091|Ngarai
+1092|Gurun mesa
+1093|Bukit pasir
+1094|Pantai dan laut
+1095|Pulau
+1096|Kepulauan
+1097|Tebing
+1098|Gunung berapi
+1099|Bahasa
+1100|Bahasa…
+1101|Tambah bahasa…
+1102|Buat templat terjemahan…
+1103|Berkas bahasa ini tidak bisa dibaca.
+1104|Bahasa MaxyEngine
+1105|Proyek 2D kosong
+1106|Panggung putih, tanpa karakter dan kode: kamu mulai dari nol.
+1107|Platformer
+1108|Pemain dengan gravitasi, lompatan, dan gerakan.
+1109|Pesawat yang mengikuti mouse dan menembakkan laser.
+1110|Proyek 3D kosong
+1111|Kamera dan lantai, tanpa kode: kamu mulai dari nol.
+1112|Petualangan 3D
+1113|Karakter orang ketiga, platform, dan 5 koin untuk dikumpulkan.
+1114|Orang pertama
+1115|Kamera orang pertama, bidikan mouse, dan sasaran untuk ditembak.
+1116|Realitas virtual
+1117|Headset VR (WebXR): berjalan dengan joystick, berputar bertahap, mengenai kubus dengan pelatuk.
+1118|Game ponsel
+1119|Joystick di layar dan tombol lompat, getaran: bisa dimainkan di ponsel dan tablet.
+1120|Pantai realistis
+1121|Matahari terbenam, ombak di pasir, batu untuk didorong dan dipecahkan, pasir untuk digali.
+1122|Dunia terbuka
+1123|Lembah tererosi, hutan, dan siklus siang malam, dari sudut orang pertama.
+1124|Enam bahasa
+1125|Enam kubus, satu skrip per bahasa, yang saling bergiliran. C++ dan C# perlu unduhan (27 dan 47 MB).
+1126|Aplikasi kosong
+1127|Latar putih, tanpa kode: kamu mulai dari nol.
+1128|Satu pertanyaan, tiga jawaban, dan skor.
+1129|baru saja
+1130|{0} mnt lalu
+1131|{0} jam lalu
+1132|{0} hari lalu
+1133|Selamat datang di MaxyEngine
+1134|Buat proyek 2D, proyek 3D, atau aplikasi untuk memulai,
+1135|atau buka proyek yang ada.
+1136|Hapus dari daftar (folder tidak dihapus)
+1137|Buka folder proyek…
+1138|Buka berkas .maxycode…
+1139|Bahasa-bahasa diterjemahkan lengkap, kecuali beberapa pesan kesalahan. Hanya menu dan tombol: {0}. Blok tetap memakai nama Inggrisnya, seperti di Scratch.
+1140|. Angin mendorong hujan, awan, dan pohon serta membuat laut bergelora. Fase bulan: 0 bulan baru, 0.25 kuartal pertama, 0.5 bulan purnama.
+1141|Mengukur 600 frame dari rute yang selalu sama; hasilnya muncul di Konsol
+1142|Mengukur 600 frame dari rute yang selalu sama; hasilnya muncul di Konsol
+1143|Klik di tepi skrip (di kiri nomor baris) untuk memasang titik henti, lalu jalankan dengan
+1144|Debug (F5).
+1145|Debug (F5)
+1146|Efek gambar
+1147|Efek
+1148|Aktif
+1149|Pendar cahaya
+1150|Ambang pendar
+1151|Bayangan kontak
+1152|Ukuran bayangan (m)
+1153|Sinar matahari
+1154|Kedalaman bidang
+1155|Jarak fokus (m)
+1156|Eksposur
+1157|Kontras
+1158|Suhu warna
+1159|Vignet
+1160|Butiran
+1161|Cahaya pancaran
+1162|Warna pancaran
+1163|Terlihat di sini dan di game. Efek ini membebani kartu grafis: biarkan 0 yang tidak kamu perlukan. Blok:
+1164|Ubin
+1165|«{0}» dibuat: pilih ubin di Inspektur, lalu lukis di adegan
+1166|Cahaya 2D diaktifkan untuk adegan ini (Inspektur adegan).
+1167|Peta ubin
+1168|Cahaya 2D
+1169|Menghalangi cahaya 2D
+1170|· padat
+1171|Di adegan: klik melukis, klik kanan menghapus. Isi: seluruh area dengan ubin yang sama.
+1172|Di dalam game, peta adalah sebuah karakter:
+1173|berfungsi. Blok:
+1174|Lukis
+1175|Penghapus
+1176|Isi
+1177|Memuat gambar…
+1178|Ubin terpilih
+1179|Padat: menghalangi dan membuat bayangan
+1180|Gambar ubin
+1181|Kolom
+1182|Baris
+1183|Sudut kiri atas X
+1184|Sudut kiri atas Y
+1185|Ubin padat menghalangi cahaya 2D
+1186|Ketik angka antara 1 dan 1000.
+1187|Mengikuti karakter
+1188|Halo
+1189|Kedipan
+1190|Terhalang ubin padat dan karakter «Bayangan»
+1191|Kedipan: seperti obor atau api. Blok:
+1192|Cahaya 2D mati: centang «Pencahayaan 2D» di Inspektur adegan (klik ruang kosong di adegan).
+1193|Pencahayaan 2D
+1194|Tambahkan cahaya dengan Buat, Cahaya 2D. Ubin padat dan karakter «Bayangan» menghalangi cahaya. Blok:
+1195|Kegelapan
+1196|Warna bayangan
+1197|enkoder berhenti
+1198|{0}: {1} MB di kartu grafis, bukan {2} (berkas: {3} MB, bukan {4}){5}. {6}
+1199|, ukuran disesuaikan ke {0} × {1}
+1200|Set ubin «{0}»: {1}
+1201|Metode tidak dikenal.
+1202|{0} anim.
+1203|: {0}, baris {1} · objek
+1204|{0} - MaxyEngine
+1205|Seret karakter untuk menaruhnya · panah: geser satu piksel · Ctrl: magnet ke 10 · peta ubin: klik melukis, klik kanan menghapus
+1206|«{0}» adalah proyek yang sudah dikompilasi: buka di ScratchCode, Scratch, atau TurboWarp.
+1207|Peristiwa tidak dikenal: {0}
+1208|Modul harus mengekspor fungsi activate(api).
+1209|Penerbitan: {0} ({1} %)
+1210|Kuesioner usia: jawab sesuai isi game yang sebenarnya.
+1211|MaxyEngine akan menjalankan game-mu beberapa detik untuk mengambil tangkapan layar. Game akan online segera setelahnya.
+1212|Penerbitan
+1213|Game baru
+1214|Deskripsi (apa yang dilakukan di game)
+1215|Panah: bergerak, spasi: lompat
+1216|Apakah kamu memakai AI untuk game ini?
+1217|Kredit (musik, gambar, model)
+1218|Beri nama game-mu.
+1219|Jelaskan game-mu dalam satu atau dua kalimat.
+1220|Pilih kategori.
+1221|Pilih setidaknya satu perangkat.
+1222|Nama
+1223|Deskripsi
+1224|Kontrol
+1225|Kredit
+1226|{0} tidak boleh berisi alamat web.
+1227|Jawab semua pertanyaan kuesioner usia.
+1228|Game ini tidak bisa diterbitkan di MaxyGame:
+1229|Terbitkan di MaxyGame
+1230|Terbitkan game-ku
+1231|Penerbitan: foto game…
+1232|Game diperbarui di MaxyGame
+1233|Game diterbitkan di MaxyGame
+1234|{0} di MaxyGame ({1}): {2}
+1235|Game diperbarui
+1236|Game diterbitkan
+1237|Game-mu sudah terbaru
+1238|Game-mu sudah online
+1239|«{0}» ada di MaxyGame, {1}.
+1240|Untuk memperbaruinya nanti: Berkas, lalu Terbitkan di MaxyGame.
+1241|Buka halaman game
+1242|Tidak bisa diterbitkan:
+1243|Penerbitan di MaxyGame:
+1244|Tidak bisa diterbitkan
+1245|Akun terhubung{0}. Akun ini dipakai untuk ruang multipemain saat kamu menguji game.
+1246|Synth petik
+1247|Balalaika
+1248|Conga dan bongo
+1249|Hi-hat tertutup
+1250|Hi-hat terbuka
+1251|Nada penuh
+1252|Tamparan
+1253|Conga terbuka
+1254|Conga tamparan
+1255|Bongo tinggi
+1256|Bongo rendah
+1257|Garukan
+1258|Timbales rendah
+1259|Timbales tinggi
+1260|Lonceng gantung (mark tree)
+1261|{0} · {1} not
+1262|Posisi X
+1263|Posisi Y
+1264|Posisi Z
+1265|Rotasi X
+1266|Rotasi Y
+1267|Rotasi Z
+1268|Paket «{0}»: {1}
+1269|Plugin · versi {0}{1}
+1270|Team ID, di developer.apple.com, halaman Membership
+1271|Ekspor:
+1272|Di MaxyEngine: Berkas, lalu Ekspor proyek. Kamu mendapat berkas .maxycode.
+1273|Aksi
+1274|Petualangan
+1275|Sandbox
+1276|Pertarungan
+1277|Tembak-tembakan
+1278|Balapan
+1279|Horor
+1280|Strategi
+1281|Puzzle
+1282|Teka-teki
+1283|Simulasi
+1284|Olahraga
+1285|Edukatif
+1286|Lainnya
+1287|Apakah ada kekerasan di game-mu?
+1288|Tidak, sama sekali tidak
+1289|Sangat ringan dan tidak realistis: menembak robot, monster, atau benda, tanpa darah
+1290|Kekerasan ringan
+1291|Lebih kuat: sering bertarung melawan makhluk, atau karakter manusia yang tidak realistis
+1292|Kekerasan
+1293|Realistis: karakter manusia terluka atau terbunuh, dengan sedikit darah
+1294|Kekerasan realistis
+1295|Sangat realistis dan kuat: banyak darah, kekerasan rinci atau tanpa alasan
+1296|Kekerasan berat
+1297|Apakah pemain melakukan kejahatan (pencurian, mobil curian, kabur dari polisi)?
+1298|Sedikit, dengan cara lucu atau tidak realistis
+1299|Kejahatan ringan
+1300|Ya, dengan cara realistis
+1301|Kejahatan
+1302|Ya, itu inti game-nya
+1303|Dunia kriminal
+1304|Apakah game-mu bisa menakutkan?
+1305|Sedikit: suasana gelap, kejutan kecil
+1306|Bisa menakutkan
+1307|Ya: monster menyeramkan, kejutan berulang, suasana mencekam
+1308|Horor berat, dengan adegan berdarah
+1309|Horor berat
+1310|Kata-kata apa yang dipakai game-mu?
+1311|Hanya kata-kata sopan
+1312|Beberapa ejekan ringan («payah», «bodoh»)
+1313|Ejekan
+1314|Beberapa kata kasar
+1315|Kata kasar
+1316|Banyak kata jorok
+1317|Bahasa kasar
+1318|Hinaan penuh kebencian terhadap sekelompok orang
+1319|Ucapan kebencian tidak diterima, berapa pun usianya.
+1320|Apakah terlihat alkohol, tembakau, atau narkoba?
+1321|Ya, sebagai latar atau dalam cerita
+1322|Alkohol, tembakau, atau narkoba
+1323|Ya, dan game menampilkan penggunaannya secara positif
+1324|Penggunaan narkoba
+1325|Apakah ada adegan cinta atau rayuan?
+1326|Sedikit: ciuman, karakter yang jatuh cinta
+1327|Sindiran seksual, pakaian menggoda
+1328|Sindiran seksual
+1329|Ketelanjangan atau adegan seksual
+1330|Ketelanjangan dan adegan seksual tidak diterima di MaxyGame.
+1331|Apakah game-mu meniru perjudian (kasino, taruhan, mesin slot)?
+1332|Ya, hanya dengan koin palsu
+1333|Judi tiruan
+1334|Ya, dan kasino adalah inti game-nya
+1335|Kasino
+1336|Ya, dengan uang sungguhan
+1337|Judi dengan uang sungguhan tidak diterima.
+1338|Apakah game-mu meminta data pribadi (nama asli, alamat, telepon, foto)?
+1339|Game tidak boleh meminta data pribadi.
+1340|Bisakah pemain saling menulis atau berbicara di game-mu?
+1341|Pemain saling berkomunikasi
+1342|Apakah game-mu menampilkan iklan atau tautan pembelian?
+1343|Iklan atau pembelian
+1344|Untuk semua orang
+1345|Mulai 7 tahun
+1346|Mulai 12 tahun
+1347|Mulai 16 tahun
+1348|Khusus dewasa
+1349|Situs resmi game
+1350|Halaman wiki game
+1351|Beri donasi
+1352|Toko lain
+1353|Bahasa lain
+1354|Satu pemain
+1355|Beberapa pemain di layar yang sama
+1356|Kurang dari 5 menit
+1357|5 sampai 15 menit
+1358|15 menit sampai 1 jam
+1359|Lebih dari satu jam
+1360|Ya, sebagai bantuan (ide, kode, teks)
+1361|Ya, untuk gambar, suara, atau musik game
+1362|Format model tidak didukung: .

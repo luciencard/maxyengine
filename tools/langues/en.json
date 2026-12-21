@@ -1138,7 +1138,7 @@
  "Retirer de la liste (le dossier n'est pas supprimé)": "Remove from the list (the folder is not deleted)",
  "Ouvrir un dossier de projet…": "Open a project folder…",
  "Ouvrir un fichier .maxycode…": "Open a .maxycode file…",
- "Toutes les langues sont traduites en entier, sauf quelques messages d'erreur. Les blocs gardent leurs noms anglais, comme dans Scratch.": "Every language is fully translated, except for a few error messages. Blocks keep their English names, as in Scratch.",
+ "Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : {0}. Les blocs gardent leurs noms anglais, comme dans Scratch.": "Languages are fully translated, except for a few error messages. Menus and buttons only: {0}. Blocks keep their English names, as in Scratch.",
  ". Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.": ". The wind pushes the rain, the clouds and the trees and raises the chop. Moon phase: 0 new, 0.25 first quarter, 0.5 full.",
  "Mesurer 600 images d'un trajet toujours identique ; le résultat s'affiche dans la Console": "Measure 600 frames of a path that is always the same; the result is shown in the Console",
  "Mesurer 600 images sur un trajet toujours identique ; le résultat s'affiche dans la Console": "Measure 600 frames of a path that is always the same; the result is shown in the Console",

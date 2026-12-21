@@ -1139,7 +1139,7 @@
 "Retirer de la liste (le dossier n'est pas supprimé)":"Ta bort från listan (mappen tas inte bort)",
 "Ouvrir un dossier de projet…":"Öppna en projektmapp…",
 "Ouvrir un fichier .maxycode…":"Öppna en .maxycode-fil…",
-"Toutes les langues sont traduites en entier, sauf quelques messages d'erreur. Les blocs gardent leurs noms anglais, comme dans Scratch.":"Alla språk är helt översatta, utom några felmeddelanden. Blocken behåller sina engelska namn, som i Scratch.",
+"Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : {0}. Les blocs gardent leurs noms anglais, comme dans Scratch.":"Språken är helt översatta, utom några felmeddelanden. Endast menyer och knappar: {0}. Blocken behåller sina engelska namn, som i Scratch.",
 ". Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.":". Vinden driver regnet, molnen och träden och rör upp havet. Månfas: 0 nymåne, 0.25 första kvarteret, 0.5 fullmåne.",
 "Mesurer 600 images d'un trajet toujours identique ; le résultat s'affiche dans la Console":"Mäter 600 bildrutor av en alltid likadan väg; resultatet visas i Konsolen",
 "Mesurer 600 images sur un trajet toujours identique ; le résultat s'affiche dans la Console":"Mäter 600 bildrutor av en alltid likadan väg; resultatet visas i Konsolen",

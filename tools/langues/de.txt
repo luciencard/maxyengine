@@ -1137,7 +1137,7 @@
 1136|Aus der Liste entfernen (der Ordner wird nicht gelöscht)
 1137|Einen Projektordner öffnen…
 1138|Eine .maxycode-Datei öffnen…
-1139|Alle Sprachen sind vollständig übersetzt, bis auf einige Fehlermeldungen. Die Blöcke behalten ihre englischen Namen, wie in Scratch.
+1139|Die Sprachen sind vollständig übersetzt, bis auf einige Fehlermeldungen. Nur Menüs und Schaltflächen: {0}. Die Blöcke behalten ihre englischen Namen, wie in Scratch.
 1140|. Der Wind treibt Regen, Wolken und Bäume an und wühlt das Meer auf. Mondphase: 0 Neumond, 0.25 erstes Viertel, 0.5 Vollmond.
 1141|Misst 600 Bilder eines immer gleichen Wegs; das Ergebnis erscheint in der Konsole
 1142|Misst 600 Bilder eines immer gleichen Wegs; das Ergebnis erscheint in der Konsole

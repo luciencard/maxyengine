@@ -1139,7 +1139,7 @@
 "Retirer de la liste (le dossier n'est pas supprimé)":"برداشتن از فهرست (پوشه حذف نمی‌شود)",
 "Ouvrir un dossier de projet…":"باز کردن پوشهٔ پروژه…",
 "Ouvrir un fichier .maxycode…":"باز کردن فایل .maxycode…",
-"Toutes les langues sont traduites en entier, sauf quelques messages d'erreur. Les blocs gardent leurs noms anglais, comme dans Scratch.":"همهٔ زبان‌ها کامل ترجمه شده‌اند، جز چند پیام خطا. بلوک‌ها مانند Scratch نام انگلیسی خود را نگه می‌دارند.",
+"Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : {0}. Les blocs gardent leurs noms anglais, comme dans Scratch.":"زبان‌ها کامل ترجمه شده‌اند، جز چند پیام خطا. فقط منوها و دکمه‌ها: {0}. بلوک‌ها مانند Scratch نام انگلیسی خود را نگه می‌دارند.",
 ". Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.":". باد باران، ابرها و درخت‌ها را می‌راند و دریا را پرتلاطم می‌کند. حالت ماه: 0 ماه نو، 0.25 تربیع اول، 0.5 ماه کامل.",
 "Mesurer 600 images d'un trajet toujours identique ; le résultat s'affiche dans la Console":"600 فریم از مسیری همیشه یکسان را اندازه می‌گیرد؛ نتیجه در کنسول می‌آید",
 "Mesurer 600 images sur un trajet toujours identique ; le résultat s'affiche dans la Console":"600 فریم از مسیری همیشه یکسان را اندازه می‌گیرد؛ نتیجه در کنسول می‌آید",

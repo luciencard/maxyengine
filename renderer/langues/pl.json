@@ -1139,7 +1139,7 @@
 "Retirer de la liste (le dossier n'est pas supprimé)":"Usuń z listy (folder nie jest usuwany)",
 "Ouvrir un dossier de projet…":"Otwórz folder projektu…",
 "Ouvrir un fichier .maxycode…":"Otwórz plik .maxycode…",
-"Toutes les langues sont traduites en entier, sauf quelques messages d'erreur. Les blocs gardent leurs noms anglais, comme dans Scratch.":"Wszystkie języki są przetłumaczone w całości, oprócz kilku komunikatów o błędach. Bloki zachowują angielskie nazwy, jak w Scratchu.",
+"Les langues sont traduites en entier, sauf quelques messages d'erreur. Menus et boutons seulement : {0}. Les blocs gardent leurs noms anglais, comme dans Scratch.":"Języki są przetłumaczone w całości, oprócz kilku komunikatów o błędach. Tylko menu i przyciski: {0}. Bloki zachowują angielskie nazwy, jak w Scratchu.",
 ". Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.":". Wiatr pcha deszcz, chmury i drzewa i burzy morze. Faza księżyca: 0 nów, 0.25 pierwsza kwadra, 0.5 pełnia.",
 "Mesurer 600 images d'un trajet toujours identique ; le résultat s'affiche dans la Console":"Mierzy 600 klatek zawsze tej samej trasy; wynik pojawia się w Konsoli",
 "Mesurer 600 images sur un trajet toujours identique ; le résultat s'affiche dans la Console":"Mierzy 600 klatek zawsze tej samej trasy; wynik pojawia się w Konsoli",
