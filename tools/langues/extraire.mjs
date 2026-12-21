@@ -1,6 +1,7 @@
 // Relève les textes français de l'éditeur : node tools/langues/extraire.mjs  → tools/langues/fr.json
 // Un texte avec une partie variable devient « {0} objets ». Le traducteur (renderer/i18n.js) lit les mêmes clés.
-import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import * as acorn from 'acorn';
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
+const acorn = createRequire(import.meta.url)('../../vendor/acorn/acorn.js');
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), R = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const JS = ['studio', 'editor', 'plugins', 'publish', 'sound-studio', 'anim-editor', 'ui-editor', 'store', 'export', 'scene-view3d', 'scene-view2d', 'maxy-catalog', 'maxy-perf', 'sc3d-fx', 'sc3d-nature', 'sc3d-core', 'sc3d-terrain'].map(f => `renderer/${f}.js`), HTML = ['hub', 'studio', 'editor'].map(f => `renderer/${f}.html`);
 const found = new Map(), V = '\u0001';
