@@ -1,0 +1,1363 @@
+0|Caută proiecte
+1|Răsfoiește
+2|Proiecte
+3|Învață
+4|Deschide
+5|Proiect nou
+6|Învață MaxyEngine
+7|Trei tipuri de proiecte
+8|: scena Scratch, cu personaje și costumele lor.
+9|: o scenă în trei dimensiuni cu obiecte, lumini, o cameră, fizică și modele importate.
+10|Aplicație
+11|: butoane, texte și câmpuri de introducere.
+12|Organizat ca un motor de jocuri
+13|În stânga,
+14|Ierarhia
+15|(obiectele din scenă), în mijloc vederile
+16|Scenă
+17|Joc
+18|, în dreapta
+19|Inspectorul
+20|Proiect
+21|Consolă
+22|Codul
+23|Fiecare obiect poate avea un script, în limbajul care îți place:
+24|(apropiat de Rust, recomandat când creezi cu o IA). În MaxyCode, primul bloc este adesea
+25|, care înlocuiește steagul verde. În 3D, blocuri noi mută obiectele:
+26|Importă resurse
+27|Trage fișierele în panoul Proiect sau apasă Importă: modele 3D
+28|, imagini și sunete. Apoi trage un model în vederea Scenă ca să-l adaugi.
+29|Scurtături esențiale
+30|pornește sau oprește ·
+31|salvează ·
+32|anulează ·
+33|duplică ·
+34|mută, rotește, scalează ·
+35|încadrează selecția
+36|Partajează un proiect
+37|Fișier > Exportă creează un singur fișier
+38|cu tot proiectul. Ca să-l deschizi pe alt calculator: butonul Deschide sau dublu clic pe fișier.
+39|Tipul proiectului
+40|Nume
+41|Locație
+42|Proiectul este un dosar: scene, scripturi
+43|și resurse. Se exportă într-un singur fișier
+44|Anulează
+45|Creează proiectul
+46|Joacă (Ctrl+P)
+47|Pauză (Ctrl+Shift+P)
+48|Cadrul următor (Ctrl+Alt+P)
+49|Rulează în modul depanare (F5): puncte de oprire, pas cu pas, variabile
+50|Bara de pluginuri
+51|Proiecte recente
+52|Exportă tot proiectul într-un fișier .maxycode
+53|Creează un obiect
+54|Caută
+55|Mână (Q)
+56|Mută (W)
+57|Rotește (E)
+58|Scalează (R)
+59|Spațiul gizmo-ului
+60|Aliniere (ține apăsat Ctrl când muți)
+61|Arată grila
+62|Încadrează selecția (F)
+63|Timp pe cadru, CPU, GPU, memorie (F3)
+64|Maximizează în timpul jocului
+65|Fără sunet
+66|Trimite elementul în spatele celorlalte
+67|Adu elementul în fața celorlalte
+68|Caută (copac, mașină, explozie…)
+69|Continuă (F8)
+70|Linia următoare (F10)
+71|Oprește jocul
+72|Grupează mesajele identice
+73|Golește consola la pornire
+74|Descarcă pachete: materiale, ceruri, modele, proiecte
+75|Fișier
+76|Editare
+77|Resurse
+78|Obiect
+79|Componentă
+80|Fereastră
+81|Pluginuri
+82|Ajutor
+83|Exportă
+84|Global
+85|Aliniere
+86|Grilă
+87|Încadrează
+88|Ecran 4:3 (480 × 360)
+89|Profiler
+90|Măsoară
+91|Maximizează la pornire
+92|Sunet
+93|Se încarcă motorul…
+94|Jocul tău va apărea aici
+95|Apasă Joacă (Ctrl+P) ca să-l pornești.
+96|Pornește jocul
+97|Adaugă:
+98|Text
+99|Buton
+100|Imagine
+101|Bară
+102|Panou
+103|În spate
+104|În față
+105|Trage ca să muți · Colțuri: redimensionare · Dublu clic: editează textul · Del: șterge
+106|Depanator
+107|Animație
+108|Bibliotecă
+109|Importă
+110|Creează
+111|Continuă
+112|Linia următoare
+113|Oprește
+114|Golește
+115|Grupează
+116|Golește la pornire
+117|Plasează fișierele aici ca să le imporți
+118|Se încarcă biblioteca…
+119|Mai multe pachete…
+120|Gata
+121|Meniu principal
+122|Proiecte recente, proiect nou, deschide
+123|Configurație de rulare
+124|Rulează „Joc” (Shift+F10)
+125|Oprește (Ctrl+F2)
+126|Exportă în .sb3
+127|Caută peste tot (Shift de două ori)
+128|Setări
+129|Proiect (Alt+1)
+130|Structură (Alt+7)
+131|Rulare (Alt+4)
+132|Probleme (Alt+6)
+133|Jurnal (Alt+F12)
+134|Personaj nou
+135|Reîncarcă de pe disc
+136|Ascunde
+137|Verificări ale fișierului
+138|Rulare
+139|Deschide dosarul proiectului
+140|Scrie ca să cauți
+141|Caută peste tot
+142|Shift
+143|Mergi la fișier
+144|Fișiere recente
+145|Ins
+146|Se încarcă motorul Scratch…
+147|Rulare
+148|Probleme
+149|Jurnal
+150|Sincronizat cu discul
+151|4 spații
+152|Tot
+153|Fișiere
+154|Scripturi
+155|Acțiuni
+156|Șterge
+157|Studioul de sunet este disponibil în aplicația desktop MaxyEngine.
+158|Scenă salvată
+159|Anulat
+160|Refăcut
+161|Cub
+162|Sferă
+163|Cilindru
+164|Con
+165|Capsulă
+166|Plan
+167|Tor
+168|Oprește jocul ca să editezi scena.
+169|Obiect gol
+170|Lumină
+171|Cameră
+172|Model
+173|Teren
+174|Particule
+175|Ocean
+176|Copac
+177|Personaj
+178|„{0}” creat
+179|„{0}” șters
+180|Imposibil: acest obiect este un părinte al țintei.
+181|Element
+182|Codul aplicației este în scriptul „Aplicație”. Poți adăuga și personaje.
+183|Scena este goală.
+184|Apasă + ca să creezi un obiect.
+185|Personaj cu {0}
+186|Obiecte 3D
+187|Lumini
+188|Lumină punctiformă
+189|Reflector
+190|Lumină direcțională
+191|Model 3D (din resurse)…
+192|Lume
+193|Rocă (pietricică sau spartă)
+194|Rocă
+195|Copac (generat)
+196|Ocean (valuri realiste)
+197|Lac (apă liniștită)
+198|Lac
+199|Importă mai întâi un model (.glb, .gltf, .obj, .fbx...) în panoul Proiect.
+200|Adaugă un model 3D
+201|Adaugă
+202|Deschide scriptul
+203|Redenumește
+204|Duplică
+205|Del
+206|Încadrează în vederea Scenă
+207|Deschide {0}
+208|Adaugă un script…
+209|Aplică la prefab
+210|Creează un prefab
+211|Desprinde de părinte
+212|Copil: {0}
+213|Elimină componenta
+214|Activ
+215|Vizibil
+216|Script
+217|{0}Deschide
+218|{0}Script nou
+219|Deschide în {0}
+220|Script JavaScript: rulează așa cum este în motor, fără traducere.
+221|Script Python 3: pachetul maxycode este deja instalat (from maxycode import Script, maxy).
+222|Script Rattle: tipuri verificate înainte de pornire, contracte verificate în timpul jocului.
+223|Script C++: compilat în WebAssembly când pornești jocul.
+224|Script C#: compilat când pornești jocul, apoi rulat de .NET.
+225|Transformare
+226|Poziție
+227|Rotație
+228|Scară
+229|Randare
+230|Formă
+231|Culoare
+232|Textură
+233|Opacitate
+234|Relief
+235|Intensitatea reliefului
+236|Hartă de rugozitate
+237|Hartă de metalicitate
+238|Repetare (m)
+239|Metal
+240|Rugozitate
+241|Umbre
+242|Proiectează
+243|Primește
+244|fără nume
+245|Model 3D
+246|Formate: glb, gltf, obj, fbx, stl, ply, dae. Folosește
+247|ca să redai o animație.
+248|Animații
+249|Tip
+250|Punctiformă
+251|Direcțională
+252|Intensitate
+253|Rază de acțiune
+254|Ridică
+255|Coboară
+256|Netezește
+257|Aplatizează
+258|{0}Altul
+259|Schimbarea reliefului, a seminței sau a înălțimii reconstruiește terenul (Ctrl+Z ca să revii).
+260|Sculptează
+261|Saturație
+262|Obiectele cu fizică merg pe relief. Bloc:
+263|Sămânță
+264|Un peisaj complet diferit
+265|Alt relief de același fel
+266|Peisaj generat: {0}. Apasă „Altul” ca să-l schimbi.
+267|Înălțime
+268|Mărime
+269|Detaliu
+270|Scăzut
+271|Mediu
+272|Ridicat
+273|Foarte ridicat
+274|Extrem
+275|Eroziune
+276|Orizont
+277|Peisajul continuă în depărtare (decor)
+278|Sol deformabil
+279|Nisipul se adâncește (urme, pași)
+280|Rază
+281|Forță
+282|Apasă și trage pe teren în vederea Scenă. Esc ca să oprești sculptarea.
+283|Alege o unealtă, apoi pictează relieful în vederea Scenă.
+284|Nisip
+285|Iarbă
+286|Rocă
+287|Zăpadă
+288|Nivelul nisipului
+289|Nivelul zăpezii
+290|Cu fizică, o rocă se rostogolește și alunecă, și se afundă în nisipul terenurilor „deformabile”. Ca s-o spargi: blocul
+291|, sau în JavaScript
+292|Mărime (m)
+293|Spargibilă
+294|Se rupe în două în timpul jocului
+295|Fiecare sămânță dă alt copac din aceeași specie. Se mișcă în vântul cerului realist. Pluginul „Natură”: păduri și terenuri întregi.
+296|Specie
+297|Apă
+298|Valuri
+299|Aspect
+300|Fizică
+301|Vremea (Mediu > Natură) face valurile mai mari sau mai liniștite. Blocuri:
+302|Activat
+303|Înălțime (m)
+304|Lungime (m)
+305|Viteză
+306|Direcție (°)
+307|Creste ascuțite
+308|Apă adâncă
+309|Creste
+310|Spumă
+311|Pe creste
+312|Reflexii
+313|Nori și obiecte în apă
+314|Mare până la capătul lumii
+315|Plutire
+316|Obiectele cu fizică plutesc
+317|Stropi
+318|Picături când tragi sau cazi
+319|La pornire
+320|Stropii obiectelor care cad în apă la pornire
+321|Suprafață reactivă
+322|Unde la impact
+323|O gravitație negativă face particulele să urce (foc, fum). Blocuri:
+324|Presetare
+325|(personalizat)
+326|Cel al presetării
+327|Puncte moi
+328|Fum luminat
+329|Flăcări
+330|Minge de foc
+331|Scântei
+332|Picături de apă
+333|Fulgi de zăpadă
+334|Sânge
+335|Moloz
+336|Redare
+337|La pornire
+338|Buclă
+339|Pe secundă
+340|Rafală
+341|Durată de viață
+342|Direcție
+343|Sus
+344|Jos
+345|Împrăștiere
+346|Mărime inițială
+347|Mărime finală
+348|Culoare inițială
+349|Culoare finală
+350|Gravitație
+351|Frânare
+352|Punct
+353|Disc
+354|Zonă pătrată
+355|Luminos
+356|Normal
+357|Câmp vizual
+358|Principală
+359|Jocul folosește această cameră
+360|Coliziune
+361|Obiectele cu fizică nu trec prin acest obiect. Cutia lui de încadrare este folosită de blocurile
+362|Obiectul cade și se sprijină pe obiectele cu coliziune. Blocuri utile:
+363|Ricoșeu
+364|Masă 0: calculată din mărime. Un obiect mutat de un script rămâne singur în picioare.
+365|Masă (kg)
+366|Frecare
+367|Rămâne în picioare
+368|Nu se răstoarnă niciodată
+369|{0}Adaugă o componentă
+370|{0}Adaugă
+371|Mută în sus
+372|Elimină
+373|Niciunul
+374|Transformare 2D
+375|Mărime %
+376|În toate direcțiile
+377|Nu roti
+378|Se poate trage
+379|În timpul jocului
+380|Costume
+381|Sunete
+382|{0}Adaugă o animație
+383|Fundaluri
+384|Pune primul
+385|Fundal alb
+386|Dosar
+387|Format
+388|Setările scenei
+389|Mediu
+390|Cer (sus)
+391|Cer (orizont)
+392|Lumină ambientală
+393|Soare
+394|Umbre îndepărtate
+395|Vizibile la 120 m în loc de 30
+396|Modele îndepărtate
+397|Simplificate, fără diferență peste un pixel
+398|Ceață
+399|Activată
+400|Început
+401|Sfârșit
+402|Motor de fizică
+403|Clasic
+404|Rapier: obiectele se răstoarnă, se rostogolesc și se stivuiesc cu forma lor reală. Același rezultat pe un PC lent sau rapid.
+405|Clasic: cutii în picioare care nu se răstoarnă. Jocurile existente păstrează această setare.
+406|Cer fotografic
+407|Fotografie
+408|Luminozitate
+409|Rotație (°)
+410|Estomparea fundalului
+411|Așezat ca în fotografie
+412|Cerul realist (Natură) este activ: el înlocuiește fotografia.
+413|Fotografia luminează toată scena și apare în reflexii.
+414|Instalează un pachet de ceruri în Pluginuri, Magazin, sau plasează un fișier .hdr în proiect.
+415|Natură
+416|Zi și noapte care trec: ore pe minut de joc (0 = ora rămâne fixă). Furtuna aduce fulgere și valuri mari, ploaia și zăpada cad în jurul camerei. Blocuri:
+417|Cer realist
+418|Soare, lună, stele și nori reali
+419|Oră
+420|Zi și noapte care trec
+421|Vreme
+422|Orientarea soarelui (°)
+423|Arată
+424|Nori
+425|Stele
+426|Lună
+427|Nori volumetrici
+428|Nori adevărați prin care poți zbura
+429|Baza norilor (m)
+430|Vânt (m/s)
+431|Direcția vântului (°)
+432|Sol ud, zăpadă pe sol
+433|Ploaia face bălți, zăpada acoperă solul
+434|Faza lunii
+435|Scriptul lumii
+436|Acest script nu aparține niciunui obiect: ideal pentru variabilele comune și regulile jocului.
+437|Adaugă o componentă
+438|Script existent…
+439|Script nou
+440|Sunetele proiectului
+441|Imaginile proiectului
+442|Niciun fișier: importă unul
+443|Importă…
+444|MB
+445|KB
+446|Cale
+447|se încarcă…
+448|Adaugă în scenă
+449|Fundal
+450|Arată în exploratorul de fișiere
+451|Resursă
+452|Acest model nu poate fi citit:
+453|Niciun fișier găsit.
+454|Dosar gol. Plasează fișiere aici sau apasă Importă.
+455|Modele 3D: glb, gltf, obj, fbx, stl, ply, dae. Imagini: png, jpg, svg. Sunete: mp3, wav, ogg.
+456|Se convertește {0} în KTX2…
+457|Aplicat pe {0} obiect(e) din scenă.
+458|Alege-l în „Textură”.
+459|{0} nu a putut fi convertit: {1}
+460|Personaj nou cu această imagine
+461|Creează o versiune KTX2
+462|Redenumește…
+463|Copiază calea
+464|Cale copiată:
+465|Mutat: {0} → {1}
+466|Muți „{0}” în coșul de gunoi?
+467|Mutat în coșul de gunoi: {0}
+468|Importat: {0}
+469|{0} fișiere importate
+470|Script MaxyCode
+471|Muzică sau efect sonor
+472|Numele dosarului
+473|Dosar nou
+474|Cer aplicat: {0}
+475|Materialul „{0}” pus pe „{1}”
+476|Textură aplicată pe „{0}”
+477|Costum adăugat la „{0}”
+478|Această resursă nu poate fi plasată aici.
+479|Limbă
+480|MaxyCode (.mc, blocuri ca text, simplu)
+481|JavaScript (.js, cel mai rapid, VS Code)
+482|Python (.py, Python 3, maxycode deja instalat)
+483|Rattle (.rt, tipuri și contracte verificate, ideal cu o IA)
+484|C++ (.cpp, compilat, pentru calcule grele cu zecimale)
+485|C# (.cs, .NET, aceeași formă ca în Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++ și C# se pot amesteca într-un joc: împart variabilele Scenei, mesajele și interfața.
+487|Există deja un script cu acest nume: este refolosit.
+488|Editorul de cod încă se încarcă.
+489|Fișier negăsit: {0}
+490|Scripturile C++ au nevoie de compilatorul Clang: 27 MB de descărcat o dată de pe npm, 104 MB pe disc.
+491|Scripturile C# au nevoie de .NET și de compilatorul Microsoft: 47 MB de descărcat o dată de pe nuget.org, 35 MB pe disc. Un joc cu C# are cu aproximativ 9 MB mai mult.
+492|Se instalează {0}
+493|Instalează {0}
+494|{0} Windows nu este modificat: totul rămâne în datele MaxyEngine.
+495|Descarcă
+496|Mai târziu
+497|{0} este instalat.
+498|Totul este salvat
+499|Interfață
+500|Modele 3D
+501|Materiale
+502|Ceruri
+503|Texturi
+504|Bibliotecă negăsită:
+505|Toate pachetele
+506|{0}, licență CC0: utilizare liberă, chiar și într-un joc publicat.
+507|{0} element(e){2}
+508|Vezi pachetele
+509|Niciun material instalat. Pachetele conțin suprafețe fotografiate: lemn, piatră, metal, țesătură…
+510|Niciun cer instalat. Pachetele conțin ceruri fotografiate care luminează toată scena.
+511|Arată mai mult ({0})
+512|Apasă pe un element, dublu clic ca să-l adaugi.
+513|Folosește ca cer
+514|Pune pe „{0}”
+515|{0}Ascultă
+516|Adaugă în proiect
+517|Oprește jocul ca să editezi proiectul.
+518|Material adăugat în proiect. Selectează un cub, un plan sau altă formă ca să-l pui.
+519|„{0}” adăugat în scenă.
+520|Personajul „{0}” adăugat.
+521|„{0}” adăugat în proiect: {1}
+522|Bibliotecă: {0}
+523|Scripturi C# compilate
+524|{0} compilat
+525|{0} în {1} s.
+526|{0} eroare/erori: scripturile în cauză nu sunt încărcate.
+527|Compilare reușită, fără erori.
+528|Scenă negăsită: „{0}”. Scenele proiectului: {1}.
+529|Scena „{0}”
+530|Nu se poate schimba scena:
+531|Oprește jocul ca să schimbi scena.
+532|Scena „{0}” deschisă
+533|Oprește jocul ca să creezi o scenă.
+534|Numele scenei noi
+535|Nivelul {0}
+536|Există deja o scenă cu acest nume.
+537|(început)
+538|Nicio altă scenă
+539|„{0}” este scena de început.
+540|Prefab
+541|Instanță a
+542|{0}Aplică la prefab
+543|{0}Actualizează instanțele
+544|{0}Desprinde de prefab
+545|Numele prefabului
+546|Prefab creat: {0}. Dă dublu clic pe el (panoul Proiect) ca să pui mai multe.
+547|Prefab ilizibil.
+548|Acest prefab este făcut pentru un proiect {0}.
+549|Instanță a „{0}” plasată
+550|Prefabul „{0}” actualizat. „Actualizează instanțele” copiază aceste schimbări în celelalte.
+551|{0} instanță/instanțe ale „{2}” actualizate.
+552|Vederea Joc (jocul rulează)
+553|Vederea Scenă (jocul este oprit)
+554|Joc oprit.
+555|Disponibil în aplicația desktop MaxyEngine.
+556|Neinstalat pe acest calculator
+557|Conectat la MaxyEngine
+558|Instalat, încă neconectat
+559|Deconectează
+560|Conectează
+561|Serverul MCP MaxyEngine
+562|Claude Code (aplicație și CLI) au aceeași setare, la fel și Codex (aplicație și CLI): conectarea unuia îi conectează pe amândoi.
+563|După „Conectează”, deschide o sesiune nouă a asistentului și cere-i de exemplu: „În MaxyEngine, adaugă un inamic care urmărește jucătorul”. MaxyEngine trebuie să rămână deschis ca să ruleze jocul și să facă capturi de ecran.
+564|Alt instrument compatibil MCP:
+565|copiază configurația
+566|Închide
+567|{0} este conectat. {1}
+568|Configurația MCP a fost copiată.
+569|VS Code nu este instalat: Fișier > Instalează VS Code.
+570|Deschis în {0}. Schimbările salvate acolo revin singure aici.
+571|Variabilele Scenei
+572|obiectul care poartă acest script
+573|Oprește jocul ca să editezi interfața.
+574|„{0}” adăugat în interfață
+575|Vizibil la pornire
+576|Poziție și mărime
+577|În procente din ecranul jocului: interfața își păstrează locul oricare ar fi mărimea ferestrei.
+578|Centru X (%)
+579|Centru Y (%)
+580|Lățime (%)
+581|Înălțime (%)
+582|Mărimea textului
+583|Culoarea textului
+584|Stil
+585|Îngroșat
+586|Umbră
+587|Aliniere
+588|Stânga
+589|Centrat
+590|Dreapta
+591|Valoare (%)
+592|Culoarea barei
+593|Fundal
+594|Rotunjire
+595|Aspect
+596|În cod
+597|Textul „{0}”
+598|{0}Editează clipul
+599|Blocuri:
+600|Clip
+601|Pornire
+602|Rulează când începe jocul
+603|Clip ilizibil: {0}
+604|Clip salvat
+605|Numele clipului nou
+606|Clip creat: {0}. Pune cursorul, mută obiectul, apoi „Cheie” (K).
+607|Sculptare: apasă și trage pe teren. Esc ca să oprești.
+608|{0} punct(e) de oprire
+609|Punct de oprire: apasă ca să-l elimini
+610|În pauză: {0}, linia {1} ({2})
+611|Jocul este oprit.
+612|Apasă în marginea unui script (în stânga numerelor de linie) ca să pui un punct de oprire, apoi pornește cu {0} Depanare (F5).
+613|Jocul rulează fără modul depanare.
+614|Oprește-l și pornește-l din nou cu Depanare (F5) ca să folosești punctele de oprire.
+615|În pauză
+616|Rulează
+617|· {0} cadre/s · {1} linii/s · {2} punct(e) de oprire
+618|Încă nicio variabilă.
+619|{0}, linia {1}
+620|Rulează în modul depanare ca să vezi liniile executate cel mai des.
+621|Variabile
+622|Profiler: liniile executate cel mai des
+623|Variabilele sunt afișate cât timp jocul rulează.
+624|Nimic de afișat.
+625|Valoare nouă pentru „{0}”
+626|Motorul jocului nu răspunde.
+627|Motorul jocului este gata.
+628|Script negăsit: {0}
+629|Două obiecte se numesc „{0}”: doar primul își rulează scriptul. Redenumește-l pe celălalt.
+630|Două personaje se numesc „{0}”.
+631|Se compilează…
+632|Mod depanare: {0} punct(e) de oprire. F8 continuă, F10 linia următoare.
+633|Nu se poate porni:
+634|Oprește (Ctrl+P)
+635|Rulează
+636|Fără sunet
+637|Motorul jocului încă se încarcă.
+638|Se măsoară…
+639|Se măsoară performanța…
+640|Nu se poate măsura:
+641|{0} eroare/erori {2}
+642|la ultima rulare
+643|Fără erori
+644|Fără erori la ultima rulare
+645|Local
+646|Proiect nou…
+647|Deschide un proiect…
+648|Scenă nouă…
+649|Deschide o scenă
+650|Setează ca scenă de început
+651|Salvează tot
+652|Cont pentru joc online…
+653|Exportă proiectul (.maxycode)…
+654|Exportă jocul…
+655|Instalează VS Code (gratuit)…
+656|Ecranul de start
+657|Refă
+658|Încadrează selecția
+659|Pauză
+660|Ctrl+Shift+P
+661|Cadrul următor
+662|Importă resurse…
+663|Creează un script
+664|Studio de sunet (muzică, efecte)…
+665|Arată dosarul resurselor
+666|Reîmprospătează
+667|Fișiere reîmprospătate
+668|Selectează mai întâi un obiect
+669|Ctrl+Shift+C
+670|Studio de sunet
+671|Ctrl+Shift+M
+672|Aranjament implicit
+673|Server MCP (Claude Code, Codex, Gemini)…
+674|Ghid de sintaxă (MAXYCODE.md)
+675|Scurtături de tastatură
+676|Site-ul MaxyEngine
+677|Despre MaxyEngine
+678|Motor 2D: Scratch 3 (mașina virtuală TurboWarp, licență MPL-2.0). Motor 3D: three.js.
+679|Proiecte în format .maxycode.
+680|Pornește / oprește
+681|Profilerul jocului
+682|Anulează / refă
+683|Unelte Mână / Mută / Rotește / Scalează
+684|Rotește camera scenei
+685|Clic dreapta
+686|Deplasare în scenă
+687|Clic dreapta + WASD
+688|Panoramare
+689|Clic pe rotiță
+690|Aliniere la mutare
+691|Obiect gol nou
+692|Proiect exportat:
+693|Niciun alt proiect
+694|Deschide dosarul
+695|Reîncărcat de pe disc: {0}
+696|Scena a fost reîncărcată de pe disc.
+697|Scenă ilizibilă:
+698|Bloc 3D
+699|Bloc de interfață
+700|Obiect din scenă
+701|Linia {0}, coloana {1}
+702|Proiectul {0}.x a fost convertit în formatul 1.2 (s-a creat o scenă 2D).
+703|Clic: selectează · Clic dreapta: rotește · Clic dreapta + WASD: deplasare · Rotiță: zoom · W E R: unelte
+704|Trage un personaj ca să-l așezi · Săgeți: mută cu un pixel · Ctrl: aliniere la 10
+705|Proiect deschis: {0}
+706|Structură
+707|Deschide un fișier .sc ca să-i vezi scripturile.
+708|Niciun script în acest fișier.
+709|Nesalvat
+710|Închide (Ctrl+F4)
+711|Salvat: {0}
+712|{0} salvat
+713|{0} fișiere salvate
+714|Modificat pe disc, reîncărcat
+715|Motorul Scratch nu răspunde.
+716|Motorul Scratch este gata.
+717|Rulare încheiată.
+718|Nu se poate scrie fișierul .sb3:
+719|Compilare reușită:
+720|{0} eroare/erori în acest fișier
+721|Nicio problemă în acest fișier
+722|{0} Nicio problemă. Rulează jocul ca să verifici tot proiectul.
+723|{0} Se pornește „Joc” ({1})…
+724|{0} eroare/erori
+725|Eroare
+726|{0}Transformare
+727|{0}Randare
+728|Costum
+729|Clone
+730|Rulează jocul ca să creezi acest personaj în scenă.
+731|{0}Scenă
+732|Personaje
+733|Da
+734|Nu
+735|Numele personajului nou
+736|Acest personaj există deja.
+737|Personaj creat: {0}
+738|Ștergi definitiv „{0}”?
+739|Șters: {0}
+740|Exportat: {0}
+741|Exportat în .sb3: {0}
+742|Modul turbo pornit
+743|Modul turbo oprit
+744|Salvează
+745|Exportă în .sb3…
+746|Proiecte (ecranul de start)
+747|Închide fila
+748|Navigare
+749|Mergi la fișier…
+750|Mergi la linie…
+751|Mergi la linie
+752|Rulează „Joc”
+753|Pornește sau oprește modul turbo
+754|Vizualizare
+755|Fereastra jocului
+756|Text mai mare
+757|Text mai mic
+758|Arată sau ascunde minimapa
+759|Ghid de sintaxă ScratchCode
+760|Deschide…
+761|Deschide dosarul în exploratorul de fișiere
+762|Configurații de rulare
+763|Joc (steagul verde)
+764|Oprește modul turbo
+765|Pornește modul turbo
+766|Mărimea textului: {0} (mai mare)
+767|Ascunde minimapa
+768|Arată minimapa
+769|Niciun rezultat.
+770|Oprește jocul înainte să editezi scena.
+771|Pluginuri: listă ilizibilă.
+772|Pluginul „{0}” ignorat: {1}
+773|Plugin încărcat: {0} {1}
+774|Pluginul „{0}” nu a fost încărcat: {1}
+775|Probleme înainte de export
+776|{0} problemă/probleme găsite de pluginuri:
+777|Exportă oricum
+778|Pluginuri instalate
+779|Niciun plugin activ
+780|Magazin…
+781|Gestionează pluginurile…
+782|Deschide dosarul pluginurilor
+783|Creează un plugin (ghid)
+784|Cont pentru joc online
+785|Camerele multiplayer au nevoie de un cont (Google sau Microsoft). Se deschide o pagină în browser: conectează-te, apoi apasă „Permite MaxyEngine”. Faci asta o singură dată.
+786|Deschide pagina de conectare
+787|Se așteaptă conectarea în browser…
+788|Termină conectarea în browser, apoi revino aici.
+789|Cont conectat.
+790|Numele jocului
+791|Comenzi
+792|Categorie
+793|Alege…
+794|Versiune
+795|Dispozitive
+796|Cont conectat
+797|Deconectează acest cont
+798|Cont deconectat.
+799|Clape
+800|Pian electric
+801|Clavecin
+802|Europa
+803|Orgă
+804|Orgă de biserică
+805|Acordeon
+806|Celestă
+807|Sintetizator solo
+808|Sintetizatoare
+809|Electronică
+810|Bas sintetizat
+811|Pad
+812|Chitară clasică
+813|Corzi ciupite
+814|Chitară folk
+815|Americi
+816|Chitară electrică
+817|Chitară distorsionată
+818|Chitară bas
+819|Contrabas (pizz.)
+820|Harpă
+821|Mandolină
+822|Ukulele
+823|Oceania
+824|Asia de Sud
+825|Asia de Est
+826|Africa
+827|Lamele și clopoței
+828|Vioară
+829|Corzi cu arcuș
+830|Violă
+831|Violoncel
+832|Ansamblu de coarde
+833|Asia Centrală
+834|Lăută cu roată
+835|Flaut
+836|Suflători
+837|Nai
+838|Flaut drept
+839|Clarinet
+840|Oboi
+841|Fagot
+842|Saxofon
+843|Cimpoi
+844|Trompetă
+845|Alămuri
+846|Corn
+847|Secție de alămuri
+848|Asia de Sud-Est
+849|Clopote tubulare
+850|Clopoței
+851|Bol tibetan
+852|Asia
+853|Cor (aah)
+854|Voci
+855|Cor (ooh)
+856|Voce solo
+857|Cânt gutural
+858|Baterie
+859|Percuție
+860|Cutie de ritmuri 808
+861|Tobă vorbitoare
+862|Timpane
+863|Percuție mică
+864|Tobă mare
+865|Toba mică
+866|Hi-hat închis
+867|Hi-hat deschis
+868|Tom înalt
+869|Tom grav
+870|Bas
+871|Clopot
+872|Grav
+873|Sus
+874|Jos
+875|Înalt
+876|Rulou
+877|Zurgălăi
+878|Tamburină
+879|Talangă
+880|Do
+881|Re
+882|Re#
+883|Mi
+884|Fa
+885|Sol
+886|La
+887|Si
+888|Monedă, bonus
+889|Săritură
+890|Împușcătură, laser
+891|Explozie
+892|Lovitură, daune
+893|Clic, meniu
+894|Pas
+895|Magie
+896|Suflu, vânt
+897|Înfrângere
+898|Victorie
+899|Muzică
+900|Melodie
+901|Efecte sonore
+902|Instrumente ({0})
+903|Acorduri, bas, melodie și ritm în gamă
+904|+ Pistă
+905|Șterge pista
+906|Numele pistei
+907|Instrument
+908|Volum
+909|Clic: adaugă sau scoate o notă. Shift + clic: lungește nota. Notele gamei sunt mai deschise.
+910|buclă
+911|Tempo
+912|Măsuri
+913|Tonalitate
+914|Gamă
+915|Compune pentru mine
+916|Salvează (WAV + proiect)
+917|Pista {0}
+918|Ștergi pista „{0}”?
+919|Înlocuiești notele primelor trei piste cu o compoziție?
+920|Se creează muzica…
+921|Muzică salvată: assets/sons/{0}.wav ({1} s). Fișierul .maxysong o redeschide în Studioul de sunet.
+922|Muzica nu a putut fi salvată:
+923|Nicio muzică salvată în acest proiect.
+924|Ce muzică deschizi? {0}
+925|Acest fișier de muzică este ilizibil.
+926|Înălțime inițială (Hz)
+927|Înălțime finală (Hz, 0: fixă)
+928|Atac (s)
+929|Susținere (s)
+930|Stingere (s)
+931|Vibrato: viteză (Hz)
+932|Vibrato: adâncime
+933|Salt de notă la (s)
+934|Salt de notă: raport
+935|Repetă (s, 0: nu)
+936|Zgomot
+937|Filtru trece-jos (Hz)
+938|Filtru trece-sus (Hz)
+939|Variază puțin
+940|La întâmplare
+941|Ascultă
+942|Salvează (WAV)
+943|Efect salvat: assets/sons/{0}.wav. Adaugă-l la un obiect (sunet) sau redă-l cu „start sound [{1}]”.
+944|Efectul nu a putut fi salvat:
+945|Scară X
+946|Scară Y
+947|Scară Z
+948|Clip de animație
+949|Înregistrează poza obiectului selectat la momentul cursorului (K)
+950|Șterge cheia selectată
+951|{0}Clip nou
+952|{0}Cheie
+953|Niciun clip deschis.
+954|Selectează un obiect, apoi apasă „Clip nou”. Pune cursorul de timp, mută obiectul în vederea Scenă și apasă „Cheie” (K): MaxyEngine face trecerea între poze.
+955|Durată (s)
+956|Lin
+957|{0} cheie/chei
+958|Obiect:
+959|Selectează un obiect ca să înregistrezi poze
+960|Rulează când începe jocul
+961|Leagă acest clip de „{0}”
+962|Redă
+963|Adaugă un text, un buton, o imagine, o bară sau un panou cu butoanele de mai sus. Sunt afișate peste joc.
+964|Niciun element
+965|Instalat
+966|Conexiune pierdută, se reîncearcă
+967|Se verifică
+968|Se instalează
+969|GB
+970|Pachet instalat: {0}
+971|· mai sunt {0} h
+972|· mai sunt {0} min
+973|· aproape gata
+974|{0} din {1}{2}{3}
+975|· {0} MB/s
+976|Creează un proiect…
+977|Actualizează
+978|Reia
+979|Instalează
+980|Renunță
+981|{0} elemente ·
+982|· {0} deja primite
+983|Plugin nevalid:
+984|Fără conexiune: listă salvată.
+985|Pachete instalate: {0}
+986|Niciun pachet instalat
+987|Un plugin este un program: îți poate citi și modifica proiectele. Instalează-le doar pe cele de la oameni în care ai încredere.
+988|Fișier .maxyplugin…
+989|Dosar…
+990|Se citește magazinul…
+991|Încă nimic instalat.
+992|Nimic de afișat aici. Verifică conexiunea, apoi apasă Reîmprospătează.
+993|Reîncarcă editorul
+994|Plugin instalat: {0}
+995|„{0}” eliminat. Fișierele deja copiate în proiectele tale rămân pe loc.
+996|Magazin
+997|Calculator
+998|Telefon
+999|Magazine
+1000|Un dosar cu jocul ca .exe. Ca să-l partajezi, arhivează dosarul în zip.
+1001|Un pachet .deb (Ubuntu, Debian, Mint) și o arhivă .tar.gz pentru celelalte. Motorul Linux (110 MB) se descarcă prima dată.
+1002|Un .app pentru acest tip de Mac. Ca să-l distribui fără avertizare, semnează-l cu un cont de dezvoltator Apple.
+1003|Fișierul de instalat direct pe un telefon sau o tabletă, cu Android 8 sau mai nou.
+1004|Fișierul cerut de Play Console. Numărul versiunii crește singur după fiecare export.
+1005|Pachetul de trimis la Partner Center: îl semnează Microsoft. Copiază cele trei nume de pe pagina „Identitatea produsului”.
+1006|Un dosar gata pentru SteamPipe: jocul, scripturile de încărcare și instrucțiunile. Doar SteamCMD îți cere parola Steam.
+1007|Creează proiectul Xcode al jocului, îl testează în simulator și construiește .ipa pentru App Store.
+1008|Identificator
+1009|Unic în lume. Nu-l schimba după prima publicare.
+1010|Nr. versiune
+1011|Un număr mai mare la fiecare încărcare într-un magazin
+1012|Ecran
+1013|Peisaj
+1014|Portret
+1015|Ambele
+1016|Joystick tactil
+1017|Automat (dacă jocul citește tastatura)
+1018|Mereu
+1019|Niciodată
+1020|Autor
+1021|Umple tot ecranul
+1022|Ecran complet (F11 pentru comutare)
+1023|Pictogramă
+1024|Prima literă a jocului
+1025|Semnătură
+1026|Salvează o copie…
+1027|Folosește o cheie existentă…
+1028|Numele editorului
+1029|Sisteme
+1030|Deschide în Xcode
+1031|Testează în simulator
+1032|Construiește .ipa
+1033|Negăsit: instalează Xcode din App Store și deschide-l o dată.
+1034|Echipa Apple
+1035|Creează proiectul Xcode
+1036|Cheie gata, păstrată criptată pe acest calculator (SHA-256 {0}…). Păstrează o copie în altă parte: fără ea, jocul nu mai poate fi actualizat niciodată.
+1037|Cheia se creează la primul export. Apoi păstrează o copie în altă parte: fără ea, jocul nu mai poate fi actualizat niciodată.
+1038|Export: imaginea {0} nu poate fi citită, pictograma păstrează prima literă a jocului.
+1039|Se pregătește…
+1040|Exportat: {0}{1}
+1041|Creează mai întâi proiectul Xcode.
+1042|Introdu echipa Apple (Team ID, 10 caractere), apoi creează din nou proiectul Xcode.
+1043|Xcode lucrează…
+1044|Gata:
+1045|Joc pornit pe {0}.
+1046|Proiect deschis în Xcode.
+1047|Exportă jocul
+1048|Închide (Esc)
+1049|Dosarul exporturilor
+1050|Răsfoiește…
+1051|Arată în dosar
+1052|Parola copiei (cel puțin 8 caractere)
+1053|Copie salvată:
+1054|Parola cheii
+1055|Cheie înlocuită.
+1056|Țintire cu mouse-ul
+1057|Apă, vreme, efecte
+1058|Altele
+1059|Timp pe cadru
+1060|CPU
+1061|GPU
+1062|Shadere / materiale
+1063|VRAM estimată
+1064|RAM (editor și joc)
+1065|din care JavaScript
+1066|O măsurătoare rulează deja.
+1067|Măsurat pe {0} cadre, {1}, {2}
+1068|FPS {0} · 1% minime {1} · {2} ms pe cadru
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw calls {0} · triunghiuri {1} · VRAM estimată {2}
+1071|Cost CPU corectat: {0}. Ca să compari două măsurători, folosește acest număr în loc de FPS: depinde foarte puțin de viteza procesorului din acel moment.
+1072|Foc
+1073|Fum
+1074|Ploaie
+1075|Praf
+1076|Cer senin
+1077|Înnorat
+1078|Furtună
+1079|Stejar
+1080|Mesteacăn
+1081|Pin
+1082|Brad
+1083|Palmier
+1084|Cer negăsit sau ilizibil: {0} ({1})
+1085|Model negăsit sau ilizibil: {0} ({1})
+1086|Plat
+1087|Dealuri
+1088|Munți
+1089|Munți înalți
+1090|Vale și râu
+1091|Canion
+1092|Deșert cu mese
+1093|Dune
+1094|Plajă și mare
+1095|Insulă
+1096|Arhipelag
+1097|Faleze
+1098|Vulcan
+1099|Limbă
+1100|Limbă…
+1101|Adaugă o limbă…
+1102|Creează un șablon de tradus…
+1103|Acest fișier de limbă este ilizibil.
+1104|Limba MaxyEngine
+1105|Proiect 2D gol
+1106|O scenă albă, fără personaj și fără cod: pornești de la zero.
+1107|Platformă
+1108|Un jucător cu gravitație, săritură și mișcare.
+1109|O navă care urmărește mouse-ul și trage cu laser.
+1110|Proiect 3D gol
+1111|O cameră și o podea, fără cod: pornești de la zero.
+1112|Aventură 3D
+1113|Un personaj la persoana a treia, platforme și 5 monede de strâns.
+1114|Persoana întâi
+1115|Cameră la persoana întâi, țintire cu mouse-ul și ținte de lovit.
+1116|Realitate virtuală
+1117|Cască VR (WebXR): mergi cu joystickul, rotire în pași, lovește cuburi cu trăgaciul.
+1118|Joc pentru mobil
+1119|Joystick pe ecran și buton Săritură, vibrații: se joacă pe telefon și tabletă.
+1120|Plajă realistă
+1121|Apus, valuri pe nisip, roci de împins și de spart, nisip de săpat.
+1122|Lume deschisă
+1123|Vale erodată, pădure și ciclu zi-noapte, la persoana întâi.
+1124|Șase limbaje
+1125|Șase cuburi, câte un script pe limbaj, care își dau ștafeta. C++ și C# au nevoie de o descărcare (27 și 47 MB).
+1126|Aplicație goală
+1127|Un fundal alb, fără cod: pornești de la zero.
+1128|O întrebare, trei răspunsuri și un scor.
+1129|chiar acum
+1130|acum {0} min
+1131|acum {0} h
+1132|acum {0} z
+1133|Bun venit în MaxyEngine
+1134|Creează un proiect 2D, un proiect 3D sau o aplicație ca să începi,
+1135|sau deschide un proiect existent.
+1136|Scoate din listă (dosarul nu este șters)
+1137|Deschide un dosar de proiect…
+1138|Deschide un fișier .maxycode…
+1139|Toate limbile sunt traduse complet, în afară de câteva mesaje de eroare. Blocurile își păstrează numele englezești, ca în Scratch.
+1140|. Vântul împinge ploaia, norii și copacii și agită marea. Faza lunii: 0 lună nouă, 0.25 primul pătrar, 0.5 lună plină.
+1141|Măsoară 600 de cadre pe un traseu mereu același; rezultatul apare în Consolă
+1142|Măsoară 600 de cadre pe un traseu mereu același; rezultatul apare în Consolă
+1143|Apasă în marginea unui script (în stânga numerelor de linie) ca să pui un punct de oprire, apoi pornește cu
+1144|Depanare (F5).
+1145|Depanare (F5)
+1146|Efecte de imagine
+1147|Efecte
+1148|Activate
+1149|Strălucire
+1150|Pragul strălucirii
+1151|Umbre de contact
+1152|Mărimea umbrei (m)
+1153|Raze de soare
+1154|Adâncime de câmp
+1155|Distanța de focalizare (m)
+1156|Expunere
+1157|Contrast
+1158|Temperatură
+1159|Vinietă
+1160|Granulație
+1161|Lumină emisă
+1162|Culoare emisă
+1163|Vizibile aici și în joc. Cer mai mult plăcii video: lasă la 0 ce nu-ți trebuie. Bloc:
+1164|Dale
+1165|„{0}” creat: alege o dală în Inspector, apoi pictează în scenă
+1166|Lumini 2D activate pentru această scenă (Inspectorul scenei).
+1167|Hartă de dale
+1168|Lumină 2D
+1169|Oprește luminile 2D
+1170|· plină
+1171|În scenă: clic ca să pictezi, clic dreapta ca să ștergi. Umple: toată zona cu aceeași dală.
+1172|În joc, harta este un personaj:
+1173|funcționează. Blocuri:
+1174|Pictează
+1175|Radieră
+1176|Umple
+1177|Se încarcă imaginea…
+1178|Dala aleasă
+1179|Plină: blochează și face umbră
+1180|Imaginea dalelor
+1181|Coloane
+1182|Rânduri
+1183|Colțul stânga-sus X
+1184|Colțul stânga-sus Y
+1185|Dalele pline opresc luminile 2D
+1186|Introdu un număr între 1 și 1000.
+1187|Urmărește personajul
+1188|Halou
+1189|Pâlpâire
+1190|Oprită de dalele pline și de personajele „Umbră”
+1191|Pâlpâire: ca o torță sau un foc. Blocuri:
+1192|Luminile 2D sunt stinse: bifează „Lumini 2D” în Inspectorul scenei (apasă într-un loc gol din scenă).
+1193|Lumini 2D
+1194|Adaugă lumini cu Creează, Lumină 2D. Dalele pline și personajele „Umbră” opresc lumina. Blocuri:
+1195|Întuneric
+1196|Culoarea umbrei
+1197|encoder oprit
+1198|{0}: {1} MB pe placa video în loc de {2} (fișier: {3} MB în loc de {4}){5}. {6}
+1199|, mărime ajustată la {0} × {1}
+1200|Setul de dale al „{0}”: {1}
+1201|Metodă necunoscută.
+1202|{0} anim
+1203|: {0}, linia {1} · obiect
+1204|{0} - MaxyEngine
+1205|Trage un personaj ca să-l așezi · Săgeți: mută cu un pixel · Ctrl: aliniere la 10 · Hartă de dale: clic ca să pictezi, clic dreapta ca să ștergi
+1206|„{0}” este proiectul compilat: deschide-l în ScratchCode, Scratch sau TurboWarp.
+1207|Eveniment necunoscut: {0}
+1208|modulul trebuie să exporte o funcție activate(api).
+1209|Publicare: {0} ({1} %)
+1210|Chestionar de vârstă: răspunde după conținutul real al jocului.
+1211|MaxyEngine pornește jocul câteva secunde ca să facă capturi de ecran. Jocul este online imediat după.
+1212|Publicare
+1213|Joc nou
+1214|Descriere (ce faci în joc)
+1215|Săgeți: mișcare, Spațiu: săritură
+1216|Ai folosit o IA pentru acest joc?
+1217|Credite (muzică, imagini, modele)
+1218|Dă-i un nume jocului tău.
+1219|Descrie jocul în una sau două fraze.
+1220|Alege o categorie.
+1221|Alege cel puțin un dispozitiv.
+1222|numele
+1223|descrierea
+1224|comenzile
+1225|creditele
+1226|Nicio adresă web în {0}.
+1227|Răspunde la toate întrebările chestionarului de vârstă.
+1228|Acest joc nu poate fi publicat pe MaxyGame:
+1229|Publică pe MaxyGame
+1230|Publică jocul meu
+1231|Publicare: capturi ale jocului…
+1232|Joc actualizat pe MaxyGame
+1233|Joc publicat pe MaxyGame
+1234|{0} pe MaxyGame ({1}): {2}
+1235|Joc actualizat
+1236|Joc publicat
+1237|Jocul tău este la zi
+1238|Jocul tău este online
+1239|„{0}” este pe MaxyGame, {1}.
+1240|Ca să-l actualizezi mai târziu: Fișier, apoi Publică pe MaxyGame.
+1241|Deschide pagina jocului
+1242|Publicare imposibilă:
+1243|Publicare pe MaxyGame:
+1244|Publicare imposibilă
+1245|Cont conectat{0}. Servește pentru camerele multiplayer când îți testezi jocul.
+1246|Sintetizator ciupit
+1247|Balalaică
+1248|Conga și bongo
+1249|Hi-hat închis
+1250|Hi-hat deschis
+1251|Ton
+1252|Lovitură
+1253|Conga deschisă
+1254|Conga lovită
+1255|Bongo înalt
+1256|Bongo grav
+1257|Frecat
+1258|Timbal grav
+1259|Timbal înalt
+1260|Clopoței de vânt (mark tree)
+1261|{0} · {1} note
+1262|Poziție X
+1263|Poziție Y
+1264|Poziție Z
+1265|Rotație X
+1266|Rotație Y
+1267|Rotație Z
+1268|Pachetul „{0}”: {1}
+1269|Plugin · versiunea {0}{1}
+1270|Team ID, pe developer.apple.com, pagina Membership
+1271|Export:
+1272|În MaxyEngine: Fișier, apoi Exportă proiectul. Obții un fișier .maxycode.
+1273|Acțiune
+1274|Aventură
+1275|Sandbox
+1276|Luptă
+1277|Împușcături
+1278|Curse
+1279|Groază
+1280|Strategie
+1281|Puzzle
+1282|Logică
+1283|Simulare
+1284|Sport
+1285|Educativ
+1286|Altele
+1287|Există violență în jocul tău?
+1288|Nu, deloc
+1289|Foarte ușoară și nerealistă: se trage în roboți, monștri sau obiecte, fără sânge
+1290|Violență ușoară
+1291|Mai pronunțată: lupte dese cu creaturi sau personaje umane desenate nerealist
+1292|Violență
+1293|Realistă: personaje umane rănite sau ucise, cu puțin sânge
+1294|Violență realistă
+1295|Foarte realistă și intensă: mult sânge, violență detaliată sau gratuită
+1296|Violență intensă
+1297|Jucătorul comite infracțiuni (furturi, mașini furate, fuga de poliție)?
+1298|Puțin, într-un mod comic sau nerealist
+1299|Infracțiuni mărunte
+1300|Da, în mod realist
+1301|Infracțiuni
+1302|Da, este miezul jocului
+1303|Criminalitate
+1304|Jocul tău poate speria?
+1305|Puțin: atmosferă întunecată, mici sperieturi
+1306|Poate speria
+1307|Da: monștri înfricoșători, sperieturi repetate, atmosferă de groază
+1308|Groază intensă, cu scene sângeroase
+1309|Groază intensă
+1310|Ce cuvinte folosește jocul tău?
+1311|Doar cuvinte politicoase
+1312|Câteva tachinări ușoare („slab”, „prost”)
+1313|Tachinări
+1314|Câteva înjurături
+1315|Înjurături
+1316|Multe vulgarități
+1317|Limbaj vulgar
+1318|Insulte pline de ură împotriva unui grup de oameni
+1319|Discursul instigator la ură nu este acceptat, indiferent de vârstă.
+1320|Se văd alcool, tutun sau droguri?
+1321|Da, în decor sau în poveste
+1322|Alcool, tutun sau droguri
+1323|Da, iar jocul arată consumul într-un mod pozitiv
+1324|Consum de droguri
+1325|Există scene de dragoste sau de seducție?
+1326|Puțin: un sărut, personaje îndrăgostite
+1327|Aluzii sexuale, haine provocatoare
+1328|Aluzii sexuale
+1329|Nuditate sau scene sexuale
+1330|Nuditatea și scenele sexuale nu sunt acceptate pe MaxyGame.
+1331|Jocul tău imită jocurile de noroc (cazinou, pariuri, păcănele)?
+1332|Da, doar cu jetoane false
+1333|Jocuri de noroc simulate
+1334|Da, iar cazinoul este miezul jocului
+1335|Cazinou
+1336|Da, cu bani reali
+1337|Jocurile de noroc cu bani reali nu sunt acceptate.
+1338|Jocul tău cere informații personale (nume real, adresă, telefon, fotografie)?
+1339|Un joc nu trebuie să ceară informații personale.
+1340|Jucătorii își pot scrie sau vorbi în jocul tău?
+1341|Jucătorii comunică între ei
+1342|Jocul tău afișează reclame sau linkuri spre cumpărături?
+1343|Reclame sau cumpărături
+1344|Pentru toți
+1345|De la 7 ani
+1346|De la 12 ani
+1347|De la 16 ani
+1348|Doar pentru adulți
+1349|Site-ul oficial al jocului
+1350|Pagina wiki a jocului
+1351|Fă o donație
+1352|Alt magazin
+1353|Altă limbă
+1354|Un jucător
+1355|Mai mulți jucători pe același ecran
+1356|Mai puțin de 5 minute
+1357|5 până la 15 minute
+1358|15 minute până la 1 oră
+1359|Peste o oră
+1360|Da, ca să mă ajute (idei, cod, texte)
+1361|Da, pentru imagini, sunete sau muzici din joc
+1362|Format de model neacceptat: .

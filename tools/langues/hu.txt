@@ -1,0 +1,1363 @@
+0|Projektek keresése
+1|Böngészés
+2|Projektek
+3|Tanulás
+4|Megnyitás
+5|Új projekt
+6|A MaxyEngine megismerése
+7|Háromféle projekt
+8|: a Scratch színpada, szereplőkkel és jelmezeikkel.
+9|: háromdimenziós jelenet tárgyakkal, fényekkel, kamerával, fizikával és importált modellekkel.
+10|Alkalmazás
+11|: gombok, szövegek és beviteli mezők.
+12|Olyan, mint egy játékmotor
+13|Bal oldalon a
+14|Hierarchia
+15|(a jelenet tárgyai), középen a nézetek
+16|Jelenet
+17|Játék
+18|, jobb oldalon az
+19|Felügyelő
+20|Projekt
+21|Konzol
+22|A kód
+23|Minden tárgynak lehet szkriptje, a kedvenc nyelveden:
+24|(a Rusthoz hasonló, ajánlott, ha MI-vel alkotsz). MaxyCode-ban az első blokk gyakran
+25|, amely a zöld zászlót helyettesíti. 3D-ben új blokkok mozgatják a tárgyakat:
+26|Erőforrások importálása
+27|Húzd a fájljaidat a Projekt panelre, vagy kattints az Importálásra: 3D modellek
+28|, képek és hangok. Utána húzz egy modellt a Jelenet nézetbe a hozzáadáshoz.
+29|Fontos billentyűk
+30|indítás vagy leállítás ·
+31|mentés ·
+32|visszavonás ·
+33|kettőzés ·
+34|mozgatás, forgatás, méretezés ·
+35|kijelölés középre
+36|Projekt megosztása
+37|A Fájl > Exportálás egyetlen fájlt készít
+38|az egész projekttel. Másik gépen megnyitáshoz: Megnyitás gomb, vagy dupla kattintás a fájlra.
+39|Projekt típusa
+40|Név
+41|Hely
+42|A projekt egy mappa: jelenetek, szkriptek
+43|és erőforrások. Egyetlen fájlba exportálható
+44|Mégse
+45|Projekt létrehozása
+46|Játék (Ctrl+P)
+47|Szünet (Ctrl+Shift+P)
+48|Következő képkocka (Ctrl+Alt+P)
+49|Futtatás hibakereső módban (F5): töréspontok, lépésenként, változók
+50|Bővítménysáv
+51|Legutóbbi projektek
+52|Az egész projekt exportálása egy .maxycode fájlba
+53|Tárgy létrehozása
+54|Keresés
+55|Kéz (Q)
+56|Mozgatás (W)
+57|Forgatás (E)
+58|Méretezés (R)
+59|Gizmo tere
+60|Illesztés (mozgatás közben tartsd lenyomva a Ctrl-t)
+61|Rács mutatása
+62|Kijelölés középre (F)
+63|Képkockaidő, CPU, GPU, memória (F3)
+64|Teljes méret játék közben
+65|Némítás
+66|Elem a többi mögé
+67|Elem a többi elé
+68|Keresés (fa, autó, robbanás…)
+69|Folytatás (F8)
+70|Következő sor (F10)
+71|Játék leállítása
+72|Azonos üzenetek csoportosítása
+73|Konzol törlése indításkor
+74|Csomagok letöltése: anyagok, egek, modellek, projektek
+75|Fájl
+76|Szerkesztés
+77|Erőforrások
+78|Tárgy
+79|Komponens
+80|Ablak
+81|Bővítmények
+82|Súgó
+83|Exportálás
+84|Globális
+85|Illesztés
+86|Rács
+87|Középre
+88|4:3 kijelző (480 × 360)
+89|Profilozó
+90|Mérés
+91|Teljes méret indításkor
+92|Hang
+93|A motor betöltése…
+94|A játékod itt jelenik meg
+95|Nyomd meg a Játék gombot (Ctrl+P) az indításhoz.
+96|Játék indítása
+97|Hozzáadás:
+98|Szöveg
+99|Gomb
+100|Kép
+101|Sáv
+102|Panel
+103|Hátra
+104|Előre
+105|Húzd a mozgatáshoz · Sarkok: átméretezés · Dupla kattintás: szöveg szerkesztése · Del: törlés
+106|Hibakereső
+107|Animáció
+108|Könyvtár
+109|Importálás
+110|Létrehozás
+111|Folytatás
+112|Következő sor
+113|Leállítás
+114|Törlés
+115|Csoportosítás
+116|Törlés indításkor
+117|Ejtsd ide a fájlokat az importáláshoz
+118|A könyvtár betöltése…
+119|További csomagok…
+120|Kész
+121|Főmenü
+122|Legutóbbi projektek, új projekt, megnyitás
+123|Futtatási beállítás
+124|„Játék” futtatása (Shift+F10)
+125|Leállítás (Ctrl+F2)
+126|Exportálás .sb3-ba
+127|Keresés mindenhol (kétszer Shift)
+128|Beállítások
+129|Projekt (Alt+1)
+130|Szerkezet (Alt+7)
+131|Futtatás (Alt+4)
+132|Problémák (Alt+6)
+133|Napló (Alt+F12)
+134|Új szereplő
+135|Újratöltés lemezről
+136|Elrejtés
+137|Fájlellenőrzések
+138|Futtatás
+139|A projekt mappájának megnyitása
+140|Írj a kereséshez
+141|Keresés mindenhol
+142|Shift
+143|Ugrás fájlra
+144|Legutóbbi fájlok
+145|Ins
+146|A Scratch-motor betöltése…
+147|Futtatás
+148|Problémák
+149|Napló
+150|Szinkronban a lemezzel
+151|4 szóköz
+152|Mind
+153|Fájlok
+154|Szkriptek
+155|Műveletek
+156|Törlés
+157|A Hangstúdió a MaxyEngine asztali alkalmazásában érhető el.
+158|Jelenet mentve
+159|Visszavonva
+160|Újra megcsinálva
+161|Kocka
+162|Gömb
+163|Henger
+164|Kúp
+165|Kapszula
+166|Sík
+167|Tórusz
+168|Állítsd le a játékot a jelenet szerkesztéséhez.
+169|Üres tárgy
+170|Fény
+171|Kamera
+172|Modell
+173|Terep
+174|Részecskék
+175|Óceán
+176|Fa
+177|Szereplő
+178|„{0}” létrehozva
+179|„{0}” törölve
+180|Nem lehet: ez a tárgy a cél szülője.
+181|Elem
+182|Az alkalmazás kódja az „Alkalmazás” szkriptjében van. Szereplőket is hozzáadhatsz.
+183|A jelenet üres.
+184|Kattints a + jelre egy tárgy létrehozásához.
+185|Szereplő ezzel: {0}
+186|3D tárgyak
+187|Fények
+188|Pontfény
+189|Reflektor
+190|Irányított fény
+191|3D modell (az erőforrásokból)…
+192|Világ
+193|Szikla (kavics vagy törött)
+194|Szikla
+195|Fa (generált)
+196|Óceán (valósághű hullámok)
+197|Tó (nyugodt víz)
+198|Tó
+199|Először importálj egy modellt (.glb, .gltf, .obj, .fbx...) a Projekt panelen.
+200|3D modell hozzáadása
+201|Hozzáadás
+202|Szkript megnyitása
+203|Átnevezés
+204|Kettőzés
+205|Del
+206|Középre a Jelenet nézetben
+207|{0} megnyitása
+208|Szkript hozzáadása…
+209|Alkalmazás az előregyártott elemre
+210|Előregyártott elem létrehozása
+211|Leválasztás a szülőről
+212|Gyermek: {0}
+213|Komponens eltávolítása
+214|Aktív
+215|Látható
+216|Szkript
+217|{0}Megnyitás
+218|{0}Új szkript
+219|Megnyitás itt: {0}
+220|JavaScript-szkript: változtatás és fordítás nélkül fut a motorban.
+221|Python 3-szkript: a maxycode csomag már telepítve van (from maxycode import Script, maxy).
+222|Rattle-szkript: típusok ellenőrizve indulás előtt, szerződések ellenőrizve játék közben.
+223|C++-szkript: WebAssemblyre fordul a játék indításakor.
+224|C#-szkript: a játék indításakor fordul, majd a .NET futtatja.
+225|Transzformáció
+226|Pozíció
+227|Forgatás
+228|Méret
+229|Megjelenítés
+230|Alak
+231|Szín
+232|Textúra
+233|Átlátszatlanság
+234|Domborzat
+235|Domborzat erőssége
+236|Érdességtérkép
+237|Fémességtérkép
+238|Ismétlés (m)
+239|Fém
+240|Érdesség
+241|Árnyékok
+242|Vet
+243|Kap
+244|névtelen
+245|3D modell
+246|Formátumok: glb, gltf, obj, fbx, stl, ply, dae. Használd ezt:
+247|egy animáció lejátszásához.
+248|Animációk
+249|Típus
+250|Pont
+251|Irányított
+252|Erősség
+253|Hatótáv
+254|Emelés
+255|Süllyesztés
+256|Simítás
+257|Egyengetés
+258|{0}Másik
+259|A domborzat, a mag vagy a magasság módosítása újraépíti a terepet (Ctrl+Z a visszalépéshez).
+260|Formázás
+261|Telítettség
+262|A fizikás tárgyak a domborzaton járnak. Blokk:
+263|Mag
+264|Egészen más táj
+265|Másik, hasonló domborzat
+266|Generált táj: {0}. Kattints a „Másik” gombra a cseréhez.
+267|Magasság
+268|Méret
+269|Részletesség
+270|Alacsony
+271|Közepes
+272|Magas
+273|Nagyon magas
+274|Extrém
+275|Erózió
+276|Horizont
+277|A táj a távolban folytatódik (díszlet)
+278|Alakítható talaj
+279|A homok besüpped (nyomok, lábnyomok)
+280|Sugár
+281|Erő
+282|Kattints és húzd a terepen a Jelenet nézetben. Esc a formázás befejezéséhez.
+283|Válassz eszközt, majd fesd a domborzatot a Jelenet nézetben.
+284|Homok
+285|Fű
+286|Szikla
+287|Hó
+288|Homokszint
+289|Hószint
+290|Fizikával a szikla gurul és csúszik, és besüpped az „alakítható” terepek homokjába. Széttöréshez: blokk
+291|, vagy JavaScriptben
+292|Méret (m)
+293|Törhető
+294|Játék közben kettétörik
+295|Minden mag egy másik, azonos fajú fát ad. A valósághű ég szelében mozog. „Természet” bővítmény: egész erdők és terepek.
+296|Faj
+297|Víz
+298|Hullámok
+299|Megjelenés
+300|Fizika
+301|Az időjárás (Környezet > Természet) nagyobbá vagy nyugodtabbá teszi a hullámokat. Blokkok:
+302|Bekapcsolva
+303|Magasság (m)
+304|Hossz (m)
+305|Sebesség
+306|Irány (°)
+307|Éles hullámtarajok
+308|Mély víz
+309|Hullámtarajok
+310|Hab
+311|A tarajokon
+312|Tükröződések
+313|Felhők és tárgyak a vízben
+314|Tenger a világ végéig
+315|Felhajtóerő
+316|A fizikás tárgyak úsznak
+317|Fröccsenés
+318|Cseppek lövéskor vagy eséskor
+319|Induláskor
+320|Az induláskor vízbe eső tárgyak fröccsenése
+321|Reagáló felszín
+322|Fodrozódás becsapódáskor
+323|A negatív gravitáció felfelé viszi a részecskéket (tűz, füst). Blokkok:
+324|Előbeállítás
+325|(egyéni)
+326|Az előbeállításé
+327|Puha pontok
+328|Megvilágított füst
+329|Lángok
+330|Tűzgolyó
+331|Szikrák
+332|Vízcseppek
+333|Hópelyhek
+334|Vér
+335|Törmelék
+336|Lejátszás
+337|Induláskor
+338|Ismétlés
+339|Másodpercenként
+340|Kitörés
+341|Élettartam
+342|Irány
+343|Fel
+344|Le
+345|Szórás
+346|Kezdőméret
+347|Végméret
+348|Kezdőszín
+349|Végszín
+350|Gravitáció
+351|Fékezés
+352|Pont
+353|Korong
+354|Négyzetes terület
+355|Világító
+356|Normál
+357|Látómező
+358|Fő
+359|A játék ezt a kamerát használja
+360|Ütközés
+361|A fizikás tárgyak nem mennek át ezen a tárgyon. A befoglaló dobozát ezek a blokkok használják:
+362|A tárgy leesik és megáll az ütközős tárgyakon. Hasznos blokkok:
+363|Pattanás
+364|Tömeg 0: a méretből számolva. Egy szkript által mozgatott tárgy magától állva marad.
+365|Tömeg (kg)
+366|Súrlódás
+367|Állva marad
+368|Soha nem borul fel
+369|{0}Komponens hozzáadása
+370|{0}Hozzáadás
+371|Feljebb
+372|Eltávolítás
+373|Nincs
+374|2D transzformáció
+375|Méret %
+376|Körbe
+377|Ne forogjon
+378|Húzható
+379|Játék közben
+380|Jelmezek
+381|Hangok
+382|{0}Animáció hozzáadása
+383|Hátterek
+384|Előre tenni
+385|Fehér háttér
+386|Mappa
+387|Formátum
+388|Jelenet beállításai
+389|Környezet
+390|Ég (fent)
+391|Ég (horizont)
+392|Környezeti fény
+393|Nap
+394|Távoli árnyékok
+395|Láthatók 120 m-ig 30 helyett
+396|Távoli modellek
+397|Egyszerűsítve, egy pixelnél nagyobb eltérés nélkül
+398|Köd
+399|Bekapcsolva
+400|Kezdet
+401|Vég
+402|Fizikai motor
+403|Klasszikus
+404|Rapier: a tárgyak a valódi alakjukkal borulnak fel, gurulnak és rakódnak egymásra. Ugyanaz az eredmény lassú és gyors gépen.
+405|Klasszikus: álló dobozok, amelyek nem borulnak fel. A meglévő játékok megtartják ezt a beállítást.
+406|Fotós ég
+407|Fotó
+408|Fényerő
+409|Forgatás (°)
+410|Háttér elmosása
+411|A fotó szerint elhelyezve
+412|A valósághű ég (Természet) be van kapcsolva: ez helyettesíti a fotót.
+413|A fotó az egész jelenetet megvilágítja, és látszik a tükröződésekben.
+414|Telepíts égcsomagot a Bővítmények, Áruház menüben, vagy ejts egy .hdr fájlt a projektbe.
+415|Természet
+416|Múló nappal és éjszaka: óra játékpercenként (0 = az idő áll). A vihar villámot és nagy hullámokat hoz, az eső és a hó a kamera körül esik. Blokkok:
+417|Valósághű ég
+418|Valódi nap, hold, csillagok és felhők
+419|Idő
+420|Múló nappal és éjszaka
+421|Időjárás
+422|A nap iránya (°)
+423|Mutatás
+424|Felhők
+425|Csillagok
+426|Hold
+427|Térfogati felhők
+428|Valódi felhők, amelyeken át lehet repülni
+429|Felhőalap (m)
+430|Szél (m/s)
+431|Szélirány (°)
+432|Nedves talaj, hó a földön
+433|Az eső tócsákat csinál, a hó beborítja a talajt
+434|Holdfázis
+435|A világ szkriptje
+436|Ez a szkript egyik tárgyhoz sem tartozik: ideális a közös változókhoz és a játékszabályokhoz.
+437|Komponens hozzáadása
+438|Meglévő szkript…
+439|Új szkript
+440|A projekt hangjai
+441|A projekt képei
+442|Nincs fájl: importálj egyet
+443|Importálás…
+444|MB
+445|KB
+446|Elérési út
+447|betöltés…
+448|Hozzáadás a jelenethez
+449|Háttér
+450|Megjelenítés a Fájlkezelőben
+451|Erőforrás
+452|Ez a modell nem olvasható:
+453|Nem található fájl.
+454|Üres mappa. Ejts ide fájlokat, vagy kattints az Importálásra.
+455|3D modellek: glb, gltf, obj, fbx, stl, ply, dae. Képek: png, jpg, svg. Hangok: mp3, wav, ogg.
+456|{0} átalakítása KTX2-re…
+457|Alkalmazva a jelenet tárgyaira: {0}.
+458|Válaszd ki a „Textúra” résznél.
+459|{0} nem alakítható át: {1}
+460|Új szereplő ezzel a képpel
+461|KTX2 változat készítése
+462|Átnevezés…
+463|Elérési út másolása
+464|Elérési út másolva:
+465|Áthelyezve: {0} → {1}
+466|Áthelyezed a(z) „{0}” elemet a lomtárba?
+467|Lomtárba helyezve: {0}
+468|Importálva: {0}
+469|Importált fájlok: {0}
+470|MaxyCode-szkript
+471|Zene vagy hangeffektus
+472|Mappa neve
+473|Új mappa
+474|Ég alkalmazva: {0}
+475|„{0}” anyag rátéve erre: „{1}”
+476|Textúra alkalmazva erre: „{0}”
+477|Jelmez hozzáadva ehhez: „{0}”
+478|Ez az erőforrás nem ejthető ide.
+479|Nyelv
+480|MaxyCode (.mc, blokkok szövegként, egyszerű)
+481|JavaScript (.js, a leggyorsabb, VS Code)
+482|Python (.py, Python 3, maxycode már telepítve)
+483|Rattle (.rt, ellenőrzött típusok és szerződések, ideális MI-vel)
+484|C++ (.cpp, fordított, nehéz tizedes számításokhoz)
+485|C# (.cs, .NET, ugyanaz a forma, mint a Unityben)
+486|A MaxyCode, a JavaScript, a Python, a Rattle, a C++ és a C# keverhető egy játékban: közösek a Jelenet változói, az üzenetek és a felület.
+487|Már van ilyen nevű szkript: újra felhasználjuk.
+488|A kódszerkesztő még töltődik.
+489|Fájl nem található: {0}
+490|A C++-szkriptekhez a Clang fordító kell: egyszer 27 MB letöltés az npm-ről, 104 MB a lemezen.
+491|A C#-szkriptekhez a .NET és a Microsoft fordítója kell: egyszer 47 MB letöltés a nuget.org-ról, 35 MB a lemezen. Egy C#-os játék kb. 9 MB-tal nagyobb.
+492|{0} telepítése
+493|{0} telepítése
+494|{0} A Windows nem változik: minden a MaxyEngine adataiban marad.
+495|Letöltés
+496|Később
+497|{0} telepítve.
+498|Minden mentve
+499|Felület
+500|3D modellek
+501|Anyagok
+502|Egek
+503|Textúrák
+504|A könyvtár nem található:
+505|Minden csomag
+506|{0}, CC0 licenc: szabadon használható, közzétett játékban is.
+507|Elemek: {0}{2}
+508|Csomagok megtekintése
+509|Nincs telepített anyag. A csomagok fényképezett felületeket tartalmaznak: fa, kő, fém, szövet…
+510|Nincs telepített ég. A csomagok fényképezett egeket tartalmaznak, amelyek az egész jelenetet megvilágítják.
+511|Több mutatása ({0})
+512|Kattints egy elemre, dupla kattintással hozzáadod.
+513|Használat égként
+514|Rátevés erre: „{0}”
+515|{0}Meghallgatás
+516|Hozzáadás a projekthez
+517|Állítsd le a játékot a projekt szerkesztéséhez.
+518|Anyag hozzáadva a projekthez. Jelölj ki egy kockát, síkot vagy más alakzatot, hogy rátehesd.
+519|„{0}” hozzáadva a jelenethez.
+520|„{0}” szereplő hozzáadva.
+521|„{0}” hozzáadva a projekthez: {1}
+522|Könyvtár: {0}
+523|C#-szkriptek lefordítva
+524|{0} lefordítva
+525|{0} {1} mp alatt.
+526|Hibák: {0}. Az érintett szkriptek nem töltődnek be.
+527|Sikeres fordítás, nincs hiba.
+528|Jelenet nem található: „{0}”. A projekt jelenetei: {1}.
+529|„{0}” jelenet
+530|Nem lehet jelenetet váltani:
+531|Állítsd le a játékot a jelenetváltáshoz.
+532|„{0}” jelenet megnyitva
+533|Állítsd le a játékot jelenet létrehozásához.
+534|Az új jelenet neve
+535|{0}. szint
+536|Már van ilyen nevű jelenet.
+537|(kezdő)
+538|Nincs másik jelenet
+539|„{0}” a kezdő jelenet.
+540|Előregyártott elem
+541|Példánya ennek:
+542|{0}Alkalmazás az előregyártott elemre
+543|{0}Példányok frissítése
+544|{0}Leválasztás az előregyártott elemről
+545|Az előregyártott elem neve
+546|Előregyártott elem létrehozva: {0}. Dupla kattintás rajta (Projekt panel) további példányok elhelyezéséhez.
+547|Olvashatatlan előregyártott elem.
+548|Ez az előregyártott elem {0} projekthez készült.
+549|„{0}” példány elhelyezve
+550|„{0}” előregyártott elem frissítve. A „Példányok frissítése” átmásolja ezeket a változásokat a többibe.
+551|„{2}” frissített példányai: {0}.
+552|Játék nézet (fut a játék)
+553|Jelenet nézet (a játék áll)
+554|Játék leállítva.
+555|A MaxyEngine asztali alkalmazásában érhető el.
+556|Nincs telepítve ezen a gépen
+557|Csatlakozva a MaxyEngine-hez
+558|Telepítve, még nincs csatlakoztatva
+559|Leválasztás
+560|Csatlakoztatás
+561|MaxyEngine MCP-szerver
+562|A Claude Code (alkalmazás és CLI) közös beállítást használ, ahogy a Codex (alkalmazás és CLI) is: az egyik csatlakoztatása mindkettőt csatlakoztatja.
+563|A „Csatlakoztatás” után nyiss új munkamenetet az asszisztensben, és kérd például: „A MaxyEngine-ben adj hozzá egy ellenséget, amely követi a játékost”. A MaxyEngine-nek nyitva kell maradnia a játék futtatásához és a képernyőképekhez.
+564|Más MCP-kompatibilis eszköz:
+565|konfiguráció másolása
+566|Bezárás
+567|{0} csatlakoztatva. {1}
+568|MCP-konfiguráció másolva.
+569|A VS Code nincs telepítve: Fájl > VS Code telepítése.
+570|Megnyitva itt: {0}. Az ott mentett változások maguktól visszajönnek ide.
+571|A Jelenet változói
+572|a tárgy, amelyhez ez a szkript tartozik
+573|Állítsd le a játékot a felület szerkesztéséhez.
+574|„{0}” hozzáadva a felülethez
+575|Látható induláskor
+576|Pozíció és méret
+577|A játék képernyőjének százalékában: a felület a helyén marad, bármekkora is az ablak.
+578|Közép X (%)
+579|Közép Y (%)
+580|Szélesség (%)
+581|Magasság (%)
+582|Betűméret
+583|Szövegszín
+584|Stílus
+585|Félkövér
+586|Árnyék
+587|Igazítás
+588|Balra
+589|Középre
+590|Jobbra
+591|Érték (%)
+592|Sáv színe
+593|Háttér
+594|Lekerekítés
+595|Megjelenés
+596|A kódban
+597|„{0}” szövege
+598|{0}Klip szerkesztése
+599|Blokkok:
+600|Klip
+601|Indulás
+602|A játék kezdetekor indul
+603|Olvashatatlan klip: {0}
+604|Klip mentve
+605|Az új klip neve
+606|Klip létrehozva: {0}. Állítsd be a kurzort, mozgasd a tárgyat, majd „Kulcs” (K).
+607|Formázás: kattints és húzd a terepen. Esc a befejezéshez.
+608|Töréspontok: {0}
+609|Töréspont: kattints az eltávolításhoz
+610|Szüneteltetve: {0}, {1}. sor ({2})
+611|A játék áll.
+612|Kattints egy szkript margójára (a sorszámoktól balra) töréspont elhelyezéséhez, majd indítsd ezzel: {0} Hibakeresés (F5).
+613|A játék hibakereső mód nélkül fut.
+614|Állítsd le, és indítsd újra a Hibakeresés (F5) gombbal a töréspontok használatához.
+615|Szüneteltetve
+616|Fut
+617|· {0} képkocka/s · {1} sor/s · töréspontok: {2}
+618|Még nincsenek változók.
+619|{0}, {1}. sor
+620|Futtasd hibakereső módban a leggyakrabban végrehajtott sorok megtekintéséhez.
+621|Változók
+622|Profilozó: leggyakrabban végrehajtott sorok
+623|A változók a játék futása közben látszanak.
+624|Nincs mit mutatni.
+625|„{0}” új értéke
+626|A játékmotor nem válaszol.
+627|A játékmotor kész.
+628|Szkript nem található: {0}
+629|Két tárgy neve „{0}”: csak az első futtatja a szkriptjét. Nevezd át a másikat.
+630|Két szereplő neve „{0}”.
+631|Fordítás…
+632|Hibakereső mód, töréspontok: {0}. F8 folytatás, F10 következő sor.
+633|Nem indítható:
+634|Leállítás (Ctrl+P)
+635|Fut
+636|Némítva
+637|A játékmotor még töltődik.
+638|Mérés…
+639|Teljesítmény mérése…
+640|Nem mérhető:
+641|Hibák: {0} {2}
+642|az utolsó futtatáskor
+643|Nincs hiba
+644|Nincs hiba az utolsó futtatáskor
+645|Helyi
+646|Új projekt…
+647|Projekt megnyitása…
+648|Új jelenet…
+649|Jelenet megnyitása
+650|Beállítás kezdő jelenetként
+651|Összes mentése
+652|Fiók online játékhoz…
+653|A projekt exportálása (.maxycode)…
+654|A játék exportálása…
+655|VS Code telepítése (ingyenes)…
+656|Kezdőképernyő
+657|Újra
+658|Kijelölés középre
+659|Szünet
+660|Ctrl+Shift+P
+661|Következő képkocka
+662|Erőforrások importálása…
+663|Szkript létrehozása
+664|Hangstúdió (zene, effektusok)…
+665|Az erőforrások mappájának megjelenítése
+666|Frissítés
+667|Fájlok frissítve
+668|Először jelölj ki egy tárgyat
+669|Ctrl+Shift+C
+670|Hangstúdió
+671|Ctrl+Shift+M
+672|Alapértelmezett elrendezés
+673|MCP-szerver (Claude Code, Codex, Gemini)…
+674|Szintaxisútmutató (MAXYCODE.md)
+675|Billentyűparancsok
+676|A MaxyEngine weboldala
+677|A MaxyEngine névjegye
+678|2D motor: Scratch 3 (TurboWarp virtuális gép, MPL-2.0 licenc). 3D motor: three.js.
+679|Projektek .maxycode formátumban.
+680|Indítás / leállítás
+681|Játékprofilozó
+682|Visszavonás / újra
+683|Kéz / Mozgatás / Forgatás / Méretezés eszközök
+684|A jelenet kamerájának forgatása
+685|Jobb kattintás
+686|Mozgás a jelenetben
+687|Jobb kattintás + WASD
+688|Pásztázás
+689|Középső kattintás
+690|Illesztés mozgatáskor
+691|Új üres tárgy
+692|Projekt exportálva:
+693|Nincs másik projekt
+694|A mappa megnyitása
+695|Újratöltve lemezről: {0}
+696|Jelenet újratöltve lemezről.
+697|Olvashatatlan jelenet:
+698|3D blokk
+699|Felületblokk
+700|Jelenettárgy
+701|{0}. sor, {1}. oszlop
+702|A {0}.x projekt átalakítva 1.2 formátumra (létrejött egy 2D jelenet).
+703|Kattintás: kijelölés · Jobb kattintás: forgatás · Jobb kattintás + WASD: mozgás · Görgő: nagyítás · W E R: eszközök
+704|Húzz egy szereplőt az elhelyezéshez · Nyilak: mozgatás egy pixellel · Ctrl: illesztés 10-re
+705|Projekt megnyitva: {0}
+706|Szerkezet
+707|Nyiss meg egy .sc fájlt a szkriptjei megtekintéséhez.
+708|Ebben a fájlban nincs szkript.
+709|Nincs mentve
+710|Bezárás (Ctrl+F4)
+711|Mentve: {0}
+712|{0} mentve
+713|Mentett fájlok: {0}
+714|Lemezen módosult, újratöltve
+715|A Scratch-motor nem válaszol.
+716|A Scratch-motor kész.
+717|Futtatás befejezve.
+718|A .sb3 nem írható:
+719|Sikeres fordítás:
+720|Hibák ebben a fájlban: {0}
+721|Nincs probléma ebben a fájlban
+722|{0} Nincs probléma. Futtasd a játékot az egész projekt ellenőrzéséhez.
+723|{0} „Játék” indítása ({1})…
+724|Hibák: {0}
+725|Hiba
+726|{0}Transzformáció
+727|{0}Megjelenítés
+728|Jelmez
+729|Klónok
+730|Futtasd a játékot, hogy ez a szereplő létrejöjjön a jelenetben.
+731|{0}Jelenet
+732|Szereplők
+733|Igen
+734|Nem
+735|Az új szereplő neve
+736|Ez a szereplő már létezik.
+737|Szereplő létrehozva: {0}
+738|Véglegesen törlöd: „{0}”?
+739|Törölve: {0}
+740|Exportálva: {0}
+741|Exportálva .sb3-ba: {0}
+742|Turbó mód bekapcsolva
+743|Turbó mód kikapcsolva
+744|Mentés
+745|Exportálás .sb3-ba…
+746|Projektek (kezdőképernyő)
+747|Lap bezárása
+748|Navigálás
+749|Ugrás fájlra…
+750|Ugrás sorra…
+751|Ugrás sorra
+752|„Játék” futtatása
+753|Turbó mód be- vagy kikapcsolása
+754|Nézet
+755|Játékablak
+756|Nagyobb szöveg
+757|Kisebb szöveg
+758|Minitérkép mutatása vagy elrejtése
+759|ScratchCode szintaxisútmutató
+760|Megnyitás…
+761|A mappa megnyitása a Fájlkezelőben
+762|Futtatási beállítások
+763|Játék (zöld zászló)
+764|Turbó mód kikapcsolása
+765|Turbó mód bekapcsolása
+766|Betűméret: {0} (nagyobb)
+767|Minitérkép elrejtése
+768|Minitérkép mutatása
+769|Nincs találat.
+770|Állítsd le a játékot a jelenet szerkesztése előtt.
+771|Bővítmények: olvashatatlan lista.
+772|„{0}” bővítmény kihagyva: {1}
+773|Bővítmény betöltve: {0} {1}
+774|„{0}” bővítmény nincs betöltve: {1}
+775|Problémák az exportálás előtt
+776|A bővítmények által talált problémák: {0}
+777|Exportálás mégis
+778|Telepített bővítmények
+779|Nincs aktív bővítmény
+780|Áruház…
+781|Bővítmények kezelése…
+782|A bővítmények mappájának megnyitása
+783|Bővítmény készítése (útmutató)
+784|Fiók online játékhoz
+785|A többjátékos szobákhoz fiók kell (Google vagy Microsoft). Megnyílik egy oldal a böngésződben: jelentkezz be, majd kattints a „MaxyEngine engedélyezése” gombra. Ezt csak egyszer kell megtenni.
+786|A bejelentkezési oldal megnyitása
+787|Várakozás a bejelentkezésre a böngészőben…
+788|Fejezd be a bejelentkezést a böngészőben, majd gyere vissza ide.
+789|Fiók csatlakoztatva.
+790|A játék neve
+791|Irányítás
+792|Kategória
+793|Válassz…
+794|Verzió
+795|Eszközök
+796|Fiók csatlakoztatva
+797|Ennek a fióknak a leválasztása
+798|Fiók leválasztva.
+799|Billentyűs hangszerek
+800|Elektromos zongora
+801|Csembaló
+802|Európa
+803|Orgona
+804|Templomi orgona
+805|Harmonika
+806|Cseleszta
+807|Szóló szintetizátor
+808|Szintetizátorok
+809|Elektronikus
+810|Szintibasszus
+811|Pad
+812|Klasszikus gitár
+813|Pengetős hangszerek
+814|Folkgitár
+815|Amerika
+816|Elektromos gitár
+817|Torzított gitár
+818|Basszusgitár
+819|Nagybőgő (pizz.)
+820|Hárfa
+821|Mandolin
+822|Ukulele
+823|Óceánia
+824|Dél-Ázsia
+825|Kelet-Ázsia
+826|Afrika
+827|Ütős dallamhangszerek és harangok
+828|Hegedű
+829|Vonós hangszerek
+830|Brácsa
+831|Cselló
+832|Vonósegyüttes
+833|Közép-Ázsia
+834|Tekerőlant
+835|Fuvola
+836|Fúvós hangszerek
+837|Pánsíp
+838|Furulya
+839|Klarinét
+840|Oboa
+841|Fagott
+842|Szaxofon
+843|Duda
+844|Trombita
+845|Rézfúvósok
+846|Kürt
+847|Rézfúvós szekció
+848|Délkelet-Ázsia
+849|Csőharangok
+850|Harangjáték
+851|Tibeti hangtál
+852|Ázsia
+853|Kórus (aah)
+854|Hangok
+855|Kórus (ooh)
+856|Szólóének
+857|Torokéneklés
+858|Dobfelszerelés
+859|Ütőhangszerek
+860|808-as dobgép
+861|Beszélő dob
+862|Üstdobok
+863|Kis ütőhangszerek
+864|Lábdob
+865|Pergődob
+866|Zárt lábcin
+867|Nyitott lábcin
+868|Magas tam
+869|Mély tam
+870|Basszus
+871|Harang
+872|Mély
+873|Fel
+874|Le
+875|Magas
+876|Pergés
+877|Csengők
+878|Csörgődob
+879|Kolomp
+880|C
+881|D
+882|D#
+883|E
+884|F
+885|G
+886|A
+887|H
+888|Érme, bónusz
+889|Ugrás
+890|Lövés, lézer
+891|Robbanás
+892|Ütés, sebzés
+893|Kattintás, menü
+894|Lépés
+895|Varázslat
+896|Fuvallat, szél
+897|Vereség
+898|Győzelem
+899|Zene
+900|Dallam
+901|Hangeffektusok
+902|Hangszerek ({0})
+903|Akkordok, basszus, dallam és ritmus a skálában
+904|+ Sáv
+905|A sáv törlése
+906|A sáv neve
+907|Hangszer
+908|Hangerő
+909|Kattintás: hang hozzáadása vagy törlése. Shift + kattintás: hang meghosszabbítása. A skála hangjai világosabbak.
+910|ismétlés
+911|Tempó
+912|Ütemek
+913|Hangnem
+914|Skála
+915|Komponálj helyettem
+916|Mentés (WAV + projekt)
+917|{0}. sáv
+918|Törlöd a(z) „{0}” sávot?
+919|Lecseréled az első három sáv hangjait egy szerzeményre?
+920|A zene készül…
+921|Zene mentve: assets/sons/{0}.wav ({1} mp). A .maxysong fájl újra megnyitja a Hangstúdióban.
+922|A zene nem menthető:
+923|Ebben a projektben nincs mentett zene.
+924|Melyik zenét nyissuk meg? {0}
+925|Ez a zenefájl olvashatatlan.
+926|Kezdő hangmagasság (Hz)
+927|Záró hangmagasság (Hz, 0: állandó)
+928|Felfutás (mp)
+929|Kitartás (mp)
+930|Lecsengés (mp)
+931|Vibrato: sebesség (Hz)
+932|Vibrato: mélység
+933|Hangugrás ekkor (mp)
+934|Hangugrás: arány
+935|Ismétlés (mp, 0: nem)
+936|Zaj
+937|Aluláteresztő szűrő (Hz)
+938|Felüláteresztő szűrő (Hz)
+939|Kicsit változtatni
+940|Véletlen
+941|Meghallgatás
+942|Mentés (WAV)
+943|Effektus mentve: assets/sons/{0}.wav. Add hozzá egy tárgyhoz (hang), vagy játszd le így: „start sound [{1}]”.
+944|Az effektus nem menthető:
+945|Méret X
+946|Méret Y
+947|Méret Z
+948|Animációs klip
+949|Rögzíti a kijelölt tárgy pózát a kurzor idejében (K)
+950|A kijelölt kulcs törlése
+951|{0}Új klip
+952|{0}Kulcs
+953|Nincs megnyitott klip.
+954|Jelölj ki egy tárgyat, majd kattints az „Új klip” gombra. Állítsd be az időkurzort, mozgasd a tárgyat a Jelenet nézetben, és kattints a „Kulcs” gombra (K): a MaxyEngine elkészíti az átmenetet a pózok között.
+955|Időtartam (mp)
+956|Lágy
+957|Kulcsok: {0}
+958|Tárgy:
+959|Jelölj ki egy tárgyat a pózok rögzítéséhez
+960|A játék kezdetekor indul
+961|A klip összekapcsolása ezzel: „{0}”
+962|Lejátszás
+963|Adj hozzá szöveget, gombot, képet, sávot vagy panelt a fenti gombokkal. A játék fölött jelennek meg.
+964|Nincs elem
+965|Telepítve
+966|Megszakadt a kapcsolat, újrapróbálás
+967|Ellenőrzés
+968|Telepítés
+969|GB
+970|Csomag telepítve: {0}
+971|· még {0} óra
+972|· még {0} perc
+973|· majdnem kész
+974|{0} / {1}{2}{3}
+975|· {0} MB/s
+976|Projekt létrehozása…
+977|Frissítés
+978|Folytatás
+979|Telepítés
+980|Feladás
+981|Elemek: {0} ·
+982|· már megérkezett: {0}
+983|Érvénytelen bővítmény:
+984|Nincs kapcsolat: mentett lista.
+985|Telepített csomagok: {0}
+986|Nincs telepített csomag
+987|A bővítmény egy program: olvashatja és módosíthatja a projektjeidet. Csak megbízható emberektől telepíts.
+988|.maxyplugin fájl…
+989|Mappa…
+990|Az áruház beolvasása…
+991|Még nincs semmi telepítve.
+992|Itt nincs mit mutatni. Ellenőrizd a kapcsolatot, majd kattints a Frissítés gombra.
+993|A szerkesztő újratöltése
+994|Bővítmény telepítve: {0}
+995|„{0}” eltávolítva. A projektjeidbe már átmásolt fájlok a helyükön maradnak.
+996|Áruház
+997|Számítógép
+998|Telefon
+999|Áruházak
+1000|Egy mappa a játékkal .exe formában. A megosztáshoz tömörítsd a mappát zip-be.
+1001|Egy .deb csomag (Ubuntu, Debian, Mint) és egy .tar.gz archívum a többiekhez. A Linux-motor (110 MB) az első alkalommal töltődik le.
+1002|Egy .app ehhez a fajta Machez. Figyelmeztetés nélküli terjesztéshez írd alá Apple fejlesztői fiókkal.
+1003|A közvetlenül telefonra vagy táblagépre telepíthető fájl, Android 8 vagy újabb rendszerhez.
+1004|A Play Console által kért fájl. A buildszám minden exportálás után magától nő.
+1005|A Partner Centernek küldendő csomag: a Microsoft maga írja alá. Másold ki a három nevet a „Termékazonosító” oldalról.
+1006|SteamPipe-ra kész mappa: a játék, a feltöltő szkriptek és az útmutató. Csak a SteamCMD kéri a Steam-jelszavadat.
+1007|Létrehozza a játékod Xcode-projektjét, kipróbálja a szimulátorban, és elkészíti az .ipa fájlt az App Store-hoz.
+1008|Azonosító
+1009|Egyedi a világon. Az első kiadás után ne változtasd meg.
+1010|Buildszám
+1011|Minden áruházi feltöltésnél nagyobb szám
+1012|Képernyő
+1013|Fekvő
+1014|Álló
+1015|Mindkettő
+1016|Érintős joystick
+1017|Automatikus (ha a játék olvassa a billentyűzetet)
+1018|Mindig
+1019|Soha
+1020|Szerző
+1021|Az egész képernyő kitöltése
+1022|Teljes képernyő (F11 a váltáshoz)
+1023|Ikon
+1024|A játék első betűje
+1025|Aláírás
+1026|Másolat mentése…
+1027|Meglévő kulcs használata…
+1028|A kiadó neve
+1029|Rendszerek
+1030|Megnyitás Xcode-ban
+1031|Kipróbálás a szimulátorban
+1032|Az .ipa elkészítése
+1033|Nem található: telepítsd az Xcode-ot az App Store-ból, és nyisd meg egyszer.
+1034|Apple-csapat
+1035|Az Xcode-projekt létrehozása
+1036|A kulcs kész, titkosítva tárolva ezen a gépen (SHA-256 {0}…). Tarts róla másolatot máshol is: nélküle a játék soha nem frissíthető.
+1037|A kulcs az első exportáláskor jön létre. Utána tarts róla másolatot máshol is: nélküle a játék soha nem frissíthető.
+1038|Exportálás: a(z) {0} kép nem olvasható, az ikon megtartja a játék első betűjét.
+1039|Előkészítés…
+1040|Exportálva: {0}{1}
+1041|Először hozd létre az Xcode-projektet.
+1042|Add meg az Apple-csapatodat (Team ID, 10 karakter), majd hozd létre újra az Xcode-projektet.
+1043|Az Xcode dolgozik…
+1044|Kész:
+1045|A játék elindult ezen: {0}.
+1046|Projekt megnyitva Xcode-ban.
+1047|A játék exportálása
+1048|Bezárás (Esc)
+1049|Exportálási mappa
+1050|Tallózás…
+1051|Megjelenítés a mappában
+1052|A másolat jelszava (legalább 8 karakter)
+1053|Másolat mentve:
+1054|A kulcs jelszava
+1055|Kulcs lecserélve.
+1056|Célzás egérrel
+1057|Víz, időjárás, effektusok
+1058|Egyebek
+1059|Képkockaidő
+1060|CPU
+1061|GPU
+1062|Shaderek / anyagok
+1063|Becsült VRAM
+1064|RAM (szerkesztő és játék)
+1065|ebből JavaScript
+1066|Már folyik egy mérés.
+1067|Mérve {0} képkockán, {1}, {2}
+1068|FPS {0} · 1% legalacsonyabb {1} · {2} ms képkockánként
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw callok {0} · háromszögek {1} · becsült VRAM {2}
+1071|Korrigált CPU-költség: {0}. Két mérés összehasonlításához ezt a számot használd az FPS helyett: alig függ a processzor pillanatnyi sebességétől.
+1072|Tűz
+1073|Füst
+1074|Eső
+1075|Por
+1076|Tiszta ég
+1077|Felhős
+1078|Vihar
+1079|Tölgy
+1080|Nyír
+1081|Erdeifenyő
+1082|Jegenyefenyő
+1083|Pálma
+1084|Ég nem található vagy olvashatatlan: {0} ({1})
+1085|Modell nem található vagy olvashatatlan: {0} ({1})
+1086|Sík
+1087|Dombok
+1088|Hegyek
+1089|Magashegység
+1090|Völgy és folyó
+1091|Kanyon
+1092|Tanúhegyes sivatag
+1093|Dűnék
+1094|Strand és tenger
+1095|Sziget
+1096|Szigetcsoport
+1097|Sziklafalak
+1098|Vulkán
+1099|Nyelv
+1100|Nyelv…
+1101|Nyelv hozzáadása…
+1102|Fordítandó sablon készítése…
+1103|Ez a nyelvi fájl olvashatatlan.
+1104|A MaxyEngine nyelve
+1105|Üres 2D projekt
+1106|Fehér színpad, szereplő és kód nélkül: a nulláról kezdesz.
+1107|Platformjáték
+1108|Egy játékos gravitációval, ugrással és mozgással.
+1109|Egy űrhajó, amely követi az egeret és lézert lő.
+1110|Üres 3D projekt
+1111|Egy kamera és egy padló, kód nélkül: a nulláról kezdesz.
+1112|3D kaland
+1113|Egy szereplő külső nézetből, platformok és 5 összegyűjtendő érme.
+1114|Belső nézet
+1115|Belső nézetes kamera, célzás egérrel és eltalálandó célpontok.
+1116|Virtuális valóság
+1117|VR-szemüveg (WebXR): járás joystickkal, lépcsős fordulás, kockák eltalálása a ravasszal.
+1118|Mobiljáték
+1119|Képernyős joystick és Ugrás gomb, rezgés: játszható telefonon és táblagépen.
+1120|Valósághű strand
+1121|Naplemente, hullámok a homokon, tolható és törhető sziklák, ásható homok.
+1122|Nyílt világ
+1123|Erodált völgy, erdő és nappal-éjszaka ciklus, belső nézetből.
+1124|Hat nyelv
+1125|Hat kocka, nyelvenként egy szkript, egymásnak adják a stafétát. A C++ és a C# letöltést igényel (27 és 47 MB).
+1126|Üres alkalmazás
+1127|Fehér háttér, kód nélkül: a nulláról kezdesz.
+1128|Egy kérdés, három válasz és egy pontszám.
+1129|épp most
+1130|{0} perce
+1131|{0} órája
+1132|{0} napja
+1133|Üdv a MaxyEngine-ben
+1134|A kezdéshez hozz létre egy 2D projektet, egy 3D projektet vagy egy alkalmazást,
+1135|vagy nyiss meg egy meglévő projektet.
+1136|Eltávolítás a listából (a mappa nem törlődik)
+1137|Projektmappa megnyitása…
+1138|.maxycode fájl megnyitása…
+1139|Minden nyelv teljesen le van fordítva, néhány hibaüzenet kivételével. A blokkok angol nevüket tartják meg, mint a Scratchben.
+1140|. A szél hajtja az esőt, a felhőket és a fákat, és felkorbácsolja a tengert. Holdfázis: 0 újhold, 0.25 első negyed, 0.5 telihold.
+1141|600 képkockát mér egy mindig azonos útvonalon; az eredmény a Konzolon jelenik meg
+1142|600 képkockát mér egy mindig azonos útvonalon; az eredmény a Konzolon jelenik meg
+1143|Kattints egy szkript margójára (a sorszámoktól balra) töréspont elhelyezéséhez, majd indítsd ezzel:
+1144|Hibakeresés (F5).
+1145|Hibakeresés (F5)
+1146|Képeffektusok
+1147|Effektusok
+1148|Bekapcsolva
+1149|Ragyogás
+1150|Ragyogási küszöb
+1151|Érintkezési árnyékok
+1152|Árnyékméret (m)
+1153|Napsugarak
+1154|Mélységélesség
+1155|Fókusztávolság (m)
+1156|Expozíció
+1157|Kontraszt
+1158|Színhőmérséklet
+1159|Vignetta
+1160|Szemcsésség
+1161|Kibocsátott fény
+1162|Kibocsátott szín
+1163|Láthatók itt és a játékban. Jobban terhelik a videokártyát: amire nincs szükséged, hagyd 0-n. Blokk:
+1164|Csempék
+1165|„{0}” létrehozva: válassz csempét a Felügyelőben, majd fess a jelenetben
+1166|2D fények bekapcsolva ehhez a jelenethez (a jelenet Felügyelője).
+1167|Csempetérkép
+1168|2D fény
+1169|Megállítja a 2D fényeket
+1170|· tömör
+1171|A jelenetben: kattintás fest, jobb kattintás töröl. Kitöltés: az azonos csempéjű teljes terület.
+1172|A játékban a térkép egy szereplő:
+1173|működik. Blokkok:
+1174|Festés
+1175|Radír
+1176|Kitöltés
+1177|A kép betöltése…
+1178|Kiválasztott csempe
+1179|Tömör: akadályoz és árnyékot vet
+1180|Csempekép
+1181|Oszlopok
+1182|Sorok
+1183|Bal felső sarok X
+1184|Bal felső sarok Y
+1185|A tömör csempék megállítják a 2D fényeket
+1186|Adj meg egy számot 1 és 1000 között.
+1187|Követi a szereplőt
+1188|Fényudvar
+1189|Pislákolás
+1190|Megállítják a tömör csempék és az „Árnyék” szereplők
+1191|Pislákolás: mint egy fáklya vagy tűz. Blokkok:
+1192|A 2D fények ki vannak kapcsolva: jelöld be a „2D fények” lehetőséget a jelenet Felügyelőjében (kattints a jelenet egy üres pontjára).
+1193|2D fények
+1194|Fényeket a Létrehozás, 2D fény menüvel adhatsz hozzá. A tömör csempék és az „Árnyék” szereplők megállítják a fényt. Blokkok:
+1195|Sötétség
+1196|Árnyék színe
+1197|kódoló leállt
+1198|{0}: {1} MB a videokártyán {2} helyett (fájl: {3} MB {4} helyett){5}. {6}
+1199|, méret igazítva: {0} × {1}
+1200|„{0}” csempekészlete: {1}
+1201|Ismeretlen metódus.
+1202|{0} anim.
+1203|: {0}, {1}. sor · tárgy
+1204|{0} - MaxyEngine
+1205|Húzz egy szereplőt az elhelyezéshez · Nyilak: mozgatás egy pixellel · Ctrl: illesztés 10-re · Csempetérkép: kattintás fest, jobb kattintás töröl
+1206|„{0}” a lefordított projekt: nyisd meg a ScratchCode-ban, a Scratchben vagy a TurboWarpban.
+1207|Ismeretlen esemény: {0}
+1208|a modulnak egy activate(api) függvényt kell exportálnia.
+1209|Közzététel: {0} ({1} %)
+1210|Korhatár-kérdőív: a játék valódi tartalma alapján válaszolj.
+1211|A MaxyEngine néhány másodpercre elindítja a játékodat, hogy képernyőképeket készítsen. A játék rögtön utána online lesz.
+1212|Közzététel
+1213|Új játék
+1214|Leírás (mit csinál az ember a játékban)
+1215|Nyilak: mozgás, Szóköz: ugrás
+1216|Használtál MI-t ehhez a játékhoz?
+1217|Közreműködők (zenék, képek, modellek)
+1218|Adj nevet a játékodnak.
+1219|Írd le a játékodat egy-két mondatban.
+1220|Válassz kategóriát.
+1221|Válassz legalább egy eszközt.
+1222|a név
+1223|a leírás
+1224|az irányítás
+1225|a közreműködők
+1226|Ne legyen webcím ebben: {0}.
+1227|Válaszolj a korhatár-kérdőív minden kérdésére.
+1228|Ez a játék nem tehető közzé a MaxyGame-en:
+1229|Közzététel a MaxyGame-en
+1230|A játékom közzététele
+1231|Közzététel: képernyőképek a játékról…
+1232|Játék frissítve a MaxyGame-en
+1233|Játék közzétéve a MaxyGame-en
+1234|{0} a MaxyGame-en ({1}): {2}
+1235|Játék frissítve
+1236|Játék közzétéve
+1237|A játékod naprakész
+1238|A játékod online
+1239|„{0}” a MaxyGame-en van, {1}.
+1240|Későbbi frissítéshez: Fájl, majd Közzététel a MaxyGame-en.
+1241|A játék oldalának megnyitása
+1242|A közzététel nem lehetséges:
+1243|Közzététel a MaxyGame-en:
+1244|A közzététel nem lehetséges
+1245|Fiók csatlakoztatva{0}. A többjátékos szobákhoz kell, amikor kipróbálod a játékodat.
+1246|Pengetős szinti
+1247|Balalajka
+1248|Kongák és bongók
+1249|Zárt lábcin
+1250|Nyitott lábcin
+1251|Alaphang
+1252|Csapás
+1253|Nyitott konga
+1254|Csapott konga
+1255|Magas bongó
+1256|Mély bongó
+1257|Kaparás
+1258|Mély timbales
+1259|Magas timbales
+1260|Szélcsengő (mark tree)
+1261|{0} · hangok: {1}
+1262|X pozíció
+1263|Y pozíció
+1264|Z pozíció
+1265|X forgatás
+1266|Y forgatás
+1267|Z forgatás
+1268|„{0}” csomag: {1}
+1269|Bővítmény · {0} verzió{1}
+1270|Team ID, a developer.apple.com Membership oldalán
+1271|Exportálás:
+1272|A MaxyEngine-ben: Fájl, majd A projekt exportálása. Egy .maxycode fájlt kapsz.
+1273|Akció
+1274|Kaland
+1275|Homokozó
+1276|Verekedős
+1277|Lövöldözős
+1278|Verseny
+1279|Horror
+1280|Stratégia
+1281|Kirakós
+1282|Gondolkodós
+1283|Szimuláció
+1284|Sport
+1285|Oktató
+1286|Egyéb
+1287|Van erőszak a játékodban?
+1288|Nem, semmi
+1289|Nagyon enyhe és nem valósághű: robotokra, szörnyekre vagy tárgyakra lövünk, vér nélkül
+1290|Enyhe erőszak
+1291|Erősebb: gyakori harc lények ellen, vagy nem valósághűen rajzolt emberi szereplők
+1292|Erőszak
+1293|Valósághű: megsebesült vagy megölt emberi szereplők, egy kis vérrel
+1294|Valósághű erőszak
+1295|Nagyon valósághű és intenzív: sok vér, részletes vagy öncélú erőszak
+1296|Intenzív erőszak
+1297|Követ el a játékos bűncselekményt (lopás, lopott autók, menekülés a rendőrség elől)?
+1298|Egy kicsit, viccesen vagy nem valósághűen
+1299|Kisebb bűncselekmények
+1300|Igen, valósághűen
+1301|Bűncselekmények
+1302|Igen, ez a játék lényege
+1303|Bűnözés
+1304|Lehet ijesztő a játékod?
+1305|Egy kicsit: sötét hangulat, kis ijesztgetések
+1306|Ijesztő lehet
+1307|Igen: félelmetes szörnyek, ismétlődő ijesztgetések, horrorhangulat
+1308|Intenzív horror, véres jelenetekkel
+1309|Intenzív horror
+1310|Milyen szavakat használ a játékod?
+1311|Csak udvarias szavakat
+1312|Néhány enyhe csúfolódás („béna”, „buta”)
+1313|Csúfolódás
+1314|Néhány csúnya szó
+1315|Csúnya szavak
+1316|Sok trágárság
+1317|Durva beszéd
+1318|Gyűlöletkeltő sértések egy embercsoport ellen
+1319|A gyűlöletbeszéd semmilyen korosztálynál nem elfogadott.
+1320|Látható alkohol, dohány vagy drog?
+1321|Igen, a díszletben vagy a történetben
+1322|Alkohol, dohány vagy drog
+1323|Igen, és a játék pozitívan mutatja a fogyasztásukat
+1324|Drogfogyasztás
+1325|Vannak szerelmi vagy csábítási jelenetek?
+1326|Egy kicsit: egy puszi, szerelmes szereplők
+1327|Szexuális utalások, kihívó öltözet
+1328|Szexuális utalások
+1329|Meztelenség vagy szexuális jelenetek
+1330|A meztelenség és a szexuális jelenetek nem elfogadottak a MaxyGame-en.
+1331|Szerencsejátékot utánoz a játékod (kaszinó, fogadás, nyerőgép)?
+1332|Igen, csak hamis zsetonokkal
+1333|Szimulált szerencsejáték
+1334|Igen, és a kaszinó a játék lényege
+1335|Kaszinó
+1336|Igen, valódi pénzzel
+1337|A valódi pénzes szerencsejáték nem elfogadott.
+1338|Kér a játékod személyes adatokat (valódi név, cím, telefon, fénykép)?
+1339|Egy játék nem kérhet személyes adatokat.
+1340|Írhatnak vagy beszélhetnek egymással a játékosok a játékodban?
+1341|A játékosok kommunikálnak egymással
+1342|Mutat a játékod reklámot vagy vásárlási linkeket?
+1343|Reklám vagy vásárlás
+1344|Mindenkinek
+1345|7 éves kortól
+1346|12 éves kortól
+1347|16 éves kortól
+1348|Csak felnőtteknek
+1349|A játék hivatalos oldala
+1350|A játék wikioldala
+1351|Adományozás
+1352|Másik áruház
+1353|Másik nyelv
+1354|Egyjátékos
+1355|Több játékos egy képernyőn
+1356|Kevesebb mint 5 perc
+1357|5–15 perc
+1358|15 perc – 1 óra
+1359|Több mint egy óra
+1360|Igen, segítségként (ötletek, kód, szövegek)
+1361|Igen, a játék képeihez, hangjaihoz vagy zenéihez
+1362|Nem támogatott modellformátum: .

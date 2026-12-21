@@ -1,0 +1,1363 @@
+0|Proje ara
+1|Göz at
+2|Projeler
+3|Öğren
+4|Aç
+5|Yeni proje
+6|MaxyEngine'i öğren
+7|Üç tür proje
+8|: Scratch sahnesi, kuklalar ve kostümleriyle.
+9|: nesneler, ışıklar, kamera, fizik ve içe aktarılmış modellerle üç boyutlu bir sahne.
+10|Uygulama
+11|: düğmeler, metinler ve giriş alanları.
+12|Bir oyun motoru gibi düzenlenmiş
+13|Solda
+14|Hiyerarşi
+15|(sahnenin nesneleri), ortada görünümler
+16|Sahne
+17|Oyun
+18|, sağda
+19|Denetçi
+20|Proje
+21|Konsol
+22|Kod
+23|Her nesnenin istediğin dilde bir betiği olabilir:
+24|(Rust'a yakın, yapay zekâyla oluştururken önerilir). MaxyCode'da ilk blok genellikle
+25|, yeşil bayrağın yerini alır. 3D'de nesneleri yeni bloklar hareket ettirir:
+26|Varlıkları içe aktar
+27|Dosyalarını Proje paneline sürükle veya İçe aktar'a tıkla: 3D modeller
+28|, resimler ve sesler. Sonra eklemek için bir modeli Sahne görünümüne sürükle.
+29|Temel kısayollar
+30|başlat veya durdur ·
+31|kaydet ·
+32|geri al ·
+33|çoğalt ·
+34|taşı, döndür, ölçekle ·
+35|seçimi ortala
+36|Bir projeyi paylaş
+37|Dosya > Dışa aktar tek bir dosya oluşturur
+38|tüm projeyle birlikte. Başka bir bilgisayarda açmak için: Aç düğmesi veya dosyaya çift tıkla.
+39|Proje türü
+40|Ad
+41|Konum
+42|Proje bir klasördür: sahneler, betikler
+43|ve varlıklar. Tek bir dosyaya aktarılır
+44|İptal
+45|Proje oluştur
+46|Oyna (Ctrl+P)
+47|Duraklat (Ctrl+Shift+P)
+48|Sonraki kare (Ctrl+Alt+P)
+49|Hata ayıklama modunda çalıştır (F5): kesme noktaları, adım adım, değişkenler
+50|Eklenti çubuğu
+51|Son projeler
+52|Tüm projeyi bir .maxycode dosyasına aktar
+53|Nesne oluştur
+54|Ara
+55|El (Q)
+56|Taşı (W)
+57|Döndür (E)
+58|Ölçekle (R)
+59|Gizmo uzayı
+60|Hizala (taşırken Ctrl'yi basılı tut)
+61|Izgarayı göster
+62|Seçimi ortala (F)
+63|Kare süresi, CPU, GPU, bellek (F3)
+64|Oyunda büyüt
+65|Sesi kapat
+66|Öğeyi diğerlerinin arkasına al
+67|Öğeyi diğerlerinin önüne al
+68|Ara (ağaç, araba, patlama…)
+69|Devam (F8)
+70|Sonraki satır (F10)
+71|Oyunu durdur
+72|Aynı mesajları grupla
+73|Başlarken konsolu temizle
+74|Paket indir: malzemeler, gökyüzleri, modeller, projeler
+75|Dosya
+76|Düzen
+77|Varlıklar
+78|Nesne
+79|Bileşen
+80|Pencere
+81|Eklentiler
+82|Yardım
+83|Dışa aktar
+84|Genel
+85|Hizala
+86|Izgara
+87|Ortala
+88|4:3 ekran (480 × 360)
+89|Profilci
+90|Ölç
+91|Başlarken büyüt
+92|Ses
+93|Motor yükleniyor…
+94|Oyunun burada görünecek
+95|Başlatmak için Oyna'ya (Ctrl+P) bas.
+96|Oyunu başlat
+97|Ekle:
+98|Metin
+99|Düğme
+100|Resim
+101|Çubuk
+102|Panel
+103|Geri
+104|İleri
+105|Taşımak için sürükle · Köşeler: boyutlandır · Çift tıkla: metni düzenle · Del: sil
+106|Hata ayıklayıcı
+107|Animasyon
+108|Kitaplık
+109|İçe aktar
+110|Oluştur
+111|Devam
+112|Sonraki satır
+113|Durdur
+114|Temizle
+115|Grupla
+116|Başlarken temizle
+117|İçe aktarmak için dosyalarını buraya bırak
+118|Kitaplık yükleniyor…
+119|Daha fazla paket…
+120|Hazır
+121|Ana menü
+122|Son projeler, yeni proje, aç
+123|Çalıştırma yapılandırması
+124|"Oyun"u çalıştır (Shift+F10)
+125|Durdur (Ctrl+F2)
+126|.sb3'e aktar
+127|Her yerde ara (iki kez Shift)
+128|Ayarlar
+129|Proje (Alt+1)
+130|Yapı (Alt+7)
+131|Çalıştır (Alt+4)
+132|Sorunlar (Alt+6)
+133|Günlük (Alt+F12)
+134|Yeni kukla
+135|Diskten yeniden yükle
+136|Gizle
+137|Dosya denetimleri
+138|Çalıştır
+139|Proje klasörünü aç
+140|Aramak için yaz
+141|Her yerde ara
+142|Shift
+143|Dosyaya git
+144|Son dosyalar
+145|Ins
+146|Scratch motoru yükleniyor…
+147|Çalıştır
+148|Sorunlar
+149|Günlük
+150|Diskle eşitlendi
+151|4 boşluk
+152|Tümü
+153|Dosyalar
+154|Betikler
+155|Eylemler
+156|Sil
+157|Ses Stüdyosu MaxyEngine masaüstü uygulamasında var.
+158|Sahne kaydedildi
+159|Geri alındı
+160|Yinelendi
+161|Küp
+162|Küre
+163|Silindir
+164|Koni
+165|Kapsül
+166|Düzlem
+167|Simit
+168|Sahneyi düzenlemek için oyunu durdur.
+169|Boş nesne
+170|Işık
+171|Kamera
+172|Model
+173|Arazi
+174|Parçacıklar
+175|Okyanus
+176|Ağaç
+177|Kukla
+178|"{0}" oluşturuldu
+179|"{0}" silindi
+180|Olmaz: bu nesne hedefin ebeveyni.
+181|Öğe
+182|Uygulamanın kodu "Uygulama" betiğinde. Kukla da ekleyebilirsin.
+183|Sahne boş.
+184|Nesne oluşturmak için + işaretine tıkla.
+185|{0} ile kukla
+186|3D nesneler
+187|Işıklar
+188|Nokta ışık
+189|Spot ışık
+190|Yönlü ışık
+191|3D model (varlıklardan)…
+192|Dünya
+193|Kaya (çakıl veya kırık)
+194|Kaya
+195|Ağaç (üretilmiş)
+196|Okyanus (gerçekçi dalgalar)
+197|Göl (durgun su)
+198|Göl
+199|Önce Proje panelinde bir model (.glb, .gltf, .obj, .fbx...) içe aktar.
+200|3D model ekle
+201|Ekle
+202|Betiği aç
+203|Yeniden adlandır
+204|Çoğalt
+205|Del
+206|Sahne görünümünde ortala
+207|{0} aç
+208|Betik ekle…
+209|Prefab'a uygula
+210|Prefab oluştur
+211|Ebeveynden ayır
+212|Alt öğe: {0}
+213|Bileşeni kaldır
+214|Etkin
+215|Görünür
+216|Betik
+217|{0}Aç
+218|{0}Yeni betik
+219|{0} içinde aç
+220|JavaScript betiği: motorda olduğu gibi, çeviri olmadan çalışır.
+221|Python 3 betiği: maxycode paketi zaten kurulu (from maxycode import Script, maxy).
+222|Rattle betiği: türler başlamadan önce, sözleşmeler oyun sırasında denetlenir.
+223|C++ betiği: oyunu başlatınca WebAssembly'ye derlenir.
+224|C# betiği: oyunu başlatınca derlenir, sonra .NET çalıştırır.
+225|Dönüşüm
+226|Konum
+227|Döndürme
+228|Ölçek
+229|Görüntüleme
+230|Şekil
+231|Renk
+232|Doku
+233|Opaklık
+234|Kabartma
+235|Kabartma gücü
+236|Pürüzlülük haritası
+237|Metaliklik haritası
+238|Tekrar (m)
+239|Metal
+240|Pürüzlülük
+241|Gölgeler
+242|Düşürür
+243|Alır
+244|adsız
+245|3D model
+246|Biçimler: glb, gltf, obj, fbx, stl, ply, dae. Kullan
+247|bir animasyon oynatmak için.
+248|Animasyonlar
+249|Tür
+250|Nokta
+251|Yönlü
+252|Yoğunluk
+253|Menzil
+254|Yükselt
+255|Alçalt
+256|Yumuşat
+257|Düzleştir
+258|{0}Başka
+259|Kabartmayı, tohumu veya yüksekliği değiştirmek araziyi yeniden kurar (geri dönmek için Ctrl+Z).
+260|Şekillendir
+261|Doygunluk
+262|Fizikli nesneler kabartmanın üzerinde yürür. Blok:
+263|Tohum
+264|Bambaşka bir manzara
+265|Aynı türden başka bir kabartma
+266|Çıkan manzara: {0}. Değiştirmek için "Başka"ya tıkla.
+267|Yükseklik
+268|Boyut
+269|Ayrıntı
+270|Düşük
+271|Orta
+272|Yüksek
+273|Çok yüksek
+274|Aşırı
+275|Erozyon
+276|Ufuk
+277|Manzara uzakta devam eder (dekor)
+278|Şekil alan zemin
+279|Kum çöker (izler, ayak izleri)
+280|Yarıçap
+281|Güç
+282|Sahne görünümünde arazinin üzerinde tıkla ve sürükle. Şekillendirmeyi bitirmek için Esc.
+283|Bir araç seç, sonra Sahne görünümünde kabartmayı boya.
+284|Kum
+285|Çimen
+286|Kaya
+287|Kar
+288|Kum seviyesi
+289|Kar seviyesi
+290|Fizikle bir kaya yuvarlanır, kayar ve "şekil alan" arazilerin kumuna gömülür. Kırmak için: blok
+291|, ya da JavaScript'te
+292|Boyut (m)
+293|Kırılabilir
+294|Oyun sırasında ikiye ayrılır
+295|Her tohum aynı türden başka bir ağaç verir. Gerçekçi gökyüzünün rüzgârında sallanır. "Doğa" eklentisi: koca ormanlar ve araziler.
+296|Tür
+297|Su
+298|Dalgalar
+299|Görünüm
+300|Fizik
+301|Hava durumu (Ortam > Doğa) dalgaları büyütür veya sakinleştirir. Bloklar:
+302|Açık
+303|Yükseklik (m)
+304|Uzunluk (m)
+305|Hız
+306|Yön (°)
+307|Sivri tepeler
+308|Derin su
+309|Tepeler
+310|Köpük
+311|Tepelerde
+312|Yansımalar
+313|Sudaki bulutlar ve nesneler
+314|Dünyanın sonuna kadar deniz
+315|Kaldırma kuvveti
+316|Fizikli nesneler yüzer
+317|Sıçramalar
+318|Ateş ederken veya düşerken damlalar
+319|Başlangıçta
+320|Başlangıçta suya düşen nesnelerin sıçraması
+321|Tepki veren yüzey
+322|Çarpmada halkalar
+323|Negatif yerçekimi parçacıkları yükseltir (ateş, duman). Bloklar:
+324|Hazır ayar
+325|(özel)
+326|Hazır ayarınki
+327|Yumuşak noktalar
+328|Aydınlatılmış duman
+329|Alevler
+330|Ateş topu
+331|Kıvılcımlar
+332|Su damlaları
+333|Kar taneleri
+334|Kan
+335|Enkaz
+336|Oynatma
+337|Başlangıçta
+338|Döngü
+339|Saniyede
+340|Patlama
+341|Ömür
+342|Yön
+343|Yukarı
+344|Aşağı
+345|Yayılma
+346|Başlangıç boyutu
+347|Bitiş boyutu
+348|Başlangıç rengi
+349|Bitiş rengi
+350|Yerçekimi
+351|Yavaşlama
+352|Nokta
+353|Disk
+354|Kare alan
+355|Parlak
+356|Normal
+357|Görüş alanı
+358|Ana
+359|Oyun bu kamerayı kullanır
+360|Çarpışma
+361|Fizikli nesneler bu nesnenin içinden geçmez. Sınırlayıcı kutusunu şu bloklar kullanır
+362|Nesne düşer ve çarpışmalı nesnelerin üzerinde durur. Faydalı bloklar:
+363|Sekme
+364|Kütle 0: boyuttan hesaplanır. Bir betiğin hareket ettirdiği nesne kendiliğinden dik durur.
+365|Kütle (kg)
+366|Sürtünme
+367|Dik durur
+368|Asla devrilmez
+369|{0}Bileşen ekle
+370|{0}Ekle
+371|Yukarı taşı
+372|Kaldır
+373|Hiçbiri
+374|2D dönüşüm
+375|Boyut %
+376|Her yöne
+377|Döndürme
+378|Sürüklenebilir
+379|Oyun sırasında
+380|Kostümler
+381|Sesler
+382|{0}Animasyon ekle
+383|Dekorlar
+384|Başa koy
+385|Beyaz arka plan
+386|Klasör
+387|Biçim
+388|Sahne ayarları
+389|Ortam
+390|Gökyüzü (üst)
+391|Gökyüzü (ufuk)
+392|Ortam ışığı
+393|Güneş
+394|Uzak gölgeler
+395|30 yerine 120 m'de görünür
+396|Uzak modeller
+397|Sadeleştirilmiş, bir pikselden fazla fark olmadan
+398|Sis
+399|Açık
+400|Başlangıç
+401|Bitiş
+402|Fizik motoru
+403|Klasik
+404|Rapier: nesneler gerçek şekilleriyle devrilir, yuvarlanır ve üst üste yığılır. Yavaş ya da hızlı bilgisayarda aynı sonuç.
+405|Klasik: devrilmeyen dik kutular. Mevcut oyunlar bu ayarı korur.
+406|Fotoğraf gökyüzü
+407|Fotoğraf
+408|Parlaklık
+409|Döndürme (°)
+410|Arka plan bulanıklığı
+411|Fotoğraftaki gibi yerleştirilmiş
+412|Gerçekçi gökyüzü (Doğa) açık: fotoğrafın yerini alır.
+413|Fotoğraf tüm sahneyi aydınlatır ve yansımalarda görünür.
+414|Eklentiler, Mağaza'dan bir gökyüzü paketi kur ya da projeye bir .hdr dosyası bırak.
+415|Doğa
+416|Geçen gündüz ve gece: oyun dakikası başına saat (0 = zaman durur). Fırtına şimşek ve büyük dalgalar getirir, yağmur ve kar kameranın etrafına yağar. Bloklar:
+417|Gerçekçi gökyüzü
+418|Gerçek güneş, ay, yıldızlar ve bulutlar
+419|Saat
+420|Geçen gündüz ve gece
+421|Hava durumu
+422|Güneşin yönü (°)
+423|Göster
+424|Bulutlar
+425|Yıldızlar
+426|Ay
+427|Hacimsel bulutlar
+428|İçinden uçulabilen gerçek bulutlar
+429|Bulut tabanı (m)
+430|Rüzgâr (m/s)
+431|Rüzgâr yönü (°)
+432|Islak zemin, yerde kar
+433|Yağmur su birikintileri yapar, kar zemini örter
+434|Ay evresi
+435|Dünya betiği
+436|Bu betik hiçbir nesneye ait değil: ortak değişkenler ve oyun kuralları için ideal.
+437|Bileşen ekle
+438|Var olan betik…
+439|Yeni betik
+440|Projenin sesleri
+441|Projenin resimleri
+442|Dosya yok: bir tane içe aktar
+443|İçe aktar…
+444|MB
+445|KB
+446|Yol
+447|yükleniyor…
+448|Sahneye ekle
+449|Dekor
+450|Dosya Gezgini'nde göster
+451|Varlık
+452|Bu model okunamıyor:
+453|Dosya bulunamadı.
+454|Boş klasör. Buraya dosya bırak veya İçe aktar'a tıkla.
+455|3D modeller: glb, gltf, obj, fbx, stl, ply, dae. Resimler: png, jpg, svg. Sesler: mp3, wav, ogg.
+456|{0} KTX2'ye dönüştürülüyor…
+457|Sahnedeki nesnelere uygulandı: {0}.
+458|"Doku" bölümünde seç.
+459|{0} dönüştürülemedi: {1}
+460|Bu resimle yeni kukla
+461|KTX2 sürümü oluştur
+462|Yeniden adlandır…
+463|Yolu kopyala
+464|Yol kopyalandı:
+465|Taşındı: {0} → {1}
+466|"{0}" çöp kutusuna taşınsın mı?
+467|Çöp kutusuna taşındı: {0}
+468|İçe aktarıldı: {0}
+469|İçe aktarılan dosya: {0}
+470|MaxyCode betiği
+471|Müzik veya ses efekti
+472|Klasör adı
+473|Yeni klasör
+474|Gökyüzü uygulandı: {0}
+475|"{0}" malzemesi "{1}" üzerine kondu
+476|Doku "{0}" üzerine uygulandı
+477|Kostüm "{0}" kuklasına eklendi
+478|Bu varlık buraya bırakılamaz.
+479|Dil
+480|MaxyCode (.mc, metin olarak bloklar, basit)
+481|JavaScript (.js, en hızlı, VS Code)
+482|Python (.py, Python 3, maxycode zaten kurulu)
+483|Rattle (.rt, denetlenen türler ve sözleşmeler, yapay zekâyla ideal)
+484|C++ (.cpp, derlenmiş, ondalıklı ağır hesaplar için)
+485|C# (.cs, .NET, Unity'dekiyle aynı biçim)
+486|MaxyCode, JavaScript, Python, Rattle, C++ ve C# bir oyunda karışabilir: Sahne değişkenlerini, mesajları ve arayüzü paylaşırlar.
+487|Bu adla bir betik zaten var: yeniden kullanılıyor.
+488|Kod düzenleyici hâlâ yükleniyor.
+489|Dosya bulunamadı: {0}
+490|C++ betikleri Clang derleyicisine ihtiyaç duyar: npm'den bir kez indirilecek 27 MB, diskte 104 MB.
+491|C# betikleri .NET'e ve Microsoft derleyicisine ihtiyaç duyar: nuget.org'dan bir kez indirilecek 47 MB, diskte 35 MB. C#'lı bir oyun yaklaşık 9 MB daha büyüktür.
+492|{0} kuruluyor
+493|{0} kur
+494|{0} Windows değişmez: her şey MaxyEngine verilerinde kalır.
+495|İndir
+496|Sonra
+497|{0} kuruldu.
+498|Her şey kaydedildi
+499|Arayüz
+500|3D modeller
+501|Malzemeler
+502|Gökyüzleri
+503|Dokular
+504|Kitaplık bulunamadı:
+505|Tüm paketler
+506|{0}, CC0 lisansı: yayınlanmış bir oyunda bile serbestçe kullanılabilir.
+507|Öğe: {0}{2}
+508|Paketleri gör
+509|Kurulu malzeme yok. Paketler fotoğraflanmış yüzeyler içerir: ahşap, taş, metal, kumaş…
+510|Kurulu gökyüzü yok. Paketler tüm sahneyi aydınlatan fotoğraflanmış gökyüzleri içerir.
+511|Daha fazla göster ({0})
+512|Bir öğeye tıkla, eklemek için çift tıkla.
+513|Gökyüzü olarak kullan
+514|"{0}" üzerine koy
+515|{0}Dinle
+516|Projeye ekle
+517|Projeyi düzenlemek için oyunu durdur.
+518|Malzeme projeye eklendi. Uygulamak için bir küp, düzlem veya başka bir şekil seç.
+519|"{0}" sahneye eklendi.
+520|"{0}" kuklası eklendi.
+521|"{0}" projeye eklendi: {1}
+522|Kitaplık: {0}
+523|C# betikleri derlendi
+524|{0} derlendi
+525|{0}, {1} sn'de.
+526|Hata: {0}. İlgili betikler yüklenmiyor.
+527|Derleme başarılı, hata yok.
+528|Sahne bulunamadı: "{0}". Projenin sahneleri: {1}.
+529|"{0}" sahnesi
+530|Sahne değiştirilemiyor:
+531|Sahne değiştirmek için oyunu durdur.
+532|"{0}" sahnesi açıldı
+533|Sahne oluşturmak için oyunu durdur.
+534|Yeni sahnenin adı
+535|Seviye {0}
+536|Bu adla bir sahne zaten var.
+537|(başlangıç)
+538|Başka sahne yok
+539|"{0}" başlangıç sahnesi.
+540|Prefab
+541|Şunun örneği:
+542|{0}Prefab'a uygula
+543|{0}Örnekleri güncelle
+544|{0}Prefab'dan ayır
+545|Prefab'ın adı
+546|Prefab oluşturuldu: {0}. Daha fazla yerleştirmek için üzerine çift tıkla (Proje paneli).
+547|Okunamayan prefab.
+548|Bu prefab bir {0} projesi için yapılmış.
+549|"{0}" örneği yerleştirildi
+550|"{0}" prefab'ı güncellendi. "Örnekleri güncelle" bu değişiklikleri diğerlerine kopyalar.
+551|"{2}" için güncellenen örnek: {0}.
+552|Oyun görünümü (oyun çalışıyor)
+553|Sahne görünümü (oyun durdu)
+554|Oyun durduruldu.
+555|MaxyEngine masaüstü uygulamasında var.
+556|Bu bilgisayarda kurulu değil
+557|MaxyEngine'e bağlı
+558|Kurulu, henüz bağlı değil
+559|Bağlantıyı kes
+560|Bağla
+561|MaxyEngine MCP sunucusu
+562|Claude Code (uygulama ve CLI) aynı ayarı paylaşır, Codex (uygulama ve CLI) da öyle: birini bağlamak ikisini de bağlar.
+563|"Bağla"dan sonra asistanda yeni bir oturum aç ve örneğin şunu iste: "MaxyEngine'de oyuncuyu takip eden bir düşman ekle". Oyunu çalıştırmak ve ekran görüntüsü almak için MaxyEngine açık kalmalı.
+564|MCP uyumlu başka bir araç:
+565|yapılandırmayı kopyala
+566|Kapat
+567|{0} bağlandı. {1}
+568|MCP yapılandırması kopyalandı.
+569|VS Code kurulu değil: Dosya > VS Code'u kur.
+570|{0} içinde açıldı. Orada kaydedilen değişiklikler buraya kendiliğinden döner.
+571|Sahne değişkenleri
+572|bu betiği taşıyan nesne
+573|Arayüzü düzenlemek için oyunu durdur.
+574|"{0}" arayüze eklendi
+575|Başlangıçta görünür
+576|Konum ve boyut
+577|Oyun ekranının yüzdesi olarak: arayüz, pencerenin boyutu ne olursa olsun yerinde kalır.
+578|Merkez X (%)
+579|Merkez Y (%)
+580|Genişlik (%)
+581|Yükseklik (%)
+582|Metin boyutu
+583|Metin rengi
+584|Stil
+585|Kalın
+586|Gölge
+587|Hizalama
+588|Sol
+589|Orta
+590|Sağ
+591|Değer (%)
+592|Çubuk rengi
+593|Arka plan
+594|Yuvarlatma
+595|Görünüm
+596|Kodda
+597|"{0}" metni
+598|{0}Klibi düzenle
+599|Bloklar:
+600|Klip
+601|Başlangıç
+602|Oyun başlayınca oynar
+603|Okunamayan klip: {0}
+604|Klip kaydedildi
+605|Yeni klibin adı
+606|Klip oluşturuldu: {0}. İmleci yerleştir, nesneyi taşı, sonra "Anahtar" (K).
+607|Şekillendirme: arazinin üzerinde tıkla ve sürükle. Bitirmek için Esc.
+608|Kesme noktası: {0}
+609|Kesme noktası: kaldırmak için tıkla
+610|Duraklatıldı: {0}, satır {1} ({2})
+611|Oyun durdu.
+612|Kesme noktası koymak için bir betiğin kenar boşluğuna (satır numaralarının solu) tıkla, sonra {0} Hata ayıkla (F5) ile başlat.
+613|Oyun hata ayıklama modu olmadan çalışıyor.
+614|Kesme noktalarını kullanmak için onu durdur ve Hata ayıkla (F5) ile yeniden başlat.
+615|Duraklatıldı
+616|Çalışıyor
+617|· {0} kare/sn · {1} satır/sn · kesme noktası: {2}
+618|Henüz değişken yok.
+619|{0}, satır {1}
+620|En sık çalışan satırları görmek için hata ayıklama modunda çalıştır.
+621|Değişkenler
+622|Profilci: en sık çalışan satırlar
+623|Değişkenler oyun çalışırken görünür.
+624|Gösterilecek bir şey yok.
+625|"{0}" için yeni değer
+626|Oyun motoru yanıt vermiyor.
+627|Oyun motoru hazır.
+628|Betik bulunamadı: {0}
+629|İki nesnenin adı "{0}": yalnızca ilki betiğini çalıştırır. Diğerini yeniden adlandır.
+630|İki kuklanın adı "{0}".
+631|Derleniyor…
+632|Hata ayıklama modu, kesme noktası: {0}. F8 devam, F10 sonraki satır.
+633|Başlatılamıyor:
+634|Durdur (Ctrl+P)
+635|Çalışıyor
+636|Sessiz
+637|Oyun motoru hâlâ yükleniyor.
+638|Ölçülüyor…
+639|Performans ölçülüyor…
+640|Ölçülemiyor:
+641|Hata: {0} {2}
+642|son çalıştırmada
+643|Hata yok
+644|Son çalıştırmada hata yok
+645|Yerel
+646|Yeni proje…
+647|Proje aç…
+648|Yeni sahne…
+649|Sahne aç
+650|Başlangıç sahnesi yap
+651|Tümünü kaydet
+652|Çevrimiçi oyun hesabı…
+653|Projeyi dışa aktar (.maxycode)…
+654|Oyunu dışa aktar…
+655|VS Code'u kur (ücretsiz)…
+656|Başlangıç ekranı
+657|Yinele
+658|Seçimi ortala
+659|Duraklat
+660|Ctrl+Shift+P
+661|Sonraki kare
+662|Varlıkları içe aktar…
+663|Betik oluştur
+664|Ses Stüdyosu (müzik, efektler)…
+665|Varlık klasörünü göster
+666|Yenile
+667|Dosyalar yenilendi
+668|Önce bir nesne seç
+669|Ctrl+Shift+C
+670|Ses Stüdyosu
+671|Ctrl+Shift+M
+672|Varsayılan yerleşim
+673|MCP sunucusu (Claude Code, Codex, Gemini)…
+674|Sözdizimi rehberi (MAXYCODE.md)
+675|Klavye kısayolları
+676|MaxyEngine web sitesi
+677|MaxyEngine hakkında
+678|2D motor: Scratch 3 (TurboWarp sanal makinesi, MPL-2.0 lisansı). 3D motor: three.js.
+679|.maxycode biçiminde projeler.
+680|Başlat / durdur
+681|Oyun profilcisi
+682|Geri al / yinele
+683|El / Taşı / Döndür / Ölçekle araçları
+684|Sahne kamerasını döndür
+685|Sağ tık
+686|Sahnede hareket et
+687|Sağ tık + WASD
+688|Kaydır
+689|Orta tık
+690|Taşırken hizala
+691|Yeni boş nesne
+692|Proje dışa aktarıldı:
+693|Başka proje yok
+694|Klasörü aç
+695|Diskten yeniden yüklendi: {0}
+696|Sahne diskten yeniden yüklendi.
+697|Okunamayan sahne:
+698|3D blok
+699|Arayüz bloğu
+700|Sahne nesnesi
+701|Satır {0}, sütun {1}
+702|{0}.x projesi 1.2 biçimine dönüştürüldü (bir 2D sahne oluşturuldu).
+703|Tık: seç · Sağ tık: döndür · Sağ tık + WASD: hareket et · Tekerlek: yakınlaştır · W E R: araçlar
+704|Yerleştirmek için bir kuklayı sürükle · Oklar: bir piksel taşı · Ctrl: 10'luk hizalama
+705|Proje açıldı: {0}
+706|Yapı
+707|Betiklerini görmek için bir .sc dosyası aç.
+708|Bu dosyada betik yok.
+709|Kaydedilmedi
+710|Kapat (Ctrl+F4)
+711|Kaydedildi: {0}
+712|{0} kaydedildi
+713|Kaydedilen dosya: {0}
+714|Diskte değişti, yeniden yüklendi
+715|Scratch motoru yanıt vermiyor.
+716|Scratch motoru hazır.
+717|Çalıştırma bitti.
+718|.sb3 yazılamıyor:
+719|Derleme başarılı:
+720|Bu dosyadaki hata: {0}
+721|Bu dosyada sorun yok
+722|{0} Sorun yok. Tüm projeyi denetlemek için oyunu çalıştır.
+723|{0} "Oyun" başlatılıyor ({1})…
+724|Hata: {0}
+725|Hata
+726|{0}Dönüşüm
+727|{0}Görüntüleme
+728|Kostüm
+729|Klonlar
+730|Bu kuklayı sahnede oluşturmak için oyunu çalıştır.
+731|{0}Sahne
+732|Kuklalar
+733|Evet
+734|Hayır
+735|Yeni kuklanın adı
+736|Bu kukla zaten var.
+737|Kukla oluşturuldu: {0}
+738|"{0}" kalıcı olarak silinsin mi?
+739|Silindi: {0}
+740|Dışa aktarıldı: {0}
+741|.sb3'e aktarıldı: {0}
+742|Turbo modu açık
+743|Turbo modu kapalı
+744|Kaydet
+745|.sb3'e aktar…
+746|Projeler (başlangıç ekranı)
+747|Sekmeyi kapat
+748|Gezin
+749|Dosyaya git…
+750|Satıra git…
+751|Satıra git
+752|"Oyun"u çalıştır
+753|Turbo modunu aç veya kapat
+754|Görünüm
+755|Oyun penceresi
+756|Daha büyük metin
+757|Daha küçük metin
+758|Mini haritayı göster veya gizle
+759|ScratchCode sözdizimi rehberi
+760|Aç…
+761|Klasörü Dosya Gezgini'nde aç
+762|Çalıştırma yapılandırmaları
+763|Oyun (yeşil bayrak)
+764|Turbo modunu kapat
+765|Turbo modunu aç
+766|Metin boyutu: {0} (daha büyük)
+767|Mini haritayı gizle
+768|Mini haritayı göster
+769|Sonuç yok.
+770|Sahneyi düzenlemeden önce oyunu durdur.
+771|Eklentiler: okunamayan liste.
+772|"{0}" eklentisi atlandı: {1}
+773|Eklenti yüklendi: {0} {1}
+774|"{0}" eklentisi yüklenmedi: {1}
+775|Dışa aktarmadan önceki sorunlar
+776|Eklentilerin bulduğu sorun: {0}
+777|Yine de dışa aktar
+778|Kurulu eklentiler
+779|Etkin eklenti yok
+780|Mağaza…
+781|Eklentileri yönet…
+782|Eklenti klasörünü aç
+783|Eklenti oluştur (sihirbaz)
+784|Çevrimiçi oyun hesabı
+785|Çok oyunculu odalar için hesap gerekir (Google veya Microsoft). Tarayıcında bir sayfa açılacak: giriş yap, sonra "MaxyEngine'e izin ver"e tıkla. Bunu yalnızca bir kez yaparsın.
+786|Giriş sayfasını aç
+787|Tarayıcıda giriş bekleniyor…
+788|Tarayıcıda girişi bitir, sonra buraya dön.
+789|Hesap bağlandı.
+790|Oyunun adı
+791|Kontroller
+792|Kategori
+793|Seç…
+794|Sürüm
+795|Cihazlar
+796|Hesap bağlı
+797|Bu hesabın bağlantısını kes
+798|Hesap bağlantısı kesildi.
+799|Klavyeler
+800|Elektrikli piyano
+801|Klavsen
+802|Avrupa
+803|Org
+804|Kilise orgu
+805|Akordeon
+806|Çelesta
+807|Solo synth
+808|Synthler
+809|Elektronik
+810|Synth bas
+811|Pad
+812|Klasik gitar
+813|Telli çalgılar
+814|Folk gitar
+815|Amerika
+816|Elektro gitar
+817|Distorsiyonlu gitar
+818|Bas gitar
+819|Kontrbas (pizz.)
+820|Arp
+821|Mandolin
+822|Ukulele
+823|Okyanusya
+824|Güney Asya
+825|Doğu Asya
+826|Afrika
+827|Tokmaklı vurmalılar ve çanlar
+828|Keman
+829|Yaylı çalgılar
+830|Viyola
+831|Çello
+832|Yaylılar topluluğu
+833|Orta Asya
+834|Çarklı lir
+835|Flüt
+836|Nefesli çalgılar
+837|Pan flüt
+838|Blok flüt
+839|Klarnet
+840|Obua
+841|Fagot
+842|Saksafon
+843|Gayda
+844|Trompet
+845|Bakır nefesliler
+846|Korno
+847|Bakır nefesli grubu
+848|Güneydoğu Asya
+849|Borulu çanlar
+850|Çan takımı
+851|Tibet kâsesi
+852|Asya
+853|Koro (aah)
+854|Sesler
+855|Koro (ooh)
+856|Solo ses
+857|Gırtlak şarkısı
+858|Bateri
+859|Vurmalılar
+860|808 davul makinesi
+861|Konuşan davul
+862|Timpani
+863|Küçük vurmalılar
+864|Bas davul
+865|Trampet
+866|Kapalı hi-hat
+867|Açık hi-hat
+868|Tiz tom
+869|Pes tom
+870|Bas
+871|Çan
+872|Pes
+873|Yukarı
+874|Aşağı
+875|Tiz
+876|Tremolo
+877|Zilli çıngırak
+878|Tef
+879|İnek çanı
+880|C
+881|D
+882|D#
+883|E
+884|F
+885|G
+886|A
+887|B
+888|Para, bonus
+889|Zıplama
+890|Atış, lazer
+891|Patlama
+892|Darbe, hasar
+893|Tık, menü
+894|Adım
+895|Büyü
+896|Esinti, rüzgâr
+897|Yenilgi
+898|Zafer
+899|Müzik
+900|Melodi
+901|Ses efektleri
+902|Çalgılar ({0})
+903|Dizide akorlar, bas, melodi ve ritim
+904|+ Kanal
+905|Kanalı sil
+906|Kanalın adı
+907|Çalgı
+908|Ses düzeyi
+909|Tık: nota ekle veya kaldır. Shift + tık: notayı uzat. Dizinin notaları daha açık renkte.
+910|döngü
+911|Tempo
+912|Ölçüler
+913|Ton
+914|Dizi
+915|Benim yerime beste yap
+916|Kaydet (WAV + proje)
+917|Kanal {0}
+918|"{0}" kanalı silinsin mi?
+919|İlk üç kanalın notaları bir besteyle değiştirilsin mi?
+920|Müzik oluşturuluyor…
+921|Müzik kaydedildi: assets/sons/{0}.wav ({1} sn). .maxysong dosyası onu Ses Stüdyosu'nda yeniden açar.
+922|Müzik kaydedilemedi:
+923|Bu projede kayıtlı müzik yok.
+924|Hangi müzik açılsın? {0}
+925|Bu müzik dosyası okunamıyor.
+926|Başlangıç perdesi (Hz)
+927|Bitiş perdesi (Hz, 0: sabit)
+928|Atak (sn)
+929|Sürdürme (sn)
+930|Sönme (sn)
+931|Vibrato: hız (Hz)
+932|Vibrato: derinlik
+933|Ton atlaması (sn)
+934|Ton atlaması: oran
+935|Tekrar (sn, 0: hayır)
+936|Gürültü
+937|Alçak geçiren filtre (Hz)
+938|Yüksek geçiren filtre (Hz)
+939|Biraz değiştir
+940|Rastgele
+941|Dinle
+942|Kaydet (WAV)
+943|Efekt kaydedildi: assets/sons/{0}.wav. Bir nesneye ekle (ses) veya "start sound [{1}]" ile çal.
+944|Efekt kaydedilemedi:
+945|Ölçek X
+946|Ölçek Y
+947|Ölçek Z
+948|Animasyon klibi
+949|Seçili nesnenin pozunu imlecin zamanında kaydeder (K)
+950|Seçili anahtarı sil
+951|{0}Yeni klip
+952|{0}Anahtar
+953|Açık klip yok.
+954|Bir nesne seç ve "Yeni klip"e tıkla. Zaman imlecini yerleştir, nesneyi Sahne görünümünde taşı ve "Anahtar"a (K) tıkla: MaxyEngine pozlar arasındaki geçişi yapar.
+955|Süre (sn)
+956|Yumuşak
+957|Anahtar: {0}
+958|Nesne:
+959|Poz kaydetmek için bir nesne seç
+960|Oyun başlayınca oynar
+961|Bu klibi "{0}" ile bağla
+962|Oynat
+963|Yukarıdaki düğmelerle bir metin, düğme, resim, çubuk veya panel ekle. Oyunun üzerinde görünürler.
+964|Öğe yok
+965|Kurulu
+966|Bağlantı kesildi, yeniden deneniyor
+967|Denetleniyor
+968|Kuruluyor
+969|GB
+970|Paket kuruldu: {0}
+971|· {0} sa kaldı
+972|· {0} dk kaldı
+973|· neredeyse bitti
+974|{0} / {1}{2}{3}
+975|· {0} MB/sn
+976|Proje oluştur…
+977|Güncelle
+978|Sürdür
+979|Kur
+980|Vazgeç
+981|Öğe: {0} ·
+982|· zaten alınan: {0}
+983|Geçersiz eklenti:
+984|Bağlantı yok: kayıtlı liste.
+985|Kurulu paket: {0}
+986|Kurulu paket yok
+987|Eklenti bir programdır: projelerini okuyabilir ve değiştirebilir. Yalnızca güvendiğin kişilerin eklentilerini kur.
+988|.maxyplugin dosyası…
+989|Klasör…
+990|Mağaza okunuyor…
+991|Henüz bir şey kurulmadı.
+992|Burada gösterilecek bir şey yok. Bağlantını denetle, sonra Yenile'ye tıkla.
+993|Düzenleyiciyi yeniden yükle
+994|Eklenti kuruldu: {0}
+995|"{0}" kaldırıldı. Projelerine zaten kopyalanan dosyalar yerinde kalır.
+996|Mağaza
+997|Bilgisayar
+998|Telefon
+999|Mağazalar
+1000|Oyunun .exe olarak bulunduğu bir klasör. Paylaşmak için klasörü zip yap.
+1001|Bir .deb paketi (Ubuntu, Debian, Mint) ve diğerleri için bir .tar.gz arşivi. Linux motoru (110 MB) ilk seferde indirilir.
+1002|Bu tür Mac için bir .app. Uyarısız dağıtmak için bir Apple geliştirici hesabıyla imzala.
+1003|Android 8 veya daha yenisi olan bir telefon ya da tablete doğrudan kurulacak dosya.
+1004|Play Console'un istediği dosya. Derleme numarası her dışa aktarmadan sonra kendiliğinden artar.
+1005|Partner Center'a gönderilecek paket: Microsoft kendisi imzalar. "Ürün kimliği" sayfasındaki üç adı kopyala.
+1006|SteamPipe için hazır bir klasör: oyun, yükleme betikleri ve talimatlar. Steam şifreni yalnızca SteamCMD sorar.
+1007|Oyununun Xcode projesini oluşturur, simülatörde dener ve App Store için .ipa dosyasını derler.
+1008|Tanımlayıcı
+1009|Dünyada benzersiz. İlk yayından sonra değiştirme.
+1010|Derleme no
+1011|Mağazaya her yüklemede daha büyük bir sayı
+1012|Ekran
+1013|Yatay
+1014|Dikey
+1015|İkisi de
+1016|Dokunmatik joystick
+1017|Otomatik (oyun klavyeyi okuyorsa)
+1018|Her zaman
+1019|Asla
+1020|Yapımcı
+1021|Tüm ekranı kapla
+1022|Tam ekran (geçiş için F11)
+1023|Simge
+1024|Oyunun ilk harfi
+1025|İmza
+1026|Bir kopya kaydet…
+1027|Var olan bir anahtarı kullan…
+1028|Yayıncının adı
+1029|Sistemler
+1030|Xcode'da aç
+1031|Simülatörde dene
+1032|.ipa'yı derle
+1033|Bulunamadı: Xcode'u App Store'dan kur ve bir kez aç.
+1034|Apple ekibi
+1035|Xcode projesini oluştur
+1036|Anahtar hazır, bu bilgisayarda şifreli saklanıyor (SHA-256 {0}…). Başka bir yerde bir kopyasını tut: o olmadan oyun asla güncellenemez.
+1037|Anahtar ilk dışa aktarmada oluşturulur. Sonra başka bir yerde bir kopyasını tut: o olmadan oyun asla güncellenemez.
+1038|Dışa aktarma: {0} resmi okunamıyor, simge oyunun ilk harfini korur.
+1039|Hazırlanıyor…
+1040|Dışa aktarıldı: {0}{1}
+1041|Önce Xcode projesini oluştur.
+1042|Apple ekibini gir (Team ID, 10 karakter), sonra Xcode projesini yeniden oluştur.
+1043|Xcode çalışıyor…
+1044|Bitti:
+1045|Oyun {0} üzerinde başlatıldı.
+1046|Proje Xcode'da açıldı.
+1047|Oyunu dışa aktar
+1048|Kapat (Esc)
+1049|Dışa aktarma klasörü
+1050|Göz at…
+1051|Klasörde göster
+1052|Kopyanın şifresi (en az 8 karakter)
+1053|Kopya kaydedildi:
+1054|Anahtarın şifresi
+1055|Anahtar değiştirildi.
+1056|Fareyle nişan alma
+1057|Su, hava, efektler
+1058|Diğer
+1059|Kare süresi
+1060|CPU
+1061|GPU
+1062|Gölgelendiriciler / malzemeler
+1063|Tahmini VRAM
+1064|RAM (düzenleyici ve oyun)
+1065|bunun JavaScript kısmı
+1066|Zaten bir ölçüm sürüyor.
+1067|{0} karede ölçüldü, {1}, {2}
+1068|FPS {0} · en düşük %1 {1} · kare başına {2} ms
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw call {0} · üçgen {1} · tahmini VRAM {2}
+1071|Düzeltilmiş CPU maliyeti: {0}. İki ölçümü karşılaştırmak için FPS yerine bu sayıyı kullan: işlemcinin o anki hızına çok az bağlıdır.
+1072|Ateş
+1073|Duman
+1074|Yağmur
+1075|Toz
+1076|Açık gökyüzü
+1077|Bulutlu
+1078|Fırtına
+1079|Meşe
+1080|Huş
+1081|Çam
+1082|Köknar
+1083|Palmiye
+1084|Gökyüzü bulunamadı veya okunamıyor: {0} ({1})
+1085|Model bulunamadı veya okunamıyor: {0} ({1})
+1086|Düz
+1087|Tepeler
+1088|Dağlar
+1089|Yüksek dağlar
+1090|Vadi ve nehir
+1091|Kanyon
+1092|Meşalı çöl
+1093|Kum tepeleri
+1094|Plaj ve deniz
+1095|Ada
+1096|Takımada
+1097|Uçurumlar
+1098|Yanardağ
+1099|Dil
+1100|Dil…
+1101|Dil ekle…
+1102|Çevrilecek bir şablon oluştur…
+1103|Bu dil dosyası okunamıyor.
+1104|MaxyEngine dili
+1105|Boş 2D proje
+1106|Beyaz bir sahne, kuklasız ve kodsuz: sıfırdan başlarsın.
+1107|Platform oyunu
+1108|Yerçekimi, zıplama ve hareketi olan bir oyuncu.
+1109|Fareyi takip edip lazer atan bir gemi.
+1110|Boş 3D proje
+1111|Bir kamera ve bir zemin, kodsuz: sıfırdan başlarsın.
+1112|3D macera
+1113|Üçüncü şahıs bir karakter, platformlar ve toplanacak 5 para.
+1114|Birinci şahıs
+1115|Birinci şahıs kamera, fareyle nişan alma ve vurulacak hedefler.
+1116|Sanal gerçeklik
+1117|VR gözlük (WebXR): joystickle yürüme, adım adım dönüş, tetikle küplere vurma.
+1118|Mobil oyun
+1119|Ekranda joystick ve Zıpla düğmesi, titreşim: telefon ve tablette oynanabilir.
+1120|Gerçekçi plaj
+1121|Gün batımı, kumda dalgalar, itilip kırılacak kayalar, kazılacak kum.
+1122|Açık dünya
+1123|Aşınmış vadi, orman ve gece-gündüz döngüsü, birinci şahıs.
+1124|Altı dil
+1125|Altı küp, dil başına bir betik, bayrağı birbirine devrediyor. C++ ve C# indirme gerektirir (27 ve 47 MB).
+1126|Boş uygulama
+1127|Beyaz bir arka plan, kodsuz: sıfırdan başlarsın.
+1128|Bir soru, üç cevap ve bir puan.
+1129|az önce
+1130|{0} dk önce
+1131|{0} sa önce
+1132|{0} gün önce
+1133|MaxyEngine'e hoş geldin
+1134|Başlamak için bir 2D proje, bir 3D proje veya bir uygulama oluştur,
+1135|ya da var olan bir projeyi aç.
+1136|Listeden kaldır (klasör silinmez)
+1137|Bir proje klasörü aç…
+1138|Bir .maxycode dosyası aç…
+1139|Tüm diller, birkaç hata mesajı dışında tamamen çevrildi. Bloklar, Scratch'teki gibi İngilizce adlarını korur.
+1140|. Rüzgâr yağmuru, bulutları ve ağaçları sürükler ve denizi dalgalandırır. Ay evresi: 0 yeni ay, 0.25 ilk dördün, 0.5 dolunay.
+1141|Hep aynı bir yolun 600 karesini ölçer; sonuç Konsol'da görünür
+1142|Hep aynı bir yolun 600 karesini ölçer; sonuç Konsol'da görünür
+1143|Kesme noktası koymak için bir betiğin kenar boşluğuna (satır numaralarının solu) tıkla, sonra şununla başlat:
+1144|Hata ayıkla (F5).
+1145|Hata ayıkla (F5)
+1146|Görüntü efektleri
+1147|Efektler
+1148|Açık
+1149|Parıltı
+1150|Parıltı eşiği
+1151|Temas gölgeleri
+1152|Gölge boyutu (m)
+1153|Güneş ışınları
+1154|Alan derinliği
+1155|Odak uzaklığı (m)
+1156|Pozlama
+1157|Kontrast
+1158|Sıcaklık
+1159|Vinyet
+1160|Gren
+1161|Yayılan ışık
+1162|Yayılan renk
+1163|Burada ve oyunda görünür. Ekran kartını daha çok yorarlar: ihtiyacın olmayanları 0'da bırak. Blok:
+1164|Karolar
+1165|"{0}" oluşturuldu: Denetçi'de bir karo seç, sonra sahnede boya
+1166|Bu sahne için 2D ışıklar açıldı (sahne Denetçisi).
+1167|Karo haritası
+1168|2D ışık
+1169|2D ışıkları durdurur
+1170|· katı
+1171|Sahnede: tık boyar, sağ tık siler. Doldur: aynı karoya sahip tüm alan.
+1172|Oyunda harita bir kukladır:
+1173|çalışır. Bloklar:
+1174|Boya
+1175|Silgi
+1176|Doldur
+1177|Resim yükleniyor…
+1178|Seçili karo
+1179|Katı: engeller ve gölge düşürür
+1180|Karo resmi
+1181|Sütunlar
+1182|Satırlar
+1183|Sol üst köşe X
+1184|Sol üst köşe Y
+1185|Katı karolar 2D ışıkları durdurur
+1186|1 ile 1000 arasında bir sayı gir.
+1187|Kuklayı takip eder
+1188|Hale
+1189|Titreme
+1190|Katı karolar ve "Gölge" kuklaları tarafından durdurulur
+1191|Titreme: meşale veya ateş gibi. Bloklar:
+1192|2D ışıklar kapalı: sahne Denetçisi'nde "2D ışıklar"ı işaretle (sahnede boş bir yere tıkla).
+1193|2D ışıklar
+1194|Işıkları Oluştur, 2D ışık ile ekle. Katı karolar ve "Gölge" kuklaları ışığı durdurur. Bloklar:
+1195|Karanlık
+1196|Gölge rengi
+1197|kodlayıcı durdu
+1198|{0}: ekran kartında {2} yerine {1} MB (dosya: {4} yerine {3} MB){5}. {6}
+1199|, boyut {0} × {1} olarak ayarlandı
+1200|"{0}" karo seti: {1}
+1201|Bilinmeyen yöntem.
+1202|{0} anim.
+1203|: {0}, satır {1} · nesne
+1204|{0} - MaxyEngine
+1205|Yerleştirmek için bir kuklayı sürükle · Oklar: bir piksel taşı · Ctrl: 10'luk hizalama · Karo haritası: tık boyar, sağ tık siler
+1206|"{0}" derlenmiş proje: onu ScratchCode, Scratch veya TurboWarp'ta aç.
+1207|Bilinmeyen olay: {0}
+1208|modül bir activate(api) fonksiyonu dışa aktarmalı.
+1209|Yayınlama: {0} (%{1})
+1210|Yaş anketi: oyunun gerçek içeriğine göre cevapla.
+1211|MaxyEngine ekran görüntüsü almak için oyununu birkaç saniye çalıştıracak. Oyun hemen ardından çevrimiçi olur.
+1212|Yayınlama
+1213|Yeni oyun
+1214|Açıklama (oyunda ne yapılıyor)
+1215|Oklar: hareket, Boşluk: zıplama
+1216|Bu oyun için yapay zekâ kullandın mı?
+1217|Emeği geçenler (müzik, resimler, modeller)
+1218|Oyununa bir ad ver.
+1219|Oyununu bir iki cümleyle anlat.
+1220|Bir kategori seç.
+1221|En az bir cihaz seç.
+1222|ad
+1223|açıklama
+1224|kontroller
+1225|emeği geçenler
+1226|Şu alanda web adresi olamaz: {0}.
+1227|Yaş anketinin tüm sorularını cevapla.
+1228|Bu oyun MaxyGame'de yayınlanamaz:
+1229|MaxyGame'de yayınla
+1230|Oyunumu yayınla
+1231|Yayınlama: oyundan ekran görüntüleri…
+1232|Oyun MaxyGame'de güncellendi
+1233|Oyun MaxyGame'de yayınlandı
+1234|{0}, MaxyGame'de ({1}): {2}
+1235|Oyun güncellendi
+1236|Oyun yayınlandı
+1237|Oyunun güncel
+1238|Oyunun çevrimiçi
+1239|"{0}" MaxyGame'de, {1}.
+1240|Daha sonra güncellemek için: Dosya, sonra MaxyGame'de yayınla.
+1241|Oyunun sayfasını aç
+1242|Yayınlanamıyor:
+1243|MaxyGame'de yayınlama:
+1244|Yayınlanamıyor
+1245|Hesap bağlandı{0}. Oyununu denerken çok oyunculu odalar için kullanılır.
+1246|Telli synth
+1247|Balalayka
+1248|Konga ve bongo
+1249|Kapalı hi-hat
+1250|Açık hi-hat
+1251|Ton
+1252|Şaplak
+1253|Açık konga
+1254|Şaplak konga
+1255|Tiz bongo
+1256|Pes bongo
+1257|Kazıma
+1258|Pes timbal
+1259|Tiz timbal
+1260|Rüzgâr çanı (mark tree)
+1261|{0} · nota: {1}
+1262|Konum X
+1263|Konum Y
+1264|Konum Z
+1265|Döndürme X
+1266|Döndürme Y
+1267|Döndürme Z
+1268|"{0}" paketi: {1}
+1269|Eklenti · sürüm {0}{1}
+1270|Team ID, developer.apple.com'da, Membership sayfası
+1271|Dışa aktarma:
+1272|MaxyEngine'de: Dosya, sonra Projeyi dışa aktar. Bir .maxycode dosyası alırsın.
+1273|Aksiyon
+1274|Macera
+1275|Sandbox
+1276|Dövüş
+1277|Nişancı
+1278|Yarış
+1279|Korku
+1280|Strateji
+1281|Yapboz
+1282|Zekâ oyunu
+1283|Simülasyon
+1284|Spor
+1285|Eğitici
+1286|Diğer
+1287|Oyununda şiddet var mı?
+1288|Hayır, hiç
+1289|Çok hafif ve gerçekçi değil: robotlara, canavarlara veya nesnelere ateş edilir, kan yok
+1290|Hafif şiddet
+1291|Daha güçlü: yaratıklara karşı sık dövüşler veya gerçekçi çizilmemiş insan karakterler
+1292|Şiddet
+1293|Gerçekçi: yaralanan veya öldürülen insan karakterler, biraz kanla
+1294|Gerçekçi şiddet
+1295|Çok gerçekçi ve yoğun: çok kan, ayrıntılı veya nedensiz şiddet
+1296|Yoğun şiddet
+1297|Oyuncu suç işliyor mu (hırsızlık, çalıntı arabalar, polisten kaçış)?
+1298|Biraz, komik veya gerçekçi olmayan bir şekilde
+1299|Küçük suçlar
+1300|Evet, gerçekçi bir şekilde
+1301|Suçlar
+1302|Evet, oyunun özü bu
+1303|Suç dünyası
+1304|Oyunun korkutucu olabilir mi?
+1305|Biraz: karanlık atmosfer, küçük ürkütmeler
+1306|Korkutabilir
+1307|Evet: korkunç canavarlar, tekrarlanan ürkütmeler, korku atmosferi
+1308|Yoğun korku, kanlı sahnelerle
+1309|Yoğun korku
+1310|Oyunun hangi kelimeleri kullanıyor?
+1311|Yalnızca kibar kelimeler
+1312|Birkaç hafif alay ("ezik", "aptal")
+1313|Alaylar
+1314|Birkaç kaba kelime
+1315|Kaba kelimeler
+1316|Çok küfür
+1317|Kaba dil
+1318|Bir insan grubuna karşı nefret dolu hakaretler
+1319|Nefret söylemi, yaş ne olursa olsun kabul edilmez.
+1320|Alkol, tütün veya uyuşturucu görünüyor mu?
+1321|Evet, dekorda veya hikâyede
+1322|Alkol, tütün veya uyuşturucu
+1323|Evet, ve oyun kullanımlarını olumlu gösteriyor
+1324|Uyuşturucu kullanımı
+1325|Aşk veya flört sahneleri var mı?
+1326|Biraz: bir öpücük, âşık karakterler
+1327|Cinsel imalar, kışkırtıcı kıyafetler
+1328|Cinsel imalar
+1329|Çıplaklık veya cinsel sahneler
+1330|Çıplaklık ve cinsel sahneler MaxyGame'de kabul edilmez.
+1331|Oyunun kumarı taklit ediyor mu (kumarhane, bahis, slot makineleri)?
+1332|Evet, yalnızca sahte fişlerle
+1333|Benzetilmiş kumar
+1334|Evet, ve kumarhane oyunun özü
+1335|Kumarhane
+1336|Evet, gerçek parayla
+1337|Gerçek parayla kumar kabul edilmez.
+1338|Oyunun kişisel bilgi istiyor mu (gerçek ad, adres, telefon, fotoğraf)?
+1339|Bir oyun kişisel bilgi istememeli.
+1340|Oyuncular oyununda birbirine yazabiliyor veya konuşabiliyor mu?
+1341|Oyuncular birbiriyle iletişim kurar
+1342|Oyunun reklam veya satın alma bağlantıları gösteriyor mu?
+1343|Reklam veya satın alma
+1344|Herkes için
+1345|7 yaşından itibaren
+1346|12 yaşından itibaren
+1347|16 yaşından itibaren
+1348|Yalnızca yetişkinler için
+1349|Oyunun resmî sitesi
+1350|Oyunun wiki sayfası
+1351|Bağış yap
+1352|Başka mağaza
+1353|Başka dil
+1354|Tek oyunculu
+1355|Aynı ekranda çok oyunculu
+1356|5 dakikadan az
+1357|5 ile 15 dakika
+1358|15 dakika ile 1 saat
+1359|Bir saatten fazla
+1360|Evet, yardım olarak (fikirler, kod, metinler)
+1361|Evet, oyunun resimleri, sesleri veya müziği için
+1362|Desteklenmeyen model biçimi: .

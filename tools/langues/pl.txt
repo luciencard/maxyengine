@@ -1,0 +1,1363 @@
+0|Szukaj projektów
+1|Przeglądaj
+2|Projekty
+3|Nauka
+4|Otwórz
+5|Nowy projekt
+6|Poznaj MaxyEngine
+7|Trzy rodzaje projektów
+8|: scena Scratcha, z duszkami i ich kostiumami.
+9|: trójwymiarowa scena z obiektami, światłami, kamerą, fizyką i zaimportowanymi modelami.
+10|Aplikacja
+11|: przyciski, teksty i pola do wpisywania.
+12|Układ jak w silniku gier
+13|Po lewej
+14|Hierarchia
+15|(obiekty sceny), pośrodku widoki
+16|Scena
+17|Gra
+18|, po prawej
+19|Inspektor
+20|Projekt
+21|Konsola
+22|Kod
+23|Każdy obiekt może mieć skrypt, w wybranym języku:
+24|(podobny do Rusta, polecany przy tworzeniu z AI). W MaxyCode pierwszym blokiem jest często
+25|, który zastępuje zieloną flagę. W 3D nowe bloki przesuwają obiekty:
+26|Importowanie zasobów
+27|Przeciągnij pliki do panelu Projekt albo kliknij Importuj: modele 3D
+28|, obrazy i dźwięki. Potem przeciągnij model do widoku Sceny, aby go dodać.
+29|Najważniejsze skróty
+30|start lub stop ·
+31|zapisz ·
+32|cofnij ·
+33|duplikuj ·
+34|przesuń, obróć, skaluj ·
+35|pokaż zaznaczenie
+36|Udostępnianie projektu
+37|Plik > Eksportuj tworzy jeden plik
+38|z całym projektem. Aby otworzyć go na innym komputerze: przycisk Otwórz albo dwuklik na plik.
+39|Rodzaj projektu
+40|Nazwa
+41|Lokalizacja
+42|Projekt to folder: sceny, skrypty
+43|i zasoby. Eksportuje się do jednego pliku
+44|Anuluj
+45|Utwórz projekt
+46|Graj (Ctrl+P)
+47|Pauza (Ctrl+Shift+P)
+48|Następna klatka (Ctrl+Alt+P)
+49|Uruchom w trybie debugowania (F5): punkty przerwania, krok po kroku, zmienne
+50|Pasek wtyczek
+51|Ostatnie projekty
+52|Eksportuj cały projekt do jednego pliku .maxycode
+53|Utwórz obiekt
+54|Szukaj
+55|Ręka (Q)
+56|Przesuń (W)
+57|Obróć (E)
+58|Skaluj (R)
+59|Przestrzeń gizma
+60|Przyciąganie (trzymaj Ctrl podczas przesuwania)
+61|Pokaż siatkę
+62|Pokaż zaznaczenie (F)
+63|Czas klatki, CPU, GPU, pamięć (F3)
+64|Maksymalizuj podczas gry
+65|Wycisz
+66|Przenieś element za inne
+67|Przenieś element przed inne
+68|Szukaj (drzewo, samochód, wybuch…)
+69|Kontynuuj (F8)
+70|Następna linia (F10)
+71|Zatrzymaj grę
+72|Grupuj identyczne komunikaty
+73|Czyść konsolę przy starcie
+74|Pobierz pakiety: materiały, niebo, modele, projekty
+75|Plik
+76|Edycja
+77|Zasoby
+78|Obiekt
+79|Komponent
+80|Okno
+81|Wtyczki
+82|Pomoc
+83|Eksportuj
+84|Globalnie
+85|Przyciąganie
+86|Siatka
+87|Pokaż
+88|Ekran 4:3 (480 × 360)
+89|Profiler
+90|Zmierz
+91|Maksymalizuj przy starcie
+92|Dźwięk
+93|Ładowanie silnika…
+94|Twoja gra pojawi się tutaj
+95|Naciśnij Graj (Ctrl+P), aby ją uruchomić.
+96|Uruchom grę
+97|Dodaj:
+98|Tekst
+99|Przycisk
+100|Obraz
+101|Pasek
+102|Panel
+103|Do tyłu
+104|Do przodu
+105|Przeciągnij, aby przesunąć · Rogi: zmiana rozmiaru · Dwuklik: edytuj tekst · Del: usuń
+106|Debuger
+107|Animacja
+108|Biblioteka
+109|Importuj
+110|Utwórz
+111|Kontynuuj
+112|Następna linia
+113|Stop
+114|Wyczyść
+115|Grupuj
+116|Czyść przy starcie
+117|Upuść tu pliki, aby je zaimportować
+118|Ładowanie biblioteki…
+119|Więcej pakietów…
+120|Gotowe
+121|Menu główne
+122|Ostatnie projekty, nowy projekt, otwórz
+123|Konfiguracja uruchamiania
+124|Uruchom „Gra” (Shift+F10)
+125|Zatrzymaj (Ctrl+F2)
+126|Eksportuj do .sb3
+127|Szukaj wszędzie (dwa razy Shift)
+128|Ustawienia
+129|Projekt (Alt+1)
+130|Struktura (Alt+7)
+131|Uruchom (Alt+4)
+132|Problemy (Alt+6)
+133|Dziennik (Alt+F12)
+134|Nowy duszek
+135|Wczytaj ponownie z dysku
+136|Ukryj
+137|Kontrole pliku
+138|Uruchom
+139|Otwórz folder projektu
+140|Pisz, aby szukać
+141|Szukaj wszędzie
+142|Shift
+143|Przejdź do pliku
+144|Ostatnie pliki
+145|Ins
+146|Ładowanie silnika Scratch…
+147|Uruchom
+148|Problemy
+149|Dziennik
+150|Zgodne z dyskiem
+151|4 spacje
+152|Wszystko
+153|Pliki
+154|Skrypty
+155|Akcje
+156|Usuń
+157|Studio dźwięku jest dostępne w aplikacji MaxyEngine na komputer.
+158|Scena zapisana
+159|Cofnięto
+160|Ponowiono
+161|Sześcian
+162|Kula
+163|Walec
+164|Stożek
+165|Kapsuła
+166|Płaszczyzna
+167|Torus
+168|Zatrzymaj grę, aby edytować scenę.
+169|Pusty obiekt
+170|Światło
+171|Kamera
+172|Model
+173|Teren
+174|Cząsteczki
+175|Ocean
+176|Drzewo
+177|Duszek
+178|Utworzono „{0}”
+179|Usunięto „{0}”
+180|Niemożliwe: ten obiekt jest rodzicem celu.
+181|Element
+182|Kod aplikacji jest w skrypcie „Aplikacja”. Możesz też dodać duszki.
+183|Scena jest pusta.
+184|Kliknij +, aby utworzyć obiekt.
+185|Duszek z {0}
+186|Obiekty 3D
+187|Światła
+188|Światło punktowe
+189|Reflektor
+190|Światło kierunkowe
+191|Model 3D (z zasobów)…
+192|Świat
+193|Skała (kamyk lub rozbita)
+194|Skała
+195|Drzewo (generowane)
+196|Ocean (realistyczne fale)
+197|Jezioro (spokojna woda)
+198|Jezioro
+199|Najpierw zaimportuj model (.glb, .gltf, .obj, .fbx...) w panelu Projekt.
+200|Dodaj model 3D
+201|Dodaj
+202|Otwórz skrypt
+203|Zmień nazwę
+204|Duplikuj
+205|Del
+206|Pokaż w widoku Sceny
+207|Otwórz {0}
+208|Dodaj skrypt…
+209|Zastosuj do prefabu
+210|Utwórz prefab
+211|Odłącz od rodzica
+212|Dziecko: {0}
+213|Usuń komponent
+214|Aktywny
+215|Widoczny
+216|Skrypt
+217|{0}Otwórz
+218|{0}Nowy skrypt
+219|Otwórz w {0}
+220|Skrypt JavaScript: działa w silniku bez zmian, bez tłumaczenia.
+221|Skrypt Python 3: pakiet maxycode jest już zainstalowany (from maxycode import Script, maxy).
+222|Skrypt Rattle: typy sprawdzane przed startem, kontrakty sprawdzane w trakcie gry.
+223|Skrypt C++: kompilowany do WebAssembly przy starcie gry.
+224|Skrypt C#: kompilowany przy starcie gry, potem uruchamiany przez .NET.
+225|Transformacja
+226|Pozycja
+227|Obrót
+228|Skala
+229|Renderowanie
+230|Kształt
+231|Kolor
+232|Tekstura
+233|Krycie
+234|Wypukłość
+235|Siła wypukłości
+236|Mapa chropowatości
+237|Mapa metaliczności
+238|Powtarzanie (m)
+239|Metal
+240|Chropowatość
+241|Cienie
+242|Rzuca
+243|Przyjmuje
+244|bez nazwy
+245|Model 3D
+246|Formaty: glb, gltf, obj, fbx, stl, ply, dae. Użyj
+247|aby odtworzyć animację.
+248|Animacje
+249|Typ
+250|Punktowe
+251|Kierunkowe
+252|Natężenie
+253|Zasięg
+254|Podnieś
+255|Obniż
+256|Wygładź
+257|Spłaszcz
+258|{0}Inny
+259|Zmiana rzeźby, ziarna lub wysokości buduje teren od nowa (Ctrl+Z, aby cofnąć).
+260|Rzeźbienie
+261|Nasycenie
+262|Obiekty z fizyką chodzą po rzeźbie terenu. Blok:
+263|Ziarno
+264|Zupełnie inny krajobraz
+265|Inna rzeźba tego samego rodzaju
+266|Wylosowany krajobraz: {0}. Kliknij „Inny”, aby go zmienić.
+267|Wysokość
+268|Rozmiar
+269|Szczegółowość
+270|Niska
+271|Średnia
+272|Wysoka
+273|Bardzo wysoka
+274|Ekstremalna
+275|Erozja
+276|Horyzont
+277|Krajobraz ciągnie się w oddali (dekoracja)
+278|Odkształcalne podłoże
+279|Piasek się zapada (ślady, odciski stóp)
+280|Promień
+281|Siła
+282|Kliknij i przeciągnij po terenie w widoku Sceny. Esc, aby przestać rzeźbić.
+283|Wybierz narzędzie, a potem maluj rzeźbę w widoku Sceny.
+284|Piasek
+285|Trawa
+286|Skała
+287|Śnieg
+288|Poziom piasku
+289|Poziom śniegu
+290|Z fizyką skała toczy się i ślizga, i zapada się w piasek „odkształcalnych” terenów. Aby ją rozbić: blok
+291|, albo w JavaScripcie
+292|Rozmiar (m)
+293|Łamliwa
+294|Pęka na dwie części w trakcie gry
+295|Każde ziarno daje inne drzewo tego samego gatunku. Porusza się na wietrze realistycznego nieba. Wtyczka „Natura”: całe lasy i tereny.
+296|Gatunek
+297|Woda
+298|Fale
+299|Wygląd
+300|Fizyka
+301|Pogoda (Otoczenie > Natura) sprawia, że fale są większe lub spokojniejsze. Bloki:
+302|Włączone
+303|Wysokość (m)
+304|Długość (m)
+305|Prędkość
+306|Kierunek (°)
+307|Ostre grzbiety
+308|Głęboka woda
+309|Grzbiety
+310|Piana
+311|Na grzbietach
+312|Odbicia
+313|Chmury i obiekty w wodzie
+314|Morze aż po kraniec świata
+315|Wyporność
+316|Obiekty z fizyką pływają
+317|Plusk
+318|Krople przy strzale lub upadku
+319|Na starcie
+320|Plusk obiektów, które wpadają do wody na starcie
+321|Reagująca powierzchnia
+322|Zmarszczki przy uderzeniu
+323|Ujemna grawitacja sprawia, że cząsteczki się wznoszą (ogień, dym). Bloki:
+324|Ustawienie
+325|(własne)
+326|To z ustawienia
+327|Miękkie punkty
+328|Oświetlony dym
+329|Płomienie
+330|Kula ognia
+331|Iskry
+332|Krople wody
+333|Płatki śniegu
+334|Krew
+335|Gruz
+336|Odtwarzanie
+337|Na starcie
+338|Pętla
+339|Na sekundę
+340|Wybuch
+341|Czas życia
+342|Kierunek
+343|W górę
+344|W dół
+345|Rozrzut
+346|Rozmiar początkowy
+347|Rozmiar końcowy
+348|Kolor początkowy
+349|Kolor końcowy
+350|Grawitacja
+351|Hamowanie
+352|Punkt
+353|Dysk
+354|Kwadratowy obszar
+355|Świecące
+356|Normalne
+357|Pole widzenia
+358|Główna
+359|Gra używa tej kamery
+360|Kolizja
+361|Obiekty z fizyką nie przechodzą przez ten obiekt. Jego prostopadłościan otaczający jest używany przez bloki
+362|Obiekt spada i leży na obiektach z kolizją. Przydatne bloki:
+363|Odbicie
+364|Masa 0: liczona z rozmiaru. Obiekt przesuwany przez skrypt sam stoi prosto.
+365|Masa (kg)
+366|Tarcie
+367|Stoi prosto
+368|Nigdy się nie przewraca
+369|{0}Dodaj komponent
+370|{0}Dodaj
+371|W górę
+372|Usuń
+373|Brak
+374|Transformacja 2D
+375|Rozmiar %
+376|Dookoła
+377|Nie obracaj
+378|Przeciągalny
+379|W trakcie gry
+380|Kostiumy
+381|Dźwięki
+382|{0}Dodaj animację
+383|Tła
+384|Ustaw jako pierwsze
+385|Białe tło
+386|Folder
+387|Format
+388|Ustawienia sceny
+389|Otoczenie
+390|Niebo (góra)
+391|Niebo (horyzont)
+392|Światło otoczenia
+393|Słońce
+394|Dalekie cienie
+395|Widoczne do 120 m zamiast 30
+396|Dalekie modele
+397|Uproszczone, bez różnicy większej niż piksel
+398|Mgła
+399|Włączona
+400|Początek
+401|Koniec
+402|Silnik fizyki
+403|Klasyczny
+404|Rapier: obiekty przewracają się, toczą i układają w stosy zgodnie ze swoim prawdziwym kształtem. Ten sam wynik na wolnym i szybkim PC.
+405|Klasyczny: stojące skrzynki, które się nie przewracają. Istniejące gry zachowują to ustawienie.
+406|Niebo ze zdjęcia
+407|Zdjęcie
+408|Jasność
+409|Obrót (°)
+410|Rozmycie tła
+411|Ustawione jak na zdjęciu
+412|Realistyczne niebo (Natura) jest włączone: zastępuje zdjęcie.
+413|Zdjęcie oświetla całą scenę i widać je w odbiciach.
+414|Zainstaluj pakiet nieba w Wtyczki, Sklep, albo upuść plik .hdr w projekcie.
+415|Natura
+416|Upływ dnia i nocy: godziny na minutę gry (0 = godzina stoi). Burza przynosi pioruny i duże fale, deszcz i śnieg padają wokół kamery. Bloki:
+417|Realistyczne niebo
+418|Prawdziwe słońce, księżyc, gwiazdy i chmury
+419|Godzina
+420|Upływ dnia i nocy
+421|Pogoda
+422|Kierunek słońca (°)
+423|Pokaż
+424|Chmury
+425|Gwiazdy
+426|Księżyc
+427|Chmury wolumetryczne
+428|Prawdziwe chmury, przez które można przelecieć
+429|Podstawa chmur (m)
+430|Wiatr (m/s)
+431|Kierunek wiatru (°)
+432|Mokra ziemia, śnieg na ziemi
+433|Deszcz tworzy kałuże, śnieg pokrywa ziemię
+434|Faza księżyca
+435|Skrypt świata
+436|Ten skrypt nie należy do żadnego obiektu: idealny na wspólne zmienne i zasady gry.
+437|Dodaj komponent
+438|Istniejący skrypt…
+439|Nowy skrypt
+440|Dźwięki projektu
+441|Obrazy projektu
+442|Brak pliku: zaimportuj jakiś
+443|Importuj…
+444|MB
+445|KB
+446|Ścieżka
+447|ładowanie…
+448|Dodaj do sceny
+449|Tło
+450|Pokaż w Eksploratorze plików
+451|Zasób
+452|Nie można odczytać tego modelu:
+453|Nie znaleziono pliku.
+454|Pusty folder. Upuść tu pliki albo kliknij Importuj.
+455|Modele 3D: glb, gltf, obj, fbx, stl, ply, dae. Obrazy: png, jpg, svg. Dźwięki: mp3, wav, ogg.
+456|Konwersja {0} do KTX2…
+457|Zastosowano do obiektów sceny: {0}.
+458|Wybierz go w „Tekstura”.
+459|Nie udało się przekonwertować {0}: {1}
+460|Nowy duszek z tym obrazem
+461|Utwórz wersję KTX2
+462|Zmień nazwę…
+463|Kopiuj ścieżkę
+464|Skopiowano ścieżkę:
+465|Przeniesiono: {0} → {1}
+466|Przenieść „{0}” do kosza?
+467|Przeniesiono do kosza: {0}
+468|Zaimportowano: {0}
+469|Zaimportowane pliki: {0}
+470|Skrypt MaxyCode
+471|Muzyka lub efekt dźwiękowy
+472|Nazwa folderu
+473|Nowy folder
+474|Zastosowano niebo: {0}
+475|Materiał „{0}” nałożony na „{1}”
+476|Tekstura nałożona na „{0}”
+477|Kostium dodany do „{0}”
+478|Tego zasobu nie można tu upuścić.
+479|Język
+480|MaxyCode (.mc, bloki jako tekst, prosty)
+481|JavaScript (.js, najszybszy, VS Code)
+482|Python (.py, Python 3, maxycode już zainstalowany)
+483|Rattle (.rt, sprawdzane typy i kontrakty, idealny z AI)
+484|C++ (.cpp, kompilowany, do ciężkich obliczeń na liczbach dziesiętnych)
+485|C# (.cs, .NET, taka sama forma jak w Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++ i C# można mieszać w jednej grze: dzielą zmienne Sceny, wiadomości i interfejs.
+487|Skrypt o tej nazwie już istnieje: zostanie użyty ponownie.
+488|Edytor kodu jeszcze się ładuje.
+489|Nie znaleziono pliku: {0}
+490|Skrypty C++ potrzebują kompilatora Clang: 27 MB do jednorazowego pobrania z npm, 104 MB na dysku.
+491|Skrypty C# potrzebują .NET i kompilatora Microsoftu: 47 MB do jednorazowego pobrania z nuget.org, 35 MB na dysku. Gra z C# jest większa o około 9 MB.
+492|Instalowanie {0}
+493|Zainstaluj {0}
+494|{0} Windows nie jest zmieniany: wszystko zostaje w danych MaxyEngine.
+495|Pobierz
+496|Później
+497|{0} jest zainstalowany.
+498|Wszystko zapisane
+499|Interfejs
+500|Modele 3D
+501|Materiały
+502|Niebo
+503|Tekstury
+504|Nie znaleziono biblioteki:
+505|Wszystkie pakiety
+506|{0}, licencja CC0: wolne użycie, także w opublikowanej grze.
+507|Elementy: {0}{2}
+508|Zobacz pakiety
+509|Brak zainstalowanych materiałów. Pakiety zawierają sfotografowane powierzchnie: drewno, kamień, metal, tkaninę…
+510|Brak zainstalowanego nieba. Pakiety zawierają sfotografowane niebo, które oświetla całą scenę.
+511|Pokaż więcej ({0})
+512|Kliknij element, dwuklik, aby go dodać.
+513|Użyj jako nieba
+514|Nałóż na „{0}”
+515|{0}Posłuchaj
+516|Dodaj do projektu
+517|Zatrzymaj grę, aby edytować projekt.
+518|Materiał dodany do projektu. Zaznacz sześcian, płaszczyznę lub inny kształt, aby go nałożyć.
+519|„{0}” dodano do sceny.
+520|Dodano duszka „{0}”.
+521|„{0}” dodano do projektu: {1}
+522|Biblioteka: {0}
+523|Skrypty C# skompilowane
+524|Skompilowano {0}
+525|{0} w {1} s.
+526|Błędy: {0}. Skrypty, których dotyczą, nie są ładowane.
+527|Kompilacja udana, bez błędów.
+528|Nie znaleziono sceny: „{0}”. Sceny w projekcie: {1}.
+529|Scena „{0}”
+530|Nie można zmienić sceny:
+531|Zatrzymaj grę, aby zmienić scenę.
+532|Otwarto scenę „{0}”
+533|Zatrzymaj grę, aby utworzyć scenę.
+534|Nazwa nowej sceny
+535|Poziom {0}
+536|Scena o tej nazwie już istnieje.
+537|(start)
+538|Brak innej sceny
+539|„{0}” jest sceną startową.
+540|Prefab
+541|Instancja
+542|{0}Zastosuj do prefabu
+543|{0}Zaktualizuj instancje
+544|{0}Odłącz od prefabu
+545|Nazwa prefabu
+546|Utworzono prefab: {0}. Kliknij go dwa razy (panel Projekt), aby postawić kolejne.
+547|Nieczytelny prefab.
+548|Ten prefab jest przeznaczony dla projektu {0}.
+549|Postawiono instancję „{0}”
+550|Zaktualizowano prefab „{0}”. „Zaktualizuj instancje” kopiuje te zmiany do pozostałych.
+551|Zaktualizowane instancje „{2}”: {0}.
+552|Widok Gry (gra działa)
+553|Widok Sceny (gra zatrzymana)
+554|Gra zatrzymana.
+555|Dostępne w aplikacji MaxyEngine na komputer.
+556|Niezainstalowany na tym komputerze
+557|Połączono z MaxyEngine
+558|Zainstalowany, jeszcze niepołączony
+559|Rozłącz
+560|Połącz
+561|Serwer MCP MaxyEngine
+562|Claude Code (aplikacja i CLI) mają to samo ustawienie, tak samo Codex (aplikacja i CLI): połączenie jednego łączy oba.
+563|Po „Połącz” otwórz nową sesję asystenta i poproś go na przykład: „W MaxyEngine dodaj przeciwnika, który śledzi gracza”. MaxyEngine musi być otwarty, aby uruchomić grę i robić zrzuty ekranu.
+564|Inne narzędzie zgodne z MCP:
+565|kopiuj konfigurację
+566|Zamknij
+567|{0} jest połączony. {1}
+568|Skopiowano konfigurację MCP.
+569|VS Code nie jest zainstalowany: Plik > Zainstaluj VS Code.
+570|Otwarto w {0}. Zmiany zapisane tam same tu wracają.
+571|Zmienne Sceny
+572|obiekt, który ma ten skrypt
+573|Zatrzymaj grę, aby edytować interfejs.
+574|„{0}” dodano do interfejsu
+575|Widoczny na starcie
+576|Pozycja i rozmiar
+577|W procentach ekranu gry: interfejs zostaje na swoim miejscu bez względu na rozmiar okna.
+578|Środek X (%)
+579|Środek Y (%)
+580|Szerokość (%)
+581|Wysokość (%)
+582|Rozmiar tekstu
+583|Kolor tekstu
+584|Styl
+585|Pogrubienie
+586|Cień
+587|Wyrównanie
+588|Do lewej
+589|Do środka
+590|Do prawej
+591|Wartość (%)
+592|Kolor paska
+593|Tło
+594|Zaokrąglenie
+595|Wygląd
+596|W kodzie
+597|Tekst „{0}”
+598|{0}Edytuj klip
+599|Bloki:
+600|Klip
+601|Start
+602|Odtwarzany, gdy gra się zaczyna
+603|Nieczytelny klip: {0}
+604|Klip zapisany
+605|Nazwa nowego klipu
+606|Utworzono klip: {0}. Ustaw kursor, przesuń obiekt, a potem „Klucz” (K).
+607|Rzeźbienie: kliknij i przeciągnij po terenie. Esc, aby przestać.
+608|Punkty przerwania: {0}
+609|Punkt przerwania: kliknij, aby go usunąć
+610|Wstrzymano: {0}, linia {1} ({2})
+611|Gra jest zatrzymana.
+612|Kliknij margines skryptu (na lewo od numerów linii), aby ustawić punkt przerwania, potem uruchom przez {0} Debuguj (F5).
+613|Gra działa bez trybu debugowania.
+614|Zatrzymaj ją i uruchom ponownie przez Debuguj (F5), aby używać punktów przerwania.
+615|Wstrzymano
+616|Działa
+617|· {0} klatek/s · {1} linii/s · punkty przerwania: {2}
+618|Na razie brak zmiennych.
+619|{0}, linia {1}
+620|Uruchom w trybie debugowania, aby zobaczyć najczęściej wykonywane linie.
+621|Zmienne
+622|Profiler: najczęściej wykonywane linie
+623|Zmienne są widoczne, gdy gra działa.
+624|Nic do pokazania.
+625|Nowa wartość „{0}”
+626|Silnik gry nie odpowiada.
+627|Silnik gry gotowy.
+628|Nie znaleziono skryptu: {0}
+629|Dwa obiekty nazywają się „{0}”: tylko pierwszy uruchamia swój skrypt. Zmień nazwę drugiego.
+630|Dwa duszki nazywają się „{0}”.
+631|Kompilowanie…
+632|Tryb debugowania, punkty przerwania: {0}. F8 kontynuuj, F10 następna linia.
+633|Nie można uruchomić:
+634|Zatrzymaj (Ctrl+P)
+635|Działa
+636|Wyciszono
+637|Silnik gry jeszcze się ładuje.
+638|Pomiar…
+639|Pomiar wydajności…
+640|Nie można zmierzyć:
+641|Błędy: {0} {2}
+642|przy ostatnim uruchomieniu
+643|Brak błędów
+644|Brak błędów przy ostatnim uruchomieniu
+645|Lokalnie
+646|Nowy projekt…
+647|Otwórz projekt…
+648|Nowa scena…
+649|Otwórz scenę
+650|Ustaw jako scenę startową
+651|Zapisz wszystko
+652|Konto do gry online…
+653|Eksportuj projekt (.maxycode)…
+654|Eksportuj grę…
+655|Zainstaluj VS Code (za darmo)…
+656|Ekran startowy
+657|Ponów
+658|Pokaż zaznaczenie
+659|Pauza
+660|Ctrl+Shift+P
+661|Następna klatka
+662|Importuj zasoby…
+663|Utwórz skrypt
+664|Studio dźwięku (muzyka, efekty)…
+665|Pokaż folder zasobów
+666|Odśwież
+667|Pliki odświeżone
+668|Najpierw zaznacz obiekt
+669|Ctrl+Shift+C
+670|Studio dźwięku
+671|Ctrl+Shift+M
+672|Układ domyślny
+673|Serwer MCP (Claude Code, Codex, Gemini)…
+674|Przewodnik po składni (MAXYCODE.md)
+675|Skróty klawiszowe
+676|Strona MaxyEngine
+677|O MaxyEngine
+678|Silnik 2D: Scratch 3 (maszyna wirtualna TurboWarp, licencja MPL-2.0). Silnik 3D: three.js.
+679|Projekty w formacie .maxycode.
+680|Start / stop
+681|Profiler gry
+682|Cofnij / ponów
+683|Narzędzia Ręka / Przesuń / Obróć / Skaluj
+684|Obracanie kamery sceny
+685|Prawy przycisk
+686|Poruszanie się po scenie
+687|Prawy przycisk + WASD
+688|Przesuwanie widoku
+689|Środkowy przycisk
+690|Przyciąganie przy przesuwaniu
+691|Nowy pusty obiekt
+692|Wyeksportowano projekt:
+693|Brak innego projektu
+694|Otwórz folder
+695|Wczytano ponownie z dysku: {0}
+696|Scena wczytana ponownie z dysku.
+697|Nieczytelna scena:
+698|Blok 3D
+699|Blok interfejsu
+700|Obiekt sceny
+701|Linia {0}, kolumna {1}
+702|Projekt {0}.x przekonwertowano do formatu 1.2 (utworzono scenę 2D).
+703|Klik: zaznacz · Prawy przycisk: obróć · Prawy przycisk + WASD: ruch · Kółko: zoom · W E R: narzędzia
+704|Przeciągnij duszka, aby go ustawić · Strzałki: przesuń o piksel · Ctrl: przyciągaj co 10
+705|Otwarto projekt: {0}
+706|Struktura
+707|Otwórz plik .sc, aby zobaczyć jego skrypty.
+708|Brak skryptu w tym pliku.
+709|Niezapisane
+710|Zamknij (Ctrl+F4)
+711|Zapisano: {0}
+712|Zapisano {0}
+713|Zapisane pliki: {0}
+714|Zmieniono na dysku, wczytano ponownie
+715|Silnik Scratch nie odpowiada.
+716|Silnik Scratch gotowy.
+717|Uruchomienie zakończone.
+718|Nie można zapisać pliku .sb3:
+719|Kompilacja udana:
+720|Błędy w tym pliku: {0}
+721|Brak problemów w tym pliku
+722|{0} Brak problemów. Uruchom grę, aby sprawdzić cały projekt.
+723|{0} Uruchamianie „Gra” ({1})…
+724|Błędy: {0}
+725|Błąd
+726|{0}Transformacja
+727|{0}Renderowanie
+728|Kostium
+729|Klony
+730|Uruchom grę, aby utworzyć tego duszka na scenie.
+731|{0}Scena
+732|Duszki
+733|Tak
+734|Nie
+735|Nazwa nowego duszka
+736|Ten duszek już istnieje.
+737|Utworzono duszka: {0}
+738|Usunąć na zawsze „{0}”?
+739|Usunięto: {0}
+740|Wyeksportowano: {0}
+741|Wyeksportowano do .sb3: {0}
+742|Tryb turbo włączony
+743|Tryb turbo wyłączony
+744|Zapisz
+745|Eksportuj do .sb3…
+746|Projekty (ekran startowy)
+747|Zamknij kartę
+748|Nawigacja
+749|Przejdź do pliku…
+750|Przejdź do linii…
+751|Przejdź do linii
+752|Uruchom „Gra”
+753|Włącz lub wyłącz tryb turbo
+754|Widok
+755|Okno gry
+756|Większy tekst
+757|Mniejszy tekst
+758|Pokaż lub ukryj minimapę
+759|Przewodnik po składni ScratchCode
+760|Otwórz…
+761|Otwórz folder w Eksploratorze plików
+762|Konfiguracje uruchamiania
+763|Gra (zielona flaga)
+764|Wyłącz tryb turbo
+765|Włącz tryb turbo
+766|Rozmiar tekstu: {0} (większy)
+767|Ukryj minimapę
+768|Pokaż minimapę
+769|Brak wyników.
+770|Zatrzymaj grę przed edycją sceny.
+771|Wtyczki: nieczytelna lista.
+772|Pominięto wtyczkę „{0}”: {1}
+773|Załadowano wtyczkę: {0} {1}
+774|Nie załadowano wtyczki „{0}”: {1}
+775|Problemy przed eksportem
+776|Problemy znalezione przez wtyczki: {0}
+777|Eksportuj mimo to
+778|Zainstalowane wtyczki
+779|Brak aktywnej wtyczki
+780|Sklep…
+781|Zarządzaj wtyczkami…
+782|Otwórz folder wtyczek
+783|Utwórz wtyczkę (przewodnik)
+784|Konto do gry online
+785|Pokoje wieloosobowe wymagają konta (Google lub Microsoft). W przeglądarce otworzy się strona: zaloguj się, a potem kliknij „Zezwól MaxyEngine”. Robisz to tylko raz.
+786|Otwórz stronę logowania
+787|Czekam na zalogowanie w przeglądarce…
+788|Dokończ logowanie w przeglądarce i wróć tutaj.
+789|Konto połączone.
+790|Nazwa gry
+791|Sterowanie
+792|Kategoria
+793|Wybierz…
+794|Wersja
+795|Urządzenia
+796|Konto połączone
+797|Odłącz to konto
+798|Konto odłączone.
+799|Klawiszowe
+800|Pianino elektryczne
+801|Klawesyn
+802|Europa
+803|Organy
+804|Organy kościelne
+805|Akordeon
+806|Czelesta
+807|Syntezator prowadzący
+808|Syntezatory
+809|Elektronika
+810|Bas syntezatorowy
+811|Pad
+812|Gitara klasyczna
+813|Szarpane
+814|Gitara folkowa
+815|Ameryki
+816|Gitara elektryczna
+817|Gitara przesterowana
+818|Gitara basowa
+819|Kontrabas (pizz.)
+820|Harfa
+821|Mandolina
+822|Ukulele
+823|Oceania
+824|Azja Południowa
+825|Azja Wschodnia
+826|Afryka
+827|Sztabki i dzwonki
+828|Skrzypce
+829|Smyczkowe
+830|Altówka
+831|Wiolonczela
+832|Zespół smyczkowy
+833|Azja Środkowa
+834|Lira korbowa
+835|Flet
+836|Dęte
+837|Fletnia Pana
+838|Flet prosty
+839|Klarnet
+840|Obój
+841|Fagot
+842|Saksofon
+843|Dudy
+844|Trąbka
+845|Blaszane
+846|Waltornia
+847|Sekcja dęta blaszana
+848|Azja Południowo-Wschodnia
+849|Dzwony rurowe
+850|Dzwonki
+851|Misa tybetańska
+852|Azja
+853|Chór (aah)
+854|Głosy
+855|Chór (ooh)
+856|Głos solowy
+857|Śpiew gardłowy
+858|Perkusja
+859|Instrumenty perkusyjne
+860|Automat perkusyjny 808
+861|Mówiący bęben
+862|Kotły
+863|Mała perkusja
+864|Stopa
+865|Werbel
+866|Hi-hat zamknięty
+867|Hi-hat otwarty
+868|Tom wysoki
+869|Tom niski
+870|Bas
+871|Dzwonek
+872|Nisko
+873|W górę
+874|W dół
+875|Wysoko
+876|Werbel tremolo
+877|Dzwoneczki
+878|Tamburyn
+879|Krowi dzwonek
+880|C
+881|D
+882|D#
+883|E
+884|F
+885|G
+886|A
+887|H
+888|Moneta, bonus
+889|Skok
+890|Strzał, laser
+891|Wybuch
+892|Uderzenie, obrażenia
+893|Klik, menu
+894|Krok
+895|Magia
+896|Podmuch, wiatr
+897|Porażka
+898|Zwycięstwo
+899|Muzyka
+900|Melodia
+901|Efekty dźwiękowe
+902|Instrumenty ({0})
+903|Akordy, bas, melodia i rytm w skali
+904|+ Ścieżka
+905|Usuń ścieżkę
+906|Nazwa ścieżki
+907|Instrument
+908|Głośność
+909|Klik: dodaj lub usuń nutę. Shift + klik: wydłuż nutę. Nuty skali są jaśniejsze.
+910|pętla
+911|Tempo
+912|Takty
+913|Tonacja
+914|Skala
+915|Skomponuj za mnie
+916|Zapisz (WAV + projekt)
+917|Ścieżka {0}
+918|Usunąć ścieżkę „{0}”?
+919|Zastąpić nuty trzech pierwszych ścieżek kompozycją?
+920|Tworzenie muzyki…
+921|Zapisano muzykę: assets/sons/{0}.wav ({1} s). Plik .maxysong otwiera ją ponownie w Studiu dźwięku.
+922|Nie udało się zapisać muzyki:
+923|Brak zapisanej muzyki w tym projekcie.
+924|Którą muzykę otworzyć? {0}
+925|Ten plik muzyczny jest nieczytelny.
+926|Wysokość początkowa (Hz)
+927|Wysokość końcowa (Hz, 0: stała)
+928|Atak (s)
+929|Podtrzymanie (s)
+930|Wybrzmienie (s)
+931|Vibrato: szybkość (Hz)
+932|Vibrato: głębokość
+933|Skok nuty po (s)
+934|Skok nuty: stosunek
+935|Powtarzaj (s, 0: nie)
+936|Szum
+937|Filtr dolnoprzepustowy (Hz)
+938|Filtr górnoprzepustowy (Hz)
+939|Zmień trochę
+940|Losowo
+941|Posłuchaj
+942|Zapisz (WAV)
+943|Zapisano efekt: assets/sons/{0}.wav. Dodaj go do obiektu (dźwięk) albo odtwórz przez „start sound [{1}]”.
+944|Nie udało się zapisać efektu:
+945|Skala X
+946|Skala Y
+947|Skala Z
+948|Klip animacji
+949|Zapisuje pozę zaznaczonego obiektu w chwili kursora (K)
+950|Usuń zaznaczony klucz
+951|{0}Nowy klip
+952|{0}Klucz
+953|Brak otwartego klipu.
+954|Zaznacz obiekt i kliknij „Nowy klip”. Ustaw kursor czasu, przesuń obiekt w widoku Sceny i kliknij „Klucz” (K): MaxyEngine tworzy przejście między pozami.
+955|Czas trwania (s)
+956|Płynnie
+957|Klucze: {0}
+958|Obiekt:
+959|Zaznacz obiekt, aby zapisywać pozy
+960|Odtwarzany, gdy gra się zaczyna
+961|Połącz ten klip z „{0}”
+962|Odtwórz
+963|Dodaj tekst, przycisk, obraz, pasek lub panel przyciskami powyżej. Są wyświetlane nad grą.
+964|Brak elementów
+965|Zainstalowano
+966|Utracono połączenie, ponawiam
+967|Sprawdzanie
+968|Instalowanie
+969|GB
+970|Zainstalowano pakiet: {0}
+971|· zostało {0} h
+972|· zostało {0} min
+973|· prawie gotowe
+974|{0} z {1}{2}{3}
+975|· {0} MB/s
+976|Utwórz projekt…
+977|Aktualizuj
+978|Wznów
+979|Zainstaluj
+980|Porzuć
+981|Elementy: {0} ·
+982|· już pobrane: {0}
+983|Nieprawidłowa wtyczka:
+984|Brak połączenia: zapisana lista.
+985|Zainstalowane pakiety: {0}
+986|Brak zainstalowanych pakietów
+987|Wtyczka to program: może czytać i zmieniać twoje projekty. Instaluj tylko wtyczki od osób, którym ufasz.
+988|Plik .maxyplugin…
+989|Folder…
+990|Wczytywanie sklepu…
+991|Jeszcze nic nie zainstalowano.
+992|Nic tu nie ma. Sprawdź połączenie, a potem kliknij Odśwież.
+993|Wczytaj edytor ponownie
+994|Zainstalowano wtyczkę: {0}
+995|Usunięto „{0}”. Pliki już skopiowane do twoich projektów zostają.
+996|Sklep
+997|Komputer
+998|Telefon
+999|Sklepy
+1000|Folder z grą jako .exe. Aby ją udostępnić, spakuj folder do zip.
+1001|Pakiet .deb (Ubuntu, Debian, Mint) i archiwum .tar.gz dla pozostałych. Silnik Linux (110 MB) jest pobierany za pierwszym razem.
+1002|Plik .app dla tego rodzaju Maca. Aby go rozpowszechniać bez ostrzeżenia, podpisz go kontem dewelopera Apple.
+1003|Plik do instalacji bezpośrednio na telefonie lub tablecie, z Androidem 8 lub nowszym.
+1004|Plik, którego wymaga Play Console. Numer kompilacji rośnie sam po każdym eksporcie.
+1005|Pakiet do wysłania do Partner Center: Microsoft sam go podpisuje. Skopiuj trzy nazwy ze strony „Tożsamość produktu”.
+1006|Folder gotowy dla SteamPipe: gra, skrypty wysyłania i instrukcja. Tylko SteamCMD pyta o hasło do Steam.
+1007|Tworzy projekt Xcode twojej gry, testuje go w symulatorze i buduje .ipa do App Store.
+1008|Identyfikator
+1009|Unikalny na świecie. Nie zmieniaj go po pierwszej publikacji.
+1010|Nr kompilacji
+1011|Większy numer przy każdym wysłaniu do sklepu
+1012|Ekran
+1013|Poziomo
+1014|Pionowo
+1015|Oba
+1016|Dotykowy joystick
+1017|Automatycznie (jeśli gra czyta klawiaturę)
+1018|Zawsze
+1019|Nigdy
+1020|Autor
+1021|Wypełnij cały ekran
+1022|Pełny ekran (F11, aby przełączyć)
+1023|Ikona
+1024|Pierwsza litera gry
+1025|Podpis
+1026|Zapisz kopię…
+1027|Użyj istniejącego klucza…
+1028|Nazwa wydawcy
+1029|Systemy
+1030|Otwórz w Xcode
+1031|Testuj w symulatorze
+1032|Zbuduj .ipa
+1033|Nie znaleziono: zainstaluj Xcode z App Store i otwórz go raz.
+1034|Zespół Apple
+1035|Utwórz projekt Xcode
+1036|Klucz gotowy, przechowywany zaszyfrowany na tym komputerze (SHA-256 {0}…). Trzymaj kopię gdzie indziej: bez niej gry nigdy nie da się zaktualizować.
+1037|Klucz powstaje przy pierwszym eksporcie. Potem trzymaj kopię gdzie indziej: bez niej gry nigdy nie da się zaktualizować.
+1038|Eksport: nie można odczytać obrazu {0}, ikona zachowuje pierwszą literę gry.
+1039|Przygotowywanie…
+1040|Wyeksportowano: {0}{1}
+1041|Najpierw utwórz projekt Xcode.
+1042|Wpisz swój zespół Apple (Team ID, 10 znaków), a potem utwórz projekt Xcode ponownie.
+1043|Xcode pracuje…
+1044|Gotowe:
+1045|Gra uruchomiona na {0}.
+1046|Projekt otwarty w Xcode.
+1047|Eksportuj grę
+1048|Zamknij (Esc)
+1049|Folder eksportu
+1050|Przeglądaj…
+1051|Pokaż w folderze
+1052|Hasło kopii (co najmniej 8 znaków)
+1053|Zapisano kopię:
+1054|Hasło klucza
+1055|Klucz zastąpiony.
+1056|Celowanie myszą
+1057|Woda, pogoda, efekty
+1058|Inne
+1059|Czas klatki
+1060|CPU
+1061|GPU
+1062|Shadery / materiały
+1063|Szacowana VRAM
+1064|RAM (edytor i gra)
+1065|w tym JavaScript
+1066|Pomiar już trwa.
+1067|Zmierzono na {0} klatkach, {1}, {2}
+1068|FPS {0} · 1% najniższych {1} · {2} ms na klatkę
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw calls {0} · trójkąty {1} · szacowana VRAM {2}
+1071|Skorygowany koszt CPU: {0}. Aby porównać dwa pomiary, używaj tej liczby zamiast FPS: bardzo mało zależy od chwilowej szybkości procesora.
+1072|Ogień
+1073|Dym
+1074|Deszcz
+1075|Kurz
+1076|Czyste niebo
+1077|Pochmurno
+1078|Burza
+1079|Dąb
+1080|Brzoza
+1081|Sosna
+1082|Jodła
+1083|Palma
+1084|Nie znaleziono nieba lub jest nieczytelne: {0} ({1})
+1085|Nie znaleziono modelu lub jest nieczytelny: {0} ({1})
+1086|Płasko
+1087|Wzgórza
+1088|Góry
+1089|Wysokie góry
+1090|Dolina i rzeka
+1091|Kanion
+1092|Pustynia z mesami
+1093|Wydmy
+1094|Plaża i morze
+1095|Wyspa
+1096|Archipelag
+1097|Klify
+1098|Wulkan
+1099|Język
+1100|Język…
+1101|Dodaj język…
+1102|Utwórz szablon do tłumaczenia…
+1103|Ten plik języka jest nieczytelny.
+1104|Język MaxyEngine
+1105|Pusty projekt 2D
+1106|Biała scena, bez duszka i bez kodu: zaczynasz od zera.
+1107|Platformówka
+1108|Gracz z grawitacją, skokiem i ruchem.
+1109|Statek, który podąża za myszą i strzela laserami.
+1110|Pusty projekt 3D
+1111|Kamera i podłoga, bez kodu: zaczynasz od zera.
+1112|Przygoda 3D
+1113|Postać w trzeciej osobie, platformy i 5 monet do zebrania.
+1114|Pierwsza osoba
+1115|Kamera w pierwszej osobie, celowanie myszą i cele do trafienia.
+1116|Rzeczywistość wirtualna
+1117|Gogle VR (WebXR): chodzenie joystickiem, obrót skokowy, trafianie sześcianów spustem.
+1118|Gra na telefon
+1119|Joystick na ekranie i przycisk Skok, wibracje: gra na telefonie i tablecie.
+1120|Realistyczna plaża
+1121|Zachód słońca, fale na piasku, skały do pchania i rozbijania, piasek do kopania.
+1122|Otwarty świat
+1123|Zerodowana dolina, las i cykl dnia i nocy, w pierwszej osobie.
+1124|Sześć języków
+1125|Sześć sześcianów, jeden skrypt na język, przekazują sobie pałeczkę. C++ i C# wymagają pobrania (27 i 47 MB).
+1126|Pusta aplikacja
+1127|Białe tło, bez kodu: zaczynasz od zera.
+1128|Pytanie, trzy odpowiedzi i wynik.
+1129|przed chwilą
+1130|{0} min temu
+1131|{0} h temu
+1132|{0} d. temu
+1133|Witaj w MaxyEngine
+1134|Utwórz projekt 2D, projekt 3D lub aplikację, aby zacząć,
+1135|albo otwórz istniejący projekt.
+1136|Usuń z listy (folder nie jest usuwany)
+1137|Otwórz folder projektu…
+1138|Otwórz plik .maxycode…
+1139|Wszystkie języki są przetłumaczone w całości, oprócz kilku komunikatów o błędach. Bloki zachowują angielskie nazwy, jak w Scratchu.
+1140|. Wiatr pcha deszcz, chmury i drzewa i burzy morze. Faza księżyca: 0 nów, 0.25 pierwsza kwadra, 0.5 pełnia.
+1141|Mierzy 600 klatek zawsze tej samej trasy; wynik pojawia się w Konsoli
+1142|Mierzy 600 klatek zawsze tej samej trasy; wynik pojawia się w Konsoli
+1143|Kliknij margines skryptu (na lewo od numerów linii), aby ustawić punkt przerwania, potem uruchom przez
+1144|Debuguj (F5).
+1145|Debuguj (F5)
+1146|Efekty obrazu
+1147|Efekty
+1148|Włączone
+1149|Poświata
+1150|Próg poświaty
+1151|Cienie kontaktowe
+1152|Rozmiar cienia (m)
+1153|Promienie słońca
+1154|Głębia ostrości
+1155|Odległość ostrości (m)
+1156|Ekspozycja
+1157|Kontrast
+1158|Temperatura
+1159|Winieta
+1160|Ziarno
+1161|Emitowane światło
+1162|Kolor emisji
+1163|Widoczne tu i w grze. Bardziej obciążają kartę graficzną: zostaw na 0 te, których nie potrzebujesz. Blok:
+1164|Kafelki
+1165|Utworzono „{0}”: wybierz kafelek w Inspektorze, a potem maluj na scenie
+1166|Światła 2D włączone dla tej sceny (Inspektor sceny).
+1167|Mapa kafelków
+1168|Światło 2D
+1169|Zatrzymuje światła 2D
+1170|· pełny
+1171|Na scenie: klik, aby malować, prawy przycisk, aby wymazać. Wypełnij: cały obszar z tym samym kafelkiem.
+1172|W grze mapa jest duszkiem:
+1173|działa. Bloki:
+1174|Maluj
+1175|Gumka
+1176|Wypełnij
+1177|Ładowanie obrazu…
+1178|Wybrany kafelek
+1179|Pełny: blokuje i rzuca cień
+1180|Obraz kafelków
+1181|Kolumny
+1182|Wiersze
+1183|Lewy górny róg X
+1184|Lewy górny róg Y
+1185|Pełne kafelki zatrzymują światła 2D
+1186|Wpisz liczbę od 1 do 1000.
+1187|Podąża za duszkiem
+1188|Poświata
+1189|Migotanie
+1190|Zatrzymywane przez pełne kafelki i duszki „Cień”
+1191|Migotanie: jak pochodnia lub ognisko. Bloki:
+1192|Światła 2D są wyłączone: zaznacz „Światła 2D” w Inspektorze sceny (kliknij puste miejsce na scenie).
+1193|Światła 2D
+1194|Dodawaj światła przez Utwórz, Światło 2D. Pełne kafelki i duszki „Cień” zatrzymują światło. Bloki:
+1195|Ciemność
+1196|Kolor cienia
+1197|koder zatrzymany
+1198|{0}: {1} MB na karcie graficznej zamiast {2} (plik: {3} MB zamiast {4}){5}. {6}
+1199|, rozmiar dopasowany do {0} × {1}
+1200|Zestaw kafelków „{0}”: {1}
+1201|Nieznana metoda.
+1202|{0} anim.
+1203|: {0}, linia {1} · obiekt
+1204|{0} - MaxyEngine
+1205|Przeciągnij duszka, aby go ustawić · Strzałki: przesuń o piksel · Ctrl: przyciągaj co 10 · Mapa kafelków: klik, aby malować, prawy przycisk, aby wymazać
+1206|„{0}” to skompilowany projekt: otwórz go w ScratchCode, Scratch lub TurboWarp.
+1207|Nieznane zdarzenie: {0}
+1208|moduł musi eksportować funkcję activate(api).
+1209|Publikacja: {0} ({1} %)
+1210|Ankieta wiekowa: odpowiadaj zgodnie z prawdziwą treścią gry.
+1211|MaxyEngine uruchamia twoją grę na kilka sekund, aby zrobić zrzuty ekranu. Gra jest online zaraz potem.
+1212|Publikacja
+1213|Nowa gra
+1214|Opis (co się robi w grze)
+1215|Strzałki: ruch, Spacja: skok
+1216|Czy użyłeś AI w tej grze?
+1217|Autorzy (muzyka, obrazy, modele)
+1218|Nadaj grze nazwę.
+1219|Opisz grę w jednym lub dwóch zdaniach.
+1220|Wybierz kategorię.
+1221|Wybierz co najmniej jedno urządzenie.
+1222|nazwa
+1223|opis
+1224|sterowanie
+1225|autorzy
+1226|Brak adresu internetowego w polu {0}.
+1227|Odpowiedz na wszystkie pytania ankiety wiekowej.
+1228|Tej gry nie można opublikować w MaxyGame:
+1229|Opublikuj w MaxyGame
+1230|Opublikuj moją grę
+1231|Publikacja: zrzuty ekranu gry…
+1232|Gra zaktualizowana w MaxyGame
+1233|Gra opublikowana w MaxyGame
+1234|{0} w MaxyGame ({1}): {2}
+1235|Gra zaktualizowana
+1236|Gra opublikowana
+1237|Twoja gra jest aktualna
+1238|Twoja gra jest online
+1239|„{0}” jest w MaxyGame, {1}.
+1240|Aby ją później zaktualizować: Plik, potem Opublikuj w MaxyGame.
+1241|Otwórz stronę gry
+1242|Publikacja niemożliwa:
+1243|Publikacja w MaxyGame:
+1244|Publikacja niemożliwa
+1245|Konto połączone{0}. Służy do pokoi wieloosobowych, gdy testujesz grę.
+1246|Syntezator szarpany
+1247|Bałałajka
+1248|Kongi i bongosy
+1249|Hi-hat zamknięty
+1250|Hi-hat otwarty
+1251|Ton
+1252|Klaśnięcie
+1253|Konga otwarta
+1254|Konga uderzona
+1255|Bongos wysoki
+1256|Bongos niski
+1257|Tarcie
+1258|Timbales niski
+1259|Timbales wysoki
+1260|Dzwonki wietrzne (mark tree)
+1261|{0} · nuty: {1}
+1262|Pozycja X
+1263|Pozycja Y
+1264|Pozycja Z
+1265|Obrót X
+1266|Obrót Y
+1267|Obrót Z
+1268|Pakiet „{0}”: {1}
+1269|Wtyczka · wersja {0}{1}
+1270|Team ID, na developer.apple.com, strona Membership
+1271|Eksport:
+1272|W MaxyEngine: Plik, potem Eksportuj projekt. Otrzymasz plik .maxycode.
+1273|Akcja
+1274|Przygoda
+1275|Piaskownica
+1276|Walka
+1277|Strzelanka
+1278|Wyścigi
+1279|Horror
+1280|Strategia
+1281|Układanka
+1282|Łamigłówka
+1283|Symulacja
+1284|Sport
+1285|Edukacyjna
+1286|Inna
+1287|Czy w twojej grze jest przemoc?
+1288|Nie, żadnej
+1289|Bardzo lekka i nierealistyczna: strzela się do robotów, potworów lub przedmiotów, bez krwi
+1290|Lekka przemoc
+1291|Mocniejsza: częste walki z potworami lub nierealistycznie narysowane postacie ludzkie
+1292|Przemoc
+1293|Realistyczna: postacie ludzkie ranne lub zabite, z odrobiną krwi
+1294|Realistyczna przemoc
+1295|Bardzo realistyczna i intensywna: dużo krwi, szczegółowa lub nieuzasadniona przemoc
+1296|Intensywna przemoc
+1297|Czy gracz popełnia przestępstwa (kradzieże, kradzione auta, ucieczki przed policją)?
+1298|Trochę, w zabawny lub nierealistyczny sposób
+1299|Drobne przestępstwa
+1300|Tak, w realistyczny sposób
+1301|Przestępstwa
+1302|Tak, to sedno gry
+1303|Przestępczość
+1304|Czy twoja gra może straszyć?
+1305|Trochę: mroczny klimat, małe wystraszenia
+1306|Może straszyć
+1307|Tak: przerażające potwory, częste wystraszenia, klimat horroru
+1308|Intensywny horror, ze scenami gore
+1309|Intensywny horror
+1310|Jakich słów używa twoja gra?
+1311|Tylko grzecznych słów
+1312|Kilka lekkich docinków („słaby”, „głupek”)
+1313|Docinki
+1314|Kilka przekleństw
+1315|Przekleństwa
+1316|Dużo wulgaryzmów
+1317|Wulgarny język
+1318|Nienawistne obelgi wobec grupy ludzi
+1319|Mowa nienawiści nie jest akceptowana, bez względu na wiek.
+1320|Czy widać alkohol, tytoń lub narkotyki?
+1321|Tak, w scenerii lub fabule
+1322|Alkohol, tytoń lub narkotyki
+1323|Tak, i gra pokazuje ich używanie w pozytywny sposób
+1324|Używanie narkotyków
+1325|Czy są sceny miłosne lub uwodzenia?
+1326|Trochę: buziak, zakochane postacie
+1327|Aluzje seksualne, wyzywające stroje
+1328|Aluzje seksualne
+1329|Nagość lub sceny seksualne
+1330|Nagość i sceny seksualne nie są akceptowane w MaxyGame.
+1331|Czy twoja gra naśladuje hazard (kasyno, zakłady, automaty)?
+1332|Tak, tylko z fałszywymi żetonami
+1333|Symulowany hazard
+1334|Tak, i kasyno jest sednem gry
+1335|Kasyno
+1336|Tak, z prawdziwymi pieniędzmi
+1337|Hazard na prawdziwe pieniądze nie jest akceptowany.
+1338|Czy twoja gra prosi o dane osobowe (prawdziwe imię, adres, telefon, zdjęcie)?
+1339|Gra nie może prosić o dane osobowe.
+1340|Czy gracze mogą do siebie pisać lub mówić w twojej grze?
+1341|Gracze komunikują się ze sobą
+1342|Czy twoja gra pokazuje reklamy lub linki do zakupów?
+1343|Reklamy lub zakupy
+1344|Dla wszystkich
+1345|Od 7 lat
+1346|Od 12 lat
+1347|Od 16 lat
+1348|Tylko dla dorosłych
+1349|Oficjalna strona gry
+1350|Strona wiki gry
+1351|Przekaż darowiznę
+1352|Inny sklep
+1353|Inny język
+1354|Jeden gracz
+1355|Kilku graczy na jednym ekranie
+1356|Mniej niż 5 minut
+1357|Od 5 do 15 minut
+1358|Od 15 minut do 1 godziny
+1359|Ponad godzinę
+1360|Tak, do pomocy (pomysły, kod, teksty)
+1361|Tak, do obrazów, dźwięków lub muzyki w grze
+1362|Nieobsługiwany format modelu: .

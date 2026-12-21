@@ -1,0 +1,1363 @@
+0|Hledat projekty
+1|Procházet
+2|Projekty
+3|Učení
+4|Otevřít
+5|Nový projekt
+6|Naučit se MaxyEngine
+7|Tři druhy projektů
+8|: scéna Scratche, se sprity a jejich kostýmy.
+9|: trojrozměrná scéna s objekty, světly, kamerou, fyzikou a importovanými modely.
+10|Aplikace
+11|: tlačítka, texty a vstupní pole.
+12|Uspořádané jako herní engine
+13|Vlevo
+14|Hierarchie
+15|(objekty scény), uprostřed pohledy
+16|Scéna
+17|Hra
+18|, vpravo
+19|Inspektor
+20|Projekt
+21|Konzole
+22|Kód
+23|Každý objekt může mít skript, v jazyce, který máš rád:
+24|(podobný Rustu, doporučený při tvorbě s AI). V MaxyCode je prvním blokem často
+25|, který nahrazuje zelenou vlajku. Ve 3D posouvají objekty nové bloky:
+26|Import zdrojů
+27|Přetáhni soubory do panelu Projekt nebo klikni na Importovat: 3D modely
+28|, obrázky a zvuky. Pak přetáhni model do pohledu Scéna a přidej ho.
+29|Hlavní zkratky
+30|spustit nebo zastavit ·
+31|uložit ·
+32|zpět ·
+33|duplikovat ·
+34|posunout, otočit, změnit velikost ·
+35|zaměřit výběr
+36|Sdílení projektu
+37|Soubor > Exportovat vytvoří jediný soubor
+38|s celým projektem. Otevření na jiném počítači: tlačítko Otevřít nebo dvojklik na soubor.
+39|Druh projektu
+40|Název
+41|Umístění
+42|Projekt je složka: scény, skripty
+43|a zdroje. Exportuje se do jediného souboru
+44|Zrušit
+45|Vytvořit projekt
+46|Hrát (Ctrl+P)
+47|Pauza (Ctrl+Shift+P)
+48|Další snímek (Ctrl+Alt+P)
+49|Spustit v režimu ladění (F5): body přerušení, krok za krokem, proměnné
+50|Lišta pluginů
+51|Nedávné projekty
+52|Exportovat celý projekt do jednoho souboru .maxycode
+53|Vytvořit objekt
+54|Hledat
+55|Ruka (Q)
+56|Posun (W)
+57|Otočení (E)
+58|Velikost (R)
+59|Prostor gizma
+60|Přichytávání (při posunu drž Ctrl)
+61|Zobrazit mřížku
+62|Zaměřit výběr (F)
+63|Čas snímku, CPU, GPU, paměť (F3)
+64|Maximalizovat při hraní
+65|Ztlumit
+66|Dát prvek za ostatní
+67|Dát prvek před ostatní
+68|Hledat (strom, auto, výbuch…)
+69|Pokračovat (F8)
+70|Další řádek (F10)
+71|Zastavit hru
+72|Seskupit stejné zprávy
+73|Vymazat konzoli při spuštění
+74|Stáhnout balíčky: materiály, oblohy, modely, projekty
+75|Soubor
+76|Úpravy
+77|Zdroje
+78|Objekt
+79|Komponenta
+80|Okno
+81|Pluginy
+82|Nápověda
+83|Exportovat
+84|Globální
+85|Přichytit
+86|Mřížka
+87|Zaměřit
+88|Obrazovka 4:3 (480 × 360)
+89|Profiler
+90|Měřit
+91|Maximalizovat při spuštění
+92|Zvuk
+93|Načítání enginu…
+94|Tvoje hra se objeví tady
+95|Stiskni Hrát (Ctrl+P) a spusť ji.
+96|Spustit hru
+97|Přidat:
+98|Text
+99|Tlačítko
+100|Obrázek
+101|Lišta
+102|Panel
+103|Dozadu
+104|Dopředu
+105|Táhni pro posun · Rohy: změna velikosti · Dvojklik: upravit text · Del: smazat
+106|Ladicí nástroj
+107|Animace
+108|Knihovna
+109|Importovat
+110|Vytvořit
+111|Pokračovat
+112|Další řádek
+113|Stop
+114|Vymazat
+115|Seskupit
+116|Vymazat při spuštění
+117|Pusť sem soubory a importuj je
+118|Načítání knihovny…
+119|Další balíčky…
+120|Připraveno
+121|Hlavní nabídka
+122|Nedávné projekty, nový projekt, otevřít
+123|Konfigurace spuštění
+124|Spustit „Hra“ (Shift+F10)
+125|Zastavit (Ctrl+F2)
+126|Exportovat do .sb3
+127|Hledat všude (dvakrát Shift)
+128|Nastavení
+129|Projekt (Alt+1)
+130|Struktura (Alt+7)
+131|Spuštění (Alt+4)
+132|Problémy (Alt+6)
+133|Protokol (Alt+F12)
+134|Nový sprite
+135|Znovu načíst z disku
+136|Skrýt
+137|Kontroly souboru
+138|Spustit
+139|Otevřít složku projektu
+140|Piš pro hledání
+141|Hledat všude
+142|Shift
+143|Přejít na soubor
+144|Nedávné soubory
+145|Ins
+146|Načítání enginu Scratch…
+147|Spustit
+148|Problémy
+149|Protokol
+150|Shodné s diskem
+151|4 mezery
+152|Vše
+153|Soubory
+154|Skripty
+155|Akce
+156|Smazat
+157|Zvukové studio je k dispozici v desktopové aplikaci MaxyEngine.
+158|Scéna uložena
+159|Vráceno zpět
+160|Zopakováno
+161|Krychle
+162|Koule
+163|Válec
+164|Kužel
+165|Kapsle
+166|Rovina
+167|Torus
+168|Zastav hru, abys mohl upravit scénu.
+169|Prázdný objekt
+170|Světlo
+171|Kamera
+172|Model
+173|Terén
+174|Částice
+175|Oceán
+176|Strom
+177|Sprite
+178|„{0}“ vytvořen
+179|„{0}“ smazán
+180|Nelze: tento objekt je rodičem cíle.
+181|Prvek
+182|Kód aplikace je ve skriptu „Aplikace“. Můžeš přidat i sprity.
+183|Scéna je prázdná.
+184|Klikni na + a vytvoř objekt.
+185|Sprite s {0}
+186|3D objekty
+187|Světla
+188|Bodové světlo
+189|Reflektor
+190|Směrové světlo
+191|3D model (ze zdrojů)…
+192|Svět
+193|Skála (oblázek nebo rozbitá)
+194|Skála
+195|Strom (generovaný)
+196|Oceán (realistické vlny)
+197|Jezero (klidná voda)
+198|Jezero
+199|Nejdřív importuj model (.glb, .gltf, .obj, .fbx...) v panelu Projekt.
+200|Přidat 3D model
+201|Přidat
+202|Otevřít skript
+203|Přejmenovat
+204|Duplikovat
+205|Del
+206|Zaměřit v pohledu Scéna
+207|Otevřít {0}
+208|Přidat skript…
+209|Použít na prefab
+210|Vytvořit prefab
+211|Odpojit od rodiče
+212|Potomek: {0}
+213|Odebrat komponentu
+214|Aktivní
+215|Viditelný
+216|Skript
+217|{0}Otevřít
+218|{0}Nový skript
+219|Otevřít v {0}
+220|Skript JavaScript: běží v enginu tak, jak je, bez překladu.
+221|Skript Python 3: balíček maxycode je už nainstalovaný (from maxycode import Script, maxy).
+222|Skript Rattle: typy kontrolované před startem, kontrakty kontrolované během hry.
+223|Skript C++: zkompilován do WebAssembly při spuštění hry.
+224|Skript C#: zkompilován při spuštění hry, pak spouštěn přes .NET.
+225|Transformace
+226|Pozice
+227|Rotace
+228|Měřítko
+229|Vykreslování
+230|Tvar
+231|Barva
+232|Textura
+233|Neprůhlednost
+234|Reliéf
+235|Síla reliéfu
+236|Mapa drsnosti
+237|Mapa kovovosti
+238|Opakování (m)
+239|Kov
+240|Drsnost
+241|Stíny
+242|Vrhá
+243|Přijímá
+244|bez názvu
+245|3D model
+246|Formáty: glb, gltf, obj, fbx, stl, ply, dae. Použij
+247|k přehrání animace.
+248|Animace
+249|Typ
+250|Bodové
+251|Směrové
+252|Intenzita
+253|Dosah
+254|Zvýšit
+255|Snížit
+256|Vyhladit
+257|Zarovnat
+258|{0}Jiný
+259|Změna reliéfu, semínka nebo výšky postaví terén znovu (Ctrl+Z pro návrat).
+260|Modelovat
+261|Sytost
+262|Objekty s fyzikou chodí po reliéfu. Blok:
+263|Semínko
+264|Úplně jiná krajina
+265|Jiný reliéf stejného druhu
+266|Vygenerovaná krajina: {0}. Klikni na „Jiný“ a změň ji.
+267|Výška
+268|Velikost
+269|Detail
+270|Nízký
+271|Střední
+272|Vysoký
+273|Velmi vysoký
+274|Extrémní
+275|Eroze
+276|Horizont
+277|Krajina pokračuje v dálce (kulisa)
+278|Deformovatelná půda
+279|Písek se propadá (stopy, šlépěje)
+280|Poloměr
+281|Síla
+282|Klikni a táhni po terénu v pohledu Scéna. Esc ukončí modelování.
+283|Vyber nástroj a maluj reliéf v pohledu Scéna.
+284|Písek
+285|Tráva
+286|Skála
+287|Sníh
+288|Hranice písku
+289|Hranice sněhu
+290|S fyzikou se skála kutálí a klouže a zabořuje se do písku „deformovatelných“ terénů. Rozbití: blok
+291|, nebo v JavaScriptu
+292|Velikost (m)
+293|Rozbitná
+294|Během hry se rozpadne na dvě části
+295|Každé semínko dá jiný strom stejného druhu. Hýbe se ve větru realistické oblohy. Plugin „Příroda“: celé lesy a terény.
+296|Druh
+297|Voda
+298|Vlny
+299|Vzhled
+300|Fyzika
+301|Počasí (Prostředí > Příroda) dělá vlny většími nebo klidnějšími. Bloky:
+302|Zapnuto
+303|Výška (m)
+304|Délka (m)
+305|Rychlost
+306|Směr (°)
+307|Ostré hřebeny
+308|Hluboká voda
+309|Hřebeny
+310|Pěna
+311|Na hřebenech
+312|Odrazy
+313|Mraky a objekty ve vodě
+314|Moře až na konec světa
+315|Vztlak
+316|Objekty s fyzikou plavou
+317|Šplouchnutí
+318|Kapky při střelbě nebo pádu
+319|Při startu
+320|Šplouchnutí objektů, které spadnou do vody při startu
+321|Reagující hladina
+322|Vlnky při dopadu
+323|Záporná gravitace nechá částice stoupat (oheň, kouř). Bloky:
+324|Předvolba
+325|(vlastní)
+326|Z předvolby
+327|Měkké body
+328|Osvětlený kouř
+329|Plameny
+330|Ohnivá koule
+331|Jiskry
+332|Kapky vody
+333|Sněhové vločky
+334|Krev
+335|Trosky
+336|Přehrávání
+337|Při startu
+338|Smyčka
+339|Za sekundu
+340|Dávka
+341|Doba života
+342|Směr
+343|Nahoru
+344|Dolů
+345|Rozptyl
+346|Počáteční velikost
+347|Konečná velikost
+348|Počáteční barva
+349|Konečná barva
+350|Gravitace
+351|Brzdění
+352|Bod
+353|Disk
+354|Čtvercová oblast
+355|Svítící
+356|Normální
+357|Zorné pole
+358|Hlavní
+359|Hra používá tuto kameru
+360|Kolize
+361|Objekty s fyzikou neprojdou tímto objektem. Jeho ohraničující kvádr používají bloky
+362|Objekt padá a leží na objektech s kolizí. Užitečné bloky:
+363|Odraz
+364|Hmotnost 0: spočítána z velikosti. Objekt posouvaný skriptem zůstane sám stát.
+365|Hmotnost (kg)
+366|Tření
+367|Zůstává stát
+368|Nikdy se nepřevrhne
+369|{0}Přidat komponentu
+370|{0}Přidat
+371|Posunout nahoru
+372|Odebrat
+373|Žádný
+374|2D transformace
+375|Velikost %
+376|Dokola
+377|Neotáčet
+378|Přetahovatelný
+379|Během hry
+380|Kostýmy
+381|Zvuky
+382|{0}Přidat animaci
+383|Pozadí
+384|Dát na první místo
+385|Bílé pozadí
+386|Složka
+387|Formát
+388|Nastavení scény
+389|Prostředí
+390|Obloha (nahoře)
+391|Obloha (horizont)
+392|Okolní světlo
+393|Slunce
+394|Vzdálené stíny
+395|Viditelné do 120 m místo 30
+396|Vzdálené modely
+397|Zjednodušené, bez rozdílu nad jeden pixel
+398|Mlha
+399|Zapnuta
+400|Začátek
+401|Konec
+402|Fyzikální engine
+403|Klasický
+404|Rapier: objekty se převrhují, kutálejí a skládají se svým skutečným tvarem. Stejný výsledek na pomalém i rychlém PC.
+405|Klasický: stojící krabice, které se nepřevrhnou. Stávající hry si toto nastavení ponechají.
+406|Fotografická obloha
+407|Fotka
+408|Jas
+409|Otočení (°)
+410|Rozmazání pozadí
+411|Umístěno jako na fotce
+412|Realistická obloha (Příroda) je zapnutá: nahrazuje fotku.
+413|Fotka osvětluje celou scénu a je vidět v odrazech.
+414|Nainstaluj balíček oblohy v Pluginy, Obchod, nebo pusť do projektu soubor .hdr.
+415|Příroda
+416|Den a noc ubíhají: hodiny za minutu hry (0 = čas stojí). Bouřka přináší blesky a velké vlny, déšť a sníh padají kolem kamery. Bloky:
+417|Realistická obloha
+418|Skutečné slunce, měsíc, hvězdy a mraky
+419|Čas
+420|Den a noc ubíhají
+421|Počasí
+422|Natočení slunce (°)
+423|Zobrazit
+424|Mraky
+425|Hvězdy
+426|Měsíc
+427|Objemové mraky
+428|Skutečné mraky, kterými lze proletět
+429|Základna mraků (m)
+430|Vítr (m/s)
+431|Směr větru (°)
+432|Mokrá zem, sníh na zemi
+433|Déšť dělá kaluže, sníh pokrývá zem
+434|Fáze měsíce
+435|Skript světa
+436|Tento skript nepatří žádnému objektu: ideální pro sdílené proměnné a pravidla hry.
+437|Přidat komponentu
+438|Existující skript…
+439|Nový skript
+440|Zvuky projektu
+441|Obrázky projektu
+442|Žádný soubor: nějaký importuj
+443|Importovat…
+444|MB
+445|KB
+446|Cesta
+447|načítání…
+448|Přidat do scény
+449|Pozadí
+450|Zobrazit v Průzkumníku
+451|Zdroj
+452|Tento model nelze přečíst:
+453|Nenalezen žádný soubor.
+454|Prázdná složka. Pusť sem soubory nebo klikni na Importovat.
+455|3D modely: glb, gltf, obj, fbx, stl, ply, dae. Obrázky: png, jpg, svg. Zvuky: mp3, wav, ogg.
+456|Převod {0} do KTX2…
+457|Použito na objekty scény: {0}.
+458|Vyber ho v „Textura“.
+459|{0} se nepodařilo převést: {1}
+460|Nový sprite s tímto obrázkem
+461|Vytvořit verzi KTX2
+462|Přejmenovat…
+463|Kopírovat cestu
+464|Cesta zkopírována:
+465|Přesunuto: {0} → {1}
+466|Přesunout „{0}“ do koše?
+467|Přesunuto do koše: {0}
+468|Importováno: {0}
+469|Importované soubory: {0}
+470|Skript MaxyCode
+471|Hudba nebo zvukový efekt
+472|Název složky
+473|Nová složka
+474|Obloha použita: {0}
+475|Materiál „{0}“ dán na „{1}“
+476|Textura použita na „{0}“
+477|Kostým přidán k „{0}“
+478|Tento zdroj sem nelze pustit.
+479|Jazyk
+480|MaxyCode (.mc, bloky jako text, jednoduchý)
+481|JavaScript (.js, nejrychlejší, VS Code)
+482|Python (.py, Python 3, maxycode už nainstalovaný)
+483|Rattle (.rt, kontrolované typy a kontrakty, ideální s AI)
+484|C++ (.cpp, kompilovaný, pro náročné výpočty s desetinnými čísly)
+485|C# (.cs, .NET, stejná podoba jako v Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++ a C# lze v jedné hře míchat: sdílejí proměnné Scény, zprávy a rozhraní.
+487|Skript s tímto názvem už existuje: použije se znovu.
+488|Editor kódu se ještě načítá.
+489|Soubor nenalezen: {0}
+490|Skripty C++ potřebují kompilátor Clang: 27 MB ke stažení jednou z npm, 104 MB na disku.
+491|Skripty C# potřebují .NET a kompilátor Microsoftu: 47 MB ke stažení jednou z nuget.org, 35 MB na disku. Hra s C# je asi o 9 MB větší.
+492|Instalace {0}
+493|Nainstalovat {0}
+494|{0} Windows se nemění: vše zůstává v datech MaxyEngine.
+495|Stáhnout
+496|Později
+497|{0} je nainstalován.
+498|Vše je uloženo
+499|Rozhraní
+500|3D modely
+501|Materiály
+502|Oblohy
+503|Textury
+504|Knihovna nenalezena:
+505|Všechny balíčky
+506|{0}, licence CC0: volné použití, i ve zveřejněné hře.
+507|Položky: {0}{2}
+508|Zobrazit balíčky
+509|Žádný materiál není nainstalován. Balíčky obsahují nafocené povrchy: dřevo, kámen, kov, látku…
+510|Žádná obloha není nainstalována. Balíčky obsahují nafocené oblohy, které osvětlují celou scénu.
+511|Zobrazit více ({0})
+512|Klikni na položku, dvojklikem ji přidáš.
+513|Použít jako oblohu
+514|Dát na „{0}“
+515|{0}Poslechnout
+516|Přidat do projektu
+517|Zastav hru, abys mohl upravit projekt.
+518|Materiál přidán do projektu. Vyber krychli, rovinu nebo jiný tvar a dej ho na něj.
+519|„{0}“ přidán do scény.
+520|Sprite „{0}“ přidán.
+521|„{0}“ přidán do projektu: {1}
+522|Knihovna: {0}
+523|Skripty C# zkompilovány
+524|{0} zkompilován
+525|{0} za {1} s.
+526|Chyby: {0}. Dotčené skripty se nenačtou.
+527|Kompilace úspěšná, bez chyb.
+528|Scéna nenalezena: „{0}“. Scény v projektu: {1}.
+529|Scéna „{0}“
+530|Scénu nelze změnit:
+531|Zastav hru, abys mohl změnit scénu.
+532|Scéna „{0}“ otevřena
+533|Zastav hru, abys mohl vytvořit scénu.
+534|Název nové scény
+535|Úroveň {0}
+536|Scéna s tímto názvem už existuje.
+537|(start)
+538|Žádná jiná scéna
+539|„{0}“ je startovní scéna.
+540|Prefab
+541|Instance
+542|{0}Použít na prefab
+543|{0}Aktualizovat instance
+544|{0}Odpojit od prefabu
+545|Název prefabu
+546|Prefab vytvořen: {0}. Dvojklikem na něj (panel Projekt) umístíš další.
+547|Nečitelný prefab.
+548|Tento prefab je určen pro projekt {0}.
+549|Instance „{0}“ umístěna
+550|Prefab „{0}“ aktualizován. „Aktualizovat instance“ zkopíruje tyto změny do ostatních.
+551|Aktualizované instance „{2}“: {0}.
+552|Pohled Hra (hra běží)
+553|Pohled Scéna (hra zastavena)
+554|Hra zastavena.
+555|K dispozici v desktopové aplikaci MaxyEngine.
+556|Na tomto počítači není nainstalován
+557|Připojeno k MaxyEngine
+558|Nainstalován, zatím nepřipojen
+559|Odpojit
+560|Připojit
+561|MCP server MaxyEngine
+562|Claude Code (aplikace i CLI) sdílejí stejné nastavení, stejně tak Codex (aplikace i CLI): připojení jednoho připojí oba.
+563|Po „Připojit“ otevři novou relaci asistenta a požádej ho například: „V MaxyEngine přidej nepřítele, který sleduje hráče“. MaxyEngine musí zůstat otevřený, aby mohl spustit hru a dělat snímky obrazovky.
+564|Jiný nástroj kompatibilní s MCP:
+565|zkopírovat konfiguraci
+566|Zavřít
+567|{0} je připojen. {1}
+568|Konfigurace MCP zkopírována.
+569|VS Code není nainstalován: Soubor > Nainstalovat VS Code.
+570|Otevřeno v {0}. Změny uložené tam se samy vrátí sem.
+571|Proměnné Scény
+572|objekt, který nese tento skript
+573|Zastav hru, abys mohl upravit rozhraní.
+574|„{0}“ přidán do rozhraní
+575|Viditelné při startu
+576|Pozice a velikost
+577|V procentech obrazovky hry: rozhraní si drží své místo bez ohledu na velikost okna.
+578|Střed X (%)
+579|Střed Y (%)
+580|Šířka (%)
+581|Výška (%)
+582|Velikost textu
+583|Barva textu
+584|Styl
+585|Tučné
+586|Stín
+587|Zarovnání
+588|Vlevo
+589|Na střed
+590|Vpravo
+591|Hodnota (%)
+592|Barva lišty
+593|Pozadí
+594|Zaoblení
+595|Vzhled
+596|V kódu
+597|Text „{0}“
+598|{0}Upravit klip
+599|Bloky:
+600|Klip
+601|Start
+602|Přehraje se při startu hry
+603|Nečitelný klip: {0}
+604|Klip uložen
+605|Název nového klipu
+606|Klip vytvořen: {0}. Nastav kurzor, posuň objekt a pak „Klíč“ (K).
+607|Modelování: klikni a táhni po terénu. Esc ukončí.
+608|Body přerušení: {0}
+609|Bod přerušení: kliknutím ho odebereš
+610|Pozastaveno: {0}, řádek {1} ({2})
+611|Hra je zastavena.
+612|Klikni na okraj skriptu (vlevo od čísel řádků) a nastav bod přerušení, pak spusť přes {0} Ladit (F5).
+613|Hra běží bez režimu ladění.
+614|Zastav ji a spusť znovu přes Ladit (F5), abys mohl používat body přerušení.
+615|Pozastaveno
+616|Běží
+617|· {0} snímků/s · {1} řádků/s · body přerušení: {2}
+618|Zatím žádné proměnné.
+619|{0}, řádek {1}
+620|Spusť v režimu ladění a uvidíš nejčastěji prováděné řádky.
+621|Proměnné
+622|Profiler: nejčastěji prováděné řádky
+623|Proměnné se zobrazují, když hra běží.
+624|Nic k zobrazení.
+625|Nová hodnota „{0}“
+626|Herní engine neodpovídá.
+627|Herní engine připraven.
+628|Skript nenalezen: {0}
+629|Dva objekty se jmenují „{0}“: svůj skript spouští jen první. Přejmenuj druhý.
+630|Dva sprity se jmenují „{0}“.
+631|Kompilace…
+632|Režim ladění, body přerušení: {0}. F8 pokračovat, F10 další řádek.
+633|Nelze spustit:
+634|Zastavit (Ctrl+P)
+635|Běží
+636|Ztlumeno
+637|Herní engine se ještě načítá.
+638|Měření…
+639|Měření výkonu…
+640|Nelze měřit:
+641|Chyby: {0} {2}
+642|při posledním spuštění
+643|Bez chyb
+644|Bez chyb při posledním spuštění
+645|Lokální
+646|Nový projekt…
+647|Otevřít projekt…
+648|Nová scéna…
+649|Otevřít scénu
+650|Nastavit jako startovní scénu
+651|Uložit vše
+652|Účet pro hraní online…
+653|Exportovat projekt (.maxycode)…
+654|Exportovat hru…
+655|Nainstalovat VS Code (zdarma)…
+656|Úvodní obrazovka
+657|Znovu
+658|Zaměřit výběr
+659|Pauza
+660|Ctrl+Shift+P
+661|Další snímek
+662|Importovat zdroje…
+663|Vytvořit skript
+664|Zvukové studio (hudba, efekty)…
+665|Zobrazit složku zdrojů
+666|Obnovit
+667|Soubory obnoveny
+668|Nejdřív vyber objekt
+669|Ctrl+Shift+C
+670|Zvukové studio
+671|Ctrl+Shift+M
+672|Výchozí rozložení
+673|MCP server (Claude Code, Codex, Gemini)…
+674|Průvodce syntaxí (MAXYCODE.md)
+675|Klávesové zkratky
+676|Web MaxyEngine
+677|O MaxyEngine
+678|2D engine: Scratch 3 (virtuální stroj TurboWarp, licence MPL-2.0). 3D engine: three.js.
+679|Projekty ve formátu .maxycode.
+680|Spustit / zastavit
+681|Profiler hry
+682|Zpět / znovu
+683|Nástroje Ruka / Posun / Otočení / Velikost
+684|Otáčení kamery scény
+685|Pravé tlačítko
+686|Pohyb ve scéně
+687|Pravé tlačítko + WASD
+688|Posouvání pohledu
+689|Prostřední tlačítko
+690|Přichytávání při posunu
+691|Nový prázdný objekt
+692|Projekt exportován:
+693|Žádný jiný projekt
+694|Otevřít složku
+695|Znovu načteno z disku: {0}
+696|Scéna znovu načtena z disku.
+697|Nečitelná scéna:
+698|3D blok
+699|Blok rozhraní
+700|Objekt scény
+701|Řádek {0}, sloupec {1}
+702|Projekt {0}.x převeden na formát 1.2 (byla vytvořena 2D scéna).
+703|Klik: vybrat · Pravé tlačítko: otáčet · Pravé tlačítko + WASD: pohyb · Kolečko: zoom · W E R: nástroje
+704|Přetáhni sprite a umísti ho · Šipky: posun o pixel · Ctrl: přichytit po 10
+705|Projekt otevřen: {0}
+706|Struktura
+707|Otevři soubor .sc a uvidíš jeho skripty.
+708|V tomto souboru není žádný skript.
+709|Neuloženo
+710|Zavřít (Ctrl+F4)
+711|Uloženo: {0}
+712|{0} uložen
+713|Uložené soubory: {0}
+714|Změněno na disku, znovu načteno
+715|Engine Scratch neodpovídá.
+716|Engine Scratch připraven.
+717|Spuštění dokončeno.
+718|Soubor .sb3 nelze zapsat:
+719|Kompilace úspěšná:
+720|Chyby v tomto souboru: {0}
+721|V tomto souboru nejsou problémy
+722|{0} Žádné problémy. Spusť hru a zkontroluj celý projekt.
+723|{0} Spouštění „Hra“ ({1})…
+724|Chyby: {0}
+725|Chyba
+726|{0}Transformace
+727|{0}Vykreslování
+728|Kostým
+729|Klony
+730|Spusť hru a vytvoř tento sprite ve scéně.
+731|{0}Scéna
+732|Sprity
+733|Ano
+734|Ne
+735|Název nového spritu
+736|Tento sprite už existuje.
+737|Sprite vytvořen: {0}
+738|Trvale smazat „{0}“?
+739|Smazáno: {0}
+740|Exportováno: {0}
+741|Exportováno do .sb3: {0}
+742|Režim turbo zapnut
+743|Režim turbo vypnut
+744|Uložit
+745|Exportovat do .sb3…
+746|Projekty (úvodní obrazovka)
+747|Zavřít kartu
+748|Navigace
+749|Přejít na soubor…
+750|Přejít na řádek…
+751|Přejít na řádek
+752|Spustit „Hra“
+753|Zapnout nebo vypnout režim turbo
+754|Zobrazení
+755|Okno hry
+756|Větší text
+757|Menší text
+758|Zobrazit nebo skrýt minimapu
+759|Průvodce syntaxí ScratchCode
+760|Otevřít…
+761|Otevřít složku v Průzkumníku
+762|Konfigurace spuštění
+763|Hra (zelená vlajka)
+764|Vypnout režim turbo
+765|Zapnout režim turbo
+766|Velikost textu: {0} (větší)
+767|Skrýt minimapu
+768|Zobrazit minimapu
+769|Žádné výsledky.
+770|Před úpravou scény zastav hru.
+771|Pluginy: nečitelný seznam.
+772|Plugin „{0}“ přeskočen: {1}
+773|Plugin načten: {0} {1}
+774|Plugin „{0}“ nenačten: {1}
+775|Problémy před exportem
+776|Problémy nalezené pluginy: {0}
+777|Přesto exportovat
+778|Nainstalované pluginy
+779|Žádný aktivní plugin
+780|Obchod…
+781|Spravovat pluginy…
+782|Otevřít složku pluginů
+783|Vytvořit plugin (průvodce)
+784|Účet pro hraní online
+785|Místnosti pro více hráčů potřebují účet (Google nebo Microsoft). V prohlížeči se otevře stránka: přihlas se a pak klikni na „Povolit MaxyEngine“. Uděláš to jen jednou.
+786|Otevřít přihlašovací stránku
+787|Čekání na přihlášení v prohlížeči…
+788|Dokonči přihlášení v prohlížeči a vrať se sem.
+789|Účet připojen.
+790|Název hry
+791|Ovládání
+792|Kategorie
+793|Vybrat…
+794|Verze
+795|Zařízení
+796|Účet připojen
+797|Odpojit tento účet
+798|Účet odpojen.
+799|Klávesové nástroje
+800|Elektrické piano
+801|Cembalo
+802|Evropa
+803|Varhany
+804|Kostelní varhany
+805|Akordeon
+806|Celesta
+807|Sólový syntezátor
+808|Syntezátory
+809|Elektronika
+810|Syntezátorový bas
+811|Pad
+812|Klasická kytara
+813|Drnkací nástroje
+814|Folková kytara
+815|Amerika
+816|Elektrická kytara
+817|Zkreslená kytara
+818|Baskytara
+819|Kontrabas (pizz.)
+820|Harfa
+821|Mandolína
+822|Ukulele
+823|Oceánie
+824|Jižní Asie
+825|Východní Asie
+826|Afrika
+827|Kladívkové nástroje a zvonky
+828|Housle
+829|Smyčcové nástroje
+830|Viola
+831|Violoncello
+832|Smyčcový soubor
+833|Střední Asie
+834|Niněra
+835|Flétna
+836|Dechové nástroje
+837|Panova flétna
+838|Zobcová flétna
+839|Klarinet
+840|Hoboj
+841|Fagot
+842|Saxofon
+843|Dudy
+844|Trubka
+845|Žestě
+846|Lesní roh
+847|Žesťová sekce
+848|Jihovýchodní Asie
+849|Trubicové zvony
+850|Zvonkohra
+851|Tibetská mísa
+852|Asie
+853|Sbor (aah)
+854|Hlasy
+855|Sbor (ooh)
+856|Sólový hlas
+857|Hrdelní zpěv
+858|Bicí souprava
+859|Bicí nástroje
+860|Bicí automat 808
+861|Mluvící buben
+862|Tympány
+863|Drobné bicí
+864|Basový buben
+865|Malý buben
+866|Hi-hat zavřený
+867|Hi-hat otevřený
+868|Vysoký tom
+869|Nízký tom
+870|Basa
+871|Zvon
+872|Nízko
+873|Nahoru
+874|Dolů
+875|Vysoko
+876|Vířivka
+877|Rolničky
+878|Tamburína
+879|Kravský zvonec
+880|C
+881|D
+882|D#
+883|E
+884|F
+885|G
+886|A
+887|H
+888|Mince, bonus
+889|Skok
+890|Výstřel, laser
+891|Výbuch
+892|Zásah, poškození
+893|Klik, menu
+894|Krok
+895|Kouzlo
+896|Dech, vítr
+897|Prohra
+898|Výhra
+899|Hudba
+900|Melodie
+901|Zvukové efekty
+902|Nástroje ({0})
+903|Akordy, bas, melodie a rytmus ve stupnici
+904|+ Stopa
+905|Smazat stopu
+906|Název stopy
+907|Nástroj
+908|Hlasitost
+909|Klik: přidat nebo odebrat notu. Shift + klik: prodloužit notu. Noty stupnice jsou světlejší.
+910|smyčka
+911|Tempo
+912|Takty
+913|Tónina
+914|Stupnice
+915|Složit za mě
+916|Uložit (WAV + projekt)
+917|Stopa {0}
+918|Smazat stopu „{0}“?
+919|Nahradit noty prvních tří stop skladbou?
+920|Vytváření hudby…
+921|Hudba uložena: assets/sons/{0}.wav ({1} s). Soubor .maxysong ji znovu otevře ve Zvukovém studiu.
+922|Hudbu se nepodařilo uložit:
+923|V tomto projektu není uložena žádná hudba.
+924|Kterou hudbu otevřít? {0}
+925|Tento hudební soubor je nečitelný.
+926|Počáteční výška (Hz)
+927|Konečná výška (Hz, 0: pevná)
+928|Náběh (s)
+929|Držení (s)
+930|Doznění (s)
+931|Vibrato: rychlost (Hz)
+932|Vibrato: hloubka
+933|Skok tónu v (s)
+934|Skok tónu: poměr
+935|Opakovat (s, 0: ne)
+936|Šum
+937|Dolní propust (Hz)
+938|Horní propust (Hz)
+939|Trochu obměnit
+940|Náhodně
+941|Poslechnout
+942|Uložit (WAV)
+943|Efekt uložen: assets/sons/{0}.wav. Přidej ho k objektu (zvuk) nebo ho přehraj přes „start sound [{1}]“.
+944|Efekt se nepodařilo uložit:
+945|Měřítko X
+946|Měřítko Y
+947|Měřítko Z
+948|Animační klip
+949|Zaznamená pózu vybraného objektu v čase kurzoru (K)
+950|Smazat vybraný klíč
+951|{0}Nový klip
+952|{0}Klíč
+953|Žádný otevřený klip.
+954|Vyber objekt a klikni na „Nový klip“. Nastav časový kurzor, posuň objekt v pohledu Scéna a klikni na „Klíč“ (K): MaxyEngine vytvoří přechod mezi pózami.
+955|Délka (s)
+956|Plynulé
+957|Klíče: {0}
+958|Objekt:
+959|Vyber objekt a zaznamenávej pózy
+960|Přehraje se při startu hry
+961|Propojit tento klip s „{0}“
+962|Přehrát
+963|Přidej text, tlačítko, obrázek, lištu nebo panel tlačítky nahoře. Zobrazují se nad hrou.
+964|Žádné prvky
+965|Nainstalováno
+966|Spojení ztraceno, nový pokus
+967|Kontrola
+968|Instalace
+969|GB
+970|Balíček nainstalován: {0}
+971|· zbývá {0} h
+972|· zbývá {0} min
+973|· skoro hotovo
+974|{0} z {1}{2}{3}
+975|· {0} MB/s
+976|Vytvořit projekt…
+977|Aktualizovat
+978|Pokračovat
+979|Nainstalovat
+980|Vzdát
+981|Položky: {0} ·
+982|· už přijato: {0}
+983|Neplatný plugin:
+984|Bez připojení: uložený seznam.
+985|Nainstalované balíčky: {0}
+986|Žádný balíček není nainstalován
+987|Plugin je program: může číst a měnit tvoje projekty. Instaluj jen pluginy od lidí, kterým věříš.
+988|Soubor .maxyplugin…
+989|Složka…
+990|Načítání obchodu…
+991|Zatím nic nenainstalováno.
+992|Tady není co zobrazit. Zkontroluj připojení a klikni na Obnovit.
+993|Znovu načíst editor
+994|Plugin nainstalován: {0}
+995|„{0}“ odebrán. Soubory už zkopírované do tvých projektů zůstávají.
+996|Obchod
+997|Počítač
+998|Telefon
+999|Obchody
+1000|Složka s hrou jako .exe. Ke sdílení složku zabal do zip.
+1001|Balíček .deb (Ubuntu, Debian, Mint) a archiv .tar.gz pro ostatní. Linuxový engine (110 MB) se stáhne napoprvé.
+1002|Soubor .app pro tento druh Macu. Chceš-li ho šířit bez varování, podepiš ho vývojářským účtem Apple.
+1003|Soubor k instalaci přímo do telefonu nebo tabletu, s Androidem 8 nebo novějším.
+1004|Soubor, který chce Play Console. Číslo sestavení se po každém exportu samo zvýší.
+1005|Balíček k odeslání do Partner Center: Microsoft ho podepíše sám. Zkopíruj tři názvy ze stránky „Identita produktu“.
+1006|Složka připravená pro SteamPipe: hra, nahrávací skripty a návod. Jen SteamCMD se ptá na tvé heslo ke Steamu.
+1007|Vytvoří projekt Xcode tvé hry, vyzkouší ho v simulátoru a sestaví .ipa pro App Store.
+1008|Identifikátor
+1009|Jedinečný na světě. Po prvním vydání ho neměň.
+1010|Č. sestavení
+1011|Vyšší číslo při každém nahrání do obchodu
+1012|Obrazovka
+1013|Na šířku
+1014|Na výšku
+1015|Obojí
+1016|Dotykový joystick
+1017|Automaticky (pokud hra čte klávesnici)
+1018|Vždy
+1019|Nikdy
+1020|Autor
+1021|Vyplnit celou obrazovku
+1022|Celá obrazovka (F11 pro přepnutí)
+1023|Ikona
+1024|První písmeno hry
+1025|Podpis
+1026|Uložit kopii…
+1027|Použít existující klíč…
+1028|Název vydavatele
+1029|Systémy
+1030|Otevřít v Xcode
+1031|Vyzkoušet v simulátoru
+1032|Sestavit .ipa
+1033|Nenalezeno: nainstaluj Xcode z App Store a jednou ho otevři.
+1034|Tým Apple
+1035|Vytvořit projekt Xcode
+1036|Klíč připraven, uložen šifrovaně na tomto počítači (SHA-256 {0}…). Měj kopii jinde: bez ní nepůjde hru nikdy aktualizovat.
+1037|Klíč se vytvoří při prvním exportu. Pak měj kopii jinde: bez ní nepůjde hru nikdy aktualizovat.
+1038|Export: obrázek {0} nelze přečíst, ikona si ponechá první písmeno hry.
+1039|Příprava…
+1040|Exportováno: {0}{1}
+1041|Nejdřív vytvoř projekt Xcode.
+1042|Zadej svůj tým Apple (Team ID, 10 znaků) a pak vytvoř projekt Xcode znovu.
+1043|Xcode pracuje…
+1044|Hotovo:
+1045|Hra spuštěna na {0}.
+1046|Projekt otevřen v Xcode.
+1047|Exportovat hru
+1048|Zavřít (Esc)
+1049|Složka exportů
+1050|Procházet…
+1051|Zobrazit ve složce
+1052|Heslo kopie (aspoň 8 znaků)
+1053|Kopie uložena:
+1054|Heslo klíče
+1055|Klíč nahrazen.
+1056|Míření myší
+1057|Voda, počasí, efekty
+1058|Ostatní
+1059|Čas snímku
+1060|CPU
+1061|GPU
+1062|Shadery / materiály
+1063|Odhadovaná VRAM
+1064|RAM (editor a hra)
+1065|z toho JavaScript
+1066|Měření už probíhá.
+1067|Změřeno na {0} snímcích, {1}, {2}
+1068|FPS {0} · 1% nejnižších {1} · {2} ms na snímek
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw calls {0} · trojúhelníky {1} · odhadovaná VRAM {2}
+1071|Opravená cena CPU: {0}. Pro porovnání dvou měření používej toto číslo místo FPS: velmi málo závisí na okamžité rychlosti procesoru.
+1072|Oheň
+1073|Kouř
+1074|Déšť
+1075|Prach
+1076|Jasná obloha
+1077|Zataženo
+1078|Bouřka
+1079|Dub
+1080|Bříza
+1081|Borovice
+1082|Jedle
+1083|Palma
+1084|Obloha nenalezena nebo nečitelná: {0} ({1})
+1085|Model nenalezen nebo nečitelný: {0} ({1})
+1086|Rovina
+1087|Kopce
+1088|Hory
+1089|Velehory
+1090|Údolí a řeka
+1091|Kaňon
+1092|Poušť se stolovými horami
+1093|Duny
+1094|Pláž a moře
+1095|Ostrov
+1096|Souostroví
+1097|Útesy
+1098|Sopka
+1099|Jazyk
+1100|Jazyk…
+1101|Přidat jazyk…
+1102|Vytvořit šablonu k překladu…
+1103|Tento jazykový soubor je nečitelný.
+1104|Jazyk MaxyEngine
+1105|Prázdný 2D projekt
+1106|Bílá scéna, bez spritu a bez kódu: začínáš od nuly.
+1107|Plošinovka
+1108|Hráč s gravitací, skokem a pohybem.
+1109|Loď, která sleduje myš a střílí lasery.
+1110|Prázdný 3D projekt
+1111|Kamera a podlaha, bez kódu: začínáš od nuly.
+1112|3D dobrodružství
+1113|Postava ve třetí osobě, plošiny a 5 mincí ke sbírání.
+1114|První osoba
+1115|Kamera v první osobě, míření myší a cíle k zasažení.
+1116|Virtuální realita
+1117|VR brýle (WebXR): chůze joystickem, otáčení po krocích, zásah krychlí spouští.
+1118|Mobilní hra
+1119|Joystick na obrazovce a tlačítko Skok, vibrace: hratelné na telefonu i tabletu.
+1120|Realistická pláž
+1121|Západ slunce, vlny na písku, skály k posouvání a rozbíjení, písek k hrabání.
+1122|Otevřený svět
+1123|Erodované údolí, les a cyklus dne a noci, v první osobě.
+1124|Šest jazyků
+1125|Šest krychlí, jeden skript na jazyk, předávají si štafetu. C++ a C# potřebují stažení (27 a 47 MB).
+1126|Prázdná aplikace
+1127|Bílé pozadí, bez kódu: začínáš od nuly.
+1128|Otázka, tři odpovědi a skóre.
+1129|právě teď
+1130|před {0} min
+1131|před {0} h
+1132|před {0} d
+1133|Vítej v MaxyEngine
+1134|Na začátek vytvoř 2D projekt, 3D projekt nebo aplikaci,
+1135|nebo otevři existující projekt.
+1136|Odebrat ze seznamu (složka se nesmaže)
+1137|Otevřít složku projektu…
+1138|Otevřít soubor .maxycode…
+1139|Všechny jazyky jsou přeložené celé, kromě několika chybových zpráv. Bloky si nechávají anglické názvy, jako ve Scratchi.
+1140|. Vítr žene déšť, mraky a stromy a čeří moře. Fáze měsíce: 0 nov, 0.25 první čtvrť, 0.5 úplněk.
+1141|Změří 600 snímků stále stejné trasy; výsledek se objeví v Konzoli
+1142|Změří 600 snímků stále stejné trasy; výsledek se objeví v Konzoli
+1143|Klikni na okraj skriptu (vlevo od čísel řádků) a nastav bod přerušení, pak spusť přes
+1144|Ladit (F5).
+1145|Ladit (F5)
+1146|Obrazové efekty
+1147|Efekty
+1148|Zapnuto
+1149|Záře
+1150|Práh záře
+1151|Kontaktní stíny
+1152|Velikost stínu (m)
+1153|Sluneční paprsky
+1154|Hloubka ostrosti
+1155|Vzdálenost zaostření (m)
+1156|Expozice
+1157|Kontrast
+1158|Teplota
+1159|Vinětace
+1160|Zrno
+1161|Vyzařované světlo
+1162|Barva záře
+1163|Viditelné tady i ve hře. Víc zatěžují grafickou kartu: ty, které nepotřebuješ, nech na 0. Blok:
+1164|Dlaždice
+1165|„{0}“ vytvořen: vyber dlaždici v Inspektoru a pak maluj ve scéně
+1166|2D světla pro tuto scénu zapnuta (Inspektor scény).
+1167|Mapa dlaždic
+1168|2D světlo
+1169|Zastavuje 2D světla
+1170|· plná
+1171|Ve scéně: klik maluje, pravé tlačítko maže. Vyplnit: celá oblast se stejnou dlaždicí.
+1172|Ve hře je mapa sprite:
+1173|funguje. Bloky:
+1174|Malovat
+1175|Guma
+1176|Vyplnit
+1177|Načítání obrázku…
+1178|Vybraná dlaždice
+1179|Plná: blokuje a vrhá stín
+1180|Obrázek dlaždic
+1181|Sloupce
+1182|Řady
+1183|Levý horní roh X
+1184|Levý horní roh Y
+1185|Plné dlaždice zastavují 2D světla
+1186|Zadej číslo od 1 do 1000.
+1187|Sleduje sprite
+1188|Záře
+1189|Mihotání
+1190|Zastaveno plnými dlaždicemi a sprity „Stín“
+1191|Mihotání: jako pochodeň nebo oheň. Bloky:
+1192|2D světla jsou vypnutá: zaškrtni „2D světla“ v Inspektoru scény (klikni na prázdné místo ve scéně).
+1193|2D světla
+1194|Přidávej světla přes Vytvořit, 2D světlo. Plné dlaždice a sprity „Stín“ zastavují světlo. Bloky:
+1195|Tma
+1196|Barva stínu
+1197|kodér zastaven
+1198|{0}: {1} MB na grafické kartě místo {2} (soubor: {3} MB místo {4}){5}. {6}
+1199|, velikost upravena na {0} × {1}
+1200|Sada dlaždic „{0}“: {1}
+1201|Neznámá metoda.
+1202|{0} anim.
+1203|: {0}, řádek {1} · objekt
+1204|{0} - MaxyEngine
+1205|Přetáhni sprite a umísti ho · Šipky: posun o pixel · Ctrl: přichytit po 10 · Mapa dlaždic: klik maluje, pravé tlačítko maže
+1206|„{0}“ je zkompilovaný projekt: otevři ho v ScratchCode, Scratchi nebo TurboWarpu.
+1207|Neznámá událost: {0}
+1208|modul musí exportovat funkci activate(api).
+1209|Zveřejnění: {0} ({1} %)
+1210|Věkový dotazník: odpovídej podle skutečného obsahu hry.
+1211|MaxyEngine na pár sekund spustí tvou hru, aby udělal snímky obrazovky. Hra je online hned potom.
+1212|Zveřejnění
+1213|Nová hra
+1214|Popis (co se ve hře dělá)
+1215|Šipky: pohyb, Mezerník: skok
+1216|Použil jsi pro tuto hru AI?
+1217|Autoři (hudba, obrázky, modely)
+1218|Dej své hře název.
+1219|Popiš svou hru jednou nebo dvěma větami.
+1220|Vyber kategorii.
+1221|Vyber aspoň jedno zařízení.
+1222|název
+1223|popis
+1224|ovládání
+1225|autoři
+1226|V poli {0} nesmí být webová adresa.
+1227|Odpověz na všechny otázky věkového dotazníku.
+1228|Tuto hru nelze zveřejnit na MaxyGame:
+1229|Zveřejnit na MaxyGame
+1230|Zveřejnit moji hru
+1231|Zveřejnění: snímky hry…
+1232|Hra aktualizována na MaxyGame
+1233|Hra zveřejněna na MaxyGame
+1234|{0} na MaxyGame ({1}): {2}
+1235|Hra aktualizována
+1236|Hra zveřejněna
+1237|Tvoje hra je aktuální
+1238|Tvoje hra je online
+1239|„{0}“ je na MaxyGame, {1}.
+1240|Pro pozdější aktualizaci: Soubor, pak Zveřejnit na MaxyGame.
+1241|Otevřít stránku hry
+1242|Zveřejnění nelze provést:
+1243|Zveřejnění na MaxyGame:
+1244|Zveřejnění nelze provést
+1245|Účet připojen{0}. Slouží pro místnosti více hráčů, když hru zkoušíš.
+1246|Drnkací syntezátor
+1247|Balalajka
+1248|Kongy a bonga
+1249|Hi-hat zavřený
+1250|Hi-hat otevřený
+1251|Tón
+1252|Plácnutí
+1253|Otevřená konga
+1254|Plácnutá konga
+1255|Vysoké bongo
+1256|Nízké bongo
+1257|Škrábání
+1258|Nízký timbales
+1259|Vysoký timbales
+1260|Zvonkohra (mark tree)
+1261|{0} · noty: {1}
+1262|Pozice X
+1263|Pozice Y
+1264|Pozice Z
+1265|Rotace X
+1266|Rotace Y
+1267|Rotace Z
+1268|Balíček „{0}“: {1}
+1269|Plugin · verze {0}{1}
+1270|Team ID, na developer.apple.com, stránka Membership
+1271|Export:
+1272|V MaxyEngine: Soubor, pak Exportovat projekt. Dostaneš soubor .maxycode.
+1273|Akce
+1274|Dobrodružství
+1275|Sandbox
+1276|Bojovka
+1277|Střílečka
+1278|Závody
+1279|Horor
+1280|Strategie
+1281|Puzzle
+1282|Hlavolam
+1283|Simulace
+1284|Sport
+1285|Vzdělávací
+1286|Jiné
+1287|Je ve tvé hře násilí?
+1288|Ne, žádné
+1289|Velmi mírné a nerealistické: střílí se na roboty, příšery nebo předměty, bez krve
+1290|Mírné násilí
+1291|Výraznější: časté boje s příšerami nebo nerealisticky kreslené lidské postavy
+1292|Násilí
+1293|Realistické: lidské postavy zraněné nebo zabité, s trochou krve
+1294|Realistické násilí
+1295|Velmi realistické a intenzivní: hodně krve, detailní nebo samoúčelné násilí
+1296|Intenzivní násilí
+1297|Páchá hráč trestné činy (krádeže, kradená auta, útěky před policií)?
+1298|Trochu, komicky nebo nerealisticky
+1299|Drobné přestupky
+1300|Ano, realisticky
+1301|Trestné činy
+1302|Ano, je to jádro hry
+1303|Kriminalita
+1304|Může tvoje hra strašit?
+1305|Trochu: temná atmosféra, malé leknutí
+1306|Může strašit
+1307|Ano: děsivé příšery, opakovaná leknutí, hororová atmosféra
+1308|Intenzivní horor, s krvavými scénami
+1309|Intenzivní horor
+1310|Jaká slova tvoje hra používá?
+1311|Jen slušná slova
+1312|Pár mírných posměšků („lama“, „blbec“)
+1313|Posměšky
+1314|Pár sprostých slov
+1315|Sprostá slova
+1316|Hodně vulgarit
+1317|Vulgární jazyk
+1318|Nenávistné urážky proti skupině lidí
+1319|Nenávistné projevy nejsou přijímány, bez ohledu na věk.
+1320|Je vidět alkohol, tabák nebo drogy?
+1321|Ano, v kulisách nebo v příběhu
+1322|Alkohol, tabák nebo drogy
+1323|Ano, a hra ukazuje jejich užívání pozitivně
+1324|Užívání drog
+1325|Jsou tam milostné nebo svůdné scény?
+1326|Trochu: pusa, zamilované postavy
+1327|Sexuální narážky, vyzývavé oblečení
+1328|Sexuální narážky
+1329|Nahota nebo sexuální scény
+1330|Nahota a sexuální scény nejsou na MaxyGame přijímány.
+1331|Napodobuje tvoje hra hazard (kasino, sázky, výherní automaty)?
+1332|Ano, jen s falešnými žetony
+1333|Simulovaný hazard
+1334|Ano, a kasino je jádro hry
+1335|Kasino
+1336|Ano, se skutečnými penězi
+1337|Hazard se skutečnými penězi není přijímán.
+1338|Žádá tvoje hra osobní údaje (skutečné jméno, adresu, telefon, fotku)?
+1339|Hra nesmí žádat osobní údaje.
+1340|Mohou si hráči ve tvé hře psát nebo spolu mluvit?
+1341|Hráči spolu komunikují
+1342|Zobrazuje tvoje hra reklamy nebo odkazy na nákupy?
+1343|Reklamy nebo nákupy
+1344|Pro všechny
+1345|Od 7 let
+1346|Od 12 let
+1347|Od 16 let
+1348|Jen pro dospělé
+1349|Oficiální web hry
+1350|Wiki stránka hry
+1351|Přispět
+1352|Jiný obchod
+1353|Jiný jazyk
+1354|Jeden hráč
+1355|Více hráčů na jedné obrazovce
+1356|Méně než 5 minut
+1357|5 až 15 minut
+1358|15 minut až 1 hodina
+1359|Víc než hodina
+1360|Ano, jako pomoc (nápady, kód, texty)
+1361|Ano, na obrázky, zvuky nebo hudbu ve hře
+1362|Nepodporovaný formát modelu: .

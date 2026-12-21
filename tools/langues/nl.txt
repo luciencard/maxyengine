@@ -1,0 +1,1363 @@
+0|Projecten zoeken
+1|Bladeren
+2|Projecten
+3|Leren
+4|Openen
+5|Nieuw project
+6|MaxyEngine leren
+7|Drie soorten projecten
+8|: het Scratch-speelveld, met sprites en hun uiterlijken.
+9|: een driedimensionale scène met objecten, lampen, een camera, natuurkunde en geïmporteerde modellen.
+10|App
+11|: knoppen, teksten en invoervelden.
+12|Ingedeeld als een game-engine
+13|Links de
+14|Hiërarchie
+15|(de objecten in de scène), in het midden de weergaven
+16|Scène
+17|Spel
+18|, rechts de
+19|Inspector
+20|Project
+21|Console
+22|De code
+23|Elk object kan een script hebben, in de taal die je wilt:
+24|(lijkt op Rust, aangeraden als je met een AI maakt). In MaxyCode is het eerste blok vaak
+25|, dat de groene vlag vervangt. In 3D verplaatsen nieuwe blokken de objecten:
+26|Assets importeren
+27|Sleep je bestanden naar het Project-paneel, of klik op Importeren: 3D-modellen
+28|, afbeeldingen en geluiden. Sleep daarna een model naar de Scène-weergave om het toe te voegen.
+29|Belangrijke sneltoetsen
+30|starten of stoppen ·
+31|opslaan ·
+32|ongedaan maken ·
+33|dupliceren ·
+34|verplaatsen, draaien, schalen ·
+35|selectie in beeld brengen
+36|Een project delen
+37|Bestand > Exporteren maakt één bestand
+38|met het hele project. Om het op een andere computer te openen: knop Openen, of dubbelklik op het bestand.
+39|Soort project
+40|Naam
+41|Locatie
+42|Het project is een map: scènes, scripts
+43|en assets. Het wordt geëxporteerd naar één bestand
+44|Annuleren
+45|Project maken
+46|Spelen (Ctrl+P)
+47|Pauze (Ctrl+Shift+P)
+48|Volgend beeld (Ctrl+Alt+P)
+49|Uitvoeren in debugmodus (F5): onderbrekingspunten, stap voor stap, variabelen
+50|Pluginbalk
+51|Recente projecten
+52|Het hele project exporteren naar één .maxycode-bestand
+53|Een object maken
+54|Zoeken
+55|Hand (Q)
+56|Verplaatsen (W)
+57|Draaien (E)
+58|Schalen (R)
+59|Gizmo-ruimte
+60|Uitlijnen (houd Ctrl ingedrukt bij het verplaatsen)
+61|Raster tonen
+62|Selectie in beeld brengen (F)
+63|Beeldtijd, CPU, GPU, geheugen (F3)
+64|Maximaliseren tijdens het spelen
+65|Dempen
+66|Element achter de andere zetten
+67|Element voor de andere zetten
+68|Zoeken (boom, auto, explosie…)
+69|Doorgaan (F8)
+70|Volgende regel (F10)
+71|Spel stoppen
+72|Gelijke berichten groeperen
+73|Console legen bij spelen
+74|Pakketten downloaden: materialen, luchten, modellen, projecten
+75|Bestand
+76|Bewerken
+77|Assets
+78|Object
+79|Component
+80|Venster
+81|Plugins
+82|Help
+83|Exporteren
+84|Globaal
+85|Uitlijnen
+86|Raster
+87|In beeld
+88|4:3-scherm (480 × 360)
+89|Profiler
+90|Meten
+91|Maximaliseren bij spelen
+92|Geluid
+93|Engine laden…
+94|Je spel verschijnt hier
+95|Druk op Spelen (Ctrl+P) om het te starten.
+96|Spel starten
+97|Toevoegen:
+98|Tekst
+99|Knop
+100|Afbeelding
+101|Balk
+102|Paneel
+103|Achter
+104|Voor
+105|Slepen om te verplaatsen · Hoeken: formaat wijzigen · Dubbelklik: tekst bewerken · Del: verwijderen
+106|Debugger
+107|Animatie
+108|Bibliotheek
+109|Importeren
+110|Maken
+111|Doorgaan
+112|Volgende regel
+113|Stoppen
+114|Legen
+115|Groeperen
+116|Legen bij spelen
+117|Zet je bestanden hier neer om ze te importeren
+118|Bibliotheek laden…
+119|Meer pakketten…
+120|Klaar
+121|Hoofdmenu
+122|Recente projecten, nieuw project, openen
+123|Uitvoerconfiguratie
+124|„Spel” uitvoeren (Shift+F10)
+125|Stoppen (Ctrl+F2)
+126|Exporteren naar .sb3
+127|Overal zoeken (twee keer Shift)
+128|Instellingen
+129|Project (Alt+1)
+130|Structuur (Alt+7)
+131|Uitvoeren (Alt+4)
+132|Problemen (Alt+6)
+133|Logboek (Alt+F12)
+134|Nieuwe sprite
+135|Opnieuw laden van schijf
+136|Verbergen
+137|Bestandscontroles
+138|Uitvoeren
+139|Projectmap openen
+140|Typ om te zoeken
+141|Overal zoeken
+142|Shift
+143|Naar bestand gaan
+144|Recente bestanden
+145|Ins
+146|Scratch-engine laden…
+147|Uitvoeren
+148|Problemen
+149|Logboek
+150|Gelijk met de schijf
+151|4 spaties
+152|Alles
+153|Bestanden
+154|Scripts
+155|Acties
+156|Verwijderen
+157|De Geluidsstudio is beschikbaar in de desktop-app van MaxyEngine.
+158|Scène opgeslagen
+159|Ongedaan gemaakt
+160|Opnieuw gedaan
+161|Kubus
+162|Bol
+163|Cilinder
+164|Kegel
+165|Capsule
+166|Vlak
+167|Torus
+168|Stop het spel om de scène te bewerken.
+169|Leeg object
+170|Lamp
+171|Camera
+172|Model
+173|Terrein
+174|Deeltjes
+175|Oceaan
+176|Boom
+177|Sprite
+178|„{0}” gemaakt
+179|„{0}” verwijderd
+180|Niet mogelijk: dit object is een ouder van het doel.
+181|Element
+182|De code van de app staat in het script van „Applicatie”. Je kunt ook sprites toevoegen.
+183|De scène is leeg.
+184|Klik op + om een object te maken.
+185|Sprite met {0}
+186|3D-objecten
+187|Lampen
+188|Puntlamp
+189|Spotlamp
+190|Richtingslicht
+191|3D-model (uit de assets)…
+192|Wereld
+193|Rots (kiezel of gebroken)
+194|Rots
+195|Boom (gegenereerd)
+196|Oceaan (realistische golven)
+197|Meer (kalm water)
+198|Meer
+199|Importeer eerst een model (.glb, .gltf, .obj, .fbx...) in het Project-paneel.
+200|Een 3D-model toevoegen
+201|Toevoegen
+202|Script openen
+203|Hernoemen
+204|Dupliceren
+205|Del
+206|In beeld brengen in de Scène-weergave
+207|{0} openen
+208|Een script toevoegen…
+209|Toepassen op prefab
+210|Een prefab maken
+211|Losmaken van ouder
+212|Kind: {0}
+213|Component verwijderen
+214|Actief
+215|Zichtbaar
+216|Script
+217|{0}Openen
+218|{0}Nieuw script
+219|Openen in {0}
+220|JavaScript-script: draait zoals het is in de engine, zonder vertaling.
+221|Python 3-script: het pakket maxycode is al geïnstalleerd (from maxycode import Script, maxy).
+222|Rattle-script: types gecontroleerd vóór de start, contracten gecontroleerd tijdens het spel.
+223|C++-script: gecompileerd naar WebAssembly als je het spel start.
+224|C#-script: gecompileerd als je het spel start, daarna uitgevoerd door .NET.
+225|Transformatie
+226|Positie
+227|Rotatie
+228|Schaal
+229|Weergave
+230|Vorm
+231|Kleur
+232|Textuur
+233|Dekking
+234|Reliëf
+235|Sterkte van het reliëf
+236|Ruwheidskaart
+237|Metaalkaart
+238|Herhaling (m)
+239|Metaal
+240|Ruwheid
+241|Schaduwen
+242|Werpt
+243|Ontvangt
+244|zonder naam
+245|3D-model
+246|Formaten: glb, gltf, obj, fbx, stl, ply, dae. Gebruik
+247|om een animatie af te spelen.
+248|Animaties
+249|Type
+250|Punt
+251|Richting
+252|Intensiteit
+253|Bereik
+254|Verhogen
+255|Verlagen
+256|Gladmaken
+257|Vlakmaken
+258|{0}Andere
+259|Het reliëf, de seed of de hoogte veranderen bouwt het terrein opnieuw (Ctrl+Z om terug te gaan).
+260|Boetseren
+261|Verzadiging
+262|Objecten met natuurkunde lopen over het reliëf. Blok:
+263|Seed
+264|Een heel ander landschap
+265|Een ander reliëf van dezelfde soort
+266|Landschap gemaakt: {0}. Klik op „Andere” om het te veranderen.
+267|Hoogte
+268|Grootte
+269|Detail
+270|Laag
+271|Middel
+272|Hoog
+273|Zeer hoog
+274|Extreem
+275|Erosie
+276|Horizon
+277|Het landschap loopt in de verte door (decor)
+278|Vervormbare grond
+279|Zand wordt ingedrukt (sporen, voetafdrukken)
+280|Straal
+281|Kracht
+282|Klik en sleep over het terrein in de Scène-weergave. Esc om te stoppen met boetseren.
+283|Kies een gereedschap en schilder het reliëf in de Scène-weergave.
+284|Zand
+285|Gras
+286|Rots
+287|Sneeuw
+288|Zandniveau
+289|Sneeuwniveau
+290|Met natuurkunde rolt en glijdt een rots, en zakt hij in het zand van „vervormbare” terreinen. Om hem te breken: blok
+291|, of in JavaScript
+292|Grootte (m)
+293|Breekbaar
+294|Breekt in tweeën tijdens het spel
+295|Elke seed geeft een andere boom van dezelfde soort. Hij beweegt met de wind van de realistische lucht. Plugin „Natuur”: hele bossen en terreinen.
+296|Soort
+297|Water
+298|Golven
+299|Uiterlijk
+300|Natuurkunde
+301|Het weer (Omgeving > Natuur) maakt de golven groter of rustiger. Blokken:
+302|Aan
+303|Hoogte (m)
+304|Lengte (m)
+305|Snelheid
+306|Richting (°)
+307|Scherpe toppen
+308|Diep water
+309|Toppen
+310|Schuim
+311|Op de toppen
+312|Weerspiegelingen
+313|Wolken en objecten in het water
+314|Zee tot aan het einde van de wereld
+315|Drijfvermogen
+316|Objecten met natuurkunde drijven
+317|Spatten
+318|Druppels bij schieten of vallen
+319|Bij de start
+320|Spatten van objecten die bij de start in het water vallen
+321|Reagerend oppervlak
+322|Rimpelingen bij inslag
+323|Negatieve zwaartekracht laat deeltjes stijgen (vuur, rook). Blokken:
+324|Voorinstelling
+325|(aangepast)
+326|Die van de voorinstelling
+327|Zachte stippen
+328|Verlichte rook
+329|Vlammen
+330|Vuurbal
+331|Vonken
+332|Waterdruppels
+333|Sneeuwvlokken
+334|Bloed
+335|Puin
+336|Afspelen
+337|Bij de start
+338|Herhalen
+339|Per seconde
+340|Uitbarsting
+341|Levensduur
+342|Richting
+343|Omhoog
+344|Omlaag
+345|Spreiding
+346|Begingrootte
+347|Eindgrootte
+348|Beginkleur
+349|Eindkleur
+350|Zwaartekracht
+351|Remming
+352|Punt
+353|Schijf
+354|Vierkant gebied
+355|Lichtgevend
+356|Normaal
+357|Gezichtsveld
+358|Hoofd
+359|Het spel gebruikt deze camera
+360|Botsing
+361|Objecten met natuurkunde gaan niet door dit object. Zijn omhullende doos wordt gebruikt door de blokken
+362|Het object valt en rust op objecten met botsing. Handige blokken:
+363|Stuiteren
+364|Massa 0: berekend uit de grootte. Een object dat door een script wordt bewogen blijft vanzelf rechtop.
+365|Massa (kg)
+366|Wrijving
+367|Blijft rechtop
+368|Valt nooit om
+369|{0}Component toevoegen
+370|{0}Toevoegen
+371|Omhoog
+372|Verwijderen
+373|Geen
+374|2D-transformatie
+375|Grootte %
+376|Alle kanten op
+377|Niet draaien
+378|Sleepbaar
+379|Tijdens het spel
+380|Uiterlijken
+381|Geluiden
+382|{0}Animatie toevoegen
+383|Achtergronden
+384|Als eerste zetten
+385|Witte achtergrond
+386|Map
+387|Formaat
+388|Scène-instellingen
+389|Omgeving
+390|Lucht (boven)
+391|Lucht (horizon)
+392|Omgevingslicht
+393|Zon
+394|Verre schaduwen
+395|Zichtbaar tot 120 m in plaats van 30
+396|Verre modellen
+397|Vereenvoudigd, zonder verschil boven één pixel
+398|Mist
+399|Aan
+400|Begin
+401|Einde
+402|Natuurkunde-engine
+403|Klassiek
+404|Rapier: objecten vallen om, rollen en stapelen met hun echte vorm. Zelfde resultaat op een trage of snelle pc.
+405|Klassiek: rechtopstaande dozen die niet omvallen. Bestaande spellen houden deze instelling.
+406|Fotolucht
+407|Foto
+408|Helderheid
+409|Rotatie (°)
+410|Vervaging van de achtergrond
+411|Geplaatst zoals op de foto
+412|De realistische lucht (Natuur) staat aan: die vervangt de foto.
+413|De foto verlicht de hele scène en verschijnt in weerspiegelingen.
+414|Installeer een luchtenpakket via Plugins, Winkel, of zet een .hdr-bestand in het project.
+415|Natuur
+416|Dag en nacht die verlopen: uren per speelminuut (0 = de tijd blijft vast). Onweer brengt bliksem en grote golven, regen en sneeuw vallen rond de camera. Blokken:
+417|Realistische lucht
+418|Echte zon, maan, sterren en wolken
+419|Tijd
+420|Dag en nacht die verlopen
+421|Weer
+422|Richting van de zon (°)
+423|Tonen
+424|Wolken
+425|Sterren
+426|Maan
+427|Volumetrische wolken
+428|Echte wolken waar je doorheen kunt vliegen
+429|Wolkenbasis (m)
+430|Wind (m/s)
+431|Windrichting (°)
+432|Natte grond, sneeuw op de grond
+433|Regen maakt plassen, sneeuw bedekt de grond
+434|Maanfase
+435|Wereldscript
+436|Dit script hoort bij geen enkel object: ideaal voor gedeelde variabelen en de spelregels.
+437|Component toevoegen
+438|Bestaand script…
+439|Nieuw script
+440|Projectgeluiden
+441|Projectafbeeldingen
+442|Geen bestand: importeer er een
+443|Importeren…
+444|MB
+445|KB
+446|Pad
+447|laden…
+448|Toevoegen aan de scène
+449|Achtergrond
+450|Tonen in Verkenner
+451|Asset
+452|Dit model kan niet worden gelezen:
+453|Geen bestand gevonden.
+454|Lege map. Zet hier bestanden neer of klik op Importeren.
+455|3D-modellen: glb, gltf, obj, fbx, stl, ply, dae. Afbeeldingen: png, jpg, svg. Geluiden: mp3, wav, ogg.
+456|{0} omzetten naar KTX2…
+457|Toegepast op {0} object(en) in de scène.
+458|Kies het bij „Textuur”.
+459|{0} kon niet worden omgezet: {1}
+460|Nieuwe sprite met deze afbeelding
+461|Een KTX2-versie maken
+462|Hernoemen…
+463|Pad kopiëren
+464|Pad gekopieerd:
+465|Verplaatst: {0} → {1}
+466|„{0}” naar de prullenbak verplaatsen?
+467|Naar de prullenbak verplaatst: {0}
+468|Geïmporteerd: {0}
+469|{0} bestanden geïmporteerd
+470|MaxyCode-script
+471|Muziek of geluidseffect
+472|Mapnaam
+473|Nieuwe map
+474|Lucht toegepast: {0}
+475|Materiaal „{0}” op „{1}” gezet
+476|Textuur toegepast op „{0}”
+477|Uiterlijk toegevoegd aan „{0}”
+478|Deze asset kan hier niet worden neergezet.
+479|Taal
+480|MaxyCode (.mc, blokken als tekst, eenvoudig)
+481|JavaScript (.js, de snelste, VS Code)
+482|Python (.py, Python 3, maxycode al geïnstalleerd)
+483|Rattle (.rt, gecontroleerde types en contracten, ideaal met een AI)
+484|C++ (.cpp, gecompileerd, voor zwaar rekenwerk met decimalen)
+485|C# (.cs, .NET, dezelfde vorm als in Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++ en C# kunnen in één spel worden gemengd: ze delen de scènevariabelen, de berichten en de interface.
+487|Er bestaat al een script met deze naam: het wordt hergebruikt.
+488|De code-editor laadt nog.
+489|Bestand niet gevonden: {0}
+490|C++-scripts hebben de Clang-compiler nodig: 27 MB, één keer te downloaden van npm, 104 MB op schijf.
+491|C#-scripts hebben .NET en de compiler van Microsoft nodig: 47 MB, één keer te downloaden van nuget.org, 35 MB op schijf. Een spel met C# is ongeveer 9 MB groter.
+492|{0} installeren
+493|{0} installeren
+494|{0} Windows wordt niet gewijzigd: alles blijft in de gegevens van MaxyEngine.
+495|Downloaden
+496|Later
+497|{0} is geïnstalleerd.
+498|Alles is opgeslagen
+499|Interface
+500|3D-modellen
+501|Materialen
+502|Luchten
+503|Texturen
+504|Bibliotheek niet gevonden:
+505|Alle pakketten
+506|{0}, licentie CC0: vrij te gebruiken, ook in een gepubliceerd spel.
+507|{0} item(s){2}
+508|Pakketten bekijken
+509|Geen materiaal geïnstalleerd. De pakketten bevatten gefotografeerde oppervlakken: hout, steen, metaal, stof…
+510|Geen lucht geïnstalleerd. De pakketten bevatten gefotografeerde luchten die de hele scène verlichten.
+511|Meer tonen ({0})
+512|Klik op een item, dubbelklik om het toe te voegen.
+513|Als lucht gebruiken
+514|Op „{0}” zetten
+515|{0}Beluisteren
+516|Toevoegen aan het project
+517|Stop het spel om het project te bewerken.
+518|Materiaal toegevoegd aan het project. Selecteer een kubus, een vlak of een andere vorm om het erop te zetten.
+519|„{0}” toegevoegd aan de scène.
+520|Sprite „{0}” toegevoegd.
+521|„{0}” toegevoegd aan het project: {1}
+522|Bibliotheek: {0}
+523|C#-scripts gecompileerd
+524|{0} gecompileerd
+525|{0} in {1} s.
+526|{0} fout(en): de betrokken scripts worden niet geladen.
+527|Compileren gelukt, geen fouten.
+528|Scène niet gevonden: „{0}”. Scènes in het project: {1}.
+529|Scène „{0}”
+530|Kan niet van scène wisselen:
+531|Stop het spel om van scène te wisselen.
+532|Scène „{0}” geopend
+533|Stop het spel om een scène te maken.
+534|Naam van de nieuwe scène
+535|Level {0}
+536|Er bestaat al een scène met deze naam.
+537|(start)
+538|Geen andere scène
+539|„{0}” is de startscène.
+540|Prefab
+541|Instantie van
+542|{0}Toepassen op prefab
+543|{0}Instanties bijwerken
+544|{0}Losmaken van prefab
+545|Naam van de prefab
+546|Prefab gemaakt: {0}. Dubbelklik erop (Project-paneel) om er meer te plaatsen.
+547|Prefab onleesbaar.
+548|Deze prefab is gemaakt voor een {0}-project.
+549|Instantie van „{0}” geplaatst
+550|Prefab „{0}” bijgewerkt. „Instanties bijwerken” kopieert deze wijzigingen naar de andere.
+551|{0} instantie(s) van „{2}” bijgewerkt.
+552|Spelweergave (spel draait)
+553|Scène-weergave (spel gestopt)
+554|Spel gestopt.
+555|Beschikbaar in de desktop-app van MaxyEngine.
+556|Niet geïnstalleerd op deze computer
+557|Verbonden met MaxyEngine
+558|Geïnstalleerd, nog niet verbonden
+559|Verbinding verbreken
+560|Verbinden
+561|MCP-server van MaxyEngine
+562|Claude Code (app en CLI) delen dezelfde instelling, net als Codex (app en CLI): de ene verbinden verbindt beide.
+563|Open na „Verbinden” een nieuwe sessie van de assistent en vraag bijvoorbeeld: „Voeg in MaxyEngine een vijand toe die de speler volgt”. MaxyEngine moet open blijven om het spel uit te voeren en schermafbeeldingen te maken.
+564|Ander MCP-compatibel hulpmiddel:
+565|configuratie kopiëren
+566|Sluiten
+567|{0} is verbonden. {1}
+568|MCP-configuratie gekopieerd.
+569|VS Code is niet geïnstalleerd: Bestand > VS Code installeren.
+570|Geopend in {0}. Wijzigingen die daar worden opgeslagen komen vanzelf hier terug.
+571|Scènevariabelen
+572|het object dat dit script draagt
+573|Stop het spel om de interface te bewerken.
+574|„{0}” toegevoegd aan de interface
+575|Zichtbaar bij de start
+576|Positie en grootte
+577|In procenten van het spelscherm: de interface houdt haar plaats, hoe groot het venster ook is.
+578|Midden X (%)
+579|Midden Y (%)
+580|Breedte (%)
+581|Hoogte (%)
+582|Tekstgrootte
+583|Tekstkleur
+584|Stijl
+585|Vet
+586|Schaduw
+587|Uitlijning
+588|Links
+589|Gecentreerd
+590|Rechts
+591|Waarde (%)
+592|Balkkleur
+593|Achtergrond
+594|Afronding
+595|Uiterlijk
+596|In de code
+597|Tekst van „{0}”
+598|{0}Clip bewerken
+599|Blokken:
+600|Clip
+601|Start
+602|Speelt af als het spel begint
+603|Clip onleesbaar: {0}
+604|Clip opgeslagen
+605|Naam van de nieuwe clip
+606|Clip gemaakt: {0}. Zet de cursor, verplaats het object en dan „Sleutel” (K).
+607|Boetseren: klik en sleep over het terrein. Esc om te stoppen.
+608|{0} onderbrekingspunt(en)
+609|Onderbrekingspunt: klik om het te verwijderen
+610|Gepauzeerd: {0}, regel {1} ({2})
+611|Het spel is gestopt.
+612|Klik in de marge van een script (links van de regelnummers) om een onderbrekingspunt te zetten, start dan met {0} Debuggen (F5).
+613|Het spel draait zonder debugmodus.
+614|Stop het en start opnieuw met Debuggen (F5) om onderbrekingspunten te gebruiken.
+615|Gepauzeerd
+616|Draait
+617|· {0} beelden/s · {1} regels/s · {2} onderbrekingspunt(en)
+618|Nog geen variabelen.
+619|{0}, regel {1}
+620|Voer uit in debugmodus om de vaakst uitgevoerde regels te zien.
+621|Variabelen
+622|Profiler: vaakst uitgevoerde regels
+623|Variabelen worden getoond terwijl het spel draait.
+624|Niets te tonen.
+625|Nieuwe waarde van „{0}”
+626|De game-engine reageert niet.
+627|Game-engine klaar.
+628|Script niet gevonden: {0}
+629|Twee objecten heten „{0}”: alleen het eerste voert zijn script uit. Hernoem het andere.
+630|Twee sprites heten „{0}”.
+631|Compileren…
+632|Debugmodus: {0} onderbrekingspunt(en). F8 doorgaan, F10 volgende regel.
+633|Kan niet starten:
+634|Stoppen (Ctrl+P)
+635|Draait
+636|Gedempt
+637|De game-engine laadt nog.
+638|Meten…
+639|Prestaties meten…
+640|Kan niet meten:
+641|{0} fout(en) {2}
+642|bij de laatste run
+643|Geen fouten
+644|Geen fouten bij de laatste run
+645|Lokaal
+646|Nieuw project…
+647|Een project openen…
+648|Nieuwe scène…
+649|Een scène openen
+650|Als startscène instellen
+651|Alles opslaan
+652|Account voor online spelen…
+653|Het project exporteren (.maxycode)…
+654|Het spel exporteren…
+655|VS Code installeren (gratis)…
+656|Startscherm
+657|Opnieuw
+658|Selectie in beeld brengen
+659|Pauze
+660|Ctrl+Shift+P
+661|Volgend beeld
+662|Assets importeren…
+663|Een script maken
+664|Geluidsstudio (muziek, effecten)…
+665|Assetmap tonen
+666|Vernieuwen
+667|Bestanden vernieuwd
+668|Selecteer eerst een object
+669|Ctrl+Shift+C
+670|Geluidsstudio
+671|Ctrl+Shift+M
+672|Standaardindeling
+673|MCP-server (Claude Code, Codex, Gemini)…
+674|Syntaxisgids (MAXYCODE.md)
+675|Sneltoetsen
+676|Website van MaxyEngine
+677|Over MaxyEngine
+678|2D-engine: Scratch 3 (virtuele machine TurboWarp, licentie MPL-2.0). 3D-engine: three.js.
+679|Projecten in .maxycode-formaat.
+680|Starten / stoppen
+681|Spelprofiler
+682|Ongedaan maken / opnieuw
+683|Gereedschappen Hand / Verplaatsen / Draaien / Schalen
+684|De scènecamera draaien
+685|Rechtsklik
+686|Door de scène bewegen
+687|Rechtsklik + WASD
+688|Pannen
+689|Middelste klik
+690|Uitlijnen bij verplaatsen
+691|Nieuw leeg object
+692|Project geëxporteerd:
+693|Geen ander project
+694|De map openen
+695|Opnieuw geladen van schijf: {0}
+696|Scène opnieuw geladen van schijf.
+697|Scène onleesbaar:
+698|3D-blok
+699|Interfaceblok
+700|Scèneobject
+701|Regel {0}, kolom {1}
+702|Project {0}.x omgezet naar formaat 1.2 (er is een 2D-scène gemaakt).
+703|Klik: selecteren · Rechtsklik: draaien · Rechtsklik + WASD: bewegen · Wiel: zoomen · W E R: gereedschappen
+704|Sleep een sprite om hem te plaatsen · Pijlen: één pixel verplaatsen · Ctrl: uitlijnen op 10
+705|Project geopend: {0}
+706|Structuur
+707|Open een .sc-bestand om de scripts te zien.
+708|Geen script in dit bestand.
+709|Niet opgeslagen
+710|Sluiten (Ctrl+F4)
+711|Opgeslagen: {0}
+712|{0} opgeslagen
+713|{0} bestanden opgeslagen
+714|Gewijzigd op schijf, opnieuw geladen
+715|De Scratch-engine reageert niet.
+716|Scratch-engine klaar.
+717|Uitvoering voltooid.
+718|Kan de .sb3 niet schrijven:
+719|Compileren gelukt:
+720|{0} fout(en) in dit bestand
+721|Geen problemen in dit bestand
+722|{0} Geen problemen. Voer het spel uit om het hele project te controleren.
+723|{0} „Spel” starten ({1})…
+724|{0} fout(en)
+725|Fout
+726|{0}Transformatie
+727|{0}Weergave
+728|Uiterlijk
+729|Klonen
+730|Voer het spel uit om deze sprite in de scène te maken.
+731|{0}Scène
+732|Sprites
+733|Ja
+734|Nee
+735|Naam van de nieuwe sprite
+736|Deze sprite bestaat al.
+737|Sprite gemaakt: {0}
+738|„{0}” definitief verwijderen?
+739|Verwijderd: {0}
+740|Geëxporteerd: {0}
+741|Geëxporteerd naar .sb3: {0}
+742|Turbomodus aan
+743|Turbomodus uit
+744|Opslaan
+745|Exporteren naar .sb3…
+746|Projecten (startscherm)
+747|Tabblad sluiten
+748|Navigeren
+749|Naar bestand gaan…
+750|Naar regel gaan…
+751|Naar regel gaan
+752|„Spel” uitvoeren
+753|Turbomodus aan- of uitzetten
+754|Beeld
+755|Spelvenster
+756|Grotere tekst
+757|Kleinere tekst
+758|Minikaart tonen of verbergen
+759|Syntaxisgids van ScratchCode
+760|Openen…
+761|De map openen in Verkenner
+762|Uitvoerconfiguraties
+763|Spel (groene vlag)
+764|Turbomodus uitzetten
+765|Turbomodus aanzetten
+766|Tekstgrootte: {0} (groter)
+767|Minikaart verbergen
+768|Minikaart tonen
+769|Geen resultaten.
+770|Stop het spel voordat je de scène bewerkt.
+771|Plugins: lijst onleesbaar.
+772|Plugin „{0}” genegeerd: {1}
+773|Plugin geladen: {0} {1}
+774|Plugin „{0}” niet geladen: {1}
+775|Problemen vóór het exporteren
+776|{0} probleem/problemen gevonden door de plugins:
+777|Toch exporteren
+778|Geïnstalleerde plugins
+779|Geen actieve plugin
+780|Winkel…
+781|Plugins beheren…
+782|De pluginmap openen
+783|Een plugin maken (gids)
+784|Account voor online spelen
+785|Multiplayerkamers hebben een account nodig (Google of Microsoft). Er opent een pagina in je browser: log in en klik dan op „MaxyEngine toestaan”. Je doet dit maar één keer.
+786|De inlogpagina openen
+787|Wachten op het inloggen in je browser…
+788|Rond het inloggen af in je browser en kom dan hier terug.
+789|Account verbonden.
+790|Naam van het spel
+791|Besturing
+792|Categorie
+793|Kiezen…
+794|Versie
+795|Apparaten
+796|Account verbonden
+797|Dit account loskoppelen
+798|Account losgekoppeld.
+799|Toetsinstrumenten
+800|Elektrische piano
+801|Klavecimbel
+802|Europa
+803|Orgel
+804|Kerkorgel
+805|Accordeon
+806|Celesta
+807|Synth-lead
+808|Synthesizers
+809|Elektronisch
+810|Synthbas
+811|Pad
+812|Klassieke gitaar
+813|Tokkelinstrumenten
+814|Folkgitaar
+815|Amerika
+816|Elektrische gitaar
+817|Vervormde gitaar
+818|Basgitaar
+819|Contrabas (pizz.)
+820|Harp
+821|Mandoline
+822|Ukelele
+823|Oceanië
+824|Zuid-Azië
+825|Oost-Azië
+826|Afrika
+827|Staafinstrumenten en klokken
+828|Viool
+829|Strijkinstrumenten
+830|Altviool
+831|Cello
+832|Strijkensemble
+833|Centraal-Azië
+834|Draailier
+835|Fluit
+836|Blaasinstrumenten
+837|Panfluit
+838|Blokfluit
+839|Klarinet
+840|Hobo
+841|Fagot
+842|Saxofoon
+843|Doedelzak
+844|Trompet
+845|Koper
+846|Hoorn
+847|Kopersectie
+848|Zuidoost-Azië
+849|Buisklokken
+850|Klokkenspel
+851|Klankschaal
+852|Azië
+853|Koor (aah)
+854|Stemmen
+855|Koor (ooh)
+856|Solostem
+857|Keelzang
+858|Drumstel
+859|Slagwerk
+860|Drumcomputer 808
+861|Pratende trom
+862|Pauken
+863|Klein slagwerk
+864|Basdrum
+865|Snaredrum
+866|Gesloten hi-hat
+867|Open hi-hat
+868|Hoge tom
+869|Lage tom
+870|Bas
+871|Bel
+872|Laag
+873|Omhoog
+874|Omlaag
+875|Hoog
+876|Roffel
+877|Belletjes
+878|Tamboerijn
+879|Koebel
+880|C
+881|D
+882|D#
+883|E
+884|F
+885|G
+886|A
+887|B
+888|Munt, bonus
+889|Sprong
+890|Schot, laser
+891|Explosie
+892|Klap, schade
+893|Klik, menu
+894|Stap
+895|Magie
+896|Adem, wind
+897|Nederlaag
+898|Overwinning
+899|Muziek
+900|Melodie
+901|Geluidseffecten
+902|Instrumenten ({0})
+903|Akkoorden, bas, melodie en ritme in de toonladder
+904|+ Spoor
+905|Het spoor verwijderen
+906|Naam van het spoor
+907|Instrument
+908|Volume
+909|Klik: een noot toevoegen of verwijderen. Shift + klik: de noot verlengen. De noten van de toonladder zijn lichter.
+910|herhalen
+911|Tempo
+912|Maten
+913|Toonsoort
+914|Toonladder
+915|Voor mij componeren
+916|Opslaan (WAV + project)
+917|Spoor {0}
+918|Het spoor „{0}” verwijderen?
+919|De noten van de eerste drie sporen vervangen door een compositie?
+920|De muziek wordt gemaakt…
+921|Muziek opgeslagen: assets/sons/{0}.wav ({1} s). Het bestand .maxysong opent haar weer in de Geluidsstudio.
+922|De muziek kon niet worden opgeslagen:
+923|Geen muziek opgeslagen in dit project.
+924|Welke muziek openen? {0}
+925|Dit muziekbestand is onleesbaar.
+926|Begintoonhoogte (Hz)
+927|Eindtoonhoogte (Hz, 0: vast)
+928|Aanslag (s)
+929|Aanhouden (s)
+930|Uitsterven (s)
+931|Vibrato: snelheid (Hz)
+932|Vibrato: diepte
+933|Toonsprong na (s)
+934|Toonsprong: verhouding
+935|Herhalen (s, 0: nee)
+936|Ruis
+937|Laagdoorlaatfilter (Hz)
+938|Hoogdoorlaatfilter (Hz)
+939|Een beetje variëren
+940|Willekeurig
+941|Beluisteren
+942|Opslaan (WAV)
+943|Effect opgeslagen: assets/sons/{0}.wav. Voeg het toe aan een object (geluid) of speel het af met „start sound [{1}]”.
+944|Het effect kon niet worden opgeslagen:
+945|Schaal X
+946|Schaal Y
+947|Schaal Z
+948|Animatieclip
+949|Legt de pose van het geselecteerde object vast op het tijdstip van de cursor (K)
+950|De geselecteerde sleutel verwijderen
+951|{0}Nieuwe clip
+952|{0}Sleutel
+953|Geen clip geopend.
+954|Selecteer een object en klik op „Nieuwe clip”. Zet de tijdcursor, verplaats het object in de Scène-weergave en klik op „Sleutel” (K): MaxyEngine maakt de overgang tussen de poses.
+955|Duur (s)
+956|Zacht
+957|{0} sleutel(s)
+958|Object:
+959|Selecteer een object om poses vast te leggen
+960|Speelt af als het spel begint
+961|Deze clip koppelen aan „{0}”
+962|Afspelen
+963|Voeg een tekst, een knop, een afbeelding, een balk of een paneel toe met de knoppen hierboven. Ze worden boven het spel getoond.
+964|Geen elementen
+965|Geïnstalleerd
+966|Verbinding verbroken, opnieuw proberen
+967|Controleren
+968|Installeren
+969|GB
+970|Pakket geïnstalleerd: {0}
+971|· nog {0} u
+972|· nog {0} min
+973|· bijna klaar
+974|{0} van {1}{2}{3}
+975|· {0} MB/s
+976|Een project maken…
+977|Bijwerken
+978|Hervatten
+979|Installeren
+980|Afbreken
+981|{0} items ·
+982|· {0} al ontvangen
+983|Ongeldige plugin:
+984|Geen verbinding: opgeslagen lijst.
+985|Geïnstalleerde pakketten: {0}
+986|Geen pakket geïnstalleerd
+987|Een plugin is een programma: hij kan je projecten lezen en wijzigen. Installeer alleen plugins van mensen die je vertrouwt.
+988|.maxyplugin-bestand…
+989|Map…
+990|Winkel lezen…
+991|Nog niets geïnstalleerd.
+992|Hier is niets te tonen. Controleer je verbinding en klik dan op Vernieuwen.
+993|De editor opnieuw laden
+994|Plugin geïnstalleerd: {0}
+995|„{0}” verwijderd. De bestanden die al in je projecten zijn gekopieerd, blijven staan.
+996|Winkel
+997|Computer
+998|Telefoon
+999|Winkels
+1000|Een map met het spel als .exe. Om het te delen, pak je de map in als zip.
+1001|Een .deb-pakket (Ubuntu, Debian, Mint) en een .tar.gz-archief voor de rest. De Linux-engine (110 MB) wordt de eerste keer gedownload.
+1002|Een .app voor dit soort Mac. Om hem zonder waarschuwing te verspreiden, onderteken je hem met een Apple-ontwikkelaarsaccount.
+1003|Het bestand om direct op een telefoon of tablet te installeren, met Android 8 of nieuwer.
+1004|Het bestand dat de Play Console vraagt. Het buildnummer gaat na elke export vanzelf omhoog.
+1005|Het pakket om naar het Partner Center te sturen: Microsoft ondertekent het zelf. Kopieer de drie namen van de pagina „Productidentiteit”.
+1006|Een map klaar voor SteamPipe: het spel, de uploadscripts en de instructies. Alleen SteamCMD vraagt om je Steam-wachtwoord.
+1007|Maakt het Xcode-project van je spel, test het in de simulator en bouwt de .ipa voor de App Store.
+1008|ID
+1009|Uniek in de wereld. Verander het niet na de eerste publicatie.
+1010|Buildnr.
+1011|Een hoger nummer bij elke upload naar een winkel
+1012|Scherm
+1013|Liggend
+1014|Staand
+1015|Beide
+1016|Touch-joystick
+1017|Automatisch (als het spel het toetsenbord leest)
+1018|Altijd
+1019|Nooit
+1020|Auteur
+1021|Het hele scherm vullen
+1022|Volledig scherm (F11 om te wisselen)
+1023|Pictogram
+1024|Eerste letter van het spel
+1025|Handtekening
+1026|Een kopie opslaan…
+1027|Een bestaande sleutel gebruiken…
+1028|Naam van de uitgever
+1029|Systemen
+1030|Openen in Xcode
+1031|Testen in de simulator
+1032|De .ipa bouwen
+1033|Niet gevonden: installeer Xcode via de App Store en open het één keer.
+1034|Apple-team
+1035|Het Xcode-project maken
+1036|Sleutel klaar, versleuteld bewaard op deze computer (SHA-256 {0}…). Bewaar ergens anders een kopie: zonder die kan het spel nooit worden bijgewerkt.
+1037|De sleutel wordt bij de eerste export gemaakt. Bewaar daarna ergens anders een kopie: zonder die kan het spel nooit worden bijgewerkt.
+1038|Export: de afbeelding {0} kan niet worden gelezen, het pictogram houdt de eerste letter van het spel.
+1039|Voorbereiden…
+1040|Geëxporteerd: {0}{1}
+1041|Maak eerst het Xcode-project.
+1042|Vul je Apple-team in (Team ID, 10 tekens) en maak het Xcode-project opnieuw.
+1043|Xcode is bezig…
+1044|Klaar:
+1045|Spel gestart op {0}.
+1046|Project geopend in Xcode.
+1047|Het spel exporteren
+1048|Sluiten (Esc)
+1049|Exportmap
+1050|Bladeren…
+1051|Tonen in de map
+1052|Wachtwoord van de kopie (minstens 8 tekens)
+1053|Kopie opgeslagen:
+1054|Wachtwoord van de sleutel
+1055|Sleutel vervangen.
+1056|Richten met de muis
+1057|Water, weer, effecten
+1058|Overige
+1059|Beeldtijd
+1060|CPU
+1061|GPU
+1062|Shaders / materialen
+1063|Geschatte VRAM
+1064|RAM (editor en spel)
+1065|waarvan JavaScript
+1066|Er loopt al een meting.
+1067|Gemeten over {0} beelden, {1}, {2}
+1068|FPS {0} · 1% laagste {1} · {2} ms per beeld
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw calls {0} · driehoeken {1} · geschatte VRAM {2}
+1071|Gecorrigeerde CPU-kosten: {0}. Gebruik dit getal in plaats van de FPS om twee metingen te vergelijken: het hangt nauwelijks af van de snelheid van de processor op dat moment.
+1072|Vuur
+1073|Rook
+1074|Regen
+1075|Stof
+1076|Heldere lucht
+1077|Bewolkt
+1078|Onweer
+1079|Eik
+1080|Berk
+1081|Den
+1082|Spar
+1083|Palmboom
+1084|Lucht niet gevonden of onleesbaar: {0} ({1})
+1085|Model niet gevonden of onleesbaar: {0} ({1})
+1086|Vlak
+1087|Heuvels
+1088|Bergen
+1089|Hooggebergte
+1090|Dal en rivier
+1091|Canyon
+1092|Tafelbergwoestijn
+1093|Duinen
+1094|Strand en zee
+1095|Eiland
+1096|Archipel
+1097|Kliffen
+1098|Vulkaan
+1099|Taal
+1100|Taal…
+1101|Een taal toevoegen…
+1102|Een sjabloon maken om te vertalen…
+1103|Dit taalbestand is onleesbaar.
+1104|Taal van MaxyEngine
+1105|Leeg 2D-project
+1106|Een wit speelveld, zonder sprite en zonder code: je begint vanaf nul.
+1107|Platformspel
+1108|Een speler met zwaartekracht, springen en bewegen.
+1109|Een schip dat de muis volgt en lasers afvuurt.
+1110|Leeg 3D-project
+1111|Een camera en een vloer, zonder code: je begint vanaf nul.
+1112|3D-avontuur
+1113|Een personage in de derde persoon, platforms en 5 munten om te verzamelen.
+1114|Eerste persoon
+1115|Camera in de eerste persoon, richten met de muis en doelen om te raken.
+1116|Virtual reality
+1117|VR-bril (WebXR): lopen met de joystick, draaien in stappen, kubussen raken met de trekker.
+1118|Mobiel spel
+1119|Joystick op het scherm en Springknop, trillen: speelbaar op telefoon en tablet.
+1120|Realistisch strand
+1121|Zonsondergang, golven op het zand, rotsen om te duwen en te breken, zand om te graven.
+1122|Open wereld
+1123|Geërodeerd dal, bos en dag-nachtcyclus, in de eerste persoon.
+1124|Zes talen
+1125|Zes kubussen, één script per taal, die het stokje doorgeven. C++ en C# hebben een download nodig (27 en 47 MB).
+1126|Lege app
+1127|Een witte achtergrond, zonder code: je begint vanaf nul.
+1128|Een vraag, drie antwoorden en een score.
+1129|zojuist
+1130|{0} min geleden
+1131|{0} u geleden
+1132|{0} d geleden
+1133|Welkom bij MaxyEngine
+1134|Maak een 2D-project, een 3D-project of een app om te beginnen,
+1135|of open een bestaand project.
+1136|Uit de lijst verwijderen (de map wordt niet verwijderd)
+1137|Een projectmap openen…
+1138|Een .maxycode-bestand openen…
+1139|Alle talen zijn volledig vertaald, op een paar foutmeldingen na. De blokken houden hun Engelse namen, zoals in Scratch.
+1140|. De wind duwt de regen, de wolken en de bomen en maakt de zee woelig. Maanfase: 0 nieuw, 0.25 eerste kwartier, 0.5 vol.
+1141|Meet 600 beelden van een steeds gelijke route; het resultaat verschijnt in de Console
+1142|Meet 600 beelden van een steeds gelijke route; het resultaat verschijnt in de Console
+1143|Klik in de marge van een script (links van de regelnummers) om een onderbrekingspunt te zetten, start dan met
+1144|Debuggen (F5).
+1145|Debuggen (F5)
+1146|Beeldeffecten
+1147|Effecten
+1148|Aan
+1149|Gloed
+1150|Gloeddrempel
+1151|Contactschaduwen
+1152|Schaduwgrootte (m)
+1153|Zonnestralen
+1154|Scherptediepte
+1155|Focusafstand (m)
+1156|Belichting
+1157|Contrast
+1158|Temperatuur
+1159|Vignet
+1160|Korrel
+1161|Uitgestraald licht
+1162|Gloeikleur
+1163|Zichtbaar hier en in het spel. Ze vragen meer van de videokaart: laat de effecten die je niet nodig hebt op 0. Blok:
+1164|Tegels
+1165|„{0}” gemaakt: kies een tegel in de Inspector en schilder dan in de scène
+1166|2D-lampen aangezet voor deze scène (Inspector van de scène).
+1167|Tegelkaart
+1168|2D-lamp
+1169|Houdt 2D-lampen tegen
+1170|· massief
+1171|In de scène: klik om te schilderen, rechtsklik om te gummen. Vullen: het hele gebied met dezelfde tegel.
+1172|In het spel is de kaart een sprite:
+1173|werkt. Blokken:
+1174|Schilderen
+1175|Gum
+1176|Vullen
+1177|Afbeelding laden…
+1178|Gekozen tegel
+1179|Massief: blokkeert en geeft schaduw
+1180|Tegelafbeelding
+1181|Kolommen
+1182|Rijen
+1183|Hoek linksboven X
+1184|Hoek linksboven Y
+1185|Massieve tegels houden 2D-lampen tegen
+1186|Voer een getal in tussen 1 en 1000.
+1187|Volgt de sprite
+1188|Gloed
+1189|Flakkeren
+1190|Tegengehouden door massieve tegels en „Schaduw”-sprites
+1191|Flakkeren: zoals een fakkel of een vuur. Blokken:
+1192|De 2D-lampen staan uit: vink „2D-lampen” aan in de Inspector van de scène (klik op een lege plek in de scène).
+1193|2D-lampen
+1194|Voeg lampen toe met Maken, 2D-lamp. Massieve tegels en „Schaduw”-sprites houden het licht tegen. Blokken:
+1195|Duisternis
+1196|Schaduwkleur
+1197|encoder gestopt
+1198|{0}: {1} MB op de videokaart in plaats van {2} (bestand: {3} MB in plaats van {4}){5}. {6}
+1199|, grootte aangepast naar {0} × {1}
+1200|Tegelset van „{0}”: {1}
+1201|Onbekende methode.
+1202|{0} anim
+1203|: {0}, regel {1} · object
+1204|{0} - MaxyEngine
+1205|Sleep een sprite om hem te plaatsen · Pijlen: één pixel verplaatsen · Ctrl: uitlijnen op 10 · Tegelkaart: klik om te schilderen, rechtsklik om te gummen
+1206|„{0}” is het gecompileerde project: open het in ScratchCode, Scratch of TurboWarp.
+1207|Onbekende gebeurtenis: {0}
+1208|de module moet een functie activate(api) exporteren.
+1209|Publiceren: {0} ({1} %)
+1210|Leeftijdsvragenlijst: antwoord volgens de echte inhoud van het spel.
+1211|MaxyEngine start je spel een paar seconden om schermafbeeldingen te maken. Het spel staat meteen daarna online.
+1212|Publiceren
+1213|Nieuw spel
+1214|Beschrijving (wat je in het spel doet)
+1215|Pijlen: bewegen, Spatie: springen
+1216|Heb je een AI gebruikt voor dit spel?
+1217|Credits (muziek, afbeeldingen, modellen)
+1218|Geef je spel een naam.
+1219|Beschrijf je spel in een of twee zinnen.
+1220|Kies een categorie.
+1221|Kies minstens één apparaat.
+1222|de naam
+1223|de beschrijving
+1224|de besturing
+1225|de credits
+1226|Geen webadres in {0}.
+1227|Beantwoord alle vragen van de leeftijdsvragenlijst.
+1228|Dit spel kan niet op MaxyGame worden gepubliceerd:
+1229|Publiceren op MaxyGame
+1230|Mijn spel publiceren
+1231|Publiceren: schermafbeeldingen van het spel…
+1232|Spel bijgewerkt op MaxyGame
+1233|Spel gepubliceerd op MaxyGame
+1234|{0} op MaxyGame ({1}): {2}
+1235|Spel bijgewerkt
+1236|Spel gepubliceerd
+1237|Je spel is bijgewerkt
+1238|Je spel staat online
+1239|„{0}” staat op MaxyGame, {1}.
+1240|Om het later bij te werken: Bestand, dan Publiceren op MaxyGame.
+1241|De spelpagina openen
+1242|Publiceren niet mogelijk:
+1243|Publiceren op MaxyGame:
+1244|Publiceren niet mogelijk
+1245|Account verbonden{0}. Het dient voor multiplayerkamers als je je spel test.
+1246|Pluck-synth
+1247|Balalaika
+1248|Conga's en bongo's
+1249|Gesloten hi-hat
+1250|Open hi-hat
+1251|Grondtoon
+1252|Slap
+1253|Open conga
+1254|Geslagen conga
+1255|Hoge bongo
+1256|Lage bongo
+1257|Geschraapt
+1258|Lage timbale
+1259|Hoge timbale
+1260|Windgong (mark tree)
+1261|{0} · {1} noten
+1262|Positie X
+1263|Positie Y
+1264|Positie Z
+1265|Rotatie X
+1266|Rotatie Y
+1267|Rotatie Z
+1268|Pakket „{0}”: {1}
+1269|Plugin · versie {0}{1}
+1270|Team ID, op developer.apple.com, pagina Membership
+1271|Export:
+1272|In MaxyEngine: Bestand, dan Het project exporteren. Je krijgt een .maxycode-bestand.
+1273|Actie
+1274|Avontuur
+1275|Sandbox
+1276|Vechten
+1277|Schieten
+1278|Racen
+1279|Horror
+1280|Strategie
+1281|Puzzel
+1282|Denkspel
+1283|Simulatie
+1284|Sport
+1285|Educatief
+1286|Overig
+1287|Zit er geweld in je spel?
+1288|Nee, geen
+1289|Heel licht en niet realistisch: je schiet op robots, monsters of voorwerpen, zonder bloed
+1290|Licht geweld
+1291|Sterker: vaak gevechten tegen wezens, of menselijke personages die niet realistisch zijn getekend
+1292|Geweld
+1293|Realistisch: menselijke personages gewond of gedood, met een beetje bloed
+1294|Realistisch geweld
+1295|Heel realistisch en heftig: veel bloed, gedetailleerd of zinloos geweld
+1296|Heftig geweld
+1297|Pleegt de speler misdaden (diefstal, gestolen auto's, vluchten voor de politie)?
+1298|Een beetje, op een grappige of niet realistische manier
+1299|Kleine misdaden
+1300|Ja, op een realistische manier
+1301|Misdaden
+1302|Ja, het is de kern van het spel
+1303|Criminaliteit
+1304|Kan je spel eng zijn?
+1305|Een beetje: donkere sfeer, kleine schrikmomenten
+1306|Kan eng zijn
+1307|Ja: angstaanjagende monsters, herhaalde schrikmomenten, horrorsfeer
+1308|Heftige horror, met bloederige scènes
+1309|Heftige horror
+1310|Welke woorden gebruikt je spel?
+1311|Alleen beleefde woorden
+1312|Een paar lichte plagerijen („sukkel”, „idioot”)
+1313|Plagerijen
+1314|Een paar scheldwoorden
+1315|Scheldwoorden
+1316|Veel grof taalgebruik
+1317|Grove taal
+1318|Haatdragende beledigingen tegen een groep mensen
+1319|Haatzaaiende taal wordt niet geaccepteerd, voor geen enkele leeftijd.
+1320|Zie je alcohol, tabak of drugs?
+1321|Ja, in het decor of het verhaal
+1322|Alcohol, tabak of drugs
+1323|Ja, en het spel toont het gebruik op een positieve manier
+1324|Drugsgebruik
+1325|Zijn er liefdes- of flirtscènes?
+1326|Een beetje: een kus, verliefde personages
+1327|Seksuele toespelingen, uitdagende kleding
+1328|Seksuele toespelingen
+1329|Naaktheid of seksuele scènes
+1330|Naaktheid en seksuele scènes worden niet geaccepteerd op MaxyGame.
+1331|Bootst je spel gokspellen na (casino, weddenschappen, gokautomaten)?
+1332|Ja, alleen met nepfiches
+1333|Gesimuleerd gokken
+1334|Ja, en het casino is de kern van het spel
+1335|Casino
+1336|Ja, met echt geld
+1337|Gokken met echt geld wordt niet geaccepteerd.
+1338|Vraagt je spel om persoonlijke gegevens (echte naam, adres, telefoon, foto)?
+1339|Een spel mag niet om persoonlijke gegevens vragen.
+1340|Kunnen spelers elkaar schrijven of spreken in je spel?
+1341|Spelers communiceren met elkaar
+1342|Toont je spel reclame of links naar aankopen?
+1343|Reclame of aankopen
+1344|Voor iedereen
+1345|Vanaf 7 jaar
+1346|Vanaf 12 jaar
+1347|Vanaf 16 jaar
+1348|Alleen voor volwassenen
+1349|Officiële website van het spel
+1350|Wikipagina van het spel
+1351|Doneren
+1352|Andere winkel
+1353|Andere taal
+1354|Eén speler
+1355|Meerdere spelers op hetzelfde scherm
+1356|Minder dan 5 minuten
+1357|5 tot 15 minuten
+1358|15 minuten tot 1 uur
+1359|Meer dan een uur
+1360|Ja, om me te helpen (ideeën, code, teksten)
+1361|Ja, voor afbeeldingen, geluiden of muziek van het spel
+1362|Niet-ondersteund modelformaat: .

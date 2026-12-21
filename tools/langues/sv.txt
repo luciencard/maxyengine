@@ -1,0 +1,1363 @@
+0|Sök projekt
+1|Bläddra
+2|Projekt
+3|Lär dig
+4|Öppna
+5|Nytt projekt
+6|Lär dig MaxyEngine
+7|Tre sorters projekt
+8|: Scratch-scenen, med sprajtar och deras klädslar.
+9|: en tredimensionell scen med objekt, ljus, en kamera, fysik och importerade modeller.
+10|App
+11|: knappar, texter och inmatningsfält.
+12|Upplagt som en spelmotor
+13|Till vänster
+14|Hierarki
+15|(scenens objekt), i mitten vyerna
+16|Scen
+17|Spel
+18|, till höger
+19|Inspektör
+20|Projekt
+21|Konsol
+22|Koden
+23|Varje objekt kan ha ett skript, i det språk du gillar:
+24|(likt Rust, rekommenderas när du skapar med en AI). I MaxyCode är det första blocket ofta
+25|, som ersätter den gröna flaggan. I 3D flyttar nya block objekten:
+26|Importera resurser
+27|Dra dina filer till Projekt-panelen eller klicka på Importera: 3D-modeller
+28|, bilder och ljud. Dra sedan en modell till Scen-vyn för att lägga till den.
+29|Viktiga kortkommandon
+30|starta eller stoppa ·
+31|spara ·
+32|ångra ·
+33|duplicera ·
+34|flytta, rotera, skala ·
+35|rama in markeringen
+36|Dela ett projekt
+37|Arkiv > Exportera skapar en enda fil
+38|med hela projektet. För att öppna det på en annan dator: knappen Öppna, eller dubbelklicka på filen.
+39|Projekttyp
+40|Namn
+41|Plats
+42|Projektet är en mapp: scener, skript
+43|och resurser. Det exporteras till en enda fil
+44|Avbryt
+45|Skapa projekt
+46|Spela (Ctrl+P)
+47|Paus (Ctrl+Skift+P)
+48|Nästa bildruta (Ctrl+Alt+P)
+49|Kör i felsökningsläge (F5): brytpunkter, steg för steg, variabler
+50|Tilläggsfält
+51|Senaste projekt
+52|Exportera hela projektet till en .maxycode-fil
+53|Skapa ett objekt
+54|Sök
+55|Hand (Q)
+56|Flytta (W)
+57|Rotera (E)
+58|Skala (R)
+59|Gizmons rum
+60|Fäst (håll Ctrl när du flyttar)
+61|Visa rutnätet
+62|Rama in markeringen (F)
+63|Bildrutetid, CPU, GPU, minne (F3)
+64|Maximera under spel
+65|Ljud av
+66|Lägg elementet bakom de andra
+67|Lägg elementet framför de andra
+68|Sök (träd, bil, explosion…)
+69|Fortsätt (F8)
+70|Nästa rad (F10)
+71|Stoppa spelet
+72|Gruppera likadana meddelanden
+73|Rensa konsolen vid start
+74|Ladda ner paket: material, himlar, modeller, projekt
+75|Arkiv
+76|Redigera
+77|Resurser
+78|Objekt
+79|Komponent
+80|Fönster
+81|Tillägg
+82|Hjälp
+83|Exportera
+84|Global
+85|Fäst
+86|Rutnät
+87|Rama in
+88|4:3-skärm (480 × 360)
+89|Profilerare
+90|Mät
+91|Maximera vid start
+92|Ljud
+93|Laddar motorn…
+94|Ditt spel visas här
+95|Tryck på Spela (Ctrl+P) för att starta det.
+96|Starta spelet
+97|Lägg till:
+98|Text
+99|Knapp
+100|Bild
+101|Stapel
+102|Panel
+103|Bakåt
+104|Framåt
+105|Dra för att flytta · Hörn: ändra storlek · Dubbelklick: redigera texten · Del: ta bort
+106|Felsökare
+107|Animering
+108|Bibliotek
+109|Importera
+110|Skapa
+111|Fortsätt
+112|Nästa rad
+113|Stopp
+114|Rensa
+115|Gruppera
+116|Rensa vid start
+117|Släpp dina filer här för att importera dem
+118|Laddar biblioteket…
+119|Fler paket…
+120|Klar
+121|Huvudmeny
+122|Senaste projekt, nytt projekt, öppna
+123|Körkonfiguration
+124|Kör ”Spel” (Skift+F10)
+125|Stoppa (Ctrl+F2)
+126|Exportera till .sb3
+127|Sök överallt (Skift två gånger)
+128|Inställningar
+129|Projekt (Alt+1)
+130|Struktur (Alt+7)
+131|Kör (Alt+4)
+132|Problem (Alt+6)
+133|Logg (Alt+F12)
+134|Ny sprajt
+135|Läs in igen från disk
+136|Dölj
+137|Filkontroller
+138|Kör
+139|Öppna projektmappen
+140|Skriv för att söka
+141|Sök överallt
+142|Skift
+143|Gå till fil
+144|Senaste filer
+145|Ins
+146|Laddar Scratch-motorn…
+147|Kör
+148|Problem
+149|Logg
+150|Synkad med disken
+151|4 mellanslag
+152|Alla
+153|Filer
+154|Skript
+155|Åtgärder
+156|Ta bort
+157|Ljudstudion finns i MaxyEngines skrivbordsapp.
+158|Scen sparad
+159|Ångrat
+160|Gjort om
+161|Kub
+162|Sfär
+163|Cylinder
+164|Kon
+165|Kapsel
+166|Plan
+167|Torus
+168|Stoppa spelet för att redigera scenen.
+169|Tomt objekt
+170|Ljus
+171|Kamera
+172|Modell
+173|Terräng
+174|Partiklar
+175|Hav
+176|Träd
+177|Sprajt
+178|”{0}” skapad
+179|”{0}” borttagen
+180|Inte möjligt: det här objektet är förälder till målet.
+181|Element
+182|Appens kod finns i skriptet för ”Applikation”. Du kan också lägga till sprajtar.
+183|Scenen är tom.
+184|Klicka på + för att skapa ett objekt.
+185|Sprajt med {0}
+186|3D-objekt
+187|Ljus
+188|Punktljus
+189|Strålkastare
+190|Riktat ljus
+191|3D-modell (från resurserna)…
+192|Värld
+193|Sten (småsten eller trasig)
+194|Sten
+195|Träd (genererat)
+196|Hav (realistiska vågor)
+197|Sjö (lugnt vatten)
+198|Sjö
+199|Importera först en modell (.glb, .gltf, .obj, .fbx...) i Projekt-panelen.
+200|Lägg till en 3D-modell
+201|Lägg till
+202|Öppna skriptet
+203|Byt namn
+204|Duplicera
+205|Del
+206|Rama in i Scen-vyn
+207|Öppna {0}
+208|Lägg till ett skript…
+209|Tillämpa på prefab
+210|Skapa en prefab
+211|Lossa från förälder
+212|Barn: {0}
+213|Ta bort komponent
+214|Aktiv
+215|Synlig
+216|Skript
+217|{0}Öppna
+218|{0}Nytt skript
+219|Öppna i {0}
+220|JavaScript-skript: körs som det är i motorn, utan översättning.
+221|Python 3-skript: paketet maxycode är redan installerat (from maxycode import Script, maxy).
+222|Rattle-skript: typer kontrolleras före start, kontrakt kontrolleras under spelet.
+223|C++-skript: kompileras till WebAssembly när du startar spelet.
+224|C#-skript: kompileras när du startar spelet och körs sedan av .NET.
+225|Transform
+226|Position
+227|Rotation
+228|Skala
+229|Rendering
+230|Form
+231|Färg
+232|Textur
+233|Opacitet
+234|Relief
+235|Reliefens styrka
+236|Strävhetskarta
+237|Metallkarta
+238|Upprepning (m)
+239|Metall
+240|Strävhet
+241|Skuggor
+242|Kastar
+243|Tar emot
+244|namnlös
+245|3D-modell
+246|Format: glb, gltf, obj, fbx, stl, ply, dae. Använd
+247|för att spela en animering.
+248|Animeringar
+249|Typ
+250|Punkt
+251|Riktat
+252|Intensitet
+253|Räckvidd
+254|Höj
+255|Sänk
+256|Jämna ut
+257|Platta till
+258|{0}Ett annat
+259|Att ändra reliefen, fröet eller höjden bygger om terrängen (Ctrl+Z för att gå tillbaka).
+260|Skulptera
+261|Mättnad
+262|Objekt med fysik går på reliefen. Block:
+263|Frö
+264|Ett helt annat landskap
+265|En annan relief av samma sort
+266|Landskap skapat: {0}. Klicka på ”Ett annat” för att byta.
+267|Höjd
+268|Storlek
+269|Detalj
+270|Låg
+271|Medel
+272|Hög
+273|Mycket hög
+274|Extrem
+275|Erosion
+276|Horisont
+277|Landskapet fortsätter i fjärran (kuliss)
+278|Formbar mark
+279|Sanden trycks ner (spår, fotavtryck)
+280|Radie
+281|Styrka
+282|Klicka och dra på terrängen i Scen-vyn. Esc för att sluta skulptera.
+283|Välj ett verktyg och måla sedan reliefen i Scen-vyn.
+284|Sand
+285|Gräs
+286|Sten
+287|Snö
+288|Sandnivå
+289|Snönivå
+290|Med fysik rullar och glider en sten, och sjunker ner i sanden på ”formbara” terränger. För att krossa den: blocket
+291|, eller i JavaScript
+292|Storlek (m)
+293|Krossbar
+294|Går sönder i två delar under spelet
+295|Varje frö ger ett annat träd av samma art. Det rör sig i den realistiska himlens vind. Tillägget ”Natur”: hela skogar och terränger.
+296|Art
+297|Vatten
+298|Vågor
+299|Utseende
+300|Fysik
+301|Vädret (Miljö > Natur) gör vågorna större eller lugnare. Block:
+302|På
+303|Höjd (m)
+304|Längd (m)
+305|Hastighet
+306|Riktning (°)
+307|Vassa vågkammar
+308|Djupt vatten
+309|Vågkammar
+310|Skum
+311|På kammarna
+312|Speglingar
+313|Moln och objekt i vattnet
+314|Hav till världens ände
+315|Flytkraft
+316|Objekt med fysik flyter
+317|Stänk
+318|Droppar när man skjuter eller faller
+319|Vid start
+320|Stänk från objekt som faller i vattnet vid start
+321|Reagerande yta
+322|Krusningar vid nedslag
+323|Negativ gravitation får partiklarna att stiga (eld, rök). Block:
+324|Förval
+325|(eget)
+326|Förvalets
+327|Mjuka prickar
+328|Upplyst rök
+329|Lågor
+330|Eldklot
+331|Gnistor
+332|Vattendroppar
+333|Snöflingor
+334|Blod
+335|Bråte
+336|Uppspelning
+337|Vid start
+338|Slinga
+339|Per sekund
+340|Utbrott
+341|Livslängd
+342|Riktning
+343|Upp
+344|Ner
+345|Spridning
+346|Startstorlek
+347|Slutstorlek
+348|Startfärg
+349|Slutfärg
+350|Gravitation
+351|Inbromsning
+352|Punkt
+353|Skiva
+354|Kvadratiskt område
+355|Lysande
+356|Normal
+357|Synfält
+358|Huvud
+359|Spelet använder den här kameran
+360|Kollision
+361|Objekt med fysik går inte igenom det här objektet. Dess omslutande låda används av blocken
+362|Objektet faller och vilar på objekt med kollision. Användbara block:
+363|Studs
+364|Massa 0: räknas ut från storleken. Ett objekt som flyttas av ett skript står upprätt av sig självt.
+365|Massa (kg)
+366|Friktion
+367|Står upprätt
+368|Välter aldrig
+369|{0}Lägg till en komponent
+370|{0}Lägg till
+371|Flytta upp
+372|Ta bort
+373|Ingen
+374|2D-transform
+375|Storlek %
+376|Runt om
+377|Rotera inte
+378|Dragbar
+379|Under spelet
+380|Klädslar
+381|Ljud
+382|{0}Lägg till en animering
+383|Bakgrunder
+384|Lägg först
+385|Vit bakgrund
+386|Mapp
+387|Format
+388|Scenens inställningar
+389|Miljö
+390|Himmel (uppe)
+391|Himmel (horisont)
+392|Omgivningsljus
+393|Sol
+394|Avlägsna skuggor
+395|Synliga på 120 m i stället för 30
+396|Avlägsna modeller
+397|Förenklade, utan skillnad över en pixel
+398|Dimma
+399|På
+400|Början
+401|Slut
+402|Fysikmotor
+403|Klassisk
+404|Rapier: objekten välter, rullar och staplas med sin riktiga form. Samma resultat på en långsam eller snabb dator.
+405|Klassisk: upprätta lådor som inte välter. Befintliga spel behåller den här inställningen.
+406|Fotohimmel
+407|Foto
+408|Ljusstyrka
+409|Rotation (°)
+410|Bakgrundsoskärpa
+411|Placerad som på fotot
+412|Den realistiska himlen (Natur) är på: den ersätter fotot.
+413|Fotot lyser upp hela scenen och syns i speglingar.
+414|Installera ett himmelspaket under Tillägg, Butik, eller släpp en .hdr-fil i projektet.
+415|Natur
+416|Dag och natt som går: timmar per spelminut (0 = tiden står still). Ovädret ger blixtar och stora vågor, regn och snö faller runt kameran. Block:
+417|Realistisk himmel
+418|Riktig sol, måne, stjärnor och moln
+419|Tid
+420|Dag och natt som går
+421|Väder
+422|Solens riktning (°)
+423|Visa
+424|Moln
+425|Stjärnor
+426|Måne
+427|Volymetriska moln
+428|Riktiga moln som man kan flyga igenom
+429|Molnbas (m)
+430|Vind (m/s)
+431|Vindriktning (°)
+432|Blöt mark, snö på marken
+433|Regn ger pölar, snö täcker marken
+434|Månfas
+435|Världsskript
+436|Det här skriptet hör inte till något objekt: perfekt för delade variabler och spelets regler.
+437|Lägg till en komponent
+438|Befintligt skript…
+439|Nytt skript
+440|Projektets ljud
+441|Projektets bilder
+442|Ingen fil: importera en
+443|Importera…
+444|MB
+445|KB
+446|Sökväg
+447|laddar…
+448|Lägg till i scenen
+449|Bakgrund
+450|Visa i Utforskaren
+451|Resurs
+452|Det går inte att läsa den här modellen:
+453|Ingen fil hittades.
+454|Tom mapp. Släpp filer här eller klicka på Importera.
+455|3D-modeller: glb, gltf, obj, fbx, stl, ply, dae. Bilder: png, jpg, svg. Ljud: mp3, wav, ogg.
+456|Konverterar {0} till KTX2…
+457|Tillämpat på {0} objekt i scenen.
+458|Välj den under ”Textur”.
+459|{0} kunde inte konverteras: {1}
+460|Ny sprajt med den här bilden
+461|Skapa en KTX2-version
+462|Byt namn…
+463|Kopiera sökväg
+464|Sökväg kopierad:
+465|Flyttad: {0} → {1}
+466|Flytta ”{0}” till papperskorgen?
+467|Flyttad till papperskorgen: {0}
+468|Importerad: {0}
+469|{0} filer importerade
+470|MaxyCode-skript
+471|Musik eller ljudeffekt
+472|Mappnamn
+473|Ny mapp
+474|Himmel tillämpad: {0}
+475|Materialet ”{0}” lagt på ”{1}”
+476|Textur tillämpad på ”{0}”
+477|Klädsel tillagd till ”{0}”
+478|Den här resursen kan inte släppas här.
+479|Språk
+480|MaxyCode (.mc, block som text, enkelt)
+481|JavaScript (.js, snabbast, VS Code)
+482|Python (.py, Python 3, maxycode redan installerat)
+483|Rattle (.rt, kontrollerade typer och kontrakt, perfekt med en AI)
+484|C++ (.cpp, kompilerat, för tunga beräkningar med decimaler)
+485|C# (.cs, .NET, samma form som i Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++ och C# kan blandas i ett spel: de delar scenvariablerna, meddelandena och gränssnittet.
+487|Det finns redan ett skript med det här namnet: det återanvänds.
+488|Kodredigeraren laddas fortfarande.
+489|Filen hittades inte: {0}
+490|C++-skript behöver kompilatorn Clang: 27 MB att ladda ner en gång från npm, 104 MB på disken.
+491|C#-skript behöver .NET och Microsofts kompilator: 47 MB att ladda ner en gång från nuget.org, 35 MB på disken. Ett spel med C# är ungefär 9 MB större.
+492|Installerar {0}
+493|Installera {0}
+494|{0} Windows ändras inte: allt stannar i MaxyEngines data.
+495|Ladda ner
+496|Senare
+497|{0} är installerat.
+498|Allt är sparat
+499|Gränssnitt
+500|3D-modeller
+501|Material
+502|Himlar
+503|Texturer
+504|Biblioteket hittades inte:
+505|Alla paket
+506|{0}, licens CC0: fri att använda, även i ett publicerat spel.
+507|{0} objekt{2}
+508|Se paketen
+509|Inget material installerat. Paketen innehåller fotograferade ytor: trä, sten, metall, tyg…
+510|Ingen himmel installerad. Paketen innehåller fotograferade himlar som lyser upp hela scenen.
+511|Visa fler ({0})
+512|Klicka på ett objekt, dubbelklicka för att lägga till det.
+513|Använd som himmel
+514|Lägg på ”{0}”
+515|{0}Lyssna
+516|Lägg till i projektet
+517|Stoppa spelet för att redigera projektet.
+518|Material tillagt i projektet. Markera en kub, ett plan eller en annan form för att lägga på det.
+519|”{0}” tillagd i scenen.
+520|Sprajten ”{0}” tillagd.
+521|”{0}” tillagd i projektet: {1}
+522|Bibliotek: {0}
+523|C#-skript kompilerade
+524|{0} kompilerad
+525|{0} på {1} s.
+526|{0} fel: de berörda skripten laddas inte.
+527|Kompileringen lyckades, inga fel.
+528|Scenen hittades inte: ”{0}”. Scener i projektet: {1}.
+529|Scen ”{0}”
+530|Det går inte att byta scen:
+531|Stoppa spelet för att byta scen.
+532|Scen ”{0}” öppnad
+533|Stoppa spelet för att skapa en scen.
+534|Namn på den nya scenen
+535|Nivå {0}
+536|Det finns redan en scen med det här namnet.
+537|(start)
+538|Ingen annan scen
+539|”{0}” är startscenen.
+540|Prefab
+541|Instans av
+542|{0}Tillämpa på prefab
+543|{0}Uppdatera instanserna
+544|{0}Lossa från prefab
+545|Prefabens namn
+546|Prefab skapad: {0}. Dubbelklicka på den (Projekt-panelen) för att placera fler.
+547|Oläslig prefab.
+548|Den här prefaben är gjord för ett {0}-projekt.
+549|Instans av ”{0}” placerad
+550|Prefaben ”{0}” uppdaterad. ”Uppdatera instanserna” kopierar ändringarna till de andra.
+551|{0} instans(er) av ”{2}” uppdaterade.
+552|Spelvy (spelet körs)
+553|Scenvy (spelet stoppat)
+554|Spelet stoppat.
+555|Finns i MaxyEngines skrivbordsapp.
+556|Inte installerat på den här datorn
+557|Ansluten till MaxyEngine
+558|Installerat, inte anslutet än
+559|Koppla från
+560|Anslut
+561|MaxyEngines MCP-server
+562|Claude Code (app och CLI) delar samma inställning, liksom Codex (app och CLI): ansluter du det ena ansluts båda.
+563|Efter ”Anslut”, öppna en ny session med assistenten och be den till exempel: ”Lägg till en fiende i MaxyEngine som följer spelaren”. MaxyEngine måste vara öppet för att köra spelet och ta skärmbilder.
+564|Annat MCP-kompatibelt verktyg:
+565|kopiera konfigurationen
+566|Stäng
+567|{0} är anslutet. {1}
+568|MCP-konfigurationen kopierad.
+569|VS Code är inte installerat: Arkiv > Installera VS Code.
+570|Öppnad i {0}. Ändringar som sparas där kommer tillbaka hit av sig själva.
+571|Scenvariabler
+572|objektet som bär det här skriptet
+573|Stoppa spelet för att redigera gränssnittet.
+574|”{0}” tillagd i gränssnittet
+575|Synlig vid start
+576|Position och storlek
+577|I procent av spelskärmen: gränssnittet behåller sin plats oavsett fönstrets storlek.
+578|Mitt X (%)
+579|Mitt Y (%)
+580|Bredd (%)
+581|Höjd (%)
+582|Textstorlek
+583|Textfärg
+584|Stil
+585|Fet
+586|Skugga
+587|Justering
+588|Vänster
+589|Centrerad
+590|Höger
+591|Värde (%)
+592|Stapelfärg
+593|Bakgrund
+594|Rundning
+595|Utseende
+596|I koden
+597|Text i ”{0}”
+598|{0}Redigera klippet
+599|Block:
+600|Klipp
+601|Start
+602|Spelas när spelet börjar
+603|Oläsligt klipp: {0}
+604|Klipp sparat
+605|Namn på det nya klippet
+606|Klipp skapat: {0}. Placera markören, flytta objektet och sedan ”Nyckel” (K).
+607|Skulptering: klicka och dra på terrängen. Esc för att sluta.
+608|{0} brytpunkt(er)
+609|Brytpunkt: klicka för att ta bort den
+610|Pausad: {0}, rad {1} ({2})
+611|Spelet är stoppat.
+612|Klicka i marginalen på ett skript (till vänster om radnumren) för att sätta en brytpunkt, starta sedan med {0} Felsök (F5).
+613|Spelet körs utan felsökningsläge.
+614|Stoppa det och starta igen med Felsök (F5) för att använda brytpunkter.
+615|Pausad
+616|Körs
+617|· {0} bilder/s · {1} rader/s · {2} brytpunkt(er)
+618|Inga variabler än.
+619|{0}, rad {1}
+620|Kör i felsökningsläge för att se de oftast körda raderna.
+621|Variabler
+622|Profilerare: oftast körda rader
+623|Variablerna visas medan spelet körs.
+624|Inget att visa.
+625|Nytt värde för ”{0}”
+626|Spelmotorn svarar inte.
+627|Spelmotorn är klar.
+628|Skriptet hittades inte: {0}
+629|Två objekt heter ”{0}”: bara det första kör sitt skript. Byt namn på det andra.
+630|Två sprajtar heter ”{0}”.
+631|Kompilerar…
+632|Felsökningsläge: {0} brytpunkt(er). F8 fortsätt, F10 nästa rad.
+633|Det går inte att starta:
+634|Stoppa (Ctrl+P)
+635|Körs
+636|Ljud av
+637|Spelmotorn laddas fortfarande.
+638|Mäter…
+639|Mäter prestandan…
+640|Det går inte att mäta:
+641|{0} fel {2}
+642|vid senaste körningen
+643|Inga fel
+644|Inga fel vid senaste körningen
+645|Lokal
+646|Nytt projekt…
+647|Öppna ett projekt…
+648|Ny scen…
+649|Öppna en scen
+650|Ange som startscen
+651|Spara allt
+652|Konto för onlinespel…
+653|Exportera projektet (.maxycode)…
+654|Exportera spelet…
+655|Installera VS Code (gratis)…
+656|Startskärm
+657|Gör om
+658|Rama in markeringen
+659|Paus
+660|Ctrl+Skift+P
+661|Nästa bildruta
+662|Importera resurser…
+663|Skapa ett skript
+664|Ljudstudio (musik, effekter)…
+665|Visa resursmappen
+666|Uppdatera
+667|Filer uppdaterade
+668|Markera ett objekt först
+669|Ctrl+Skift+C
+670|Ljudstudio
+671|Ctrl+Skift+M
+672|Standardlayout
+673|MCP-server (Claude Code, Codex, Gemini)…
+674|Syntaxguide (MAXYCODE.md)
+675|Kortkommandon
+676|MaxyEngines webbplats
+677|Om MaxyEngine
+678|2D-motor: Scratch 3 (virtuell maskin TurboWarp, licens MPL-2.0). 3D-motor: three.js.
+679|Projekt i formatet .maxycode.
+680|Starta / stoppa
+681|Spelprofilerare
+682|Ångra / gör om
+683|Verktygen Hand / Flytta / Rotera / Skala
+684|Vrida scenkameran
+685|Högerklick
+686|Röra sig i scenen
+687|Högerklick + WASD
+688|Panorera
+689|Mittenklick
+690|Fäst vid flytt
+691|Nytt tomt objekt
+692|Projekt exporterat:
+693|Inget annat projekt
+694|Öppna mappen
+695|Inläst igen från disk: {0}
+696|Scenen inläst igen från disk.
+697|Oläslig scen:
+698|3D-block
+699|Gränssnittsblock
+700|Scenobjekt
+701|Rad {0}, kolumn {1}
+702|Projekt {0}.x konverterat till format 1.2 (en 2D-scen skapades).
+703|Klick: markera · Högerklick: vrid · Högerklick + WASD: rör dig · Hjul: zoom · W E R: verktyg
+704|Dra en sprajt för att placera den · Pilar: flytta en pixel · Ctrl: fäst på 10
+705|Projekt öppnat: {0}
+706|Struktur
+707|Öppna en .sc-fil för att se dess skript.
+708|Inget skript i den här filen.
+709|Inte sparad
+710|Stäng (Ctrl+F4)
+711|Sparad: {0}
+712|{0} sparad
+713|{0} filer sparade
+714|Ändrad på disken, inläst igen
+715|Scratch-motorn svarar inte.
+716|Scratch-motorn är klar.
+717|Körningen klar.
+718|Det går inte att skriva .sb3-filen:
+719|Kompileringen lyckades:
+720|{0} fel i den här filen
+721|Inga problem i den här filen
+722|{0} Inga problem. Kör spelet för att kontrollera hela projektet.
+723|{0} Startar ”Spel” ({1})…
+724|{0} fel
+725|Fel
+726|{0}Transform
+727|{0}Rendering
+728|Klädsel
+729|Kloner
+730|Kör spelet för att skapa den här sprajten i scenen.
+731|{0}Scen
+732|Sprajtar
+733|Ja
+734|Nej
+735|Namn på den nya sprajten
+736|Den här sprajten finns redan.
+737|Sprajt skapad: {0}
+738|Ta bort ”{0}” för gott?
+739|Borttagen: {0}
+740|Exporterad: {0}
+741|Exporterad till .sb3: {0}
+742|Turboläge på
+743|Turboläge av
+744|Spara
+745|Exportera till .sb3…
+746|Projekt (startskärm)
+747|Stäng fliken
+748|Navigera
+749|Gå till fil…
+750|Gå till rad…
+751|Gå till rad
+752|Kör ”Spel”
+753|Slå på eller av turboläget
+754|Visa
+755|Spelfönster
+756|Större text
+757|Mindre text
+758|Visa eller dölj minikartan
+759|ScratchCodes syntaxguide
+760|Öppna…
+761|Öppna mappen i Utforskaren
+762|Körkonfigurationer
+763|Spel (grön flagga)
+764|Slå av turboläget
+765|Slå på turboläget
+766|Textstorlek: {0} (större)
+767|Dölj minikartan
+768|Visa minikartan
+769|Inga resultat.
+770|Stoppa spelet innan du redigerar scenen.
+771|Tillägg: oläslig lista.
+772|Tillägget ”{0}” ignorerat: {1}
+773|Tillägg laddat: {0} {1}
+774|Tillägget ”{0}” laddades inte: {1}
+775|Problem före exporten
+776|{0} problem hittade av tilläggen:
+777|Exportera ändå
+778|Installerade tillägg
+779|Inget aktivt tillägg
+780|Butik…
+781|Hantera tillägg…
+782|Öppna tilläggsmappen
+783|Skapa ett tillägg (guide)
+784|Konto för onlinespel
+785|Flerspelarrum kräver ett konto (Google eller Microsoft). En sida öppnas i din webbläsare: logga in och klicka sedan på ”Tillåt MaxyEngine”. Du gör det bara en gång.
+786|Öppna inloggningssidan
+787|Väntar på inloggningen i din webbläsare…
+788|Slutför inloggningen i webbläsaren och kom sedan tillbaka hit.
+789|Konto anslutet.
+790|Spelets namn
+791|Kontroller
+792|Kategori
+793|Välj…
+794|Version
+795|Enheter
+796|Konto anslutet
+797|Koppla från det här kontot
+798|Konto frånkopplat.
+799|Klaviaturinstrument
+800|Elpiano
+801|Cembalo
+802|Europa
+803|Orgel
+804|Kyrkorgel
+805|Dragspel
+806|Celesta
+807|Syntlead
+808|Syntar
+809|Elektroniskt
+810|Syntbas
+811|Pad
+812|Klassisk gitarr
+813|Knäppinstrument
+814|Folkgitarr
+815|Amerika
+816|Elgitarr
+817|Distad gitarr
+818|Elbas
+819|Kontrabas (pizz.)
+820|Harpa
+821|Mandolin
+822|Ukulele
+823|Oceanien
+824|Sydasien
+825|Östasien
+826|Afrika
+827|Slagverk med stavar och klockor
+828|Fiol
+829|Stråkinstrument
+830|Altfiol
+831|Cello
+832|Stråkensemble
+833|Centralasien
+834|Vevlira
+835|Flöjt
+836|Blåsinstrument
+837|Panflöjt
+838|Blockflöjt
+839|Klarinett
+840|Oboe
+841|Fagott
+842|Saxofon
+843|Säckpipa
+844|Trumpet
+845|Bleckblås
+846|Valthorn
+847|Blecksektion
+848|Sydostasien
+849|Rörklockor
+850|Klockspel
+851|Klangskål
+852|Asien
+853|Kör (aah)
+854|Röster
+855|Kör (ooh)
+856|Solosång
+857|Strupsång
+858|Trumset
+859|Slagverk
+860|Trummaskin 808
+861|Talande trumma
+862|Pukor
+863|Litet slagverk
+864|Baskagge
+865|Virveltrumma
+866|Stängd hi-hat
+867|Öppen hi-hat
+868|Hög tom
+869|Låg tom
+870|Bas
+871|Klocka
+872|Låg
+873|Upp
+874|Ner
+875|Hög
+876|Virvel
+877|Bjällror
+878|Tamburin
+879|Koskälla
+880|C
+881|D
+882|D#
+883|E
+884|F
+885|G
+886|A
+887|H
+888|Mynt, bonus
+889|Hopp
+890|Skott, laser
+891|Explosion
+892|Träff, skada
+893|Klick, meny
+894|Steg
+895|Magi
+896|Fläkt, vind
+897|Förlust
+898|Seger
+899|Musik
+900|Melodi
+901|Ljudeffekter
+902|Instrument ({0})
+903|Ackord, bas, melodi och rytm i skalan
+904|+ Spår
+905|Ta bort spåret
+906|Spårets namn
+907|Instrument
+908|Volym
+909|Klick: lägg till eller ta bort en ton. Skift + klick: förläng tonen. Skalans toner är ljusare.
+910|slinga
+911|Tempo
+912|Takter
+913|Tonart
+914|Skala
+915|Komponera åt mig
+916|Spara (WAV + projekt)
+917|Spår {0}
+918|Ta bort spåret ”{0}”?
+919|Ersätta tonerna i de tre första spåren med en komposition?
+920|Musiken skapas…
+921|Musik sparad: assets/sons/{0}.wav ({1} s). Filen .maxysong öppnar den igen i Ljudstudion.
+922|Musiken kunde inte sparas:
+923|Ingen musik sparad i det här projektet.
+924|Vilken musik ska öppnas? {0}
+925|Den här musikfilen är oläslig.
+926|Starttonhöjd (Hz)
+927|Sluttonhöjd (Hz, 0: fast)
+928|Anslag (s)
+929|Uthållning (s)
+930|Avklingning (s)
+931|Vibrato: hastighet (Hz)
+932|Vibrato: djup
+933|Tonhopp vid (s)
+934|Tonhopp: förhållande
+935|Upprepa (s, 0: nej)
+936|Brus
+937|Lågpassfilter (Hz)
+938|Högpassfilter (Hz)
+939|Variera lite
+940|Slumpa
+941|Lyssna
+942|Spara (WAV)
+943|Effekt sparad: assets/sons/{0}.wav. Lägg till den på ett objekt (ljud) eller spela den med ”start sound [{1}]”.
+944|Effekten kunde inte sparas:
+945|Skala X
+946|Skala Y
+947|Skala Z
+948|Animeringsklipp
+949|Spelar in det markerade objektets pose vid markörens tid (K)
+950|Ta bort den markerade nyckeln
+951|{0}Nytt klipp
+952|{0}Nyckel
+953|Inget klipp öppet.
+954|Markera ett objekt och klicka på ”Nytt klipp”. Placera tidsmarkören, flytta objektet i Scen-vyn och klicka på ”Nyckel” (K): MaxyEngine gör övergången mellan poserna.
+955|Längd (s)
+956|Mjuk
+957|{0} nyckel/nycklar
+958|Objekt:
+959|Markera ett objekt för att spela in poser
+960|Spelas när spelet börjar
+961|Koppla det här klippet till ”{0}”
+962|Spela
+963|Lägg till en text, en knapp, en bild, en stapel eller en panel med knapparna ovan. De visas ovanpå spelet.
+964|Inga element
+965|Installerat
+966|Anslutningen bröts, försöker igen
+967|Kontrollerar
+968|Installerar
+969|GB
+970|Paket installerat: {0}
+971|· {0} h kvar
+972|· {0} min kvar
+973|· nästan klart
+974|{0} av {1}{2}{3}
+975|· {0} MB/s
+976|Skapa ett projekt…
+977|Uppdatera
+978|Återuppta
+979|Installera
+980|Avbryt
+981|{0} objekt ·
+982|· {0} redan mottagna
+983|Ogiltigt tillägg:
+984|Ingen anslutning: sparad lista.
+985|Installerade paket: {0}
+986|Inget paket installerat
+987|Ett tillägg är ett program: det kan läsa och ändra dina projekt. Installera bara tillägg från personer du litar på.
+988|.maxyplugin-fil…
+989|Mapp…
+990|Läser butiken…
+991|Inget installerat än.
+992|Inget att visa här. Kontrollera anslutningen och klicka sedan på Uppdatera.
+993|Ladda om redigeraren
+994|Tillägg installerat: {0}
+995|”{0}” borttaget. Filerna som redan kopierats till dina projekt finns kvar.
+996|Butik
+997|Dator
+998|Telefon
+999|Butiker
+1000|En mapp med spelet som .exe. För att dela det, packa mappen som zip.
+1001|Ett .deb-paket (Ubuntu, Debian, Mint) och ett .tar.gz-arkiv för de andra. Linux-motorn (110 MB) laddas ner första gången.
+1002|En .app för den här sortens Mac. För att sprida den utan varning, signera den med ett Apple-utvecklarkonto.
+1003|Filen att installera direkt på en telefon eller surfplatta, med Android 8 eller senare.
+1004|Filen som Play Console frågar efter. Byggnumret ökar av sig självt efter varje export.
+1005|Paketet att skicka till Partner Center: Microsoft signerar det själv. Kopiera de tre namnen från sidan ”Produktidentitet”.
+1006|En mapp redo för SteamPipe: spelet, uppladdningsskripten och instruktionerna. Bara SteamCMD frågar efter ditt Steam-lösenord.
+1007|Skapar Xcode-projektet för ditt spel, testar det i simulatorn och bygger .ipa-filen för App Store.
+1008|Identifierare
+1009|Unik i världen. Ändra den inte efter första publiceringen.
+1010|Byggnr
+1011|Ett högre nummer vid varje uppladdning till en butik
+1012|Skärm
+1013|Liggande
+1014|Stående
+1015|Båda
+1016|Pekskärmsjoystick
+1017|Automatiskt (om spelet läser tangentbordet)
+1018|Alltid
+1019|Aldrig
+1020|Upphovsperson
+1021|Fyll hela skärmen
+1022|Helskärm (F11 för att växla)
+1023|Ikon
+1024|Spelets första bokstav
+1025|Signatur
+1026|Spara en kopia…
+1027|Använd en befintlig nyckel…
+1028|Utgivarens namn
+1029|System
+1030|Öppna i Xcode
+1031|Testa i simulatorn
+1032|Bygg .ipa-filen
+1033|Hittades inte: installera Xcode från App Store och öppna det en gång.
+1034|Apple-team
+1035|Skapa Xcode-projektet
+1036|Nyckeln är klar, sparad krypterad på den här datorn (SHA-256 {0}…). Spara en kopia någon annanstans: utan den kan spelet aldrig uppdateras.
+1037|Nyckeln skapas vid första exporten. Spara sedan en kopia någon annanstans: utan den kan spelet aldrig uppdateras.
+1038|Export: bilden {0} kan inte läsas, ikonen behåller spelets första bokstav.
+1039|Förbereder…
+1040|Exporterad: {0}{1}
+1041|Skapa Xcode-projektet först.
+1042|Ange ditt Apple-team (Team ID, 10 tecken) och skapa sedan Xcode-projektet igen.
+1043|Xcode arbetar…
+1044|Klart:
+1045|Spelet startat på {0}.
+1046|Projektet öppnat i Xcode.
+1047|Exportera spelet
+1048|Stäng (Esc)
+1049|Exportmapp
+1050|Bläddra…
+1051|Visa i mappen
+1052|Kopians lösenord (minst 8 tecken)
+1053|Kopia sparad:
+1054|Nyckelns lösenord
+1055|Nyckeln ersatt.
+1056|Sikta med musen
+1057|Vatten, väder, effekter
+1058|Övrigt
+1059|Bildrutetid
+1060|CPU
+1061|GPU
+1062|Shaders / material
+1063|Uppskattat VRAM
+1064|RAM (redigerare och spel)
+1065|varav JavaScript
+1066|En mätning pågår redan.
+1067|Mätt över {0} bildrutor, {1}, {2}
+1068|FPS {0} · 1 % lägsta {1} · {2} ms per bildruta
+1069|CPU {0} ms ({1}) · GPU {2}
+1070|Draw calls {0} · trianglar {1} · uppskattat VRAM {2}
+1071|Korrigerad CPU-kostnad: {0}. För att jämföra två mätningar, använd det här talet i stället för FPS: det beror mycket lite på processorns hastighet just då.
+1072|Eld
+1073|Rök
+1074|Regn
+1075|Damm
+1076|Klar himmel
+1077|Molnigt
+1078|Oväder
+1079|Ek
+1080|Björk
+1081|Tall
+1082|Gran
+1083|Palm
+1084|Himmel hittades inte eller är oläslig: {0} ({1})
+1085|Modell hittades inte eller är oläslig: {0} ({1})
+1086|Platt
+1087|Kullar
+1088|Berg
+1089|Högfjäll
+1090|Dal och flod
+1091|Kanjon
+1092|Mesaöken
+1093|Dyner
+1094|Strand och hav
+1095|Ö
+1096|Skärgård
+1097|Klippor
+1098|Vulkan
+1099|Språk
+1100|Språk…
+1101|Lägg till ett språk…
+1102|Skapa en mall att översätta…
+1103|Den här språkfilen är oläslig.
+1104|MaxyEngines språk
+1105|Tomt 2D-projekt
+1106|En vit scen, utan sprajt och utan kod: du börjar från noll.
+1107|Plattformsspel
+1108|En spelare med gravitation, hopp och rörelse.
+1109|Ett skepp som följer musen och skjuter laser.
+1110|Tomt 3D-projekt
+1111|En kamera och ett golv, utan kod: du börjar från noll.
+1112|3D-äventyr
+1113|En figur i tredje person, plattformar och 5 mynt att samla.
+1114|Förstaperson
+1115|Kamera i förstaperson, sikta med musen och mål att träffa.
+1116|Virtuell verklighet
+1117|VR-headset (WebXR): gå med joysticken, vrid i steg, träffa kuber med avtryckaren.
+1118|Mobilspel
+1119|Joystick på skärmen och Hopp-knapp, vibration: spelbart på telefon och surfplatta.
+1120|Realistisk strand
+1121|Solnedgång, vågor på sanden, stenar att knuffa och krossa, sand att gräva i.
+1122|Öppen värld
+1123|Eroderad dal, skog och dygnscykel, i förstaperson.
+1124|Sex språk
+1125|Sex kuber, ett skript per språk, som skickar stafettpinnen vidare. C++ och C# kräver en nedladdning (27 och 47 MB).
+1126|Tom app
+1127|En vit bakgrund, utan kod: du börjar från noll.
+1128|En fråga, tre svar och en poäng.
+1129|nyss
+1130|för {0} min sedan
+1131|för {0} h sedan
+1132|för {0} d sedan
+1133|Välkommen till MaxyEngine
+1134|Skapa ett 2D-projekt, ett 3D-projekt eller en app för att börja,
+1135|eller öppna ett befintligt projekt.
+1136|Ta bort från listan (mappen tas inte bort)
+1137|Öppna en projektmapp…
+1138|Öppna en .maxycode-fil…
+1139|Alla språk är helt översatta, utom några felmeddelanden. Blocken behåller sina engelska namn, som i Scratch.
+1140|. Vinden driver regnet, molnen och träden och rör upp havet. Månfas: 0 nymåne, 0.25 första kvarteret, 0.5 fullmåne.
+1141|Mäter 600 bildrutor av en alltid likadan väg; resultatet visas i Konsolen
+1142|Mäter 600 bildrutor av en alltid likadan väg; resultatet visas i Konsolen
+1143|Klicka i marginalen på ett skript (till vänster om radnumren) för att sätta en brytpunkt, starta sedan med
+1144|Felsök (F5).
+1145|Felsök (F5)
+1146|Bildeffekter
+1147|Effekter
+1148|På
+1149|Glöd
+1150|Glödtröskel
+1151|Kontaktskuggor
+1152|Skuggstorlek (m)
+1153|Solstrålar
+1154|Skärpedjup
+1155|Fokusavstånd (m)
+1156|Exponering
+1157|Kontrast
+1158|Temperatur
+1159|Vinjett
+1160|Korn
+1161|Utstrålat ljus
+1162|Glödfärg
+1163|Synliga här och i spelet. De kräver mer av grafikkortet: låt de du inte behöver stå på 0. Block:
+1164|Rutor
+1165|”{0}” skapad: välj en ruta i Inspektören och måla sedan i scenen
+1166|2D-ljus påslagna för den här scenen (scenens Inspektör).
+1167|Rutkarta
+1168|2D-ljus
+1169|Stoppar 2D-ljus
+1170|· solid
+1171|I scenen: klicka för att måla, högerklicka för att sudda. Fyll: hela området med samma ruta.
+1172|I spelet är kartan en sprajt:
+1173|fungerar. Block:
+1174|Måla
+1175|Suddgummi
+1176|Fyll
+1177|Laddar bilden…
+1178|Vald ruta
+1179|Solid: blockerar och kastar skugga
+1180|Rutbild
+1181|Kolumner
+1182|Rader
+1183|Övre vänstra hörnet X
+1184|Övre vänstra hörnet Y
+1185|Solida rutor stoppar 2D-ljus
+1186|Ange ett tal mellan 1 och 1000.
+1187|Följer sprajten
+1188|Glöd
+1189|Flimmer
+1190|Stoppas av solida rutor och ”Skugga”-sprajtar
+1191|Flimmer: som en fackla eller en eld. Block:
+1192|2D-ljusen är avstängda: kryssa i ”2D-ljus” i scenens Inspektör (klicka på en tom plats i scenen).
+1193|2D-ljus
+1194|Lägg till ljus med Skapa, 2D-ljus. Solida rutor och ”Skugga”-sprajtar stoppar ljuset. Block:
+1195|Mörker
+1196|Skuggfärg
+1197|kodaren stoppad
+1198|{0}: {1} MB på grafikkortet i stället för {2} (fil: {3} MB i stället för {4}){5}. {6}
+1199|, storlek anpassad till {0} × {1}
+1200|Rutuppsättning för ”{0}”: {1}
+1201|Okänd metod.
+1202|{0} anim
+1203|: {0}, rad {1} · objekt
+1204|{0} - MaxyEngine
+1205|Dra en sprajt för att placera den · Pilar: flytta en pixel · Ctrl: fäst på 10 · Rutkarta: klicka för att måla, högerklicka för att sudda
+1206|”{0}” är det kompilerade projektet: öppna det i ScratchCode, Scratch eller TurboWarp.
+1207|Okänd händelse: {0}
+1208|modulen måste exportera en funktion activate(api).
+1209|Publicering: {0} ({1} %)
+1210|Åldersformulär: svara utifrån spelets verkliga innehåll.
+1211|MaxyEngine kör ditt spel några sekunder för att ta skärmbilder. Spelet är online direkt efteråt.
+1212|Publicering
+1213|Nytt spel
+1214|Beskrivning (vad man gör i spelet)
+1215|Pilar: rör dig, Mellanslag: hoppa
+1216|Använde du en AI för det här spelet?
+1217|Medverkande (musik, bilder, modeller)
+1218|Ge ditt spel ett namn.
+1219|Beskriv ditt spel med en eller två meningar.
+1220|Välj en kategori.
+1221|Välj minst en enhet.
+1222|namnet
+1223|beskrivningen
+1224|kontrollerna
+1225|medverkande
+1226|Ingen webbadress i {0}.
+1227|Svara på alla frågor i åldersformuläret.
+1228|Det här spelet kan inte publiceras på MaxyGame:
+1229|Publicera på MaxyGame
+1230|Publicera mitt spel
+1231|Publicering: skärmbilder från spelet…
+1232|Spelet uppdaterat på MaxyGame
+1233|Spelet publicerat på MaxyGame
+1234|{0} på MaxyGame ({1}): {2}
+1235|Spelet uppdaterat
+1236|Spelet publicerat
+1237|Ditt spel är uppdaterat
+1238|Ditt spel är online
+1239|”{0}” finns på MaxyGame, {1}.
+1240|För att uppdatera det senare: Arkiv, sedan Publicera på MaxyGame.
+1241|Öppna spelets sida
+1242|Det går inte att publicera:
+1243|Publicering på MaxyGame:
+1244|Det går inte att publicera
+1245|Konto anslutet{0}. Det används för flerspelarrum när du testar ditt spel.
+1246|Knäppsynt
+1247|Balalajka
+1248|Congas och bongos
+1249|Stängd hi-hat
+1250|Öppen hi-hat
+1251|Grundton
+1252|Slag
+1253|Öppen conga
+1254|Slagen conga
+1255|Hög bongo
+1256|Låg bongo
+1257|Skrap
+1258|Låg timbal
+1259|Hög timbal
+1260|Klockträd (mark tree)
+1261|{0} · {1} toner
+1262|Position X
+1263|Position Y
+1264|Position Z
+1265|Rotation X
+1266|Rotation Y
+1267|Rotation Z
+1268|Paketet ”{0}”: {1}
+1269|Tillägg · version {0}{1}
+1270|Team ID, på developer.apple.com, sidan Membership
+1271|Export:
+1272|I MaxyEngine: Arkiv, sedan Exportera projektet. Du får en .maxycode-fil.
+1273|Action
+1274|Äventyr
+1275|Sandlåda
+1276|Fighting
+1277|Skjutspel
+1278|Racing
+1279|Skräck
+1280|Strategi
+1281|Pussel
+1282|Tankenötter
+1283|Simulering
+1284|Sport
+1285|Lärorikt
+1286|Annat
+1287|Finns det våld i ditt spel?
+1288|Nej, inget
+1289|Mycket milt och inte realistiskt: man skjuter på robotar, monster eller föremål, utan blod
+1290|Milt våld
+1291|Starkare: ofta strider mot varelser, eller mänskliga figurer som inte är realistiskt ritade
+1292|Våld
+1293|Realistiskt: mänskliga figurer skadas eller dödas, med lite blod
+1294|Realistiskt våld
+1295|Mycket realistiskt och intensivt: mycket blod, detaljerat eller meningslöst våld
+1296|Intensivt våld
+1297|Begår spelaren brott (stölder, stulna bilar, flykt från polisen)?
+1298|Lite, på ett komiskt eller orealistiskt sätt
+1299|Små brott
+1300|Ja, på ett realistiskt sätt
+1301|Brott
+1302|Ja, det är kärnan i spelet
+1303|Kriminalitet
+1304|Kan ditt spel vara läskigt?
+1305|Lite: mörk stämning, små skrämselmoment
+1306|Kan vara läskigt
+1307|Ja: skrämmande monster, upprepade skrämselmoment, skräckstämning
+1308|Intensiv skräck, med blodiga scener
+1309|Intensiv skräck
+1310|Vilka ord använder ditt spel?
+1311|Bara artiga ord
+1312|Några milda retsamheter (”loser”, ”idiot”)
+1313|Retsamheter
+1314|Några svordomar
+1315|Svordomar
+1316|Mycket grovt språk
+1317|Grovt språk
+1318|Hatiska förolämpningar mot en grupp människor
+1319|Hatretorik godtas inte, oavsett ålder.
+1320|Syns alkohol, tobak eller droger?
+1321|Ja, i miljön eller berättelsen
+1322|Alkohol, tobak eller droger
+1323|Ja, och spelet visar bruket på ett positivt sätt
+1324|Droganvändning
+1325|Finns det kärleks- eller flörtscener?
+1326|Lite: en puss, förälskade figurer
+1327|Sexuella anspelningar, utmanande kläder
+1328|Sexuella anspelningar
+1329|Nakenhet eller sexuella scener
+1330|Nakenhet och sexuella scener godtas inte på MaxyGame.
+1331|Härmar ditt spel hasardspel (kasino, vadslagning, spelautomater)?
+1332|Ja, bara med låtsasmarker
+1333|Simulerat hasardspel
+1334|Ja, och kasinot är kärnan i spelet
+1335|Kasino
+1336|Ja, med riktiga pengar
+1337|Hasardspel med riktiga pengar godtas inte.
+1338|Ber ditt spel om personuppgifter (riktigt namn, adress, telefon, foto)?
+1339|Ett spel får inte be om personuppgifter.
+1340|Kan spelarna skriva eller prata med varandra i ditt spel?
+1341|Spelarna kommunicerar med varandra
+1342|Visar ditt spel reklam eller länkar till köp?
+1343|Reklam eller köp
+1344|För alla
+1345|Från 7 år
+1346|Från 12 år
+1347|Från 16 år
+1348|Bara för vuxna
+1349|Spelets officiella webbplats
+1350|Spelets wikisida
+1351|Ge en gåva
+1352|Annan butik
+1353|Annat språk
+1354|En spelare
+1355|Flera spelare på samma skärm
+1356|Mindre än 5 minuter
+1357|5 till 15 minuter
+1358|15 minuter till 1 timme
+1359|Mer än en timme
+1360|Ja, som hjälp (idéer, kod, texter)
+1361|Ja, för spelets bilder, ljud eller musik
+1362|Modellformatet stöds inte: .
