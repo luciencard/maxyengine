@@ -1,0 +1,1400 @@
+0|Tafuta mradi
+1|Vinjari
+2|Miradi
+3|Jifunze
+4|Fungua
+5|Mradi mpya
+6|Jifunze MaxyEngine
+7|Aina tatu za miradi
+8|: jukwaa la Scratch, wahusika na mavazi yao.
+9|: onyesho la pande tatu lenye vitu, mianga, kamera, fizikia na modeli zilizoingizwa.
+10|Programu
+11|: vitufe, maandishi na sehemu za kuandika.
+12|Kama katika injini ya michezo
+13|Upande wa kushoto,
+14|Mpangilio
+15|(vitu vya onyesho), katikati mionekano
+16|Onyesho
+17|Mchezo
+18|, upande wa kulia
+19|Mkaguzi
+20|Mradi
+21|Konsoli
+22|Msimbo
+23|Kila kitu kinaweza kuwa na hati, kwa lugha unayoipenda:
+24|(inafanana na Rust, inapendekezwa unapounda kwa msaada wa AI). Katika MaxyCode, bloku ya kwanza mara nyingi ni
+25|, inayochukua nafasi ya bendera ya kijani. Katika 3D, bloku mpya husogeza vitu:
+26|Ingiza rasilimali
+27|Buruta faili hadi kwenye paneli ya Mradi, au bofya Ingiza: modeli za 3D
+28|, picha na sauti. Kisha buruta modeli hadi kwenye mwonekano wa Onyesho ili kuiongeza.
+29|Njia za mkato muhimu
+30|anzisha au simamisha ·
+31|hifadhi ·
+32|tendua ·
+33|nakili ·
+34|sogeza, zungusha, badilisha ukubwa ·
+35|lenga ulichochagua
+36|Shiriki mradi
+37|Faili > Hamisha nje huunda faili moja
+38|yenye mradi wote. Kuifungua kwenye kompyuta nyingine: kitufe cha Fungua, au bofya faili mara mbili.
+39|Aina ya mradi
+40|Jina
+41|Mahali
+42|Mradi ni folda: maonyesho, hati
+43|na rasilimali. Unahamishwa nje kama faili moja
+44|Ghairi
+45|Unda mradi
+46|Anzisha (Ctrl+P)
+47|Sitisha (Ctrl+Shift+P)
+48|Fremu inayofuata (Ctrl+Alt+P)
+49|Anzisha katika hali ya utatuzi (F5): vituo, hatua kwa hatua, vigeu
+50|Upau wa programu-jalizi
+51|Miradi ya karibuni
+52|Hamisha mradi wote katika faili moja ya .maxycode
+53|Unda kitu
+54|Tafuta
+55|Mkono (Q)
+56|Sogeza (W)
+57|Zungusha (E)
+58|Badilisha ukubwa (R)
+59|Mhimili wa kishikio
+60|Kunasa (shikilia Ctrl unaposogeza)
+61|Onyesha gridi
+62|Lenga ulichochagua (F)
+63|Muda wa fremu, kichakataji, kadi ya michoro, kumbukumbu (F3)
+64|Kuza wakati wa mchezo
+65|Zima sauti
+66|Weka elementi nyuma ya nyingine
+67|Weka elementi mbele ya nyingine
+68|Tafuta (mti, gari, mlipuko…)
+69|Endelea (F8)
+70|Mstari unaofuata (F10)
+71|Simamisha mchezo
+72|Unganisha ujumbe unaofanana
+73|Futa konsoli wakati wa kuanzisha
+74|Pakua vifurushi: nyenzo, anga, modeli, miradi
+75|Faili
+76|Hariri
+77|Rasilimali
+78|Kitu
+79|Sehemu
+80|Dirisha
+81|Programu-jalizi
+82|Msaada
+83|Hamisha nje
+84|Ya jumla
+85|Kunasa
+86|Gridi
+87|Lenga
+88|Onyesho la 4:3 (480 × 360)
+89|Uchambuzi wa utendaji
+90|Pima
+91|Kuza wakati wa mchezo
+92|Sauti
+93|Injini inapakiwa…
+94|Mchezo wako utaonekana hapa
+95|Bonyeza Cheza (Ctrl+P) ili kuanza.
+96|Anzisha mchezo
+97|Ongeza:
+98|Maandishi
+99|Kitufe
+100|Picha
+101|Upau
+102|Paneli
+103|Nyuma
+104|Mbele
+105|Buruta: sogeza · pembe: ukubwa · bofya mara mbili: badilisha maandishi · Delete: futa
+106|Kitatuzi
+107|Uhuishaji
+108|Maktaba
+109|Ingiza
+110|Unda
+111|Endelea
+112|Mstari unaofuata
+113|Simamisha
+114|Futa yote
+115|Unganisha
+116|Futa wakati wa kuanzisha
+117|Dondosha faili hapa ili kuziingiza
+118|Maktaba inapakiwa…
+119|Vifurushi zaidi…
+120|Tayari
+121|Menyu kuu
+122|Miradi ya karibuni, mradi mpya, fungua
+123|Usanidi wa kuanzisha
+124|Anzisha “Mchezo” (Shift+F10)
+125|Simamisha (Ctrl+F2)
+126|Hamisha nje kama .sb3
+127|Tafuta kila mahali (Shift mara mbili)
+128|Mipangilio
+129|Mradi (Alt+1)
+130|Muundo (Alt+7)
+131|Anzisha (Alt+4)
+132|Matatizo (Alt+6)
+133|Kumbukumbu za matukio (Alt+F12)
+134|Mhusika mpya
+135|Onyesha upya kutoka kwenye diski
+136|Ficha
+137|Ukaguzi wa faili
+138|Anzisha
+139|Fungua folda ya mradi
+140|Andika ili kutafuta
+141|Tafuta kila mahali
+142|Shift
+143|Nenda kwenye faili
+144|Faili za karibuni
+145|Insert
+146|Injini ya Scratch inapakiwa…
+147|Anzisha
+148|Matatizo
+149|Matukio
+150|Inalingana na diski
+151|Nafasi 4
+152|Zote
+153|Faili
+154|Hati
+155|Vitendo
+156|Futa
+157|Studio ya sauti inapatikana katika programu ya MaxyEngine ya kompyuta.
+158|Onyesho limehifadhiwa
+159|Imetenduliwa
+160|Imerudiwa
+161|Mchemraba
+162|Tufe
+163|Silinda
+164|Pia
+165|Kapsuli
+166|Bapa
+167|Pete
+168|Simamisha mchezo ili kubadilisha onyesho.
+169|Kitu tupu
+170|Mwanga
+171|Kamera
+172|Modeli
+173|Ardhi
+174|Chembe
+175|Bahari
+176|Mti
+177|Mhusika
+178|“{0}” imeundwa
+179|“{0}” imefutwa
+180|Haiwezekani: kitu hiki ni mzazi wa kitu lengwa.
+181|Elementi
+182|Msimbo wa programu uko kwenye hati ya “Programu”. Unaweza pia kuongeza wahusika.
+183|Onyesho halina kitu.
+184|Bofya + ili kuunda kitu.
+185|Unda mhusika kwa {0}
+186|Kitu cha 3D
+187|Mwanga
+188|Mwanga wa nukta
+189|Mwanga wa kumulika
+190|Mwanga wa mwelekeo
+191|Modeli ya 3D (kutoka rasilimali)…
+192|Ulimwengu
+193|Mwamba (kokoto au jiwe lililovunjika)
+194|Mwamba
+195|Mti (unaozalishwa)
+196|Bahari (mawimbi halisi)
+197|Ziwa (maji tulivu)
+198|Ziwa
+199|Kwanza ingiza modeli (.glb, .gltf, .obj, .fbx…) kwenye paneli ya Mradi.
+200|Ongeza modeli ya 3D
+201|Ongeza
+202|Fungua hati
+203|Badilisha jina
+204|Nakili
+205|Delete
+206|Lenga katika mwonekano wa Onyesho
+207|Fungua {0}
+208|Ongeza hati…
+209|Tumia kwenye prefab
+210|Unda prefab
+211|Tenganisha na mzazi
+212|Watoto: {0}
+213|Ondoa sehemu
+214|Hai
+215|Inaonekana
+216|Hati
+217|{0}Fungua
+218|{0}Hati mpya
+219|Fungua katika {0}
+220|Hati ya JavaScript: inaendeshwa jinsi ilivyo na injini, bila kutafsiriwa.
+221|Hati ya Python 3: kifurushi cha maxycode tayari kimesakinishwa (from maxycode import Script, maxy).
+222|Hati ya Rattle: aina hukaguliwa kabla ya kuanzisha, mikataba hukaguliwa wakati wa mchezo.
+223|Hati ya C++: hukusanywa kuwa WebAssembly mchezo unapoanzishwa.
+224|Hati ya C#: hukusanywa mchezo unapoanzishwa, kisha huendeshwa na .NET.
+225|Mkao
+226|Nafasi
+227|Mzunguko
+228|Kipimo
+229|Uchoraji
+230|Umbo
+231|Rangi
+232|Umbile
+233|Uwazi hafifu
+234|Vinundu
+235|Nguvu ya vinundu
+236|Ramani ya ukwaruzo
+237|Ramani ya chuma
+238|Ukubwa wa mchoro (m)
+239|Chuma
+240|Ukwaruzo
+241|Vivuli
+242|Kutupa
+243|Kupokea
+244|bila jina
+245|Modeli ya 3D
+246|Miundo: glb, gltf, obj, fbx, stl, ply, dae. Tumia
+247|ili kucheza uhuishaji.
+248|Uhuishaji
+249|Aina
+250|Nukta
+251|Mwelekeo
+252|Ukali
+253|Masafa
+254|Inua
+255|Shusha
+256|Lainisha
+257|Sawazisha
+258|{0}Nyingine
+259|Kubadilisha aina ya ardhi, mbegu au urefu hutengeneza ardhi upya (Ctrl+Z kurudi).
+260|Chonga
+261|Rangi
+262|Vitu vyenye fizikia hutembea juu ya ardhi. Bloku:
+263|Mbegu
+264|Mandhari tofauti kabisa
+265|Ardhi nyingine ya aina ileile
+266|Mandhari iliyopatikana: {0}. Bofya “Nyingine” ili kuibadilisha.
+267|Urefu
+268|Ukubwa
+269|Undani
+270|Chini
+271|Wastani
+272|Juu
+273|Juu sana
+274|Juu kabisa
+275|Mmomonyoko
+276|Upeo wa macho
+277|Mandhari huendelea hadi mbali (mapambo)
+278|Ardhi inayobadilika umbo
+279|Mchanga huchimbika (alama, nyayo)
+280|Nusu kipenyo
+281|Nguvu
+282|Bofya na uburute kwenye ardhi katika mwonekano wa Onyesho. Esc kuacha kuchonga.
+283|Chagua zana, kisha paka ardhi katika mwonekano wa Onyesho.
+284|Mchanga
+285|Nyasi
+286|Mwamba
+287|Theluji
+288|Urefu wa mchanga
+289|Urefu wa theluji
+290|Kwa fizikia, mwamba hubingirika, huteleza na kuchimba mchanga wa ardhi “inayobadilika umbo”. Kuuvunja: bloku
+291|, au katika JavaScript
+292|Ukubwa (m)
+293|Unaweza kuvunjika
+294|Huvunjika vipande viwili wakati wa mchezo
+295|Kila mbegu hutoa mti mwingine wa aina ileile. Huyumba na upepo wa anga halisi. Programu-jalizi ya “Nature”: misitu mizima na ardhi.
+296|Aina
+297|Maji
+298|Mawimbi
+299|Mwonekano
+300|Fizikia
+301|Hali ya hewa (Mazingira > Asili) huongeza au hutuliza mawimbi. Bloku:
+302|Hai
+303|Urefu wa juu (m)
+304|Urefu (m)
+305|Kasi
+306|Mwelekeo (°)
+307|Vilele vikali
+308|Maji ya kina
+309|Vilele
+310|Povu
+311|Kwenye vilele
+312|Viakisi
+313|Mawingu na vitu huakisiwa majini
+314|Bahari hadi mwisho wa ulimwengu
+315|Kuelea
+316|Vitu vyenye fizikia huelea
+317|Michipuko ya maji
+318|Matone yanapopigwa risasi au kitu kinapoanguka
+319|Mwanzoni
+320|Maji huruka kwa vitu vinavyoanguka majini mwanzoni
+321|Uso unaoitikia
+322|Maji hufanya viduara yanapoguswa
+323|Mvutano hasi huinua chembe (moto, moshi). Bloku:
+324|Mpangilio tayari
+325|(maalum)
+326|Mipangilio ya tayari
+327|Nukta laini
+328|Moshi unaomulikwa
+329|Ndimi za moto
+330|Mpira wa moto
+331|Cheche
+332|Tone
+333|Chembe ya theluji
+334|Damu
+335|Kipande
+336|Cheza
+337|Mwanzoni
+338|Kurudia
+339|Kwa sekunde
+340|Mfumuko
+341|Muda wa kuishi
+342|Mwelekeo
+343|Juu
+344|Chini
+345|Usambaaji
+346|Ukubwa mwanzoni
+347|Ukubwa mwishoni
+348|Rangi mwanzoni
+349|Rangi mwishoni
+350|Mvutano
+351|Kizuizi cha mwendo
+352|Nukta
+353|Duara
+354|Eneo la mraba
+355|Inang'aa
+356|Kawaida
+357|Eneo la kuona
+358|Kuu
+359|Mchezo hutumia kamera hii
+360|Mgongano
+361|Vitu vyenye fizikia havipiti ndani ya kitu hiki. Kisanduku chake cha mipaka hutumiwa na bloku
+362|Kitu huanguka na kutua juu ya vitu vyenye mgongano. Bloku muhimu:
+363|Mdundo
+364|Uzito 0: hukokotolewa kutokana na ukubwa. Kitu kinachosogezwa na hati hubaki kimesimama chenyewe.
+365|Uzito (kg)
+366|Msuguano
+367|Hubaki kimesimama
+368|Hakipinduki kamwe
+369|{0}Ongeza sehemu
+370|{0}Ongeza
+371|Sogeza juu
+372|Ondoa
+373|Hakuna
+374|Mkao wa 2D
+375|Ukubwa %
+376|Kila upande
+377|Bila kuzunguka
+378|Kinaweza kuburutwa
+379|Wakati wa mchezo
+380|Mavazi
+381|Sauti
+382|{0}Ongeza uhuishaji
+383|Mandhari ya nyuma
+384|Weka ya kwanza
+385|Mandhari nyeupe
+386|Folda
+387|Muundo
+388|Mipangilio ya onyesho
+389|Mazingira
+390|Anga (juu)
+391|Anga (upeo)
+392|Mwanga wa mazingira
+393|Jua
+394|Vivuli vya mbali
+395|Huonekana hadi mita 120 badala ya 30
+396|Modeli za mbali
+397|Zinarahisishwa, bila tofauti ya zaidi ya pikseli moja
+398|Ukungu
+399|Hai
+400|Mwanzo
+401|Mwisho
+402|Injini ya fizikia
+403|Ya kawaida
+404|Rapier: vitu hupinduka, hubingirika na hupangana kwa umbo lake halisi. Matokeo ni yaleyale kwenye kompyuta ya polepole na ya kasi.
+405|Ya kawaida: masanduku yaliyosimama yasiyopinduka. Michezo iliyokwisha kutengenezwa hubaki na mpangilio huu.
+406|Anga kwa picha
+407|Picha
+408|Mwangaza
+409|Mzunguko (°)
+410|Ukungu wa mandhari ya nyuma
+411|Mahali palepale kama kwenye picha
+412|Anga halisi (Asili) imewashwa: inachukua nafasi ya picha.
+413|Picha humulika onyesho lote na huonekana kwenye viakisi.
+414|Sakinisha kifurushi cha anga katika Programu-jalizi > Duka, au dondosha faili ya .hdr kwenye mradi.
+415|Asili
+416|Mchana na usiku unaosonga: saa kwa kila dakika ya mchezo (0 = saa haibadiliki). Dhoruba huleta radi na mawimbi makubwa, mvua na theluji huanguka kuzunguka kamera. Bloku:
+417|Anga halisi
+418|Jua, mwezi, nyota na mawingu halisi
+419|Saa
+420|Mchana na usiku unaosonga
+421|Hali ya hewa
+422|Mwelekeo wa jua (°)
+423|Onyesho
+424|Mawingu
+425|Nyota
+426|Mwezi
+427|Mawingu yenye ujazo
+428|Mawingu halisi, unaweza kupita ndani kwa ndege
+429|Msingi wa mawingu (m)
+430|Upepo (m/s)
+431|Mwelekeo wa upepo (°)
+432|Ardhi yenye unyevu, theluji inayotua
+433|Mvua hufanya madimbwi, theluji hufunika ardhi
+434|Awamu ya mwezi
+435|Hati ya ulimwengu
+436|Hati hii haimilikiwi na kitu chochote: inafaa kwa vigeu vya pamoja na sheria za mchezo.
+437|Ongeza sehemu
+438|Hati iliyopo…
+439|Hati mpya
+440|Sauti za mradi
+441|Picha za mradi
+442|Hakuna faili: ingiza moja
+443|Ingiza…
+444|MB
+445|KB
+446|Njia
+447|Inapakia…
+448|Ongeza kwenye onyesho
+449|Mandhari ya nyuma
+450|Onyesha katika kichunguzi cha faili
+451|Rasilimali
+452|Modeli hii haisomeki:
+453|Hakuna faili iliyopatikana.
+454|Folda tupu. Dondosha faili hapa, au bofya Ingiza.
+455|Modeli za 3D: glb, gltf, obj, fbx, stl, ply, dae. Picha: png, jpg, svg. Sauti: mp3, wav, ogg.
+456|{0} inabadilishwa kuwa KTX2…
+457|Imetumika kwenye vitu {0} vya onyesho.
+458|Ichague katika “Umbile”.
+459|{0} haikubadilishwa: {1}
+460|Mhusika mpya kwa picha hii
+461|Unda toleo la KTX2
+462|Badilisha jina…
+463|Nakili njia
+464|Njia imenakiliwa:
+465|Imehamishwa: {0} → {1}
+466|Weka “{0}” kwenye pipa la taka?
+467|Imewekwa kwenye pipa la taka: {0}
+468|Imeingizwa: {0}
+469|Faili {0} zimeingizwa
+470|Hati ya MaxyCode
+471|Muziki au athari ya sauti
+472|Jina la folda
+473|Folda mpya
+474|Anga imetumika: {0}
+475|Nyenzo “{0}” imewekwa kwenye “{1}”
+476|Umbile limetumika kwenye “{0}”
+477|Vazi limeongezwa kwa “{0}”
+478|Rasilimali hii haiwezi kuwekwa hapa.
+479|Lugha
+480|MaxyCode (.mc, bloku kwa maandishi, rahisi)
+481|JavaScript (.js, ya kasi zaidi, VS Code)
+482|Python (.py, Python 3, maxycode imesakinishwa)
+483|Rattle (.rt, aina na mikataba hukaguliwa, bora na AI)
+484|C++ (.cpp, hukusanywa, kwa hesabu nyingi za desimali)
+485|C# (.cs, .NET, mtindo uleule wa Unity)
+486|MaxyCode, JavaScript, Python, Rattle, C++ na C# huchanganyika katika mchezo mmoja: hushiriki vigeu vya onyesho, ujumbe na kiolesura.
+487|Hati yenye jina hili tayari ipo: inatumika hiyo.
+488|Kihariri cha msimbo bado kinapakiwa.
+489|Faili haikupatikana: {0}
+490|Hati za C++ zinahitaji kikusanyaji cha Clang: upakuaji wa mara moja kutoka npm, MB 27, hutumia MB 104 kwenye diski.
+491|Hati za C# zinahitaji .NET na kikusanyaji cha Microsoft: upakuaji wa mara moja kutoka nuget.org, MB 47, hutumia MB 35 kwenye diski. Mchezo wenye C# huongezeka takriban MB 9.
+492|Usakinishaji wa {0}
+493|Sakinisha {0}
+494|{0} Hakuna kinachobadilika kwenye Windows: kila kitu hubaki kwenye data ya MaxyEngine.
+495|Pakua
+496|Baadaye
+497|{0} imesakinishwa.
+498|Vyote vimehifadhiwa
+499|Kiolesura
+500|Modeli za 3D
+501|Nyenzo
+502|Anga
+503|Maumbile
+504|Maktaba haikupatikana:
+505|Vifurushi vyote
+506|{0}, leseni ya CC0: tumia bila malipo, hata katika mchezo uliochapishwa.
+507|Elementi {0}{2}
+508|Angalia vifurushi
+509|Hakuna nyenzo iliyosakinishwa. Vifurushi vina nyuso zilizopigwa picha: mbao, mawe, vyuma, vitambaa…
+510|Hakuna anga iliyosakinishwa. Vifurushi vina picha za anga zinazomulika onyesho lote.
+511|Onyesha zaidi ({0})
+512|Bofya elementi ili kuichagua, bofya mara mbili ili kuiongeza.
+513|Tumia kama anga
+514|Weka kwenye “{0}”
+515|{0}Sikiliza
+516|Ongeza kwenye mradi
+517|Simamisha mchezo ili kubadilisha mradi.
+518|Nyenzo imeongezwa kwenye mradi. Chagua mchemraba, bapa au umbo lingine ili kuiweka.
+519|“{0}” imeongezwa kwenye onyesho.
+520|Mhusika “{0}” ameongezwa.
+521|“{0}” imeongezwa kwenye mradi: {1}
+522|Maktaba: {0}
+523|Hati za C# zimekusanywa
+524|{0} imekusanywa
+525|{0} kwa sekunde {1}.
+526|Hitilafu {0}: hati zinazohusika hazikupakiwa.
+527|Ukusanyaji umefaulu, hakuna hitilafu.
+528|Onyesho halikupatikana: “{0}”. Maonyesho ya mradi: {1}.
+529|Onyesho “{0}”
+530|Haiwezekani kubadilisha onyesho:
+531|Simamisha mchezo ili kubadilisha onyesho.
+532|Onyesho “{0}” limefunguliwa
+533|Simamisha mchezo ili kuunda onyesho.
+534|Jina la onyesho jipya
+535|Kiwango cha {0}
+536|Onyesho lenye jina hili tayari lipo.
+537|(mwanzo)
+538|Hakuna onyesho lingine
+539|“{0}” ni onyesho la mwanzo.
+540|Prefab
+541|Nakala ya
+542|{0}Tumia kwenye prefab
+543|{0}Sasisha nakala
+544|{0}Tenganisha na prefab
+545|Jina la prefab
+546|Prefab imeundwa: {0}. Bofya mara mbili juu yake katika paneli ya Mradi ili kuweka nyingine.
+547|Prefab haisomeki.
+548|Prefab hii ni ya mradi wa {0}.
+549|Nakala ya “{0}” imewekwa
+550|Prefab “{0}” imesasishwa. “Sasisha nakala” hupeleka mabadiliko haya kwenye nakala nyingine.
+551|Nakala {0} za “{2}” zimesasishwa.
+552|Mwonekano wa Mchezo (mchezo unaendelea)
+553|Mwonekano wa Onyesho (mchezo umesimama)
+554|Mchezo umesimamishwa.
+555|Inapatikana katika programu ya MaxyEngine ya kompyuta.
+556|Haijasakinishwa kwenye kompyuta hii
+557|Imeunganishwa na MaxyEngine
+558|Imesakinishwa, bado haijaunganishwa
+559|Tenganisha
+560|Unganisha
+561|Seva ya MCP ya MaxyEngine
+562|Claude Code (programu na CLI) hutumia mpangilio mmoja, na Codex (programu na CLI) pia: kuunganisha moja huunganisha zote mbili.
+563|Baada ya “Unganisha”, fungua kipindi kipya cha msaidizi kisha uombe kwa mfano: “ongeza adui anayemfuata mchezaji katika MaxyEngine”. MaxyEngine lazima ibaki wazi ili kuanzisha mchezo na kupiga picha za skrini.
+564|Zana nyingine inayotumia MCP:
+565|Nakili usanidi
+566|Funga
+567|{0} imeunganishwa. {1}
+568|Usanidi wa MCP umenakiliwa.
+569|VS Code haijasakinishwa: Faili > Sakinisha VS Code.
+570|Imefunguliwa katika {0}. Mabadiliko yaliyohifadhiwa huko hurudi hapa yenyewe.
+571|vigeu vya onyesho
+572|kitu chenye hati hii
+573|Simamisha mchezo ili kubadilisha kiolesura.
+574|“{0}” imeongezwa kwenye kiolesura
+575|Inaonekana mwanzoni
+576|Mahali na ukubwa
+577|Kwa asilimia ya skrini ya mchezo: kiolesura hubaki mahali pake kwa kila ukubwa wa dirisha.
+578|Katikati X (%)
+579|Katikati Y (%)
+580|Upana (%)
+581|Urefu (%)
+582|Ukubwa wa maandishi
+583|Rangi ya maandishi
+584|Mtindo
+585|Koze
+586|Kivuli
+587|Mpangilio wa maandishi
+588|Kushoto
+589|Katikati
+590|Kulia
+591|Thamani (%)
+592|Rangi ya upau
+593|Mandhari ya nyuma
+594|Pembe za mviringo
+595|Mwonekano
+596|Katika msimbo
+597|Maandishi ya “{0}”
+598|{0}Hariri klipu
+599|Bloku:
+600|Klipu
+601|Mwanzo
+602|Hucheza mchezo unapoanza
+603|Klipu haisomeki: {0}
+604|Klipu imehifadhiwa
+605|Jina la klipu mpya
+606|Klipu imeundwa: {0}. Weka kielekezi, sogeza vitu, kisha “Fremu muhimu” (K).
+607|Uchongaji: bofya na uburute kwenye ardhi. Esc kuacha.
+608|vituo {0}
+609|Kituo: bofya ili kukiondoa
+610|Imesitishwa: {0}, mstari wa {1} ({2})
+611|Mchezo umesimama.
+612|Bofya pambizo ya hati (kushoto mwa namba za mistari) ili kuweka kituo, kisha anzisha kwa {0} Tatua (F5).
+613|Mchezo unaendelea bila hali ya utatuzi.
+614|Simamisha, kisha anzisha tena kwa Tatua (F5) ili kutumia vituo.
+615|Imesitishwa
+616|Inaendelea
+617|· fremu {0}/s · mistari {1}/s · vituo {2}
+618|Hakuna vigeu kwa sasa.
+619|{0}, mstari wa {1}
+620|Anzisha katika hali ya utatuzi ili kuona mistari inayoendeshwa zaidi.
+621|Vigeu
+622|Kipima utendaji: mistari inayoendeshwa zaidi
+623|Vigeu huonekana wakati wa mchezo.
+624|Hakuna cha kuonyesha.
+625|Thamani mpya ya “{0}”
+626|Injini ya mchezo haijibu.
+627|Injini ya mchezo iko tayari.
+628|Hati haikupatikana: {0}
+629|Vitu viwili vina jina “{0}”: cha kwanza pekee ndicho kitaendesha hati. Badilisha jina la kingine.
+630|Wahusika wawili wana jina “{0}”.
+631|Inakusanya…
+632|Hali ya utatuzi: vituo {0}. F8 kuendelea, F10 mstari unaofuata.
+633|Haiwezekani kuanza:
+634|Simamisha (Ctrl+P)
+635|Inaendelea
+636|Sauti imezimwa
+637|Injini ya mchezo bado inapakiwa.
+638|Inapima…
+639|Utendaji unapimwa…
+640|Haiwezekani kupima:
+641|Hitilafu {0} {2}
+642|(mara ya mwisho)
+643|Hakuna hitilafu
+644|Hakuna hitilafu mara ya mwisho
+645|Ya kitu
+646|Mradi mpya…
+647|Fungua mradi…
+648|Onyesho jipya…
+649|Fungua onyesho
+650|Weka kama onyesho la mwanzo
+651|Hifadhi zote
+652|Akaunti ya michezo ya mtandaoni…
+653|Hamisha mradi nje (.maxycode)…
+654|Hamisha mchezo…
+655|Sakinisha VS Code (bila malipo)…
+656|Skrini ya mwanzo
+657|Rudia
+658|Lenga ulichochagua
+659|Sitisha
+660|Ctrl+Shift+P
+661|Fremu inayofuata
+662|Ingiza rasilimali…
+663|Unda hati
+664|Studio ya sauti (muziki, athari)…
+665|Onyesha folda ya assets
+666|Onyesha upya
+667|Faili zimeonyeshwa upya
+668|Kwanza chagua kitu
+669|Ctrl+Shift+C
+670|Studio ya sauti
+671|Ctrl+Shift+M
+672|Mpangilio wa kawaida
+673|Seva ya MCP (Claude Code, Codex, Gemini)…
+674|Mwongozo wa sintaksia (MAXYCODE.md)
+675|Njia za mkato za kibodi
+676|Tovuti ya MaxyEngine
+677|Kuhusu MaxyEngine
+678|Injini ya 2D: Scratch 3 (mashine pepe ya TurboWarp, leseni ya MPL-2.0). Injini ya 3D: three.js.
+679|Miradi ya muundo wa .maxycode.
+680|Anzisha / simamisha
+681|Pima utendaji wa mchezo
+682|Tendua / rudia
+683|Zana za mkono / sogeza / zungusha / ukubwa
+684|Zungusha kamera ya onyesho
+685|Bofya kulia
+686|Tembea ndani ya onyesho
+687|Bofya kulia + WASD
+688|Sogeza mwonekano
+689|Bofya katikati
+690|Kunasa wakati wa kusogeza
+691|Kitu kipya kitupu
+692|Mradi umehamishwa nje:
+693|Hakuna mradi mwingine
+694|Fungua folda
+695|Imepakiwa upya kutoka kwenye diski: {0}
+696|Onyesho limepakiwa upya kutoka kwenye diski.
+697|Onyesho halisomeki:
+698|Bloku za 3D
+699|Bloku za kiolesura
+700|Vitu vya onyesho
+701|Mst. {0}, Saf. {1}
+702|Mradi wa {0}.x umebadilishwa kuwa muundo wa 1.2 (onyesho la 2D limeundwa).
+703|Bofya: chagua · Bofya kulia: zungusha · Bofya kulia + WASD: tembea · Gurudumu: kuza · W E R: zana
+704|Buruta mhusika ili kumweka · Mishale: sogeza kwa pikseli moja · Ctrl: kunasa kwa 10
+705|Mradi umefunguliwa: {0}
+706|Muundo
+707|Fungua faili ya .sc ili kuona hati zake.
+708|Hakuna hati katika faili hii.
+709|Haijahifadhiwa
+710|Funga (Ctrl+F4)
+711|Imehifadhiwa: {0}
+712|{0} imehifadhiwa
+713|Faili {0} zimehifadhiwa
+714|Faili ilibadilika kwenye diski, imepakiwa upya
+715|Injini ya Scratch haijibu.
+716|Injini ya Scratch iko tayari.
+717|Uendeshaji umekwisha.
+718|Haiwezekani kuandika .sb3:
+719|Ukusanyaji umefaulu:
+720|Hitilafu {0} katika faili hii
+721|Hakuna tatizo katika faili hii
+722|{0} Hakuna tatizo. Anzisha mchezo ili kukagua mradi wote.
+723|{0} Uendeshaji wa “Mchezo” ({1})…
+724|Hitilafu {0}
+725|Hitilafu
+726|{0}Mkao
+727|{0}Uchoraji
+728|Vazi
+729|Nakala
+730|Anzisha mchezo ili kumuunda mhusika huyu kwenye onyesho.
+731|{0}Onyesho
+732|Wahusika
+733|Ndiyo
+734|Hapana
+735|Jina la mhusika mpya
+736|Mhusika huyu tayari yupo.
+737|Mhusika ameundwa: {0}
+738|Futa “{0}” kabisa?
+739|Imefutwa: {0}
+740|Imehamishwa nje: {0}
+741|Imehamishwa nje kama .sb3: {0}
+742|Hali ya turbo imewashwa
+743|Hali ya turbo imezimwa
+744|Hifadhi
+745|Hamisha nje kama .sb3…
+746|Miradi (skrini ya mwanzo)
+747|Funga kichupo
+748|Urambazaji
+749|Nenda kwenye faili…
+750|Nenda kwenye mstari…
+751|Nenda kwenye mstari
+752|Anzisha “Mchezo”
+753|Washa au zima hali ya turbo
+754|Mwonekano
+755|Dirisha la mchezo
+756|Kuza maandishi
+757|Punguza maandishi
+758|Onyesha au ficha ramani ndogo
+759|Mwongozo wa sintaksia ya ScratchCode
+760|Fungua…
+761|Fungua folda katika kichunguzi cha faili
+762|Usanidi wa kuanzisha
+763|Mchezo (bendera ya kijani)
+764|Zima hali ya turbo
+765|Washa hali ya turbo
+766|Ukubwa wa maandishi: {0} (kuza)
+767|Ficha ramani ndogo
+768|Onyesha ramani ndogo
+769|Hakuna matokeo.
+770|Simamisha mchezo kabla ya kubadilisha onyesho.
+771|Programu-jalizi: orodha haisomeki.
+772|Programu-jalizi “{0}” imepuuzwa: {1}
+773|Programu-jalizi imepakiwa: {0} {1}
+774|Programu-jalizi “{0}” haikupakiwa: {1}
+775|Matatizo kabla ya kuhamisha nje
+776|Programu-jalizi zimepata matatizo {0}:
+777|Hamisha nje hata hivyo
+778|Programu-jalizi zilizosakinishwa
+779|Hakuna programu-jalizi iliyo hai
+780|Duka…
+781|Dhibiti programu-jalizi…
+782|Fungua folda ya programu-jalizi
+783|Unda programu-jalizi (mwongozo)
+784|Akaunti ya michezo ya mtandaoni
+785|Vyumba vya wachezaji wengi vinahitaji akaunti (Google au Microsoft). Kivinjari chako kitafungua ukurasa: ingia, kisha bofya “Ruhusu MaxyEngine”. Unahitaji kufanya hivyo mara moja tu.
+786|Fungua ukurasa wa kuingia
+787|Inasubiri uingie katika kivinjari…
+788|Maliza kuingia katika kivinjari, kisha urudi hapa.
+789|Akaunti imeunganishwa.
+790|Jina la mchezo
+791|Vidhibiti
+792|Kategoria
+793|Chagua…
+794|Toleo
+795|Vifaa
+796|Akaunti imeunganishwa
+797|Tenganisha akaunti hii
+798|Akaunti imetenganishwa.
+799|Kinanda
+800|Piano ya umeme
+801|Hapsikodi
+802|Ulaya
+803|Ogani
+804|Ogani ya kanisa
+805|Akodioni
+806|Selesta
+807|Sinthi kiongozi
+808|Sinthesaiza
+809|Kielektroniki
+810|Besi ya sinthi
+811|Sauti ya usuli (pad)
+812|Gitaa la klasiki
+813|Nyuzi za kudonoa
+814|Gitaa la folki
+815|Amerika
+816|Gitaa la umeme
+817|Gitaa lenye mkwaruzo
+818|Besi ya umeme
+819|Kontrabesi (kudonoa)
+820|Kinubi
+821|Mandolini
+822|Ukulele
+823|Oseania
+824|Asia Kusini
+825|Asia Mashariki
+826|Afrika
+827|Marimba na kengele
+828|Fidla
+829|Nyuzi za upinde
+830|Viola
+831|Selo
+832|Kundi la nyuzi
+833|Asia ya Kati
+834|Hurdy-gurdy
+835|Filimbi ya pembeni
+836|Ala za kupuliza
+837|Filimbi ya Pan
+838|Filimbi
+839|Klarineti
+840|Obo
+841|Basuni
+842|Saksofoni
+843|Zumari la mfuko
+844|Tarumbeta
+845|Ala za shaba
+846|Honi ya Kifaransa
+847|Kundi la shaba
+848|Asia ya Kusini-Mashariki
+849|Kengele za mirija
+850|Glokenspieli
+851|Bakuli linaloimba
+852|Asia
+853|Kwaya (aah)
+854|Sauti
+855|Kwaya (ooh)
+856|Sauti ya mmoja
+857|Uimbaji wa koo
+858|Seti ya ngoma
+859|Midundo
+860|Kisanduku cha midundo 808
+861|Ngoma inayozungumza
+862|Timpani
+863|Midundo midogo
+864|Ngoma kubwa
+865|Ngoma ya mkwaju
+866|Hi-hat iliyofungwa
+867|Hi-hat iliyo wazi
+868|Tom ya juu
+869|Tom ya chini
+870|Besi
+871|Kengele
+872|Sauti nzito
+873|Kupanda
+874|Kushuka
+875|Sauti ya juu
+876|Mfululizo wa mapigo
+877|Njuga
+878|Tari
+879|Kengele ya ng'ombe
+880|Do
+881|Re
+882|Re#
+883|Mi
+884|Fa
+885|Sol
+886|La
+887|Si
+888|Sarafu, bonasi
+889|Kuruka
+890|Risasi, leza
+891|Mlipuko
+892|Pigo, jeraha
+893|Bofyo, menyu
+894|Hatua za miguu
+895|Uchawi
+896|Pumzi, upepo
+897|Kushindwa
+898|Ushindi
+899|Muziki
+900|Melodi
+901|Athari za sauti
+902|Ala ({0})
+903|Kodi, besi, melodi na mdundo ndani ya skeli
+904|+ Wimbo-njia
+905|Futa wimbo-njia
+906|Jina la wimbo-njia
+907|Ala
+908|Kiwango cha sauti
+909|Bofya: ongeza au ondoa noti. Shift + bofya: refusha noti. Noti za skeli ni angavu zaidi.
+910|Kurudia
+911|Tempo
+912|Vipimo
+913|Ufunguo wa muziki
+914|Skeli
+915|Tunga kwa niaba yangu
+916|Hifadhi (WAV + mradi)
+917|Wimbo-njia {0}
+918|Futa wimbo-njia “{0}”?
+919|Badilisha noti za wimbo-njia tatu za kwanza kwa utunzi mpya?
+920|Muziki unatengenezwa…
+921|Muziki umehifadhiwa: assets/sons/{0}.wav (sekunde {1}). Ufungue tena katika Studio ya sauti kwa faili ya .maxysong.
+922|Muziki haukuhifadhiwa:
+923|Hakuna muziki uliohifadhiwa katika mradi huu.
+924|Ufungue muziki gani? {0}
+925|Faili hii ya muziki haisomeki.
+926|Kimo cha mwanzo (Hz)
+927|Kimo cha mwisho (Hz, 0: hakibadiliki)
+928|Shambulio (s)
+929|Kushikilia (s)
+930|Kufifia (s)
+931|Mtetemo: kasi (Hz)
+932|Mtetemo: kina
+933|Mruko wa kimo baada ya (s)
+934|Mruko wa kimo: uwiano
+935|Kurudia (s, 0: hapana)
+936|Kelele
+937|Kichujio cha chini (Hz)
+938|Kichujio cha juu (Hz)
+939|Badilisha kidogo
+940|Kubahatisha
+941|Sikiliza
+942|Hifadhi (WAV)
+943|Athari imehifadhiwa: assets/sons/{0}.wav. Iongeze kwenye kitu (Sauti) au icheze kwa “start sound [{1}]”.
+944|Athari haikuhifadhiwa:
+945|Kipimo X
+946|Kipimo Y
+947|Kipimo Z
+948|Klipu ya uhuishaji
+949|Rekodi mkao wa kitu kilichochaguliwa kwenye wakati wa kielekezi (K)
+950|Futa fremu muhimu iliyochaguliwa
+951|{0}Klipu mpya
+952|{0}Fremu muhimu
+953|Hakuna klipu iliyo wazi.
+954|Chagua kitu, kisha bofya “Klipu mpya”. Weka kielekezi cha wakati, sogeza kitu katika mwonekano wa Onyesho, kisha bofya “Fremu muhimu” (K): MaxyEngine huhuisha kati ya mikao.
+955|Muda (s)
+956|Lainisha
+957|Fremu muhimu {0}
+958|Kitu:
+959|Chagua kitu ili kurekodi mkao
+960|Cheza mchezo unapoanza
+961|Ambatisha klipu hii kwa “{0}”
+962|Cheza
+963|Ongeza maandishi, kitufe, picha, upau au paneli kwa vitufe vya juu. Huonekana juu ya mchezo.
+964|Hakuna elementi
+965|Imesakinishwa
+966|Muunganisho umekatika, inajaribu tena
+967|Inathibitisha
+968|Inasakinisha
+969|GB
+970|Kifurushi kimesakinishwa: {0}
+971|· zimebaki saa {0}
+972|· zimebaki dakika {0}
+973|· karibu kumaliza
+974|{0} / {1}{2}{3}
+975|· MB {0}/s
+976|Unda mradi…
+977|Sasisha
+978|Endelea tena
+979|Sakinisha
+980|Acha
+981|Elementi {0} ·
+982|· {0} zimepokelewa
+983|Programu-jalizi si sahihi:
+984|Hakuna muunganisho: orodha iliyohifadhiwa inaonyeshwa.
+985|Vifurushi vilivyosakinishwa: {0}
+986|Hakuna kifurushi kilichosakinishwa
+987|Programu-jalizi ni programu: inaweza kusoma na kubadilisha miradi yako. Sakinisha tu za watu unaowaamini.
+988|Faili ya .maxyplugin…
+989|Folda…
+990|Duka linasomwa…
+991|Hakuna kilichosakinishwa kwa sasa.
+992|Hakuna cha kuonyesha hapa. Angalia muunganisho wako, kisha bofya Onyesha upya.
+993|Pakia upya kihariri
+994|Programu-jalizi imesakinishwa: {0}
+995|“{0}” imeondolewa. Faili zilizokwisha kunakiliwa kwenye mradi zinabaki.
+996|Duka
+997|Kompyuta
+998|Simu
+999|Maduka
+1000|Folda yenye mchezo wa .exe. Kuishiriki, bana folda hiyo kuwa .zip.
+1001|Kifurushi cha .deb (Ubuntu, Debian, Mint) na kumbukumbu ya .tar.gz kwa mifumo mingine. Injini ya Linux (MB 110) hupakuliwa mara ya kwanza.
+1002|Programu ya .app kwa aina hii ya Mac. Kuisambaza bila onyo, itie sahihi kwa akaunti ya msanidi wa Apple.
+1003|Faili ya kusakinisha moja kwa moja kwenye simu au tableti yenye Android 8 au mpya zaidi.
+1004|Faili inayohitajika na Play Console. Namba ya ujenzi huongezeka yenyewe kila unapohamisha nje.
+1005|Kifurushi cha kutuma Partner Center: Microsoft hutia sahihi yenyewe. Nakili majina matatu ya ukurasa wa “Product identity”.
+1006|Folda iliyo tayari kwa SteamPipe: mchezo, hati za kutuma na maelekezo. SteamCMD pekee ndiyo itakuuliza nenosiri lako la Steam.
+1007|Huunda mradi wa Xcode wa mchezo, huujaribu kwenye kiigaji na kutengeneza .ipa ya App Store.
+1008|Kitambulisho
+1009|Cha pekee duniani. Usikibadilishe baada ya kuchapisha mara ya kwanza.
+1010|Namba ya ujenzi
+1011|Namba kubwa zaidi kila unapotuma dukani
+1012|Skrini
+1013|Mlalo
+1014|Wima
+1015|Zote mbili
+1016|Kijiti cha kugusa
+1017|Otomatiki (kama mchezo unasoma kibodi)
+1018|Daima
+1019|Kamwe
+1020|Mwandishi
+1021|Jaza skrini yote
+1022|Skrini nzima (F11 kubadilisha)
+1023|Ikoni
+1024|Herufi za kwanza za mchezo
+1025|Sahihi
+1026|Hifadhi nakala…
+1027|Tumia ufunguo uliopo…
+1028|Jina la mchapishaji
+1029|Mfumo
+1030|Fungua katika Xcode
+1031|Jaribu kwenye kiigaji
+1032|Tengeneza .ipa
+1033|haikupatikana: sakinisha Xcode kutoka App Store na uifungue mara moja.
+1034|Timu ya Apple
+1035|Unda mradi wa Xcode
+1036|Ufunguo uko tayari, umehifadhiwa kwa usimbaji kwenye kompyuta hii (SHA-256 {0}…). Weka nakala mahali pengine: bila ufunguo huo, huwezi kusasisha mchezo.
+1037|Ufunguo utaundwa unapohamisha nje mara ya kwanza. Kisha weka nakala mahali pengine: bila ufunguo huo, huwezi kusasisha mchezo.
+1038|Hamisha nje: picha {0} haisomeki, ikoni inabaki na herufi za kwanza za mchezo.
+1039|Maandalizi…
+1040|Imehamishwa nje: {0}{1}
+1041|Kwanza unda mradi wa Xcode.
+1042|Jaza timu yako ya Apple (Team ID, herufi 10), kisha unda upya mradi wa Xcode.
+1043|Xcode inafanya kazi…
+1044|Tayari:
+1045|Mchezo umeanzishwa kwenye {0}.
+1046|Mradi umefunguliwa katika Xcode.
+1047|Hamisha mchezo nje
+1048|Funga (Esc)
+1049|Folda ya kuhamishia
+1050|Vinjari…
+1051|Onyesha kwenye folda
+1052|Nenosiri la nakala (angalau herufi 8)
+1053|Nakala imehifadhiwa:
+1054|Nenosiri la ufunguo
+1055|Ufunguo umebadilishwa.
+1056|lenga kwa kipanya
+1057|Maji, hali ya hewa, athari
+1058|Nyingine
+1059|Muda wa fremu
+1060|Kichakataji
+1061|Kadi ya michoro
+1062|Shader / nyenzo
+1063|VRAM iliyokadiriwa
+1064|RAM (kihariri na mchezo)
+1065|ambapo JavaScript
+1066|Kipimo tayari kinaendelea.
+1067|Kipimo cha fremu {0}, {1}, {2}
+1068|FPS {0} · 1 % low {1} · fremu ms {2}
+1069|Kichakataji ms {0} ({1}) · kadi ya michoro {2}
+1070|Miito ya kuchora {0} · pembetatu {1} · VRAM iliyokadiriwa {2}
+1071|Gharama ya kichakataji iliyorekebishwa: {0}. Tumia namba hii, si FPS, kulinganisha vipimo viwili: haitegemei sana kasi ya kichakataji wakati wa kipimo.
+1072|Moto
+1073|Moshi
+1074|Mvua
+1075|Vumbi
+1076|Anga safi
+1077|Mawingu mengi
+1078|Dhoruba
+1079|Mwaloni
+1080|Mbetula
+1081|Msonobari
+1082|Mfiri
+1083|Mnazi
+1084|Anga haipatikani au haisomeki: {0} ({1})
+1085|Modeli haipatikani au haisomeki: {0} ({1})
+1086|Tambarare
+1087|Vilima
+1088|Milima
+1089|Milima mirefu
+1090|Bonde na mto
+1091|Korongo
+1092|Jangwa la vilima bapa
+1093|Matuta ya mchanga
+1094|Ufuo na bahari
+1095|Kisiwa
+1096|Funguvisiwa
+1097|Majabali
+1098|Volkano
+1099|Lugha
+1100|Lugha…
+1101|Ongeza lugha…
+1102|Unda kiolezo cha kutafsiri…
+1103|Faili hii ya lugha haisomeki.
+1104|Lugha ya MaxyEngine
+1105|Mradi mtupu wa 2D
+1106|Onyesho jeupe, bila mhusika wala msimbo: anza kutoka mwanzo.
+1107|Mchezo wa majukwaa
+1108|Mchezaji mwenye mvutano, kuruka na kutembea.
+1109|Chombo cha angani kinachofuata kipanya na kurusha leza.
+1110|Mradi mtupu wa 3D
+1111|Kamera na ardhi, bila msimbo: anza kutoka mwanzo.
+1112|Safari ya 3D
+1113|Mhusika anayeonekana kwa nyuma, majukwaa na sarafu 5 za kukusanya.
+1114|Mtazamo wa mchezaji
+1115|Kamera ya mtazamo wa mchezaji, kulenga kwa kipanya na shabaha za kupiga.
+1116|Uhalisia pepe
+1117|Kifaa cha VR (WebXR): tembea kwa kijiti, geuka kwa hatua, gusa michemraba kwa kifyatulio.
+1118|Mchezo wa simu
+1119|Kijiti na kitufe cha kuruka kwenye skrini, mitetemo: huchezwa kwenye simu na tableti.
+1120|Ufuo halisi
+1121|Machweo ya jua, mawimbi kwenye mchanga, miamba ya kusukuma na kuvunja, mchanga wa kuchimba.
+1122|Ulimwengu wazi
+1123|Bonde lililomomonyoka, msitu, na mzunguko wa mchana na usiku, kwa mtazamo wa mchezaji.
+1124|Lugha sita
+1125|Michemraba sita, hati moja kwa kila lugha, zinapokezana. C++ na C# zinahitaji kupakuliwa (MB 27 na 47).
+1126|Programu tupu
+1127|Mandhari nyeupe, bila msimbo: anza kutoka mwanzo.
+1128|Swali moja, majibu matatu na alama.
+1129|sasa hivi
+1130|dakika {0} zilizopita
+1131|saa {0} zilizopita
+1132|siku {0} zilizopita
+1133|Karibu kwenye MaxyEngine
+1134|Unda mradi wa 2D, wa 3D au programu ili kuanza,
+1135|au fungua mradi uliopo.
+1136|Ondoa kwenye orodha (folda haifutwi)
+1137|Fungua folda ya mradi…
+1138|Fungua faili ya .maxycode…
+1139|Lugha zimetafsiriwa zote, isipokuwa ujumbe michache ya hitilafu. Menyu na vitufe pekee: {0}. Bloku hubaki na majina yake ya Kiingereza, kama katika Scratch.
+1140|. Upepo husukuma mvua, mawingu na miti na huinua viwimbi. Awamu ya mwezi: 0 mwezi mpya, 0.25 robo ya kwanza, 0.5 mwezi mpevu.
+1141|Hupima fremu 600 kwenye njia ileile daima; matokeo huonekana kwenye Konsoli
+1142|Hupima fremu 600 kwenye njia ileile daima; matokeo huonekana kwenye Konsoli
+1143|Bofya pambizo ya hati (kushoto mwa namba za mistari) ili kuweka kituo, kisha anzisha kwa
+1144|Tatua (F5).
+1145|Tatua (F5)
+1146|Athari za picha
+1147|Athari
+1148|Hai
+1149|Mng'aro
+1150|Kizingiti cha mng'aro
+1151|Vivuli vya mguso
+1152|Ukubwa wa vivuli (m)
+1153|Miale ya jua
+1154|Kina cha uwanja
+1155|Umbali ulio wazi (m)
+1156|Mfiduo
+1157|Utofautishaji
+1158|Halijoto ya rangi
+1159|Kingo za giza
+1160|Chembechembe za filamu
+1161|Mwanga wake
+1162|Rangi ya mwanga
+1163|Huonekana hapa na kwenye mchezo. Hutumia kadi ya michoro: acha 0 kwa usizotumia. Bloku:
+1164|Vigae
+1165|“{0}” imeundwa: chagua kigae katika Mkaguzi, kisha paka kwenye onyesho
+1166|Mianga ya 2D imewashwa kwa onyesho hili (Mkaguzi wa onyesho).
+1167|Ramani ya vigae
+1168|Mwanga wa 2D
+1169|Huzuia mianga ya 2D
+1170|· imara
+1171|Kwenye onyesho: bofya ili kupaka, bofya kulia ili kufuta. Jaza: vigae vyote vinavyofanana vilivyoungana.
+1172|Katika mchezo, ramani ni mhusika:
+1173|inafanya kazi. Bloku:
+1174|Paka
+1175|Kifutio
+1176|Jaza
+1177|Picha inapakiwa…
+1178|Kigae kilichochaguliwa
+1179|Imara: huzuia na hutoa kivuli
+1180|Picha ya vigae
+1181|Safu wima
+1182|Safu mlalo
+1183|Kona ya juu kushoto X
+1184|Kona ya juu kushoto Y
+1185|Vigae imara huzuia mianga ya 2D
+1186|Weka namba kati ya 1 na 1000.
+1187|Humfuata mhusika
+1188|Duara la mwanga
+1189|Kumetameta
+1190|Huzuiwa na vigae imara na wahusika waliowekewa alama ya “Vivuli”
+1191|Kumetameta: kama mwenge au moto. Bloku:
+1192|Mianga ya 2D imezimwa: weka alama kwenye “Mianga ya 2D” katika Mkaguzi wa onyesho (bofya mahali patupu kwenye onyesho).
+1193|Mianga ya 2D
+1194|Ongeza mianga kwa Unda > Mwanga wa 2D. Vigae imara na wahusika wenye alama ya “Vivuli” huzuia mwanga. Bloku:
+1195|Giza
+1196|Rangi ya kivuli
+1197|kisimbaji kimesimama
+1198|{0}: MB {1} kwenye kadi ya michoro badala ya {2} (faili: MB {3} badala ya {4}){5}. {6}
+1199|, ukubwa umebadilishwa kuwa {0} × {1}
+1200|Seti ya vigae ya “{0}”: {1}
+1201|Mbinu haijulikani.
+1202|uhuishaji {0}
+1203|: {0}, mstari wa {1} · kitu
+1204|{0} - MaxyEngine
+1205|Buruta mhusika ili kumweka · Mishale: sogeza kwa pikseli moja · Ctrl: kunasa kwa 10 · Ramani ya vigae: bofya ili kupaka, bofya kulia ili kufuta
+1206|“{0}” ni mradi uliokusanywa: ufungue katika ScratchCode, Scratch au TurboWarp.
+1207|Tukio halijulikani: {0}
+1208|Moduli lazima itoe kitendakazi cha activate(api).
+1209|Uchapishaji: {0} (% {1})
+1210|Maswali ya umri: jibu kulingana na mchezo wako ulivyo kweli.
+1211|MaxyEngine itaanzisha mchezo wako kwa sekunde chache ili kupiga picha zake. Mchezo utakuwa mtandaoni mara tu baada ya hapo.
+1212|Chapisha
+1213|Mchezo mpya
+1214|Maelezo (kinachofanywa katika mchezo)
+1215|Mishale: tembea, nafasi: ruka
+1216|Je, ulitumia AI kwa mchezo huu?
+1217|Shukrani (muziki, picha, modeli)
+1218|Upe mchezo wako jina.
+1219|Eleza mchezo wako kwa sentensi moja au mbili.
+1220|Chagua kategoria.
+1221|Chagua angalau kifaa kimoja.
+1222|jina
+1223|maelezo
+1224|vidhibiti
+1225|shukrani
+1226|Hakuna anwani ya wavuti katika {0}.
+1227|Jibu maswali yote ya umri.
+1228|Mchezo huu hauwezi kuchapishwa kwenye MaxyGame:
+1229|Chapisha kwenye MaxyGame
+1230|Chapisha mchezo wangu
+1231|Uchapishaji: picha ya mchezo inapigwa…
+1232|Mchezo umesasishwa kwenye MaxyGame
+1233|Mchezo umechapishwa kwenye MaxyGame
+1234|{0} kwenye MaxyGame ({1}): {2}
+1235|Mchezo umesasishwa
+1236|Mchezo umechapishwa
+1237|Mchezo wako umesasishwa
+1238|Mchezo wako uko mtandaoni
+1239|“{0}” iko kwenye MaxyGame, {1}.
+1240|Kuusasisha baadaye: Faili, kisha Chapisha kwenye MaxyGame.
+1241|Fungua ukurasa wa mchezo
+1242|Haiwezekani kuchapisha:
+1243|Chapisha kwenye MaxyGame:
+1244|Haiwezekani kuchapisha
+1245|Akaunti imeunganishwa{0}. Vyumba vya wachezaji wengi huitumia unapojaribu mchezo wako.
+1246|Mdonoo wa sinthi
+1247|Balalaika
+1248|Konga na bongo
+1249|Hat iliyofungwa
+1250|Hat iliyo wazi
+1251|Toni
+1252|Kofi
+1253|Konga wazi
+1254|Konga kwa kofi
+1255|Bongo ya juu
+1256|Bongo ya chini
+1257|Mkwaruzo
+1258|Timbali ya chini
+1259|Timbali ya juu
+1260|Kengele za upepo (mark tree)
+1261|{0} · noti {1}
+1262|Nafasi X
+1263|Nafasi Y
+1264|Nafasi Z
+1265|Mzunguko X
+1266|Mzunguko Y
+1267|Mzunguko Z
+1268|Kifurushi “{0}”: {1}
+1269|Programu-jalizi · toleo {0}{1}
+1270|Team ID, ukurasa wa Membership wa developer.apple.com
+1271|Hamisha nje:
+1272|Katika MaxyEngine: Faili, kisha Hamisha mradi nje. Utapata faili ya .maxycode.
+1273|Mapambano ya haraka
+1274|Matukio
+1275|Uwanja huru
+1276|Mapigano
+1277|Kurusha risasi
+1278|Mbio
+1279|Kutisha
+1280|Mikakati
+1281|Fumbo
+1282|Kufikiri
+1283|Uigaji
+1284|Michezo ya viungo
+1285|Elimu
+1286|Nyingine
+1287|Je, kuna ukatili katika mchezo wako?
+1288|Hapana, hakuna kabisa
+1289|Mdogo sana na usio halisi: kupiga risasi roboti, mazimwi au vitu, bila damu
+1290|Ukatili mdogo
+1291|Unaoonekana zaidi: mapigano mengi dhidi ya viumbe, au wahusika wa kibinadamu waliochorwa kwa njia isiyo halisi
+1292|Ukatili
+1293|Halisi: wahusika wa kibinadamu huumia au hufa, na damu kidogo
+1294|Ukatili halisi
+1295|Halisi sana na mkali: damu nyingi, ukatili wa kina au usio na sababu
+1296|Ukatili mkali
+1297|Je, mchezaji hufanya uhalifu (wizi, wizi wa magari, kukimbia polisi)?
+1298|Kidogo, kwa njia ya kuchekesha au isiyo halisi
+1299|Uhalifu mdogo
+1300|Ndiyo, kwa njia halisi
+1301|Uhalifu
+1302|Ndiyo, ndio kiini cha mchezo
+1303|Uhalifu mkubwa
+1304|Je, mchezo wako unaweza kutisha?
+1305|Kidogo: mazingira ya giza, mishtuko midogo
+1306|Unaweza kutisha
+1307|Ndiyo: mazimwi ya kutisha, mishtuko ya mara kwa mara, mazingira ya kuogofya
+1308|Kutisha sana, na matukio ya kikatili
+1309|Kutisha sana
+1310|Je, lugha gani inatumika katika mchezo wako?
+1311|Maneno ya adabu pekee
+1312|Dhihaka chache ndogo (“dhaifu”, “mjinga”)
+1313|Dhihaka
+1314|Maneno machache makali
+1315|Maneno makali
+1316|Lugha chafu nyingi
+1317|Lugha chafu
+1318|Matusi ya chuki dhidi ya kundi la watu
+1319|Maneno ya chuki hayakubaliwi, hata kwa umri wowote.
+1320|Je, kuna pombe, tumbaku au dawa za kulevya katika mchezo?
+1321|Ndiyo, katika mandhari au hadithi
+1322|Pombe, tumbaku au dawa za kulevya
+1323|Ndiyo, na mchezo huonyesha matumizi yake kama jambo zuri
+1324|Matumizi ya dawa za kulevya
+1325|Je, kuna matukio ya mapenzi au ya kutongoza?
+1326|Kidogo: busu, wahusika waliopendana
+1327|Ishara za kingono, mavazi ya kuvutia kimapenzi
+1328|Ishara za kingono
+1329|Uchi au matukio ya kingono
+1330|Uchi na matukio ya kingono hayakubaliwi kwenye MaxyGame.
+1331|Je, mchezo wako unaiga kamari (kasino, dau, mashine ya sarafu)?
+1332|Ndiyo, kwa sarafu bandia pekee
+1333|Kamari ya kuigwa
+1334|Ndiyo, kasino ndiyo kiini cha mchezo
+1335|Kasino
+1336|Ndiyo, kwa pesa halisi
+1337|Kamari ya pesa halisi haikubaliwi.
+1338|Je, mchezo wako unauliza taarifa za kibinafsi (jina halisi, anwani, simu, picha)?
+1339|Mchezo haupaswi kuuliza taarifa za kibinafsi.
+1340|Je, wachezaji wanaweza kuandikiana au kuzungumza katika mchezo wako?
+1341|Wachezaji huzungumza wao kwa wao
+1342|Je, mchezo wako unaonyesha matangazo au viungo vya kununua?
+1343|Matangazo au ununuzi
+1344|Watu wote
+1345|Kuanzia miaka 7
+1346|Kuanzia miaka 12
+1347|Kuanzia miaka 16
+1348|Watu wazima pekee
+1349|Tovuti rasmi ya mchezo
+1350|Ukurasa wa wiki wa mchezo
+1351|Toa mchango
+1352|Duka lingine
+1353|Lugha nyingine
+1354|Peke yako
+1355|Wengi kwenye skrini moja
+1356|Chini ya dakika 5
+1357|Dakika 5 hadi 15
+1358|Dakika 15 hadi saa 1
+1359|Zaidi ya saa moja
+1360|Ndiyo, kunisaidia (mawazo, msimbo, maandishi)
+1361|Ndiyo, kwa picha, sauti au muziki wa mchezo
+1362|Muundo wa modeli hautumiki: .
+1363|Kushoto kulia
+1364|(hakuna)
+1365|(hakuna)
+1366|(hakuna klipu)
+1367|Udongo
+1368|Jiwe
+1369|Matofali
+1370|Mbao
+1371|Barafu
+1372|Lava
+1373|Majani
+1374|Mawe ya lami
+1375|Miiba
+1376|Sanduku
+1377|Imara
+1378|Ukubwa kwenye picha (px)
+1379|Ukubwa kwenye onyesho (px)
+1380|Jiji: maduka
+1381|Jiji: nyumba
+1382|Jiji: barabara
+1383|Magari
+1384|Bunduki za leza
+1385|Anga za juu
+1386|Majukwaa
+1387|Kuishi porini
+1388|Samani
+1389|Chakula
+1390|Ngome
+1391|Wahusika wadogo
+1392|Wahusika wa bloku
+1393|Ulinzi wa minara
+1394|Kijiji cha hadithi
+1395|Maharamia
+1396|Makaburi
+1397|Sauti za sayansi ya kubuni
+1398|Maumbile ya majaribio
+1399|Kiolesura (vitufe, paneli)
