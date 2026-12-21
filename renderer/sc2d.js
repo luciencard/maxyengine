@@ -48,8 +48,9 @@ export function drawTiles(ctx, m, img, clip = [-240, -180, 240, 180]) {
 /** Bords des tuiles pleines (repère de la carte, en tuiles), fusionnés : peu de segments, gardés tant que la carte ne change pas.
  *  Chaque bord : x0, y0, x1, y1, la direction de l'intérieur de la tuile, et si chaque bout est un coin rentrant
  *  (la tuile continue après le bout : il faut prolonger le bord décalé, sinon la lumière passe par le coin). */
+const EDGES = new WeakMap();      // à part de la carte : rien de calculé ne va dans le fichier de la scène
 function edges(m) {
-  if (m._edges && m._edgesV === m.version && m._edgesS === String(m.solid)) return m._edges;
+  const memo = EDGES.get(m), solid = String(m.solid); if (memo && memo.version === m.version && memo.solid === solid) return memo.out;
   const S = (c, r) => isSolid(m, cellOf(m, c, r)), out = [];
   for (let r = 0; r < m.rows; r++) {      // bords horizontaux (haut puis bas)
     for (const dr of [-1, 1]) { let run = -1; for (let c = 0; c <= m.cols; c++) { const on = c < m.cols && S(c, r) && !S(c, r + dr); if (on && run < 0) run = c; if (!on && run >= 0) { const y = dr < 0 ? r : r + 1; out.push(run, y, c, y, 0, -dr, +S(run - 1, r), +S(c, r)); run = -1; } } }
@@ -57,7 +58,7 @@ function edges(m) {
   for (let c = 0; c < m.cols; c++) {
     for (const dc of [-1, 1]) { let run = -1; for (let r = 0; r <= m.rows; r++) { const on = r < m.rows && S(c, r) && !S(c + dc, r); if (on && run < 0) run = r; if (!on && run >= 0) { const x = dc < 0 ? c : c + 1; out.push(x, run, x, r, -dc, 0, +S(c, run - 1), +S(c, r)); run = -1; } } }
   }
-  m._edges = out; m._edgesV = m.version; m._edgesS = String(m.solid); return out;
+  EDGES.set(m, { version: m.version, solid, out }); return out;
 }
 /** Segments qui arrêtent la lumière, en repère écran de scène : bords des cartes « Fait de l'ombre » et rectangles donnés (lutins). */
 export function occluders(maps, rects = []) {
@@ -103,6 +104,8 @@ export function visibility(lx, ly, R, all) {
 const rgb = h => { const n = parseInt(String(h || '#ffffff').replace('#', '').padEnd(6, '0').slice(0, 6), 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const wobble = (t, seed) => Math.sin(t * 9.1 + seed) * 0.5 + Math.sin(t * 23.7 + seed * 2.3) * 0.3 + Math.sin(t * 3.3 + seed * 5.1) * 0.2;
 
+/** Baisse de la lumière du centre au bord : elle arrive à zéro en douceur, sans cercle visible. */
+const FALLOFF = Array.from({ length: 17 }, (_, n) => { const t = n / 16, u = t * t; return [t, (1 - u) ** 2 / (1 + 2 * u)]; });
 /**
  * Lumières 2D. ctx : image de la lumière (mode « multiply » au-dessus de la scène), glow : halo (mode « screen ») ou null.
  * Les deux couvrent la scène 480 × 360, avec k pixels par unité. lights : [{ x, y (écran), color, radius, intensity, glow, flicker, shadows }].
@@ -118,7 +121,7 @@ export function drawLighting(ctx, glow, lighting, lights, segs, k = 1, time = 0)
     const f = +L.flicker ? 1 + wobble(time, n * 7.3 + L.x * 0.01) * 0.12 * L.flicker : 1;
     const R = Math.max(1, (+L.radius || 160) * f), I = Math.max(0, L.intensity == null ? 1 : +L.intensity || 0) * (f > 1 ? 1 : f), c = rgb(L.color);
     const col = (al) => `rgba(${c.join(',')},${Math.max(0, Math.min(1, al))})`;
-    const grad = (g, i) => { const gr = g.createRadialGradient(L.x, L.y, 0, L.x, L.y, R); gr.addColorStop(0, col(i)); gr.addColorStop(0.35, col(i * 0.62)); gr.addColorStop(0.7, col(i * 0.22)); gr.addColorStop(1, col(0)); return gr; };
+    const grad = (g, i) => { const gr = g.createRadialGradient(L.x, L.y, 0, L.x, L.y, R); for (const [t, f] of FALLOFF) gr.addColorStop(t, col(i * f)); return gr; };
     const poly = L.shadows !== false && segs.length ? visibility(L.x, L.y, R, segs) : null;
     if (poly && poly.length >= 6) {
       ctx.fillStyle = grad(ctx, I * 0.1); ctx.fillRect(L.x - R, L.y - R, R * 2, R * 2);      // un peu de lumière passe dans les ombres et sur les murs
@@ -126,7 +129,7 @@ export function drawLighting(ctx, glow, lighting, lights, segs, k = 1, time = 0)
       ctx.fillStyle = grad(ctx, I); ctx.fillRect(L.x - R, L.y - R, R * 2, R * 2); ctx.restore();
     } else { ctx.fillStyle = grad(ctx, I); ctx.fillRect(L.x - R, L.y - R, R * 2, R * 2); }
     const gl = Math.max(0, +L.glow || 0) * Math.min(1.5, I);
-    if (glow && gl > 0) { const r2 = R * 0.45, g2 = glow.createRadialGradient(L.x, L.y, 0, L.x, L.y, r2); g2.addColorStop(0, col(gl * 0.55)); g2.addColorStop(0.4, col(gl * 0.18)); g2.addColorStop(1, col(0)); glow.fillStyle = g2; glow.fillRect(L.x - r2, L.y - r2, r2 * 2, r2 * 2); }
+    if (glow && gl > 0) { const r2 = R * 0.45, g2 = glow.createRadialGradient(L.x, L.y, 0, L.x, L.y, r2); for (const [t, f] of FALLOFF) g2.addColorStop(t, col(gl * 0.55 * f * f)); glow.fillStyle = g2; glow.fillRect(L.x - r2, L.y - r2, r2 * 2, r2 * 2); }
   });
   ctx.globalCompositeOperation = 'source-over'; if (glow) glow.globalCompositeOperation = 'source-over';
 }

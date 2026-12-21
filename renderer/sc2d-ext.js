@@ -24,7 +24,7 @@
   const print = (text, level = 'warn') => runtime.emit('SC_PRINT', { text: String(text), level });
 
   // ---------------------------------------------------------------- État du jeu en cours
-  const G = { proj: null, maps: new Map(), images: new Map(), lights: new Map(), lighting: null, said: new Set() };
+  const G = { proj: null, maps: new Map(), images: new Map(), lights: new Map(), lighting: null, said: new Set(), loads: 0 };
   window.__sc2d = G;
   const once = (k, t) => { if (!G.said.has(k)) { G.said.add(k); print(t); } };
   function image(rel) {
@@ -37,7 +37,7 @@
     G.maps.clear(); G.lights.clear(); G.said.clear();
     const sc = p.scene || {};
     for (const o of sc.objects || []) {
-      if (o.kind === 'tilemap') G.maps.set(o.name, { ...JSON.parse(JSON.stringify(o)), sx: 0, sy: 0, version: 1, dirty: true, canvas: null });
+      if (o.kind === 'tilemap') G.maps.set(o.name, { ...JSON.parse(JSON.stringify(o)), sx: 0, sy: 0, version: 1, uid: ++G.loads, dirty: true, canvas: null });
       else if (o.kind === 'light2d') G.lights.set(o.name, { ...JSON.parse(JSON.stringify(o)) });
     }
     G.lighting = Object.assign(d2 ? d2.defaultLighting() : { enabled: false, ambient: '#141a2e', darkness: 0.8 }, (sc.stage && sc.stage.lighting) || {});
@@ -74,8 +74,12 @@
       for (const [c, mode] of [[cvL, 'multiply'], [cvG, 'screen']]) { c.className = 'sc2d-light'; Object.assign(c.style, { position: 'absolute', pointerEvents: 'none', mixBlendMode: mode, zIndex: 3 }); box.appendChild(c); }
     }
     const k = Math.max(1, Math.min(2, stage.clientWidth / 480)) * 0.75;      // un peu moins fin que l'écran : les bords d'ombre sont doux et c'est léger
+    // Taille exacte, sans arrondi au pixel (sinon un trait clair reste au bord), et sans l'échelle d'une éventuelle transformation CSS
+    const cs = getComputedStyle(stage), W = parseFloat(cs.width) || stage.clientWidth, H = parseFloat(cs.height) || stage.clientHeight;
+    const r = stage.getBoundingClientRect(), b = cvL.offsetParent && cvL.offsetParent.getBoundingClientRect(), e = r.width / W || 1;
+    const X = b ? (r.left - b.left) / e : stage.offsetLeft, Y = b ? (r.top - b.top) / e : stage.offsetTop;
     for (const c of [cvL, cvG]) {
-      Object.assign(c.style, { left: stage.offsetLeft + 'px', top: stage.offsetTop + 'px', width: stage.clientWidth + 'px', height: stage.clientHeight + 'px' });
+      Object.assign(c.style, { left: X + 'px', top: Y + 'px', width: W + 'px', height: H + 'px' });
       const w = Math.round(480 * k), h = Math.round(360 * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
     }
     return k;
@@ -102,7 +106,7 @@
       const t = runtime.getSpriteTargetByName(o.name); if (!t || !t.visible) continue;
       const b = t.getBounds(); if (b) rects.push([b.left, -b.top, b.right, -b.bottom]);
     }
-    const maps = [...G.maps.values()], key = maps.map(m => `${m.version}:${m.sx}:${m.sy}:${m.visible}`).join('|') + JSON.stringify(rects);
+    const maps = [...G.maps.values()], key = maps.map(m => `${m.uid}:${m.version}:${m.sx}:${m.sy}:${m.visible}`).join('|') + JSON.stringify(rects);
     if (segCache.key !== key) segCache = { key, segs: d2.occluders(maps, rects) };
     d2.drawLighting(cvL.getContext('2d'), cvG.getContext('2d'), L, list, segCache.segs, cvL.width / 480, time / 1000);
   }

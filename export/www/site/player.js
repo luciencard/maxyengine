@@ -138,6 +138,12 @@ function playSpec(project, log) {
   return { stage: { costumes: backdrops }, sprites };
 }
 
+/** Le lecteur Scratch affiche un SVG sans viewBox avec une taille nulle : on l'ajoute d'après width et height. Le fichier du joueur ne change pas. */
+function withViewBox(svg) {
+  const tag = (svg.match(/<svg\b[^>]*>/) || [''])[0]; if (!tag || /\sviewBox\s*=/.test(tag)) return svg;
+  const w = tag.match(/\swidth\s*=\s*["']\s*([\d.]+)(px)?\s*["']/), h = tag.match(/\sheight\s*=\s*["']\s*([\d.]+)(px)?\s*["']/);
+  return w && h && +w[1] && +h[1] ? svg.replace(tag, tag.replace(/<svg\b/, `<svg viewBox="0 0 ${+w[1]} ${+h[1]}"`)) : svg;
+}
 /** Projet Scratch (.sb3) construit dans le navigateur, comme buildPlayArchive dans MaxyEngine. */
 async function buildSb3(JSZip, files, spec) {
   const zip = new JSZip();
@@ -147,6 +153,7 @@ async function buildSb3(JSZip, files, spec) {
     let data = rel ? files[rel] : null, ext = rel ? extOf(rel) : 'svg';
     if (!data) { data = kind === 'sound' ? new Uint8Array(0) : EMPTY_SVG; ext = 'svg'; }
     if (ext === 'jpeg') ext = 'jpg';
+    if (ext === 'svg') data = new TextEncoder().encode(withViewBox(new TextDecoder().decode(data)));
     const id = (++n).toString(16).padStart(32, '0');
     zip.file(`${id}.${ext}`, data);
     return { id, ext, data };

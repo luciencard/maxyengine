@@ -446,6 +446,12 @@ function imageSize(buf, ext) {
   } catch { /* taille inconnue */ }
   return [96, 96];
 }
+/** Le lecteur Scratch affiche un SVG sans viewBox avec une taille nulle : on l'ajoute d'après width et height. Le fichier du joueur ne change pas. */
+function withViewBox(svg) {
+  const tag = (svg.match(/<svg\b[^>]*>/) || [''])[0]; if (!tag || /\sviewBox\s*=/.test(tag)) return svg;
+  const w = tag.match(/\swidth\s*=\s*["']\s*([\d.]+)(px)?\s*["']/), h = tag.match(/\sheight\s*=\s*["']\s*([\d.]+)(px)?\s*["']/);
+  return w && h && +w[1] && +h[1] ? svg.replace(tag, tag.replace(/<svg\b/, `<svg viewBox="0 0 ${+w[1]} ${+h[1]}"`)) : svg;
+}
 async function buildPlayArchive(dir, spec) {
   // project.json doit être le premier fichier de l'archive pour le lecteur de projets Scratch
   const files = { 'project.json': '' };
@@ -456,6 +462,7 @@ async function buildPlayArchive(dir, spec) {
     }
     if (!data) { data = Buffer.from(kind === 'sound' ? '' : EMPTY_SVG); ext = 'svg'; }
     if (ext === 'jpeg') ext = 'jpg';
+    if (ext === 'svg') data = Buffer.from(withViewBox(data.toString('utf8')));
     const md5 = crypto.createHash('md5').update(data).digest('hex');
     files[`${md5}.${ext}`] = data;
     return { md5, ext, data };

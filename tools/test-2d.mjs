@@ -26,4 +26,12 @@ t('coin rentrant : la face du sol est éclairée', inG(-30, 110)); t('coin rentr
 const big = d.defaultTilemap('b', 'B'); for (let i = 0; i < big.cells.length; i++) big.cells[i] = (i * 7919 % 13) < 4 ? 2 : -1;
 let ms = Infinity, S; for (let k = 1; k <= 12; k++) { big.version = k; const t0 = performance.now(); S = d.occluders([big]); for (let n = 0; n < 8; n++) d.visibility(-200 + n * 50, 0, 180, S); ms = Math.min(ms, performance.now() - t0); }
  t('8 lumières sur une carte en damier : moins de 8 ms', ms < 8, ms.toFixed(2) + ' ms, ' + S.length / 4 + ' segments');
+const { readFileSync } = await import('node:fs');
+for (const f of ['../main.js', '../export/www/site/player.js']) {
+  const src = readFileSync(new URL(f, import.meta.url), 'utf8'), fn = new Function(src.slice(src.indexOf('function withViewBox'), src.indexOf('\n}\n', src.indexOf('function withViewBox')) + 2) + '; return withViewBox;')();
+  const nu = '<?xml version="1.0"?>\n<svg xmlns="x" width="480px" height=\'360\'><rect width="5" height="5"/></svg>', deja = '<svg width="9" height="9" viewBox="1 2 3 4"/>', pour = '<svg width="100%" height="100%"/>';
+  t('SVG sans viewBox complété, les autres intacts : ' + f, fn(nu).includes('<svg viewBox="0 0 480 360" xmlns') && fn(deja) === deja && fn(pour) === pour && fn('') === '');
+}
+const c1 = d.defaultTilemap('u', 'U'); c1.cells.fill(-1); c1.cells[25] = 2; const n1 = d.occluders([c1]).length, c2 = JSON.parse(JSON.stringify(c1)); c2.cells[25] = -1;
+t('une carte copiée a ses propres ombres, rien de calculé dans la carte', n1 > 0 && d.occluders([c2]).length === 0 && !Object.keys(c1).some(k => k.startsWith('_')));
 console.log(`${ok} réussis, ${bad} ratés`); process.exit(bad ? 1 : 0);
