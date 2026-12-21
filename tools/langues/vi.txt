@@ -1506,3 +1506,111 @@
 1505|Đã tạo cảnh: {0}. Script của cảnh được dùng chung; đổi màn trong trò chơi bằng go to scene [{1}].
 1506|nói
 1507|nghĩ
+1508|Trình dựng đấu trường
+1509|Dựng đấu trường 3D chỉ với một cú nhấp: sàn, tường, thùng, cột và dốc, với kích thước và màu bạn chọn.
+1510|Đấu trường
+1511|Trình dựng đấu trường: dựng đấu trường 3D
+1512|Dựng đấu trường…
+1513|plugin này hoạt động trong dự án 3D.
+1514|Chiều cao tường (m)
+1515|Thùng
+1516|Cột
+1517|Dốc
+1518|Màu sàn
+1519|Màu tường
+1520|Màu thùng
+1521|Dựng đấu trường
+1522|Dựng
+1523|Đã dựng đấu trường {0} m.
+1524|Ctrl+Z để hoàn tác.
+1525|Đã dựng đấu trường.
+1526|Trình kiểm tra bản dựng
+1527|Tìm những gì làm hỏng bản dựng (tệp thiếu, tên trùng, script trống) và sửa chỉ với một cú nhấp. Cũng kiểm tra dự án trước mỗi lần xuất.
+1528|Kiểm tra
+1529|Trình kiểm tra bản dựng: tìm lỗi của dự án
+1530|{0}: tệp “{1}” không còn tồn tại.
+1531|Script của cảnh: tệp “{0}” không còn tồn tại.
+1532|Phông nền của cảnh
+1533|“{0}” không có trang phục nào: nó sẽ vô hình.
+1534|Hai đối tượng có tên “{0}”: chỉ đối tượng đầu tiên chạy script.
+1535|Script “{0}” không gắn với đối tượng nào.
+1536|Script “{0}” trống.
+1537|Không có vấn đề: dự án sẵn sàng để xuất.
+1538|Không tìm thấy vấn đề nào. Dự án đã sẵn sàng.
+1539|Vấn đề tìm thấy: {0}.
+1540|Có thể tự động sửa: {0}.
+1541|Chặn
+1542|(sửa được)
+1543|Sửa
+1544|Vấn đề đã sửa: {0}.
+1545|Mê cung
+1546|Dựng mê cung 3D luôn có lời giải, với điểm xuất phát và đích. Một số luôn cho cùng một mê cung.
+1547|Dựng mê cung…
+1548|Dựng mê cung
+1549|Số ô theo chiều rộng
+1550|Số ô theo chiều dài
+1551|Độ rộng lối đi (m)
+1552|Số của mê cung
+1553|đã dựng mê cung số {0} ({1} bức tường).
+1554|Điểm xuất phát màu xanh lá, đích màu đỏ.
+1555|Thiên nhiên: địa hình và rừng
+1556|Tạo địa hình chân thực (địa thế do nước bào mòn, bãi biển, núi, đảo giữa đại dương) và trồng rừng cây chân thực lay động theo gió: sồi, bạch dương, thông, linh sam và cọ, tùy theo độ cao.
+1557|Thiên nhiên: tạo địa hình chân thực
+1558|Thiên nhiên: trồng rừng trên địa hình
+1559|Rừng
+1560|Tạo địa hình chân thực…
+1561|Trồng rừng…
+1562|Đảo có bãi biển
+1563|Sa mạc cồn cát
+1564|Chiều cao tối đa (m)
+1565|Xói mòn do mưa
+1566|Không có
+1567|Nhẹ
+1568|Mạnh
+1569|Đại dương xung quanh
+1570|Trồng rừng
+1571|Số cây
+1572|Tính toán xói mòn mất vài giây. Ctrl+Z hoàn tác tất cả.
+1573|Địa hình chân thực
+1574|Tạo
+1575|Đang tính địa thế và xói mòn…
+1576|Đã tạo địa hình {0} m.
+1577|Bật “Bầu trời chân thực” (Thiên nhiên) để có mặt trời, mây và sóng trên bãi biển.
+1578|Đã tạo địa hình.
+1579|Trước tiên hãy thêm địa hình (hoặc tạo bằng plugin này).
+1580|Cọ gần bãi biển, sồi và bạch dương ở đồng bằng, thông và linh sam trên cao. Không có cây trên dốc đứng hay dưới nước.
+1581|Trồng
+1582|Không có chỗ trồng cây trên địa hình này.
+1583|Cây đã trồng: {0}.
+1584|Đã trồng rừng.
+1585|Rải
+1586|Rải các bản sao của đối tượng đã chọn trên một vùng: đá, cây, thùng. Góc và kích thước ngẫu nhiên, giữ khoảng cách tối thiểu, đặt trên địa hình nếu có.
+1587|Rải đối tượng đã chọn…
+1588|Rải “{0}”
+1589|Bản sao
+1590|Bán kính vùng (m)
+1591|Khoảng cách tối thiểu (m)
+1592|Kích thước nhỏ nhất
+1593|Kích thước lớn nhất
+1594|Xoay ngẫu nhiên
+1595|Số ngẫu nhiên
+1596|{0} bản sao trên {1}: vùng quá nhỏ để giữ khoảng cách này.
+1597|Đã đặt {0} bản sao.
+1598|trước tiên hãy chọn một đối tượng trong cảnh.
+1599|hãy chọn một đối tượng không nằm trong đối tượng khác.
+1600|Bản sao hàng loạt
+1601|Lặp lại đối tượng đã chọn theo hàng, lưới hoặc vòng tròn: hàng rào, cột, dãy đèn đường, cầu thang.
+1602|Lặp lại đối tượng đã chọn…
+1603|Cách sắp xếp
+1604|Lặp lại “{0}”
+1605|Số lượng (kể cả bản gốc)
+1606|Hàng (lưới)
+1607|Khoảng cách X (m)
+1608|Khoảng cách Y (m)
+1609|Khoảng cách Z (m)
+1610|Bán kính (vòng tròn, m)
+1611|Lặp lại
+1612|Tối đa 600 bản sao trong một lưới.
+1613|Đã thêm {0} bản sao.
+1614|Đường thẳng
+1615|Vòng tròn

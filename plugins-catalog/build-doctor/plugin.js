@@ -20,21 +20,21 @@ export function activate(api) {
     };
 
     if (api.project.type === '3d') {
-      missing(scene.worldScript, 'Script du monde', s => { s.worldScript = ''; });
+      missing(scene.worldScript, 'Script de la scène', s => { s.worldScript = ''; });
       for (const o of scene.objects) {
         const id = o.id;
         missing(o.script, `« ${o.name} »`, s => { find(s, id).script = ''; });
-        missing(o.model, `« ${o.name} » (modèle 3D)`, s => { find(s, id).model = ''; });
-        if (o.mesh) missing(o.mesh.texture, `« ${o.name} » (texture)`, s => { find(s, id).mesh.texture = ''; });
+        missing(o.model, `« ${o.name} »`, s => { find(s, id).model = ''; });
+        if (o.mesh) missing(o.mesh.texture, `« ${o.name} »`, s => { find(s, id).mesh.texture = ''; });
       }
     } else if (scene.stage) {
       missing(scene.stage.script, 'Script de la scène', s => { s.stage.script = ''; });
-      for (const rel of scene.stage.backdrops || []) missing(rel, 'Arrière-plan', s => { s.stage.backdrops = s.stage.backdrops.filter(r => r !== rel); });
+      for (const rel of scene.stage.backdrops || []) missing(rel, 'Arrière-plan de la scène', s => { s.stage.backdrops = s.stage.backdrops.filter(r => r !== rel); });
       for (const o of scene.objects) {
         const id = o.id;
         missing(o.script, `« ${o.name} »`, s => { find(s, id).script = ''; });
-        for (const rel of o.costumes || []) missing(rel, `« ${o.name} » (costume)`, s => { const t = find(s, id); t.costumes = t.costumes.filter(r => r !== rel); });
-        for (const rel of o.sounds || []) missing(rel, `« ${o.name} » (son)`, s => { const t = find(s, id); t.sounds = t.sounds.filter(r => r !== rel); });
+        for (const rel of o.costumes || []) missing(rel, `« ${o.name} »`, s => { const t = find(s, id); t.costumes = t.costumes.filter(r => r !== rel); });
+        for (const rel of o.sounds || []) missing(rel, `« ${o.name} »`, s => { const t = find(s, id); t.sounds = t.sounds.filter(r => r !== rel); });
         if (o.costumes && !o.costumes.filter(r => files.has(r)).length) problems.push({ blocking: true, message: `« ${o.name} » n'a aucun costume : il sera invisible.` });
       }
     }
@@ -67,14 +67,14 @@ export function activate(api) {
     }
     const fixable = problems.filter(p => p.fix);
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    const html = `<p class="in-note" style="font-size:13px">${problems.length} problème${problems.length > 1 ? 's' : ''} trouvé${problems.length > 1 ? 's' : ''}${fixable.length ? `, dont ${fixable.length} réparable${fixable.length > 1 ? 's' : ''} automatiquement` : ''}.</p>
+    const html = `<p class="in-note" style="font-size:13px"><span>Problèmes trouvés : ${problems.length}.</span>${fixable.length ? ` <span>Réparables automatiquement : ${fixable.length}.</span>` : ''}</p>
       <ul class="pl-problems">${problems.map(p => `<li>${p.blocking ? '<b>Bloquant</b> ' : ''}${esc(p.message)}${p.fix ? ' <i>(réparable)</i>' : ''}</li>`).join('')}</ul>`;
     for (const p of problems) (p.blocking ? api.console.error : api.console.warn)(p.message);
     const ok = await api.ui.dialog('Vérificateur de build', html, { ok: fixable.length ? 'Réparer' : 'Fermer', cancel: fixable.length ? 'Plus tard' : '' });
     if (!ok || !fixable.length) return;
     await api.scene.update(scene => { for (const p of fixable) p.fix(scene); });
-    api.console.ok(`${fixable.length} problème${fixable.length > 1 ? 's' : ''} réparé${fixable.length > 1 ? 's' : ''}. Ctrl+Z pour annuler.`);
-    api.ui.toast(`${fixable.length} réparation${fixable.length > 1 ? 's' : ''} faite${fixable.length > 1 ? 's' : ''}.`);
+    api.console.ok(`Problèmes réparés : ${fixable.length}. Ctrl+Z pour annuler.`);
+    api.ui.toast(`Problèmes réparés : ${fixable.length}.`);
   }
 }
 

@@ -1506,3 +1506,111 @@
 1505|Szene erstellt: {0}. Das Szenenskript wird geteilt; wechsle im Spiel das Level mit go to scene [{1}].
 1506|sagt
 1507|denkt
+1508|Arena-Baukasten
+1509|Baut eine 3D-Arena mit einem Klick: Boden, Wände, Kisten, Säulen und Rampen, in den Größen und Farben deiner Wahl.
+1510|Arena
+1511|Arena-Baukasten: eine 3D-Arena bauen
+1512|Arena bauen…
+1513|dieses Plugin funktioniert in 3D-Projekten.
+1514|Höhe der Wände (m)
+1515|Kisten
+1516|Säulen
+1517|Rampen
+1518|Farbe des Bodens
+1519|Farbe der Wände
+1520|Farbe der Kisten
+1521|Arena bauen
+1522|Bauen
+1523|Arena mit {0} m gebaut.
+1524|Strg+Z zum Rückgängigmachen.
+1525|Arena gebaut.
+1526|Build-Prüfer
+1527|Findet, was einen Build kaputt macht (fehlende Dateien, doppelte Namen, leere Skripte), und behebt es mit einem Klick. Prüft das Projekt auch vor jedem Export.
+1528|Prüfen
+1529|Build-Prüfer: Probleme im Projekt suchen
+1530|{0}: Die Datei „{1}“ gibt es nicht mehr.
+1531|Szenenskript: Die Datei „{0}“ gibt es nicht mehr.
+1532|Hintergrund der Szene
+1533|„{0}“ hat kein Kostüm: Es wird unsichtbar sein.
+1534|Zwei Objekte heißen „{0}“: Nur das erste führt sein Skript aus.
+1535|Das Skript „{0}“ ist keinem Objekt zugewiesen.
+1536|Das Skript „{0}“ ist leer.
+1537|Keine Probleme: Das Projekt ist bereit zum Exportieren.
+1538|Keine Probleme gefunden. Das Projekt ist bereit.
+1539|Gefundene Probleme: {0}.
+1540|Automatisch behebbar: {0}.
+1541|Blockierend
+1542|(behebbar)
+1543|Beheben
+1544|Behobene Probleme: {0}.
+1545|Labyrinth
+1546|Baut ein 3D-Labyrinth, das immer eine Lösung hat, mit Start und Ziel. Eine Nummer ergibt immer dasselbe Labyrinth.
+1547|Labyrinth bauen…
+1548|Labyrinth bauen
+1549|Felder in der Breite
+1550|Felder in der Länge
+1551|Breite der Gänge (m)
+1552|Nummer des Labyrinths
+1553|Labyrinth Nr. {0} gebaut ({1} Wände).
+1554|Der Start ist grün, das Ziel ist rot.
+1555|Natur: Gelände und Wälder
+1556|Erzeugt ein realistisches Gelände (vom Wasser geformtes Relief, Strände, Berge, Insel mit Ozean) und pflanzt einen Wald aus realistischen Bäumen, die sich im Wind bewegen: Eichen, Birken, Kiefern, Tannen und Palmen, je nach Höhe.
+1557|Natur: realistisches Gelände erzeugen
+1558|Natur: einen Wald auf das Gelände pflanzen
+1559|Wald
+1560|Realistisches Gelände erzeugen…
+1561|Wald pflanzen…
+1562|Insel mit Stränden
+1563|Dünenwüste
+1564|Maximale Höhe (m)
+1565|Erosion durch Regen
+1566|Keine
+1567|Sanft
+1568|Stark
+1569|Ozean ringsum
+1570|Wald pflanzen
+1571|Anzahl der Bäume
+1572|Die Berechnung der Erosion dauert einige Sekunden. Strg+Z macht alles rückgängig.
+1573|Realistisches Gelände
+1574|Erzeugen
+1575|Relief und Erosion werden berechnet…
+1576|Gelände mit {0} m erzeugt.
+1577|Aktiviere „Realistischer Himmel“ (Natur) für die Sonne, die Wolken und die Wellen am Strand.
+1578|Gelände erzeugt.
+1579|Füge zuerst ein Gelände hinzu (oder erzeuge eines mit diesem Plugin).
+1580|Palmen an den Stränden, Eichen und Birken in den Ebenen, Kiefern und Tannen in der Höhe. Keine Bäume an steilen Hängen oder im Wasser.
+1581|Pflanzen
+1582|Auf diesem Gelände ist kein Platz für Bäume.
+1583|Gepflanzte Bäume: {0}.
+1584|Wald gepflanzt.
+1585|Verstreuen
+1586|Verstreut Kopien des ausgewählten Objekts in einem Bereich: Felsen, Pflanzen, Kisten. Zufälliger Winkel und zufällige Größe, Mindestabstand eingehalten, auf dem Gelände abgestellt, falls vorhanden.
+1587|Ausgewähltes Objekt verstreuen…
+1588|„{0}“ verstreuen
+1589|Kopien
+1590|Radius des Bereichs (m)
+1591|Mindestabstand (m)
+1592|Kleinste Größe
+1593|Größte Größe
+1594|Zufällig drehen
+1595|Zufallsnummer
+1596|{0} von {1} Kopien: Der Bereich ist zu klein, um diesen Abstand einzuhalten.
+1597|{0} Kopien platziert.
+1598|wähle zuerst ein Objekt in der Szene aus.
+1599|wähle ein Objekt, das nicht in einem anderen liegt.
+1600|Kopien in Serie
+1601|Wiederholt das ausgewählte Objekt in einer Linie, einem Raster oder einem Kreis: Zäune, Säulen, Laternenreihen, Treppen.
+1602|Ausgewähltes Objekt wiederholen…
+1603|Anordnung
+1604|„{0}“ wiederholen
+1605|Anzahl (mit dem Original)
+1606|Reihen (Raster)
+1607|Abstand X (m)
+1608|Abstand Y (m)
+1609|Abstand Z (m)
+1610|Radius (Kreis, m)
+1611|Wiederholen
+1612|Höchstens 600 Kopien in einem Raster.
+1613|{0} Kopien hinzugefügt.
+1614|Linie
+1615|Kreis

@@ -1506,3 +1506,111 @@
 1505|Cena criada: {0}. O script da cena é compartilhado; mude de nível no jogo com go to scene [{1}].
 1506|diz
 1507|pensa
+1508|Construtor de arenas
+1509|Constrói uma arena 3D em um clique: chão, paredes, caixas, pilares e rampas, com os tamanhos e as cores que você escolher.
+1510|Arena
+1511|Construtor de arenas: construir uma arena 3D
+1512|Construir uma arena…
+1513|este plugin funciona em projetos 3D.
+1514|Altura das paredes (m)
+1515|Caixas
+1516|Pilares
+1517|Rampas
+1518|Cor do chão
+1519|Cor das paredes
+1520|Cor das caixas
+1521|Construir uma arena
+1522|Construir
+1523|Arena de {0} m construída.
+1524|Ctrl+Z para desfazer.
+1525|Arena construída.
+1526|Verificador de compilação
+1527|Procura o que quebra uma compilação (arquivos em falta, nomes repetidos, scripts vazios) e corrige em um clique. Também verifica o projeto antes de cada exportação.
+1528|Verificar
+1529|Verificador de compilação: procurar problemas do projeto
+1530|{0}: o arquivo “{1}” não existe mais.
+1531|Script da cena: o arquivo “{0}” não existe mais.
+1532|Plano de fundo da cena
+1533|“{0}” não tem nenhuma fantasia: ficará invisível.
+1534|Dois objetos se chamam “{0}”: só o primeiro executa o seu script.
+1535|O script “{0}” não está ligado a nenhum objeto.
+1536|O script “{0}” está vazio.
+1537|Nenhum problema: o projeto está pronto para exportar.
+1538|Nenhum problema encontrado. O projeto está pronto.
+1539|Problemas encontrados: {0}.
+1540|Podem ser corrigidos automaticamente: {0}.
+1541|Bloqueia
+1542|(corrigível)
+1543|Corrigir
+1544|Problemas corrigidos: {0}.
+1545|Labirinto
+1546|Constrói um labirinto 3D que sempre tem solução, com uma partida e uma chegada. Um número dá sempre o mesmo labirinto.
+1547|Construir um labirinto…
+1548|Construir um labirinto
+1549|Casas na largura
+1550|Casas no comprimento
+1551|Largura dos corredores (m)
+1552|Número do labirinto
+1553|labirinto n.º {0} construído ({1} paredes).
+1554|A partida é verde, a chegada é vermelha.
+1555|Natureza: terrenos e florestas
+1556|Gera um terreno realista (relevo escavado pela água, praias, montanhas, ilha com oceano) e planta uma floresta de árvores realistas que se movem com o vento: carvalhos, bétulas, pinheiros, abetos e palmeiras, escolhidos pela altitude.
+1557|Natureza: gerar um terreno realista
+1558|Natureza: plantar uma floresta no terreno
+1559|Floresta
+1560|Gerar um terreno realista…
+1561|Plantar uma floresta…
+1562|Ilha com praias
+1563|Deserto de dunas
+1564|Altura máxima (m)
+1565|Erosão pela chuva
+1566|Nenhuma
+1567|Suave
+1568|Forte
+1569|Oceano em volta
+1570|Plantar uma floresta
+1571|Número de árvores
+1572|O cálculo da erosão leva alguns segundos. Ctrl+Z desfaz tudo.
+1573|Terreno realista
+1574|Gerar
+1575|Calculando o relevo e a erosão…
+1576|Terreno de {0} m gerado.
+1577|Ative “Céu realista” (Natureza) para o sol, as nuvens e as ondas na praia.
+1578|Terreno gerado.
+1579|Adicione primeiro um terreno (ou gere um com este plugin).
+1580|Palmeiras perto das praias, carvalhos e bétulas nas planícies, pinheiros e abetos em altitude. Sem árvores em encostas íngremes nem na água.
+1581|Plantar
+1582|Não há lugar para árvores neste terreno.
+1583|Árvores plantadas: {0}.
+1584|Floresta plantada.
+1585|Espalhar
+1586|Espalha cópias do objeto selecionado em uma área: rochas, plantas, caixas. Ângulo e tamanho ao acaso, distância mínima respeitada, apoiadas no terreno se houver um.
+1587|Espalhar o objeto selecionado…
+1588|Espalhar “{0}”
+1589|Cópias
+1590|Raio da área (m)
+1591|Distância mínima (m)
+1592|Menor tamanho
+1593|Maior tamanho
+1594|Girar ao acaso
+1595|Número do sorteio
+1596|{0} cópias de {1}: a área é pequena demais para manter esta distância.
+1597|{0} cópias colocadas.
+1598|primeiro selecione um objeto na cena.
+1599|escolha um objeto que não esteja dentro de outro.
+1600|Cópias em série
+1601|Repete o objeto selecionado em linha, em grade ou em círculo: cercas, pilares, fileiras de postes, escadas.
+1602|Repetir o objeto selecionado…
+1603|Disposição
+1604|Repetir “{0}”
+1605|Quantidade (com o original)
+1606|Fileiras (grade)
+1607|Espaço X (m)
+1608|Espaço Y (m)
+1609|Espaço Z (m)
+1610|Raio (círculo, m)
+1611|Repetir
+1612|No máximo 600 cópias em uma grade.
+1613|{0} cópias adicionadas.
+1614|Linha
+1615|Círculo

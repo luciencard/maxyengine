@@ -1506,3 +1506,111 @@
 1505|Escena creada: {0}. El script de la escena es compartido; cambia de nivel en el juego con go to scene [{1}].
 1506|dice
 1507|piensa
+1508|Constructor de arenas
+1509|Construye una arena 3D con un clic: suelo, muros, cajas, pilares y rampas, con los tamaños y colores que elijas.
+1510|Arena
+1511|Constructor de arenas: construir una arena 3D
+1512|Construir una arena…
+1513|este plugin funciona en proyectos 3D.
+1514|Altura de los muros (m)
+1515|Cajas
+1516|Pilares
+1517|Rampas
+1518|Color del suelo
+1519|Color de los muros
+1520|Color de las cajas
+1521|Construir una arena
+1522|Construir
+1523|Arena de {0} m construida.
+1524|Ctrl+Z para deshacer.
+1525|Arena construida.
+1526|Verificador de compilación
+1527|Busca lo que rompe una compilación (archivos que faltan, nombres repetidos, scripts vacíos) y lo corrige con un clic. También revisa el proyecto antes de cada exportación.
+1528|Verificar
+1529|Verificador de compilación: buscar problemas del proyecto
+1530|{0}: el archivo «{1}» ya no existe.
+1531|Script de la escena: el archivo «{0}» ya no existe.
+1532|Fondo de la escena
+1533|«{0}» no tiene ningún disfraz: será invisible.
+1534|Dos objetos se llaman «{0}»: solo el primero ejecuta su script.
+1535|El script «{0}» no está unido a ningún objeto.
+1536|El script «{0}» está vacío.
+1537|Ningún problema: el proyecto está listo para exportar.
+1538|No se ha encontrado ningún problema. El proyecto está listo.
+1539|Problemas encontrados: {0}.
+1540|Se pueden reparar automáticamente: {0}.
+1541|Bloquea
+1542|(reparable)
+1543|Reparar
+1544|Problemas reparados: {0}.
+1545|Laberinto
+1546|Construye un laberinto 3D que siempre tiene solución, con una salida y una meta. Un número da siempre el mismo laberinto.
+1547|Construir un laberinto…
+1548|Construir un laberinto
+1549|Casillas a lo ancho
+1550|Casillas a lo largo
+1551|Ancho de los pasillos (m)
+1552|Número del laberinto
+1553|laberinto n.º {0} construido ({1} muros).
+1554|La salida es verde, la meta es roja.
+1555|Naturaleza: terrenos y bosques
+1556|Genera un terreno realista (relieve excavado por el agua, playas, montañas, isla con océano) y planta un bosque de árboles realistas que se mueven con el viento: robles, abedules, pinos, abetos y palmeras, elegidos según la altitud.
+1557|Naturaleza: generar un terreno realista
+1558|Naturaleza: plantar un bosque en el terreno
+1559|Bosque
+1560|Generar un terreno realista…
+1561|Plantar un bosque…
+1562|Isla con playas
+1563|Desierto de dunas
+1564|Altura máxima (m)
+1565|Erosión por la lluvia
+1566|Ninguna
+1567|Suave
+1568|Fuerte
+1569|Océano alrededor
+1570|Plantar un bosque
+1571|Número de árboles
+1572|El cálculo de la erosión tarda unos segundos. Ctrl+Z lo deshace todo.
+1573|Terreno realista
+1574|Generar
+1575|Calculando el relieve y la erosión…
+1576|Terreno de {0} m generado.
+1577|Activa «Cielo realista» (Naturaleza) para el sol, las nubes y las olas en la playa.
+1578|Terreno generado.
+1579|Añade primero un terreno (o genera uno con este plugin).
+1580|Palmeras cerca de las playas, robles y abedules en las llanuras, pinos y abetos en altura. Sin árboles en las pendientes fuertes ni en el agua.
+1581|Plantar
+1582|No hay sitio para árboles en este terreno.
+1583|Árboles plantados: {0}.
+1584|Bosque plantado.
+1585|Esparcir
+1586|Esparce copias del objeto seleccionado en una zona: rocas, plantas, cajas. Ángulo y tamaño al azar, distancia mínima respetada, apoyadas en el terreno si lo hay.
+1587|Esparcir el objeto seleccionado…
+1588|Esparcir «{0}»
+1589|Copias
+1590|Radio de la zona (m)
+1591|Distancia mínima (m)
+1592|Tamaño más pequeño
+1593|Tamaño más grande
+1594|Girar al azar
+1595|Número del sorteo
+1596|{0} copias de {1}: la zona es demasiado pequeña para mantener esta distancia.
+1597|{0} copias colocadas.
+1598|primero selecciona un objeto en la escena.
+1599|elige un objeto que no esté dentro de otro.
+1600|Copias en serie
+1601|Repite el objeto seleccionado en línea, en cuadrícula o en círculo: vallas, pilares, filas de farolas, escaleras.
+1602|Repetir el objeto seleccionado…
+1603|Disposición
+1604|Repetir «{0}»
+1605|Cantidad (con el original)
+1606|Filas (cuadrícula)
+1607|Separación X (m)
+1608|Separación Y (m)
+1609|Separación Z (m)
+1610|Radio (círculo, m)
+1611|Repetir
+1612|600 copias como máximo en una cuadrícula.
+1613|{0} copias añadidas.
+1614|Línea
+1615|Círculo

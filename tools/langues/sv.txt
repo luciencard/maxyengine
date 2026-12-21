@@ -1506,3 +1506,111 @@
 1505|Scen skapad: {0}. Scenens skript är gemensamt; byt nivå i spelet med go to scene [{1}].
 1506|säger
 1507|tänker
+1508|Arenabyggare
+1509|Bygger en 3D-arena med ett klick: golv, väggar, lådor, pelare och ramper, i de storlekar och färger du väljer.
+1510|Arena
+1511|Arenabyggare: bygg en 3D-arena
+1512|Bygg en arena…
+1513|det här tillägget fungerar i 3D-projekt.
+1514|Väggarnas höjd (m)
+1515|Lådor
+1516|Pelare
+1517|Ramper
+1518|Golvets färg
+1519|Väggarnas färg
+1520|Lådornas färg
+1521|Bygg en arena
+1522|Bygg
+1523|Arena på {0} m byggd.
+1524|Ctrl+Z för att ångra.
+1525|Arenan är byggd.
+1526|Byggkontroll
+1527|Letar efter det som förstör ett bygge (saknade filer, dubbla namn, tomma skript) och rättar det med ett klick. Kontrollerar även projektet före varje export.
+1528|Kontrollera
+1529|Byggkontroll: leta efter problem i projektet
+1530|{0}: filen ”{1}” finns inte längre.
+1531|Scenens skript: filen ”{0}” finns inte längre.
+1532|Scenens bakgrund
+1533|”{0}” har ingen klädsel: det blir osynligt.
+1534|Två objekt heter ”{0}”: bara det första kör sitt skript.
+1535|Skriptet ”{0}” är inte kopplat till något objekt.
+1536|Skriptet ”{0}” är tomt.
+1537|Inga problem: projektet är redo att exporteras.
+1538|Inga problem hittades. Projektet är redo.
+1539|Hittade problem: {0}.
+1540|Kan rättas automatiskt: {0}.
+1541|Blockerande
+1542|(kan rättas)
+1543|Rätta
+1544|Rättade problem: {0}.
+1545|Labyrint
+1546|Bygger en 3D-labyrint som alltid har en lösning, med start och mål. Ett nummer ger alltid samma labyrint.
+1547|Bygg en labyrint…
+1548|Bygg en labyrint
+1549|Rutor på bredden
+1550|Rutor på längden
+1551|Gångarnas bredd (m)
+1552|Labyrintens nummer
+1553|labyrint nr {0} byggd ({1} väggar).
+1554|Starten är grön, målet är rött.
+1555|Natur: terränger och skogar
+1556|Skapar en realistisk terräng (relief formad av vatten, stränder, berg, ö med hav) och planterar en skog av realistiska träd som rör sig i vinden: ekar, björkar, tallar, granar och palmer, valda efter höjd.
+1557|Natur: skapa en realistisk terräng
+1558|Natur: plantera en skog på terrängen
+1559|Skog
+1560|Skapa en realistisk terräng…
+1561|Plantera en skog…
+1562|Ö med stränder
+1563|Öken med dyner
+1564|Maxhöjd (m)
+1565|Erosion av regn
+1566|Ingen
+1567|Mild
+1568|Stark
+1569|Hav runt om
+1570|Plantera en skog
+1571|Antal träd
+1572|Beräkningen av erosionen tar några sekunder. Ctrl+Z ångrar allt.
+1573|Realistisk terräng
+1574|Skapa
+1575|Reliefen och erosionen beräknas…
+1576|Terräng på {0} m skapad.
+1577|Slå på ”Realistisk himmel” (Natur) för solen, molnen och vågorna på stranden.
+1578|Terrängen är skapad.
+1579|Lägg först till en terräng (eller skapa en med det här tillägget).
+1580|Palmer vid stränderna, ekar och björkar på slätterna, tallar och granar på höjden. Inga träd i branta sluttningar eller i vattnet.
+1581|Plantera
+1582|Det finns ingen plats för träd på den här terrängen.
+1583|Planterade träd: {0}.
+1584|Skogen är planterad.
+1585|Sprid ut
+1586|Sprider ut kopior av det valda objektet över ett område: stenar, växter, lådor. Slumpad vinkel och storlek, minsta avstånd respekteras, placerade på terrängen om det finns en.
+1587|Sprid ut det valda objektet…
+1588|Sprid ut ”{0}”
+1589|Kopior
+1590|Områdets radie (m)
+1591|Minsta avstånd (m)
+1592|Minsta storlek
+1593|Största storlek
+1594|Rotera slumpmässigt
+1595|Slumpnummer
+1596|{0} av {1} kopior: området är för litet för att hålla det här avståndet.
+1597|{0} kopior placerade.
+1598|välj först ett objekt i scenen.
+1599|välj ett objekt som inte ligger i ett annat.
+1600|Kopior i serie
+1601|Upprepar det valda objektet i en linje, ett rutnät eller en cirkel: staket, pelare, rader av gatlyktor, trappor.
+1602|Upprepa det valda objektet…
+1603|Placering
+1604|Upprepa ”{0}”
+1605|Antal (med originalet)
+1606|Rader (rutnät)
+1607|Avstånd X (m)
+1608|Avstånd Y (m)
+1609|Avstånd Z (m)
+1610|Radie (cirkel, m)
+1611|Upprepa
+1612|Högst 600 kopior i ett rutnät.
+1613|{0} kopior tillagda.
+1614|Linje
+1615|Cirkel

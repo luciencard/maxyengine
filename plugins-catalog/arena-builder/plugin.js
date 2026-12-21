@@ -6,7 +6,7 @@ export function activate(api) {
   api.ui.addMenuItem({ label: 'Construire une arène…', icon: 'hammer', onClick: () => open() });
 
   async function open() {
-    if (api.project.type !== '3d') return api.ui.toast('Ce plugin marche dans les projets 3D.', true);
+    if (api.project.type !== '3d') return api.ui.toast('ce plugin marche dans les projets 3D.', true);
     const last = api.storage.get('settings', { size: 40, height: 3, crates: 12, pillars: 4, ramps: true, floor: '#5b6b7f', walls: '#3f4a5c', crate: '#c98a4b' });
     const field = (k, label, html) => `<label style="display:grid;grid-template-columns:150px 1fr;align-items:center;gap:8px;margin:6px 0;font-size:13px">${label}${html}</label>`;
     const html =

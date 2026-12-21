@@ -1506,3 +1506,111 @@
 1505|Scéna vytvořena: {0}. Skript scény je společný; úroveň ve hře změníš pomocí go to scene [{1}].
 1506|říká
 1507|myslí si
+1508|Stavitel arén
+1509|Postaví 3D arénu jedním kliknutím: podlahu, zdi, bedny, sloupy a rampy ve velikostech a barvách podle tvého výběru.
+1510|Aréna
+1511|Stavitel arén: postavit 3D arénu
+1512|Postavit arénu…
+1513|tento plugin funguje v 3D projektech.
+1514|Výška zdí (m)
+1515|Bedny
+1516|Sloupy
+1517|Rampy
+1518|Barva podlahy
+1519|Barva zdí
+1520|Barva beden
+1521|Postavit arénu
+1522|Postavit
+1523|Aréna {0} m postavena.
+1524|Ctrl+Z pro vrácení.
+1525|Aréna postavena.
+1526|Kontrola sestavení
+1527|Hledá, co sestavení rozbíjí (chybějící soubory, stejné názvy, prázdné skripty), a opraví to jedním kliknutím. Projekt kontroluje i před každým exportem.
+1528|Zkontrolovat
+1529|Kontrola sestavení: hledat problémy projektu
+1530|{0}: soubor „{1}“ už neexistuje.
+1531|Skript scény: soubor „{0}“ už neexistuje.
+1532|Pozadí scény
+1533|„{0}“ nemá žádný kostým: bude neviditelný.
+1534|Dva objekty se jmenují „{0}“: svůj skript spustí jen první.
+1535|Skript „{0}“ není připojen k žádnému objektu.
+1536|Skript „{0}“ je prázdný.
+1537|Žádné problémy: projekt je připraven k exportu.
+1538|Nebyly nalezeny žádné problémy. Projekt je připraven.
+1539|Nalezené problémy: {0}.
+1540|Lze opravit automaticky: {0}.
+1541|Blokující
+1542|(opravitelné)
+1543|Opravit
+1544|Opravené problémy: {0}.
+1545|Bludiště
+1546|Postaví 3D bludiště, které má vždy řešení, se startem a cílem. Stejné číslo dá vždy stejné bludiště.
+1547|Postavit bludiště…
+1548|Postavit bludiště
+1549|Políčka na šířku
+1550|Políčka na délku
+1551|Šířka chodeb (m)
+1552|Číslo bludiště
+1553|bludiště č. {0} postaveno (zdí: {1}).
+1554|Start je zelený, cíl je červený.
+1555|Příroda: terény a lesy
+1556|Vytvoří realistický terén (reliéf vymletý vodou, pláže, hory, ostrov s oceánem) a vysadí les realistických stromů, které se hýbou ve větru: duby, břízy, borovice, jedle a palmy podle nadmořské výšky.
+1557|Příroda: vytvořit realistický terén
+1558|Příroda: vysadit les na terén
+1559|Les
+1560|Vytvořit realistický terén…
+1561|Vysadit les…
+1562|Ostrov s plážemi
+1563|Poušť s dunami
+1564|Maximální výška (m)
+1565|Eroze deštěm
+1566|Žádná
+1567|Mírná
+1568|Silná
+1569|Oceán kolem
+1570|Vysadit les
+1571|Počet stromů
+1572|Výpočet eroze trvá několik sekund. Ctrl+Z vrátí všechno.
+1573|Realistický terén
+1574|Vytvořit
+1575|Výpočet reliéfu a eroze…
+1576|Terén {0} m vytvořen.
+1577|Zapni „Realistická obloha“ (Příroda) pro slunce, mraky a vlny na pláži.
+1578|Terén vytvořen.
+1579|Nejdřív přidej terén (nebo ho vytvoř tímto pluginem).
+1580|Palmy u pláží, duby a břízy v nížinách, borovice a jedle ve výškách. Žádné stromy na prudkých svazích ani ve vodě.
+1581|Vysadit
+1582|Na tomto terénu není místo pro stromy.
+1583|Vysazené stromy: {0}.
+1584|Les vysazen.
+1585|Rozházet
+1586|Rozhází kopie vybraného objektu po oblasti: skály, rostliny, bedny. Náhodný úhel a velikost, dodržená minimální vzdálenost, položené na terén, pokud existuje.
+1587|Rozházet vybraný objekt…
+1588|Rozházet „{0}“
+1589|Kopie
+1590|Poloměr oblasti (m)
+1591|Minimální vzdálenost (m)
+1592|Nejmenší velikost
+1593|Největší velikost
+1594|Náhodně otáčet
+1595|Číslo losování
+1596|Kopie: {0} z {1}. Oblast je na tuto vzdálenost příliš malá.
+1597|Umístěné kopie: {0}.
+1598|nejdřív vyber objekt ve scéně.
+1599|vyber objekt, který není uvnitř jiného.
+1600|Kopie v řadě
+1601|Opakuje vybraný objekt v řadě, mřížce nebo kruhu: ploty, sloupy, řady lamp, schody.
+1602|Opakovat vybraný objekt…
+1603|Uspořádání
+1604|Opakovat „{0}“
+1605|Počet (s originálem)
+1606|Řady (mřížka)
+1607|Rozestup X (m)
+1608|Rozestup Y (m)
+1609|Rozestup Z (m)
+1610|Poloměr (kruh, m)
+1611|Opakovat
+1612|Nejvýše 600 kopií v mřížce.
+1613|Přidané kopie: {0}.
+1614|Řada
+1615|Kruh

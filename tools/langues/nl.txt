@@ -1506,3 +1506,111 @@
 1505|Scène gemaakt: {0}. Het script van de scène is gedeeld; wissel in het spel van level met go to scene [{1}].
 1506|zegt
 1507|denkt
+1508|Arenabouwer
+1509|Bouwt met één klik een 3D-arena: vloer, muren, kisten, pilaren en hellingen, in de maten en kleuren die jij kiest.
+1510|Arena
+1511|Arenabouwer: een 3D-arena bouwen
+1512|Arena bouwen…
+1513|deze plug-in werkt in 3D-projecten.
+1514|Hoogte van de muren (m)
+1515|Kisten
+1516|Pilaren
+1517|Hellingen
+1518|Kleur van de vloer
+1519|Kleur van de muren
+1520|Kleur van de kisten
+1521|Arena bouwen
+1522|Bouwen
+1523|Arena van {0} m gebouwd.
+1524|Ctrl+Z om ongedaan te maken.
+1525|Arena gebouwd.
+1526|Buildcontrole
+1527|Zoekt wat een build kapotmaakt (ontbrekende bestanden, dubbele namen, lege scripts) en herstelt het met één klik. Controleert het project ook vóór elke export.
+1528|Controleren
+1529|Buildcontrole: problemen in het project zoeken
+1530|{0}: het bestand „{1}” bestaat niet meer.
+1531|Script van de scène: het bestand „{0}” bestaat niet meer.
+1532|Achtergrond van de scène
+1533|„{0}” heeft geen uiterlijk: het wordt onzichtbaar.
+1534|Twee objecten heten „{0}”: alleen het eerste voert zijn script uit.
+1535|Het script „{0}” is aan geen enkel object gekoppeld.
+1536|Het script „{0}” is leeg.
+1537|Geen problemen: het project is klaar om te exporteren.
+1538|Geen problemen gevonden. Het project is klaar.
+1539|Gevonden problemen: {0}.
+1540|Automatisch te herstellen: {0}.
+1541|Blokkerend
+1542|(herstelbaar)
+1543|Herstellen
+1544|Herstelde problemen: {0}.
+1545|Doolhof
+1546|Bouwt een 3D-doolhof dat altijd een oplossing heeft, met een start en een finish. Een nummer geeft altijd hetzelfde doolhof.
+1547|Doolhof bouwen…
+1548|Doolhof bouwen
+1549|Vakken in de breedte
+1550|Vakken in de lengte
+1551|Breedte van de gangen (m)
+1552|Nummer van het doolhof
+1553|doolhof nr. {0} gebouwd ({1} muren).
+1554|De start is groen, de finish is rood.
+1555|Natuur: terreinen en bossen
+1556|Maakt een realistisch terrein (door water uitgesleten reliëf, stranden, bergen, eiland met oceaan) en plant een bos met realistische bomen die bewegen in de wind: eiken, berken, dennen, sparren en palmen, gekozen naar hoogte.
+1557|Natuur: realistisch terrein maken
+1558|Natuur: een bos op het terrein planten
+1559|Bos
+1560|Realistisch terrein maken…
+1561|Bos planten…
+1562|Eiland met stranden
+1563|Duinenwoestijn
+1564|Maximale hoogte (m)
+1565|Erosie door regen
+1566|Geen
+1567|Zacht
+1568|Sterk
+1569|Oceaan eromheen
+1570|Bos planten
+1571|Aantal bomen
+1572|Het berekenen van de erosie duurt enkele seconden. Ctrl+Z maakt alles ongedaan.
+1573|Realistisch terrein
+1574|Maken
+1575|Reliëf en erosie berekenen…
+1576|Terrein van {0} m gemaakt.
+1577|Zet „Realistische lucht” (Natuur) aan voor de zon, de wolken en de golven op het strand.
+1578|Terrein gemaakt.
+1579|Voeg eerst een terrein toe (of maak er een met deze plug-in).
+1580|Palmen bij de stranden, eiken en berken op de vlaktes, dennen en sparren hoger op. Geen bomen op steile hellingen of in het water.
+1581|Planten
+1582|Geen plaats voor bomen op dit terrein.
+1583|Geplante bomen: {0}.
+1584|Bos geplant.
+1585|Verspreiden
+1586|Verspreidt kopieën van het geselecteerde object over een gebied: rotsen, planten, kisten. Willekeurige hoek en grootte, minimale afstand gerespecteerd, op het terrein geplaatst als dat er is.
+1587|Geselecteerd object verspreiden…
+1588|„{0}” verspreiden
+1589|Kopieën
+1590|Straal van het gebied (m)
+1591|Minimale afstand (m)
+1592|Kleinste grootte
+1593|Grootste grootte
+1594|Willekeurig draaien
+1595|Willekeurig nummer
+1596|{0} van {1} kopieën: het gebied is te klein om deze afstand te houden.
+1597|{0} kopieën geplaatst.
+1598|selecteer eerst een object in de scène.
+1599|kies een object dat niet in een ander zit.
+1600|Kopieën in serie
+1601|Herhaalt het geselecteerde object in een lijn, raster of cirkel: hekken, pilaren, rijen lantaarnpalen, trappen.
+1602|Geselecteerd object herhalen…
+1603|Indeling
+1604|„{0}” herhalen
+1605|Aantal (met het origineel)
+1606|Rijen (raster)
+1607|Afstand X (m)
+1608|Afstand Y (m)
+1609|Afstand Z (m)
+1610|Straal (cirkel, m)
+1611|Herhalen
+1612|Maximaal 600 kopieën in een raster.
+1613|{0} kopieën toegevoegd.
+1614|Lijn
+1615|Cirkel

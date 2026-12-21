@@ -1506,3 +1506,111 @@
 1505|Utworzono scenę: {0}. Skrypt sceny jest wspólny; zmieniaj poziom w grze przez go to scene [{1}].
 1506|mówi
 1507|myśli
+1508|Kreator aren
+1509|Buduje arenę 3D jednym kliknięciem: podłogę, ściany, skrzynie, filary i rampy, w wybranych przez ciebie rozmiarach i kolorach.
+1510|Arena
+1511|Kreator aren: zbuduj arenę 3D
+1512|Zbuduj arenę…
+1513|ta wtyczka działa w projektach 3D.
+1514|Wysokość ścian (m)
+1515|Skrzynie
+1516|Filary
+1517|Rampy
+1518|Kolor podłogi
+1519|Kolor ścian
+1520|Kolor skrzyń
+1521|Zbuduj arenę
+1522|Zbuduj
+1523|Zbudowano arenę {0} m.
+1524|Ctrl+Z, aby cofnąć.
+1525|Arena zbudowana.
+1526|Kontroler kompilacji
+1527|Szuka tego, co psuje kompilację (brakujące pliki, powtórzone nazwy, puste skrypty) i naprawia to jednym kliknięciem. Sprawdza też projekt przed każdym eksportem.
+1528|Sprawdź
+1529|Kontroler kompilacji: szukaj problemów w projekcie
+1530|{0}: plik „{1}” już nie istnieje.
+1531|Skrypt sceny: plik „{0}” już nie istnieje.
+1532|Tło sceny
+1533|„{0}” nie ma żadnego kostiumu: będzie niewidoczny.
+1534|Dwa obiekty nazywają się „{0}”: tylko pierwszy wykonuje swój skrypt.
+1535|Skrypt „{0}” nie jest przypisany do żadnego obiektu.
+1536|Skrypt „{0}” jest pusty.
+1537|Brak problemów: projekt jest gotowy do eksportu.
+1538|Nie znaleziono problemów. Projekt jest gotowy.
+1539|Znalezione problemy: {0}.
+1540|Do naprawienia automatycznie: {0}.
+1541|Blokujący
+1542|(do naprawienia)
+1543|Napraw
+1544|Naprawione problemy: {0}.
+1545|Labirynt
+1546|Buduje labirynt 3D, który zawsze ma rozwiązanie, ze startem i metą. Ten sam numer zawsze daje ten sam labirynt.
+1547|Zbuduj labirynt…
+1548|Zbuduj labirynt
+1549|Pola na szerokość
+1550|Pola na długość
+1551|Szerokość korytarzy (m)
+1552|Numer labiryntu
+1553|zbudowano labirynt nr {0} (ściany: {1}).
+1554|Start jest zielony, meta jest czerwona.
+1555|Natura: tereny i lasy
+1556|Tworzy realistyczny teren (rzeźba wyżłobiona przez wodę, plaże, góry, wyspa z oceanem) i sadzi las realistycznych drzew poruszanych wiatrem: dęby, brzozy, sosny, jodły i palmy, dobrane do wysokości.
+1557|Natura: utwórz realistyczny teren
+1558|Natura: posadź las na terenie
+1559|Las
+1560|Utwórz realistyczny teren…
+1561|Posadź las…
+1562|Wyspa z plażami
+1563|Pustynia z wydmami
+1564|Maks. wysokość (m)
+1565|Erozja deszczowa
+1566|Brak
+1567|Łagodna
+1568|Silna
+1569|Ocean dookoła
+1570|Posadź las
+1571|Liczba drzew
+1572|Obliczanie erozji trwa kilka sekund. Ctrl+Z cofa wszystko.
+1573|Realistyczny teren
+1574|Utwórz
+1575|Obliczanie rzeźby i erozji…
+1576|Utworzono teren {0} m.
+1577|Włącz „Realistyczne niebo” (Natura), aby mieć słońce, chmury i fale na plaży.
+1578|Teren utworzony.
+1579|Najpierw dodaj teren (albo utwórz go tą wtyczką).
+1580|Palmy przy plażach, dęby i brzozy na równinach, sosny i jodły wyżej. Bez drzew na stromych zboczach i w wodzie.
+1581|Posadź
+1582|Brak miejsca na drzewa na tym terenie.
+1583|Posadzone drzewa: {0}.
+1584|Las posadzony.
+1585|Rozsyp
+1586|Rozsypuje kopie wybranego obiektu na obszarze: skały, rośliny, skrzynie. Losowy kąt i rozmiar, zachowana minimalna odległość, ustawione na terenie, jeśli jest.
+1587|Rozsyp wybrany obiekt…
+1588|Rozsyp „{0}”
+1589|Kopie
+1590|Promień obszaru (m)
+1591|Minimalna odległość (m)
+1592|Najmniejszy rozmiar
+1593|Największy rozmiar
+1594|Obracaj losowo
+1595|Numer losowania
+1596|Kopie: {0} z {1}. Obszar jest za mały, aby zachować tę odległość.
+1597|Umieszczone kopie: {0}.
+1598|najpierw wybierz obiekt w scenie.
+1599|wybierz obiekt, który nie jest wewnątrz innego.
+1600|Kopie w serii
+1601|Powtarza wybrany obiekt w linii, siatce lub okręgu: ogrodzenia, filary, rzędy latarni, schody.
+1602|Powtórz wybrany obiekt…
+1603|Układ
+1604|Powtórz „{0}”
+1605|Liczba (z oryginałem)
+1606|Rzędy (siatka)
+1607|Odstęp X (m)
+1608|Odstęp Y (m)
+1609|Odstęp Z (m)
+1610|Promień (okrąg, m)
+1611|Powtórz
+1612|Najwyżej 600 kopii w siatce.
+1613|Dodane kopie: {0}.
+1614|Linia
+1615|Okrąg

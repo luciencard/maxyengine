@@ -10,13 +10,13 @@ export function activate(api) {
 
   const field = (label, html) => `<label style="display:grid;grid-template-columns:170px 1fr;align-items:center;gap:8px;margin:6px 0;font-size:13px">${label}${html}</label>`;
   const read = (body, k) => { const el = body.querySelector(`[data-k="${k}"]`); return el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value; };
-  const only3d = () => { if (api.project.type !== '3d') { api.ui.toast('Ce plugin marche dans les projets 3D.', true); return false; } return true; };
+  const only3d = () => { if (api.project.type !== '3d') { api.ui.toast('ce plugin marche dans les projets 3D.', true); return false; } return true; };
 
   async function terrainDialog() {
     if (!only3d()) return;
     const last = api.storage.get('terrain', { type: 'ile', size: 300, height: 40, seed: 7, erosion: 'forte', ocean: true, forest: true, trees: 160 });
     const sel = (k, v, opts) => `<select class="f" data-k="${k}">${opts.map(([a, b]) => `<option value="${a}"${a === v ? ' selected' : ''}>${b}</option>`).join('')}</select>`;
-    const html = field('Paysage', sel('type', last.type, [['ile', 'Île avec plages'], ['montagnes', 'Montagnes'], ['collines', 'Collines'], ['vallee', 'Vallée et rivière'], ['desert', 'Désert de dunes']])) +
+    const html = field('Terrain', sel('type', last.type, [['ile', 'Île avec plages'], ['montagnes', 'Montagnes'], ['collines', 'Collines'], ['vallee', 'Vallée et rivière'], ['desert', 'Désert de dunes']])) +
       field('Taille (m)', `<input class="f" data-k="size" type="number" min="60" max="2000" value="${last.size}">`) +
       field('Hauteur max (m)', `<input class="f" data-k="height" type="number" min="2" max="300" value="${last.height}">`) +
       field('Graine', `<input class="f" data-k="seed" type="number" min="1" max="99999" value="${last.seed}">`) +
@@ -48,7 +48,7 @@ export function activate(api) {
     if (o.forest && o.trees > 0 && o.type !== 'desert') objs.push(...forest({ terrain, position: [0, 0, 0], scale: [1, 1, 1] }, o.trees, o.seed, sea));
     await api.scene.update(scene => { scene.objects.push(...objs); });
     api.selection.set(tid);
-    api.console.ok(`Terrain de ${o.size} m généré${objs.length > 2 ? ` avec ${objs.length - (sea ? 3 : 2)} arbres` : ''}. Active « Ciel réaliste » (Nature) pour le soleil, les nuages et les vagues sur la plage.`);
+    api.console.ok(`Terrain de ${o.size} m généré.${objs.length > 2 ? ` Arbres plantés : ${objs.length - (sea ? 3 : 2)}.` : ''} Active « Ciel réaliste » (Nature) pour le soleil, les nuages et les vagues sur la plage.`);
     api.ui.toast('Terrain généré.');
   }
 
@@ -71,7 +71,7 @@ export function activate(api) {
     const objs = forest(t, o.trees, o.seed, sea);
     if (!objs.length) return api.ui.toast('Aucune place pour des arbres sur ce terrain.', true);
     await api.scene.update(sc => { sc.objects.push(...objs); });
-    api.console.ok(`${objs.length - 1} arbres plantés sur « ${t.name} ». Ctrl+Z pour annuler.`);
+    api.console.ok(`Arbres plantés : ${objs.length - 1}. Ctrl+Z pour annuler.`);
     api.ui.toast('Forêt plantée.');
   }
 }

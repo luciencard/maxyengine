@@ -12,7 +12,7 @@ export function activate(api) {
     api.storage.set('settings', o);
     let n = 0;
     await api.scene.update(scene => { n = repeat(scene, scene.objects.find(x => x.id === src.id), o); });
-    api.ui.toast(`${n} copie${n > 1 ? 's' : ''} ajoutée${n > 1 ? 's' : ''}.`);
+    api.ui.toast(`${n} copies ajoutées.`);
   }
 }
 

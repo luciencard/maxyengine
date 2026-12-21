@@ -1506,3 +1506,111 @@
 1505|Scena creata: {0}. Lo script della scena è condiviso; cambia livello nel gioco con go to scene [{1}].
 1506|dice
 1507|pensa
+1508|Costruttore di arene
+1509|Costruisce un'arena 3D con un clic: pavimento, muri, casse, pilastri e rampe, con le dimensioni e i colori che scegli.
+1510|Arena
+1511|Costruttore di arene: costruire un'arena 3D
+1512|Costruisci un'arena…
+1513|questo plugin funziona nei progetti 3D.
+1514|Altezza dei muri (m)
+1515|Casse
+1516|Pilastri
+1517|Rampe
+1518|Colore del pavimento
+1519|Colore dei muri
+1520|Colore delle casse
+1521|Costruisci un'arena
+1522|Costruisci
+1523|Arena di {0} m costruita.
+1524|Ctrl+Z per annullare.
+1525|Arena costruita.
+1526|Controllo della build
+1527|Cerca ciò che rompe una build (file mancanti, nomi doppi, script vuoti) e lo corregge con un clic. Controlla il progetto anche prima di ogni esportazione.
+1528|Controlla
+1529|Controllo della build: cercare i problemi del progetto
+1530|{0}: il file «{1}» non esiste più.
+1531|Script della scena: il file «{0}» non esiste più.
+1532|Sfondo della scena
+1533|«{0}» non ha nessun costume: sarà invisibile.
+1534|Due oggetti si chiamano «{0}»: solo il primo esegue il suo script.
+1535|Lo script «{0}» non è collegato a nessun oggetto.
+1536|Lo script «{0}» è vuoto.
+1537|Nessun problema: il progetto è pronto per l'esportazione.
+1538|Nessun problema trovato. Il progetto è pronto.
+1539|Problemi trovati: {0}.
+1540|Riparabili automaticamente: {0}.
+1541|Bloccante
+1542|(riparabile)
+1543|Ripara
+1544|Problemi riparati: {0}.
+1545|Labirinto
+1546|Costruisce un labirinto 3D che ha sempre una soluzione, con una partenza e un arrivo. Un numero dà sempre lo stesso labirinto.
+1547|Costruisci un labirinto…
+1548|Costruisci un labirinto
+1549|Caselle in larghezza
+1550|Caselle in lunghezza
+1551|Larghezza dei corridoi (m)
+1552|Numero del labirinto
+1553|labirinto n. {0} costruito ({1} muri).
+1554|La partenza è verde, l'arrivo è rosso.
+1555|Natura: terreni e foreste
+1556|Genera un terreno realistico (rilievo scavato dall'acqua, spiagge, montagne, isola con oceano) e pianta una foresta di alberi realistici che si muovono con il vento: querce, betulle, pini, abeti e palme, scelti in base all'altitudine.
+1557|Natura: generare un terreno realistico
+1558|Natura: piantare una foresta sul terreno
+1559|Foresta
+1560|Genera un terreno realistico…
+1561|Pianta una foresta…
+1562|Isola con spiagge
+1563|Deserto di dune
+1564|Altezza massima (m)
+1565|Erosione della pioggia
+1566|Nessuna
+1567|Lieve
+1568|Forte
+1569|Oceano intorno
+1570|Pianta una foresta
+1571|Numero di alberi
+1572|Il calcolo dell'erosione richiede qualche secondo. Ctrl+Z annulla tutto.
+1573|Terreno realistico
+1574|Genera
+1575|Calcolo del rilievo e dell'erosione…
+1576|Terreno di {0} m generato.
+1577|Attiva «Cielo realistico» (Natura) per il sole, le nuvole e le onde sulla spiaggia.
+1578|Terreno generato.
+1579|Aggiungi prima un terreno (o generane uno con questo plugin).
+1580|Palme vicino alle spiagge, querce e betulle in pianura, pini e abeti in quota. Niente alberi sui pendii ripidi né nell'acqua.
+1581|Pianta
+1582|Non c'è posto per alberi su questo terreno.
+1583|Alberi piantati: {0}.
+1584|Foresta piantata.
+1585|Spargi
+1586|Sparge copie dell'oggetto selezionato su una zona: rocce, piante, casse. Angolo e dimensione casuali, distanza minima rispettata, appoggiate sul terreno se c'è.
+1587|Spargi l'oggetto selezionato…
+1588|Spargi «{0}»
+1589|Copie
+1590|Raggio della zona (m)
+1591|Distanza minima (m)
+1592|Dimensione più piccola
+1593|Dimensione più grande
+1594|Ruota a caso
+1595|Numero casuale
+1596|{0} copie su {1}: la zona è troppo piccola per mantenere questa distanza.
+1597|{0} copie posizionate.
+1598|seleziona prima un oggetto nella scena.
+1599|scegli un oggetto che non sia dentro un altro.
+1600|Copie in serie
+1601|Ripete l'oggetto selezionato in linea, in griglia o in cerchio: recinzioni, pilastri, file di lampioni, scale.
+1602|Ripeti l'oggetto selezionato…
+1603|Disposizione
+1604|Ripeti «{0}»
+1605|Quantità (con l'originale)
+1606|File (griglia)
+1607|Distanza X (m)
+1608|Distanza Y (m)
+1609|Distanza Z (m)
+1610|Raggio (cerchio, m)
+1611|Ripeti
+1612|Al massimo 600 copie in una griglia.
+1613|{0} copie aggiunte.
+1614|Linea
+1615|Cerchio

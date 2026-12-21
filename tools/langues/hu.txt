@@ -1506,3 +1506,111 @@
 1505|Jelenet létrehozva: {0}. A jelenet szkriptje közös; a játékban szintet váltani így lehet: go to scene [{1}].
 1506|mondja
 1507|gondolja
+1508|Arénaépítő
+1509|Egy kattintással 3D arénát épít: padlót, falakat, ládákat, oszlopokat és rámpákat, az általad választott méretekkel és színekkel.
+1510|Aréna
+1511|Arénaépítő: 3D aréna építése
+1512|Aréna építése…
+1513|ez a bővítmény 3D projektekben működik.
+1514|Falak magassága (m)
+1515|Ládák
+1516|Oszlopok
+1517|Rámpák
+1518|Padló színe
+1519|Falak színe
+1520|Ládák színe
+1521|Aréna építése
+1522|Építés
+1523|{0} m-es aréna felépítve.
+1524|Ctrl+Z a visszavonáshoz.
+1525|Aréna felépítve.
+1526|Buildellenőrző
+1527|Megkeresi, mi rontja el a buildet (hiányzó fájlok, ismétlődő nevek, üres szkriptek), és egy kattintással kijavítja. Minden exportálás előtt is ellenőrzi a projektet.
+1528|Ellenőrzés
+1529|Buildellenőrző: a projekt hibáinak keresése
+1530|{0}: a(z) „{1}” fájl már nem létezik.
+1531|A jelenet szkriptje: a(z) „{0}” fájl már nem létezik.
+1532|A jelenet háttere
+1533|„{0}” objektumnak nincs jelmeze: láthatatlan lesz.
+1534|Két objektum neve „{0}”: csak az első futtatja a szkriptjét.
+1535|A(z) „{0}” szkript egyetlen objektumhoz sincs csatolva.
+1536|A(z) „{0}” szkript üres.
+1537|Nincs hiba: a projekt exportálható.
+1538|Nem található hiba. A projekt kész.
+1539|Talált hibák: {0}.
+1540|Automatikusan javítható: {0}.
+1541|Blokkoló
+1542|(javítható)
+1543|Javítás
+1544|Javított hibák: {0}.
+1545|Labirintus
+1546|3D labirintust épít, amelynek mindig van megoldása, rajttal és céllal. Ugyanaz a szám mindig ugyanazt a labirintust adja.
+1547|Labirintus építése…
+1548|Labirintus építése
+1549|Mezők szélességben
+1550|Mezők hosszúságban
+1551|Folyosók szélessége (m)
+1552|Labirintus száma
+1553|a(z) {0}. labirintus elkészült ({1} fal).
+1554|A rajt zöld, a cél piros.
+1555|Természet: terepek és erdők
+1556|Valósághű terepet készít (víz vájta domborzat, strandok, hegyek, sziget óceánnal), és szélben mozgó, valósághű fákból erdőt ültet: tölgyek, nyírek, fenyők, jegenyefenyők és pálmák, a magasság szerint.
+1557|Természet: valósághű terep készítése
+1558|Természet: erdő ültetése a terepre
+1559|Erdő
+1560|Valósághű terep készítése…
+1561|Erdő ültetése…
+1562|Sziget strandokkal
+1563|Dűnés sivatag
+1564|Legnagyobb magasság (m)
+1565|Eső okozta erózió
+1566|Nincs
+1567|Enyhe
+1568|Erős
+1569|Óceán körülötte
+1570|Erdő ültetése
+1571|Fák száma
+1572|Az erózió kiszámítása néhány másodpercig tart. A Ctrl+Z mindent visszavon.
+1573|Valósághű terep
+1574|Készítés
+1575|Domborzat és erózió számítása…
+1576|{0} m-es terep elkészült.
+1577|Kapcsold be a „Valósághű ég” (Természet) elemet a naphoz, a felhőkhöz és a part hullámaihoz.
+1578|Terep elkészült.
+1579|Előbb adj hozzá egy terepet (vagy készíts egyet ezzel a bővítménnyel).
+1580|Pálmák a strandok közelében, tölgyek és nyírek a síkságon, fenyők a magasban. Nincs fa a meredek lejtőkön és a vízben.
+1581|Ültetés
+1582|Ezen a terepen nincs hely fáknak.
+1583|Elültetett fák: {0}.
+1584|Erdő elültetve.
+1585|Szétszórás
+1586|A kijelölt objektum másolatait szórja szét egy területen: sziklák, növények, ládák. Véletlen szög és méret, betartott legkisebb távolság, a terepre helyezve, ha van.
+1587|Kijelölt objektum szétszórása…
+1588|„{0}” szétszórása
+1589|Másolatok
+1590|A terület sugara (m)
+1591|Legkisebb távolság (m)
+1592|Legkisebb méret
+1593|Legnagyobb méret
+1594|Véletlen forgatás
+1595|Sorsolás száma
+1596|{0} másolat a(z) {1} közül: a terület túl kicsi ehhez a távolsághoz.
+1597|{0} másolat elhelyezve.
+1598|előbb jelölj ki egy objektumot a jelenetben.
+1599|válassz olyan objektumot, amely nincs egy másikban.
+1600|Sorozatos másolatok
+1601|Vonalban, rácsban vagy körben ismétli a kijelölt objektumot: kerítések, oszlopok, lámpasorok, lépcsők.
+1602|Kijelölt objektum ismétlése…
+1603|Elrendezés
+1604|„{0}” ismétlése
+1605|Darabszám (az eredetivel)
+1606|Sorok (rács)
+1607|X távolság (m)
+1608|Y távolság (m)
+1609|Z távolság (m)
+1610|Sugár (kör, m)
+1611|Ismétlés
+1612|Legfeljebb 600 másolat egy rácsban.
+1613|{0} másolat hozzáadva.
+1614|Vonal
+1615|Kör

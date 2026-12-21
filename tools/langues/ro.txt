@@ -1506,3 +1506,111 @@
 1505|Scenă creată: {0}. Scriptul scenei este comun; schimbă nivelul în joc cu go to scene [{1}].
 1506|spune
 1507|gândește
+1508|Constructor de arene
+1509|Construiește o arenă 3D dintr-un clic: podea, pereți, lăzi, stâlpi și rampe, cu dimensiunile și culorile alese de tine.
+1510|Arenă
+1511|Constructor de arene: construiește o arenă 3D
+1512|Construiește o arenă…
+1513|acest plugin funcționează în proiecte 3D.
+1514|Înălțimea pereților (m)
+1515|Lăzi
+1516|Stâlpi
+1517|Rampe
+1518|Culoarea podelei
+1519|Culoarea pereților
+1520|Culoarea lăzilor
+1521|Construiește o arenă
+1522|Construiește
+1523|Arenă de {0} m construită.
+1524|Ctrl+Z pentru anulare.
+1525|Arenă construită.
+1526|Verificator de build
+1527|Caută ce strică un build (fișiere lipsă, nume duble, scripturi goale) și repară dintr-un clic. Verifică proiectul și înaintea fiecărui export.
+1528|Verifică
+1529|Verificator de build: caută problemele proiectului
+1530|{0}: fișierul „{1}” nu mai există.
+1531|Scriptul scenei: fișierul „{0}” nu mai există.
+1532|Fundalul scenei
+1533|„{0}” nu are niciun costum: va fi invizibil.
+1534|Două obiecte se numesc „{0}”: doar primul își execută scriptul.
+1535|Scriptul „{0}” nu este atașat niciunui obiect.
+1536|Scriptul „{0}” este gol.
+1537|Nicio problemă: proiectul este gata de export.
+1538|Nicio problemă găsită. Proiectul este gata.
+1539|Probleme găsite: {0}.
+1540|Reparabile automat: {0}.
+1541|Blocant
+1542|(reparabil)
+1543|Repară
+1544|Probleme reparate: {0}.
+1545|Labirint
+1546|Construiește un labirint 3D care are mereu o soluție, cu un start și o sosire. Un număr dă mereu același labirint.
+1547|Construiește un labirint…
+1548|Construiește un labirint
+1549|Căsuțe pe lățime
+1550|Căsuțe pe lungime
+1551|Lățimea culoarelor (m)
+1552|Numărul labirintului
+1553|labirintul nr. {0} construit ({1} pereți).
+1554|Startul este verde, sosirea este roșie.
+1555|Natură: terenuri și păduri
+1556|Generează un teren realist (relief săpat de apă, plaje, munți, insulă cu ocean) și plantează o pădure de copaci realiști care se mișcă în vânt: stejari, mesteceni, pini, brazi și palmieri, aleși după altitudine.
+1557|Natură: generează un teren realist
+1558|Natură: plantează o pădure pe teren
+1559|Pădure
+1560|Generează un teren realist…
+1561|Plantează o pădure…
+1562|Insulă cu plaje
+1563|Deșert cu dune
+1564|Înălțime maximă (m)
+1565|Eroziune din ploaie
+1566|Niciuna
+1567|Ușoară
+1568|Puternică
+1569|Ocean în jur
+1570|Plantează o pădure
+1571|Număr de copaci
+1572|Calculul eroziunii durează câteva secunde. Ctrl+Z anulează tot.
+1573|Teren realist
+1574|Generează
+1575|Se calculează relieful și eroziunea…
+1576|Teren de {0} m generat.
+1577|Activează „Cer realist” (Natură) pentru soare, nori și valurile de pe plajă.
+1578|Teren generat.
+1579|Adaugă mai întâi un teren (sau generează unul cu acest plugin).
+1580|Palmieri lângă plaje, stejari și mesteceni la câmpie, pini și brazi la altitudine. Fără copaci pe pante abrupte sau în apă.
+1581|Plantează
+1582|Nu este loc pentru copaci pe acest teren.
+1583|Copaci plantați: {0}.
+1584|Pădure plantată.
+1585|Împrăștie
+1586|Împrăștie copii ale obiectului selectat pe o zonă: stânci, plante, lăzi. Unghi și mărime la întâmplare, distanță minimă respectată, așezate pe teren dacă există.
+1587|Împrăștie obiectul selectat…
+1588|Împrăștie „{0}”
+1589|Copii
+1590|Raza zonei (m)
+1591|Distanță minimă (m)
+1592|Cea mai mică mărime
+1593|Cea mai mare mărime
+1594|Rotește la întâmplare
+1595|Numărul tragerii
+1596|{0} copii din {1}: zona este prea mică pentru a păstra această distanță.
+1597|{0} copii așezate.
+1598|selectează mai întâi un obiect în scenă.
+1599|alege un obiect care nu este în interiorul altuia.
+1600|Copii în serie
+1601|Repetă obiectul selectat în linie, în grilă sau în cerc: garduri, stâlpi, rânduri de felinare, scări.
+1602|Repetă obiectul selectat…
+1603|Dispunere
+1604|Repetă „{0}”
+1605|Număr (cu originalul)
+1606|Rânduri (grilă)
+1607|Distanța X (m)
+1608|Distanța Y (m)
+1609|Distanța Z (m)
+1610|Raza (cerc, m)
+1611|Repetă
+1612|Cel mult 600 de copii într-o grilă.
+1613|{0} copii adăugate.
+1614|Linie
+1615|Cerc

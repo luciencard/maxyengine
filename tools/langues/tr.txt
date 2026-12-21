@@ -1506,3 +1506,111 @@
 1505|Sahne oluşturuldu: {0}. Sahne betiği ortaktır; oyunda go to scene [{1}] ile bölüm değiştir.
 1506|diyor
 1507|düşünüyor
+1508|Arena kurucu
+1509|Tek tıkla 3B arena kurar: zemin, duvarlar, sandıklar, sütunlar ve rampalar, seçtiğin boyut ve renklerle.
+1510|Arena
+1511|Arena kurucu: 3B arena kur
+1512|Arena kur…
+1513|bu eklenti 3B projelerde çalışır.
+1514|Duvar yüksekliği (m)
+1515|Sandıklar
+1516|Sütunlar
+1517|Rampalar
+1518|Zemin rengi
+1519|Duvar rengi
+1520|Sandık rengi
+1521|Arena kur
+1522|Kur
+1523|{0} m arena kuruldu.
+1524|Geri almak için Ctrl+Z.
+1525|Arena kuruldu.
+1526|Derleme denetleyicisi
+1527|Derlemeyi bozan şeyleri bulur (eksik dosyalar, yinelenen adlar, boş betikler) ve tek tıkla düzeltir. Her dışa aktarmadan önce de projeyi denetler.
+1528|Denetle
+1529|Derleme denetleyicisi: projedeki sorunları ara
+1530|{0}: “{1}” dosyası artık yok.
+1531|Sahne betiği: “{0}” dosyası artık yok.
+1532|Sahnenin arka planı
+1533|“{0}” nesnesinin kostümü yok: görünmez olacak.
+1534|İki nesnenin adı “{0}”: yalnızca ilki betiğini çalıştırır.
+1535|“{0}” betiği hiçbir nesneye bağlı değil.
+1536|“{0}” betiği boş.
+1537|Sorun yok: proje dışa aktarılmaya hazır.
+1538|Hiç sorun bulunmadı. Proje hazır.
+1539|Bulunan sorunlar: {0}.
+1540|Otomatik düzeltilebilir: {0}.
+1541|Engelliyor
+1542|(düzeltilebilir)
+1543|Düzelt
+1544|Düzeltilen sorunlar: {0}.
+1545|Labirent
+1546|Her zaman çözümü olan, başlangıcı ve bitişi bulunan bir 3B labirent kurar. Aynı numara her zaman aynı labirenti verir.
+1547|Labirent kur…
+1548|Labirent kur
+1549|Enine kare
+1550|Boyuna kare
+1551|Koridor genişliği (m)
+1552|Labirent numarası
+1553|{0} numaralı labirent kuruldu ({1} duvar).
+1554|Başlangıç yeşil, bitiş kırmızı.
+1555|Doğa: araziler ve ormanlar
+1556|Gerçekçi bir arazi üretir (suyun oyduğu kabartma, plajlar, dağlar, okyanuslu ada) ve rüzgârda sallanan gerçekçi ağaçlardan bir orman diker: yüksekliğe göre meşe, huş, çam, köknar ve palmiye.
+1557|Doğa: gerçekçi arazi üret
+1558|Doğa: araziye orman dik
+1559|Orman
+1560|Gerçekçi arazi üret…
+1561|Orman dik…
+1562|Plajlı ada
+1563|Kum tepeli çöl
+1564|En fazla yükseklik (m)
+1565|Yağmur aşındırması
+1566|Yok
+1567|Hafif
+1568|Güçlü
+1569|Çevrede okyanus
+1570|Orman dik
+1571|Ağaç sayısı
+1572|Aşındırma hesabı birkaç saniye sürer. Ctrl+Z her şeyi geri alır.
+1573|Gerçekçi arazi
+1574|Üret
+1575|Kabartma ve aşındırma hesaplanıyor…
+1576|{0} m arazi üretildi.
+1577|Güneş, bulutlar ve plajdaki dalgalar için “Gerçekçi gökyüzü” (Doğa) seçeneğini aç.
+1578|Arazi üretildi.
+1579|Önce bir arazi ekle (veya bu eklentiyle bir tane üret).
+1580|Plajların yanında palmiyeler, ovalarda meşe ve huşlar, yükseklerde çam ve köknarlar. Dik yamaçlarda ve suda ağaç yok.
+1581|Dik
+1582|Bu arazide ağaçlar için yer yok.
+1583|Dikilen ağaçlar: {0}.
+1584|Orman dikildi.
+1585|Dağıt
+1586|Seçili nesnenin kopyalarını bir alana dağıtır: kayalar, bitkiler, sandıklar. Rastgele açı ve boyut, en az uzaklık korunur, arazi varsa üzerine konur.
+1587|Seçili nesneyi dağıt…
+1588|“{0}” nesnesini dağıt
+1589|Kopyalar
+1590|Alanın yarıçapı (m)
+1591|En az uzaklık (m)
+1592|En küçük boyut
+1593|En büyük boyut
+1594|Rastgele döndür
+1595|Rastgele numara
+1596|{1} kopyadan {0} tanesi: alan bu uzaklığı korumak için çok küçük.
+1597|{0} kopya yerleştirildi.
+1598|önce sahnede bir nesne seç.
+1599|başka bir nesnenin içinde olmayan bir nesne seç.
+1600|Seri kopyalar
+1601|Seçili nesneyi çizgi, ızgara veya daire biçiminde yineler: çitler, sütunlar, sokak lambası sıraları, merdivenler.
+1602|Seçili nesneyi yinele…
+1603|Düzen
+1604|“{0}” nesnesini yinele
+1605|Sayı (aslıyla birlikte)
+1606|Sıralar (ızgara)
+1607|X aralığı (m)
+1608|Y aralığı (m)
+1609|Z aralığı (m)
+1610|Yarıçap (daire, m)
+1611|Yinele
+1612|Bir ızgarada en fazla 600 kopya.
+1613|{0} kopya eklendi.
+1614|Çizgi
+1615|Daire

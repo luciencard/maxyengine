@@ -1506,3 +1506,111 @@
 1505|Onyesho limeundwa: {0}. Hati ya onyesho ni ya pamoja; badilisha kiwango katika mchezo kwa go to scene [{1}].
 1506|anasema
 1507|anawaza
+1508|Kijenzi cha uwanja
+1509|Hujenga uwanja wa 3D kwa mbofyo mmoja: sakafu, kuta, masanduku, nguzo na miinuko, kwa ukubwa na rangi unazochagua.
+1510|Uwanja
+1511|Kijenzi cha uwanja: jenga uwanja wa 3D
+1512|Jenga uwanja…
+1513|programu-jalizi hii hufanya kazi katika miradi ya 3D.
+1514|Urefu wa kuta (m)
+1515|Masanduku
+1516|Nguzo
+1517|Miinuko
+1518|Rangi ya sakafu
+1519|Rangi ya kuta
+1520|Rangi ya masanduku
+1521|Jenga uwanja
+1522|Jenga
+1523|Uwanja wa m {0} umejengwa.
+1524|Ctrl+Z ili kutendua.
+1525|Uwanja umejengwa.
+1526|Kikagua ujenzi
+1527|Hutafuta kinachoharibu ujenzi (faili zinazokosekana, majina yaliyorudiwa, hati tupu) na kukirekebisha kwa mbofyo mmoja. Pia hukagua mradi kabla ya kila uhamishaji.
+1528|Kagua
+1529|Kikagua ujenzi: tafuta matatizo ya mradi
+1530|{0}: faili “{1}” haipo tena.
+1531|Hati ya onyesho: faili “{0}” haipo tena.
+1532|Mandharinyuma ya onyesho
+1533|“{0}” haina vazi lolote: haitaonekana.
+1534|Vitu viwili vinaitwa “{0}”: cha kwanza pekee ndicho huendesha hati yake.
+1535|Hati “{0}” haijaunganishwa na kitu chochote.
+1536|Hati “{0}” ni tupu.
+1537|Hakuna tatizo: mradi uko tayari kuhamishwa nje.
+1538|Hakuna tatizo lililopatikana. Mradi uko tayari.
+1539|Matatizo yaliyopatikana: {0}.
+1540|Yanayoweza kurekebishwa yenyewe: {0}.
+1541|Linazuia
+1542|(linarekebishika)
+1543|Rekebisha
+1544|Matatizo yaliyorekebishwa: {0}.
+1545|Msokoto
+1546|Hujenga msokoto wa 3D ambao daima una suluhisho, wenye mwanzo na mwisho. Namba moja daima hutoa msokoto uleule.
+1547|Jenga msokoto…
+1548|Jenga msokoto
+1549|Miraba kwa upana
+1550|Miraba kwa urefu
+1551|Upana wa njia (m)
+1552|Namba ya msokoto
+1553|msokoto namba {0} umejengwa (kuta {1}).
+1554|Mwanzo ni wa kijani, mwisho ni mwekundu.
+1555|Asili: ardhi na misitu
+1556|Hutengeneza ardhi halisi (umbo lililochongwa na maji, fukwe, milima, kisiwa chenye bahari) na kupanda msitu wa miti halisi inayotikiswa na upepo: mialoni, mibetula, misonobari, miberoshi na minazi, kulingana na mwinuko.
+1557|Asili: tengeneza ardhi halisi
+1558|Asili: panda msitu kwenye ardhi
+1559|Msitu
+1560|Tengeneza ardhi halisi…
+1561|Panda msitu…
+1562|Kisiwa chenye fukwe
+1563|Jangwa la vilima vya mchanga
+1564|Urefu wa juu zaidi (m)
+1565|Mmomonyoko wa mvua
+1566|Hakuna
+1567|Mdogo
+1568|Mkali
+1569|Bahari kuzunguka
+1570|Panda msitu
+1571|Idadi ya miti
+1572|Hesabu ya mmomonyoko huchukua sekunde chache. Ctrl+Z hutendua yote.
+1573|Ardhi halisi
+1574|Tengeneza
+1575|Umbo na mmomonyoko vinahesabiwa…
+1576|Ardhi ya m {0} imetengenezwa.
+1577|Washa “Anga halisi” (Asili) kwa ajili ya jua, mawingu na mawimbi ya ufukweni.
+1578|Ardhi imetengenezwa.
+1579|Kwanza ongeza ardhi (au itengeneze kwa programu-jalizi hii).
+1580|Minazi karibu na fukwe, mialoni na mibetula kwenye tambarare, misonobari na miberoshi juu. Hakuna miti kwenye miteremko mikali wala majini.
+1581|Panda
+1582|Hakuna nafasi ya miti kwenye ardhi hii.
+1583|Miti iliyopandwa: {0}.
+1584|Msitu umepandwa.
+1585|Tawanya
+1586|Hutawanya nakala za kitu kilichochaguliwa katika eneo: miamba, mimea, masanduku. Pembe na ukubwa wa nasibu, umbali wa chini huzingatiwa, huwekwa juu ya ardhi ikiwa ipo.
+1587|Tawanya kitu kilichochaguliwa…
+1588|Tawanya “{0}”
+1589|Nakala
+1590|Nusu kipenyo cha eneo (m)
+1591|Umbali wa chini (m)
+1592|Ukubwa mdogo zaidi
+1593|Ukubwa mkubwa zaidi
+1594|Zungusha kwa nasibu
+1595|Namba ya nasibu
+1596|Nakala {0} kati ya {1}: eneo ni dogo mno kudumisha umbali huu.
+1597|Nakala {0} zimewekwa.
+1598|kwanza chagua kitu kwenye onyesho.
+1599|chagua kitu ambacho hakimo ndani ya kingine.
+1600|Nakala mfululizo
+1601|Hurudia kitu kilichochaguliwa kwa mstari, gridi au duara: uzio, nguzo, safu za taa za barabarani, ngazi.
+1602|Rudia kitu kilichochaguliwa…
+1603|Mpangilio
+1604|Rudia “{0}”
+1605|Idadi (pamoja na cha asili)
+1606|Safu (gridi)
+1607|Umbali X (m)
+1608|Umbali Y (m)
+1609|Umbali Z (m)
+1610|Nusu kipenyo (duara, m)
+1611|Rudia
+1612|Nakala 600 zaidi katika gridi.
+1613|Nakala {0} zimeongezwa.
+1614|Mstari
+1615|Duara

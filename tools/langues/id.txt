@@ -1506,3 +1506,111 @@
 1505|Adegan dibuat: {0}. Skrip adegan dipakai bersama; ganti level dalam game dengan go to scene [{1}].
 1506|berkata
 1507|berpikir
+1508|Pembuat arena
+1509|Membangun arena 3D dengan sekali klik: lantai, dinding, peti, pilar, dan tanjakan, dengan ukuran dan warna pilihanmu.
+1510|Arena
+1511|Pembuat arena: bangun arena 3D
+1512|Bangun arena…
+1513|plugin ini berfungsi di proyek 3D.
+1514|Tinggi dinding (m)
+1515|Peti
+1516|Pilar
+1517|Tanjakan
+1518|Warna lantai
+1519|Warna dinding
+1520|Warna peti
+1521|Bangun arena
+1522|Bangun
+1523|Arena {0} m dibangun.
+1524|Ctrl+Z untuk membatalkan.
+1525|Arena dibangun.
+1526|Pemeriksa build
+1527|Mencari hal yang merusak build (file hilang, nama ganda, skrip kosong) dan memperbaikinya dengan sekali klik. Juga memeriksa proyek sebelum setiap ekspor.
+1528|Periksa
+1529|Pemeriksa build: cari masalah dalam proyek
+1530|{0}: file “{1}” sudah tidak ada.
+1531|Skrip adegan: file “{0}” sudah tidak ada.
+1532|Latar belakang adegan
+1533|“{0}” tidak punya kostum: tidak akan terlihat.
+1534|Dua objek bernama “{0}”: hanya yang pertama menjalankan skripnya.
+1535|Skrip “{0}” tidak terpasang pada objek mana pun.
+1536|Skrip “{0}” kosong.
+1537|Tidak ada masalah: proyek siap diekspor.
+1538|Tidak ada masalah ditemukan. Proyek siap.
+1539|Masalah ditemukan: {0}.
+1540|Dapat diperbaiki otomatis: {0}.
+1541|Memblokir
+1542|(dapat diperbaiki)
+1543|Perbaiki
+1544|Masalah diperbaiki: {0}.
+1545|Labirin
+1546|Membangun labirin 3D yang selalu punya jalan keluar, dengan awal dan akhir. Satu nomor selalu memberi labirin yang sama.
+1547|Bangun labirin…
+1548|Bangun labirin
+1549|Kotak ke samping
+1550|Kotak memanjang
+1551|Lebar lorong (m)
+1552|Nomor labirin
+1553|labirin no. {0} dibangun ({1} dinding).
+1554|Awal berwarna hijau, akhir berwarna merah.
+1555|Alam: medan dan hutan
+1556|Membuat medan realistis (relief yang terkikis air, pantai, gunung, pulau dengan laut) dan menanam hutan pohon realistis yang bergerak tertiup angin: ek, birka, pinus, cemara, dan palem, sesuai ketinggian.
+1557|Alam: buat medan realistis
+1558|Alam: tanam hutan di medan
+1559|Hutan
+1560|Buat medan realistis…
+1561|Tanam hutan…
+1562|Pulau dengan pantai
+1563|Gurun bukit pasir
+1564|Tinggi maksimum (m)
+1565|Erosi hujan
+1566|Tidak ada
+1567|Ringan
+1568|Kuat
+1569|Laut di sekeliling
+1570|Tanam hutan
+1571|Jumlah pohon
+1572|Perhitungan erosi butuh beberapa detik. Ctrl+Z membatalkan semuanya.
+1573|Medan realistis
+1574|Buat
+1575|Menghitung relief dan erosi…
+1576|Medan {0} m dibuat.
+1577|Aktifkan “Langit realistis” (Alam) untuk matahari, awan, dan ombak di pantai.
+1578|Medan dibuat.
+1579|Tambahkan dulu medan (atau buat dengan plugin ini).
+1580|Palem di dekat pantai, ek dan birka di dataran, pinus dan cemara di ketinggian. Tidak ada pohon di lereng curam atau di air.
+1581|Tanam
+1582|Tidak ada tempat untuk pohon di medan ini.
+1583|Pohon ditanam: {0}.
+1584|Hutan ditanam.
+1585|Sebarkan
+1586|Menyebarkan salinan objek terpilih di suatu area: batu, tanaman, peti. Sudut dan ukuran acak, jarak minimum dijaga, diletakkan di medan jika ada.
+1587|Sebarkan objek terpilih…
+1588|Sebarkan “{0}”
+1589|Salinan
+1590|Radius area (m)
+1591|Jarak minimum (m)
+1592|Ukuran terkecil
+1593|Ukuran terbesar
+1594|Putar acak
+1595|Nomor acak
+1596|{0} dari {1} salinan: area terlalu kecil untuk menjaga jarak ini.
+1597|{0} salinan ditempatkan.
+1598|pilih dulu objek di adegan.
+1599|pilih objek yang tidak berada di dalam objek lain.
+1600|Salinan berderet
+1601|Mengulang objek terpilih dalam garis, kisi, atau lingkaran: pagar, pilar, deretan lampu jalan, tangga.
+1602|Ulangi objek terpilih…
+1603|Susunan
+1604|Ulangi “{0}”
+1605|Jumlah (dengan yang asli)
+1606|Baris (kisi)
+1607|Jarak X (m)
+1608|Jarak Y (m)
+1609|Jarak Z (m)
+1610|Radius (lingkaran, m)
+1611|Ulangi
+1612|Paling banyak 600 salinan dalam kisi.
+1613|{0} salinan ditambahkan.
+1614|Garis
+1615|Lingkaran

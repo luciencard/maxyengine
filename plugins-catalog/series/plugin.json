@@ -1,1 +1,1 @@
-{ "id": "series", "name": "Copies en série", "version": "1.0.0", "author": "MaxyEngine Team", "description": "Répète l'objet sélectionné en ligne, en grille ou en cercle : clôtures, piliers, rangées de lampadaires, escaliers.", "main": "plugin.js", "icon": "copy" }
+{ "id": "series", "name": "Copies en série", "version": "1.0.1", "author": "MaxyEngine Team", "description": "Répète l'objet sélectionné en ligne, en grille ou en cercle : clôtures, piliers, rangées de lampadaires, escaliers.", "main": "plugin.js", "icon": "copy" }
