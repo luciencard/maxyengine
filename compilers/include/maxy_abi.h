@@ -24,7 +24,12 @@ enum {
 enum { MAXY_MOVE = 0, MAXY_FORWARD, MAXY_ROTATE, MAXY_LOOK_AT, MAXY_PHYSICS, MAXY_JUMP, MAXY_DESTROY, MAXY_GO_TO, MAXY_TURN,
        MAXY_WALK_TO, MAXY_STOP_WALKING, MAXY_DETACH, MAXY_WALK_SPEED };          /* 2.39 : marcher (point), s'arrêter, détacher, vitesse de la marche suivante */
 enum { MAXY_TOUCHING = 0, MAXY_DISTANCE, MAXY_SAY, MAXY_COLOR, MAXY_ANIMATION, MAXY_CLIP, MAXY_LOOK_AT_OBJECT,
-       MAXY_WALK_TO_OBJECT, MAXY_CAN_SEE, MAXY_ATTACH, MAXY_PATH_LENGTH };        /* 2.39 : marcher vers un objet, le voir, s'y attacher, longueur du chemin */
+       MAXY_WALK_TO_OBJECT, MAXY_CAN_SEE, MAXY_ATTACH, MAXY_PATH_LENGTH,         /* 2.39 : marcher vers un objet, le voir, s'y attacher, longueur du chemin */
+       MAXY_TOUCHING_TILES };                                                    /* 2.40 : touche une tuile pleine de la carte nommée */
+/* 2.40, projets 2D : cartes de tuiles (maxy_tile) et lumières (maxy_light) */
+enum { MAXY_TILE_GET = 0, MAXY_TILE_SET, MAXY_TILE_AT, MAXY_TILE_SOLID_AT, MAXY_TILE_FILL, MAXY_TILE_SCROLL };
+enum { MAXY_LIGHT_CREATE = 0, MAXY_LIGHT_REMOVE, MAXY_LIGHT_MOVE, MAXY_LIGHT_FOLLOW, MAXY_LIGHT_COLOR, MAXY_LIGHT_SET, MAXY_LIGHT_GET,   /* SET et GET : le texte est x, y, radius, intensity, glow, flicker ou visible */
+       MAXY_LIGHTS_SET, MAXY_LIGHTS_GET, MAXY_LIGHTS_AMBIENT };                 /* toute la scène : le texte est enabled ou darkness ; AMBIENT : une couleur */
 /* Valeurs du monde : maxy_world */
 enum { MAXY_TIME = 0, MAXY_AXIS_H, MAXY_AXIS_V, MAXY_MOUSE_X, MAXY_MOUSE_Y, MAXY_MOUSE_DOWN, MAXY_IS_3D };
 
@@ -51,6 +56,8 @@ MAXY_IMPORT(go_to_scene)   void    maxy_go_to_scene(const char *t, int32_t n);
 MAXY_IMPORT(ui_text)       void    maxy_ui_text(const char *t, int32_t n, const char *v, int32_t vn);
 MAXY_IMPORT(ui_value)      void    maxy_ui_value(const char *t, int32_t n, double v);
 MAXY_IMPORT(ui_show)       void    maxy_ui_show(const char *t, int32_t n, int32_t visible);
+MAXY_IMPORT(tile)          double  maxy_tile(int32_t action, const char *carte, int32_t n, double a, double b, double c, double d, double e);
+MAXY_IMPORT(light)         double  maxy_light(int32_t action, const char *nom, int32_t n, const char *t, int32_t tn, double a, double b, double c);
 
 /* ---------- Ce que le script donne au moteur ----------
    int32_t maxy_abi(void)                    version de l'ABI

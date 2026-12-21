@@ -410,6 +410,10 @@ const BLOCKS_2D = `
   \`light [Lumière] follows [Joueur]\`, \`set light [Lumière] [radius v] to (200)\` (radius, intensity, glow, flicker), \`set light [Lumière] color to [#ffffff]\`, \`turn light [Lumière] [off v]\`
 - JavaScript : \`Maxy.tiles.set("Tuiles", c, r, n)\`, \`Maxy.tiles.get("Tuiles", c, r)\`, \`Maxy.tiles.at("Tuiles", x, y)\`, \`Maxy.tiles.solidAt("Tuiles", x, y)\`,
   \`this.touchingSolidTiles("Tuiles")\`, \`Maxy.lights.create("Torche", x, y, 160, "#ffd9a0")\`, \`Maxy.lights.get("Lumière").radius = 200\`, \`Maxy.lights.enabled = true\`
+- C++ : \`me.touching_solid_tiles()\`, \`tilemap("Tuiles").set(c, r, n)\` (\`tile(c, r)\`, \`tile_at(x, y)\`, \`solid_at(x, y)\`, \`fill(c1, r1, c2, r2, n)\`, \`scroll(x, y)\`),
+  \`lights2d.enable()\`, \`lights2d.set_darkness(0.8f)\`, \`create_light2d("Torche", x, y, 160, "#ffd9a0").set_flicker(0.3f)\`, \`light2d("Lumière").set_radius(200)\` (\`set_position\`, \`set_color\`, \`follow\`, \`set_visible\`, \`remove\`)
+- C# : \`Me.TouchingSolidTiles()\`, \`Tilemap("Tuiles").Set(c, r, n)\` (\`Tile\`, \`TileAt\`, \`SolidAt\`, \`Fill\`, \`Scroll\`),
+  \`Lights2D.Enabled = true\`, \`Lights2D.Darkness = 0.8f\`, \`CreateLight2D("Torche", x, y, 160, "#ffd9a0").Flicker = 0.3f\`, \`Light2D("Lumière").Radius = 200\` (\`SetPosition\`, \`SetColor\`, \`Follow\`, \`Visible\`, \`Remove\`)
 `;
 
 const BLOCKS_UI = `

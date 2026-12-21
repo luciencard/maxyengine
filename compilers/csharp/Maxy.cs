@@ -68,6 +68,8 @@ namespace Maxy
         /// <summary>3D, physique Rapier : relie cet objet à un autre. Faux si c'est impossible (voir la console).</summary>
         public bool Attach(string objet, Joint type = Joint.Fixed) => Bridge.With(Id, 9, objet, (int)type) != 0;
         public void Detach() => Bridge.Call(Id, 11, 0, 0, 0);
+        /// <summary>2D : vrai si le lutin touche une tuile pleine de cette carte (sol, mur).</summary>
+        public bool TouchingSolidTiles(string carte = "Tuiles") => Bridge.With(Id, 11, carte, 0) != 0;
         public override string ToString() => Name;
     }
 
@@ -106,6 +108,45 @@ namespace Maxy
         public void Hide() => Bridge.UiShow(n, false);
     }
 
+    /// <summary>Carte de tuiles d'un projet 2D : Tilemap("Tuiles").Set(3, 5, 2); Colonnes et rangées depuis 0, en haut à gauche ; -1 = vide.</summary>
+    public readonly struct TilemapElement
+    {
+        readonly string n; internal TilemapElement(string nom) { n = nom; }
+        public int Tile(int colonne, int rangee) => (int)Bridge.Tile(0, n, colonne, rangee, 0, 0, 0);
+        public void Set(int colonne, int rangee, int tuile) => Bridge.Tile(1, n, colonne, rangee, tuile, 0, 0);
+        /// <summary>La tuile à cet endroit de la scène.</summary>
+        public int TileAt(float x, float y) => (int)Bridge.Tile(2, n, x, y, 0, 0, 0);
+        public bool SolidAt(float x, float y) => Bridge.Tile(3, n, x, y, 0, 0, 0) != 0;
+        public void Fill(int c1, int r1, int c2, int r2, int tuile) => Bridge.Tile(4, n, c1, r1, c2, r2, tuile);
+        public void Scroll(float x, float y) => Bridge.Tile(5, n, x, y, 0, 0, 0);
+    }
+    /// <summary>Lumière 2D : Light2D("Torche").Radius = 200;</summary>
+    public sealed class Light2DElement
+    {
+        readonly string n; internal Light2DElement(string nom) { n = nom; }
+        float Get(string p) => (float)Bridge.Light(6, n, p, 0, 0, 0);
+        void Put(string p, float v) => Bridge.Light(5, n, p, v, 0, 0);
+        public float X { get => Get("x"); set => SetPosition(value, Y); }
+        public float Y { get => Get("y"); set => SetPosition(X, value); }
+        public float Radius { get => Get("radius"); set => Put("radius", value); }
+        public float Intensity { get => Get("intensity"); set => Put("intensity", value); }
+        public float Glow { get => Get("glow"); set => Put("glow", value); }
+        public float Flicker { get => Get("flicker"); set => Put("flicker", value); }
+        public bool Visible { get => Get("visible") != 0; set => Put("visible", value ? 1 : 0); }
+        public void SetPosition(float x, float y) => Bridge.Light(2, n, "", x, y, 0);
+        public void SetColor(string couleur) => Bridge.Light(4, n, couleur, 0, 0, 0);
+        /// <summary>Suit un lutin, décalée de dx et dy.</summary>
+        public void Follow(string lutin, float dx = 0, float dy = 0) => Bridge.Light(3, n, lutin, dx, dy, 0);
+        public void Remove() => Bridge.Light(1, n, "", 0, 0, 0);
+    }
+    /// <summary>Lumières de toute la scène 2D : Lights2D.Enabled = true; Lights2D.Darkness = 0.8f; (0 plein jour, 1 noir)</summary>
+    public static class Lights2D
+    {
+        public static bool Enabled { get => Bridge.Light(8, "", "enabled", 0, 0, 0) != 0; set => Bridge.Light(7, "", "enabled", value ? 1 : 0, 0, 0); }
+        public static float Darkness { get => (float)Bridge.Light(8, "", "darkness", 0, 0, 0); set => Bridge.Light(7, "", "darkness", value, 0, 0); }
+        public static void SetAmbient(string couleur) => Bridge.Light(9, "", couleur, 0, 0, 0);
+    }
+
     /// <summary>Classe de base d'un script. Écris seulement les méthodes dont tu as besoin.</summary>
     public abstract class Script
     {
@@ -137,6 +178,10 @@ namespace Maxy
         public static void Send(string message) => Bridge.Send(message);
         public static void GoToScene(string nom) => Bridge.GoToScene(nom);
         public static UiElement Ui(string nom) => new(nom);
+        /// <summary>Projets 2D : carte de tuiles, lumière 2D.</summary>
+        public static TilemapElement Tilemap(string nom = "Tuiles") => new(nom);
+        public static Light2DElement Light2D(string nom) => new(nom);
+        public static Light2DElement CreateLight2D(string nom, float x, float y, float rayon = 160, string couleur = "#ffd9a0") { Bridge.Light(0, nom, couleur, x, y, rayon); return new(nom); }
         /// <summary>Hauteur du sol ou de l'eau ; « sinon » s'il n'y en a pas à cet endroit.</summary>
         public static float TerrainHeight(float x, float z, float sinon = 0) { var h = Bridge.Height(false, x, z); return double.IsNaN(h) ? sinon : (float)h; }
         public static float WaterHeight(float x, float z, float sinon = 0) { var h = Bridge.Height(true, x, z); return double.IsNaN(h) ? sinon : (float)h; }
@@ -191,6 +236,8 @@ namespace Maxy
         [JSImport("uiText", "maxy")] internal static partial void UiText(string n, string v);
         [JSImport("uiValue", "maxy")] internal static partial void UiValue(string n, double v);
         [JSImport("later", "maxy")] internal static partial void Later();
+        [JSImport("tile", "maxy")] internal static partial double Tile(int a, string n, double x, double y, double z, double u, double v);
+        [JSImport("light", "maxy")] internal static partial double Light(int a, string n, string t, double x, double y, double r);
         [JSImport("uiShow", "maxy")] internal static partial void UiShow(string n, bool on);
     }
 

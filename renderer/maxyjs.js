@@ -152,6 +152,7 @@ for (const C of [Sprite2D, Object3D]) {
 const PY_PROPS = Object.entries(Object.getOwnPropertyDescriptors(Script.prototype)).filter(([, d]) => d.set).map(([k]) => k);
 Script.prototype.playClip = function (clip, once = false) { const a = window.__maxyAnim; if (a) return a.play(this.$.name, clip, once); };
 Script.prototype.touchingSolidTiles = function (map = 'Tuiles') { const A = window.__sc2d && window.__sc2d.api; return !!(A && this.$.t && A.touchingSolid(this.$.t, map)); };
+Sprite2D.prototype.touchingSolidTiles = function (map = 'Tuiles') { const A = window.__sc2d && window.__sc2d.api; return !!(A && A.touchingSolid(this.t, map)); };
 Script.prototype.stopClip = function () { const a = window.__maxyAnim; if (a) a.stop(this.$.name); };
 
 // Les objets trouvés par Maxy.find() jouent aussi des clips

@@ -228,6 +228,8 @@ public:
   /// 3D, physique Rapier : relie cet objet à un autre. Faux si c'est impossible (voir la console).
   bool attach(TextRef objet, Joint type = Joint::Fixed) const { return with(MAXY_ATTACH, objet, (double)(int)type) != 0; }
   void detach() const { call(MAXY_DETACH); }
+  /// 2D : vrai si le lutin touche une tuile pleine de cette carte (sol, mur).
+  bool touching_solid_tiles(TextRef carte = "Tuiles") const { return with(MAXY_TOUCHING_TILES, carte) != 0; }
 };
 inline Text to_text(const Object &o) { return o.name(); }
 
@@ -276,6 +278,53 @@ struct Ui {
   void hide() const { maxy_ui_show(n.data(), n.size(), 0); }
 };
 inline Ui ui(TextRef nom) { return {Text(nom)}; }
+
+/// Carte de tuiles d'un projet 2D : tilemap("Tuiles").set(3, 5, 2); Colonnes et rangées depuis 0, en haut à gauche ; -1 = vide.
+struct Tilemap {
+  Text n;
+  double call(int a, double p, double q, double r = 0, double s = 0, double t = 0) const { return maxy_tile(a, n.data(), n.size(), p, q, r, s, t); }
+  int tile(int colonne, int rangee) const { return (int)call(MAXY_TILE_GET, colonne, rangee); }
+  void set(int colonne, int rangee, int tuile) const { call(MAXY_TILE_SET, colonne, rangee, tuile); }
+  /// La tuile à cet endroit de la scène.
+  int tile_at(float x, float y) const { return (int)call(MAXY_TILE_AT, x, y); }
+  bool solid_at(float x, float y) const { return call(MAXY_TILE_SOLID_AT, x, y) != 0; }
+  void fill(int c1, int r1, int c2, int r2, int tuile) const { call(MAXY_TILE_FILL, c1, r1, c2, r2, tuile); }
+  void scroll(float x, float y) const { call(MAXY_TILE_SCROLL, x, y); }
+};
+inline Tilemap tilemap(TextRef nom = "Tuiles") { return {Text(nom)}; }
+
+/// Lumière 2D : light2d("Torche").set_radius(200);
+struct Light2D {
+  Text n;
+  double call(int a, TextRef t = {}, double p = 0, double q = 0, double r = 0) const { return maxy_light(a, n.data(), n.size(), t.p, t.n, p, q, r); }
+  float x() const { return (float)call(MAXY_LIGHT_GET, "x"); }
+  float y() const { return (float)call(MAXY_LIGHT_GET, "y"); }
+  float radius() const { return (float)call(MAXY_LIGHT_GET, "radius"); }
+  float intensity() const { return (float)call(MAXY_LIGHT_GET, "intensity"); }
+  bool visible() const { return call(MAXY_LIGHT_GET, "visible") != 0; }
+  void set_position(float px, float py) const { call(MAXY_LIGHT_MOVE, {}, px, py); }
+  void set_radius(float v) const { call(MAXY_LIGHT_SET, "radius", v); }
+  void set_intensity(float v) const { call(MAXY_LIGHT_SET, "intensity", v); }
+  void set_glow(float v) const { call(MAXY_LIGHT_SET, "glow", v); }
+  void set_flicker(float v) const { call(MAXY_LIGHT_SET, "flicker", v); }
+  void set_visible(bool on) const { call(MAXY_LIGHT_SET, "visible", on); }
+  void set_color(TextRef couleur) const { call(MAXY_LIGHT_COLOR, couleur); }
+  /// Suit un lutin, décalée de dx et dy.
+  void follow(TextRef lutin, float dx = 0, float dy = 0) const { call(MAXY_LIGHT_FOLLOW, lutin, dx, dy); }
+  void remove() const { call(MAXY_LIGHT_REMOVE); }
+};
+inline Light2D light2d(TextRef nom) { return {Text(nom)}; }
+inline Light2D create_light2d(TextRef nom, float x, float y, float rayon = 160, TextRef couleur = "#ffd9a0") { const Light2D l = light2d(nom); l.call(MAXY_LIGHT_CREATE, couleur, x, y, rayon); return l; }
+/// Toute la scène 2D : lights2d.enable(); lights2d.set_darkness(0.8f);
+struct Lights2D {
+  void enable(bool on = true) const { maxy_light(MAXY_LIGHTS_SET, "", 0, "enabled", 7, on, 0, 0); }
+  bool enabled() const { return maxy_light(MAXY_LIGHTS_GET, "", 0, "enabled", 7, 0, 0, 0) != 0; }
+  /// De 0 (plein jour) à 1 (noir).
+  void set_darkness(float v) const { maxy_light(MAXY_LIGHTS_SET, "", 0, "darkness", 8, v, 0, 0); }
+  float darkness() const { return (float)maxy_light(MAXY_LIGHTS_GET, "", 0, "darkness", 8, 0, 0, 0); }
+  void set_ambient(TextRef couleur) const { maxy_light(MAXY_LIGHTS_AMBIENT, "", 0, couleur.p, couleur.n, 0, 0, 0); }
+};
+inline constexpr Lights2D lights2d{};
 
 /// L'objet du script en cours, déjà prêt dans le constructeur de la classe.
 inline Object self_object;

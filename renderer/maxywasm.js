@@ -91,11 +91,37 @@ export function gameBridge({ maxy, say }) {
     else if (a === 8) return +!!method(w, 'canSee', t, v > 0 ? v : undefined);
     else if (a === 9) return +!!method(w, 'attach', t, JOINTS[v | 0] || 'fixe');
     else if (a === 10) return num(method(w, 'pathLength', t));
+    else if (a === 11) return +!!method(w, 'touchingSolidTiles', t);
     return 0;
   };
   const world = k => (k === 0 ? maxy.time : k === 1 ? maxy.axis('horizontal') : k === 2 ? maxy.axis('vertical') : k === 3 ? maxy.mouse.x : k === 4 ? maxy.mouse.y : k === 5 ? +!!maxy.mouse.down : k === 6 ? +!!maxy.is3D : 0);
   const height = (water, x, z) => { const h = water ? maxy.nature.waterHeight(x, z) : maxy.terrainHeight(x, z); return h == null || !Number.isFinite(h) ? null : h; };
-  return { idOf, object, get, set, call, withText, world, height, num };
+  const finite = (...v) => { if (!v.every(Number.isFinite)) throw stop('un nombre impossible (NaN ou infini) est donné à une carte de tuiles ou à une lumière 2D'); };
+  /** Cartes de tuiles 2D : le numéro de l'action est celui de maxy_abi.h. */
+  const tile = (a, name, x, y, z, u, v) => {
+    finite(x, y, z, u, v); const T = maxy.tiles;
+    if (a === 0) return num(T.get(name, x, y)); if (a === 2) return num(T.at(name, x, y)); if (a === 3) return +!!T.solidAt(name, x, y);
+    if (a === 1) T.set(name, x, y, z); else if (a === 4) T.fill(name, x, y, z, u, v); else if (a === 5) T.scroll(name, x, y);
+    return 0;
+  };
+  const LIGHT = ['radius', 'intensity', 'glow', 'flicker'];
+  /** Lumières 2D. Une lumière absente est signalée une fois dans la console et l'appel ne fait rien. */
+  const light = (a, name, t, x, y, r) => {
+    finite(x, y, r); const L = maxy.lights;
+    if (a === 0) { L.create(name, x, y, r, t); return 0; } if (a === 1) { L.remove(name); return 0; }
+    if (a === 7) { if (t === 'enabled') L.enabled = x !== 0; else if (t === 'darkness') L.darkness = x; return 0; }
+    if (a === 8) return t === 'enabled' ? +!!L.enabled : t === 'darkness' ? num(L.darkness) : 0;
+    if (a === 9) { L.ambient = t; return 0; }
+    const l = L.get(name); if (!l) return 0;
+    if (a === 2) { l.x = x; l.y = y; l.follow = ''; } else if (a === 3) { l.follow = t; l.dx = x; l.dy = y; } else if (a === 4) l.color = t;
+    else if (a === 5) { if (t === 'visible') l.visible = x !== 0; else if (LIGHT.includes(t)) l[t] = Math.max(0, x); }
+    else if (a === 6) {
+      if (t === 'visible') return +(l.visible !== false);
+      const o = (t === 'x' || t === 'y') && l.follow ? maxy.find(l.follow) : null; return o ? num(o[t]) + num(l['d' + t]) : num(l[t]);
+    }
+    return 0;
+  };
+  return { idOf, object, get, set, call, withText, world, height, num, tile, light };
 }
 
 /**
@@ -105,7 +131,7 @@ export function gameBridge({ maxy, say }) {
  */
 export function wasmScript({ module, rel, me, maxy, say, stuck }) {
   let lines = null; const info = WebAssembly.Module.customSections(module, 'maxy.lines')[0]; if (info) try { lines = JSON.parse(dec.decode(info)); } catch { /* sans lignes */ }
-  let ex = null, pending = ''; const { idOf, object, get, set, call, withText, world, height, num } = gameBridge({ maxy, say });
+  let ex = null, pending = ''; const { idOf, object, get, set, call, withText, world, height, num, tile, light } = gameBridge({ maxy, say });
   const mem = () => new Uint8Array(ex.memory.buffer), view = () => new DataView(ex.memory.buffer);
   const text = (p, n) => dec.decode(mem().subarray(p >>> 0, (p >>> 0) + n));
   /** Copie un texte dans la mémoire du script et renvoie sa longueur totale (le script redemande s'il manque de la place). */
@@ -128,7 +154,9 @@ export function wasmScript({ module, rel, me, maxy, say, stuck }) {
     go_to_scene: (p, n) => maxy.goToScene(text(p, n)),
     ui_text: (p, n, v, vn) => { maxy.ui(text(p, n)).text = text(v, vn); },
     ui_value: (p, n, v) => { maxy.ui(text(p, n)).value = v; },
-    ui_show: (p, n, on) => { const u = maxy.ui(text(p, n)); on ? u.show() : u.hide(); }
+    ui_show: (p, n, on) => { const u = maxy.ui(text(p, n)); on ? u.show() : u.hide(); },
+    tile: (a, p, n, x, y, z, u, v) => tile(a, text(p, n), x, y, z, u, v),
+    light: (a, p, n, t, tn, x, y, r) => light(a, text(p, n), text(t, tn), x, y, r)
   };
   // Le peu de « système » que demande la bibliothèque C++ : écrire dans la console, l'heure, le hasard. Ni fichiers, ni réseau.
   const wasi = {

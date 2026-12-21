@@ -129,7 +129,8 @@ function cppApi() {
   const src = fs.readFileSync(path.join(INCLUDE, 'maxy.hpp'), 'utf8'), part = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a))), out = { methods: [], functions: [] };
   const read = (t, re) => { const o = new Map(); for (const m of t.matchAll(re)) { const n = m[2]; if (!/^(operator|get|set|call|with|if|return)$/.test(n) && !o.has(n)) o.set(n, { name: n, sig: `${m[1].trim()} ${n}(${m[3]})`, args: !!m[3].trim() }); } return [...o.values()]; };
   out.methods = read(part('class Object {', 'inline Text to_text(const Object &o)').split('public:')[1], /^  (?:template <[^>]*> )?((?:Vec3|Text|bool|float|void|int)) (\w+)\(([^)]*)\) const/gm);
-  out.functions = [...read(part('// ---------- Le jeu', '/// Variables de la Scène'), /^inline (\w+) (\w+)\(([^)]*)\)/gm), { name: 'log', sig: 'void log(valeurs…)', args: true }, { name: 'warn', sig: 'void warn(valeurs…)', args: true }, { name: 'panic', sig: 'void panic(valeurs…)', args: true }, { name: 'ui', sig: 'Ui ui(TextRef nom)', args: true }];
+  out.functions = [...read(part('// ---------- Le jeu', '/// Variables de la Scène'), /^inline (\w+) (\w+)\(([^)]*)\)/gm), { name: 'log', sig: 'void log(valeurs…)', args: true }, { name: 'warn', sig: 'void warn(valeurs…)', args: true }, { name: 'panic', sig: 'void panic(valeurs…)', args: true }, { name: 'ui', sig: 'Ui ui(TextRef nom)', args: true },
+    ...read(part('/// Carte de tuiles d\'un projet 2D', '/// Toute la scène 2D'), /^inline (\w+) (\w+)\(([^)]*)\)/gm)];
   return out;
 }
 module.exports = { CppCompiler, diagnostics, cppTemplate, cppApi, isCpp, PKG };

@@ -1,7 +1,7 @@
 // Essais du pont WebAssembly : garde des boucles, table des lignes, chargeur. node tools/test-wasm.mjs
 // Les modules sont assemblés ici, octet par octet : aucun compilateur n'est nécessaire, et rien de tout cela ne prouve que le C++ compile.
 import { createRequire } from 'node:module';
-import { wasmScript, lineAt } from '../renderer/maxywasm.js';
+import { wasmScript, gameBridge, lineAt } from '../renderer/maxywasm.js';
 const { guard, lines, strip, lineMap } = createRequire(import.meta.url)('../compilers/wasm-guard.js');
 
 let ok = 0, ko = 0;
@@ -135,6 +135,22 @@ test('autre version de l\'interface, demande inconnue, fichier étranger : refus
   const other = b => fails(() => wasmScript({ module: compile(b), me: {}, maxy: {}, say() {}, stuck: () => false })).message;
   eq(/ne connaît pas/.test(other(wasm({ imports: [['fichier_effacer', [], []]], funcs: [sum] }))), true);
   eq(/pas un script/.test(other(wasm({ imports: [TICK], funcs: [sum] }))), true);
+});
+
+console.log('Tuiles et lumières 2D');
+test('cartes de tuiles : chaque action appelle la bonne fonction, NaN est refusé', () => {
+  const J = [], T = Object.fromEntries(['get', 'set', 'at', 'solidAt', 'fill', 'scroll'].map(k => [k, (...a) => { J.push([k, ...a]); return k === 'solidAt' ? true : 7; }]));
+  const b = gameBridge({ maxy: { tiles: T }, say() {} }); eq([0, 1, 2, 3, 4, 5].map(a => b.tile(a, 'Sol', 1, 2, 3, 4, 5)), [7, 0, 7, 1, 0, 0]);
+  eq(J, [['get', 'Sol', 1, 2], ['set', 'Sol', 1, 2, 3], ['at', 'Sol', 1, 2], ['solidAt', 'Sol', 1, 2], ['fill', 'Sol', 1, 2, 3, 4, 5], ['scroll', 'Sol', 1, 2]]);
+  eq(/nombre impossible/.test(fails(() => b.tile(5, 'Sol', NaN, 0, 0, 0, 0)).message), true);
+});
+test('lumières : créer, régler, suivre, lire, éteindre ; une lumière absente ne casse rien', () => {
+  const m = new Map(), L = { enabled: false, darkness: 0.5, ambient: '', get: n => m.get(n) || null, create: (n, x, y, radius, color) => m.set(n, { x, y, radius, color, follow: '' }), remove: n => m.delete(n) };
+  const b = gameBridge({ maxy: { lights: L, find: n => (n === 'Zoé' ? { x: 50, y: 60 } : null) }, say() {} }), g = t => b.light(6, 'T', t, 0, 0, 0);
+  b.light(0, 'T', '#fff', 1, 2, 90); eq([g('x'), g('y'), g('radius'), g('visible')], [1, 2, 90, 1]); b.light(5, 'T', 'radius', -4, 0, 0); b.light(5, 'T', 'glow', 0.5, 0, 0); b.light(5, 'T', 'constructor', 9, 0, 0); eq([g('radius'), g('glow'), Object.hasOwn(m.get('T'), 'constructor')], [0, 0.5, false]);
+  b.light(3, 'T', 'Zoé', 0, 20, 0); eq([g('x'), g('y')], [50, 80]); b.light(2, 'T', '', 5, 6, 0); eq([g('x'), g('y'), m.get('T').follow], [5, 6, '']);
+  b.light(5, 'T', 'visible', 0, 0, 0); eq(g('visible'), 0); b.light(7, '', 'enabled', 1, 0, 0); b.light(7, '', 'darkness', 0.9, 0, 0); b.light(9, '', '#123', 0, 0, 0); eq([b.light(8, '', 'enabled', 0, 0, 0), b.light(8, '', 'darkness', 0, 0, 0), L.ambient], [1, 0.9, '#123']);
+  b.light(1, 'T', '', 0, 0, 0); eq([m.size, g('radius'), b.light(2, 'Rien', '', 1, 1, 0)], [0, 0, 0]);
 });
 
 console.log(`\n${ok} réussis, ${ko} en échec`); process.exit(ko ? 1 : 0);

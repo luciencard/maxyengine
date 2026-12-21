@@ -9,6 +9,7 @@ let host = null, game = null, boots = 0;      // host : .NET démarré ; game : 
 const now = () => { if (!game) throw new Error('le jeu est arrêté'); return game; };
 const imports = {
   get: (i, p) => now().b.get(i, p), set: (i, p, v) => now().b.set(i, p, v), call: (i, a, x, y, z) => now().b.call(i, a, x, y, z), withText: (i, a, t, n) => now().b.withText(i, a, t, n),
+  tile: (a, n, x, y, z, u, v) => now().b.tile(a, n, x, y, z, u, v), light: (a, n, t, x, y, r) => now().b.light(a, n, t, x, y, r),
   name: i => String(now().b.object(i).name), world: k => now().b.world(k), log: (l, t) => now().say(t, l === 2 ? 'error' : l === 1 ? 'warn' : 'log'), stuck: () => now().stuck(),
   find: n => now().b.idOf(now().maxy.find(n)), key: (k, once) => !!(once ? now().maxy.keyPressed(k) : now().maxy.key(k)), height: (w, x, z) => { const h = now().b.height(w, x, z); return h == null ? NaN : h; },
   varGet: k => now().b.num(now().maxy.vars[k]), varSet: (k, v) => { now().maxy.vars[k] = v; }, varText: k => { const v = now().maxy.vars[k]; return v == null ? '' : String(v); }, varSetText: (k, v) => { now().maxy.vars[k] = v; },
