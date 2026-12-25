@@ -3,6 +3,7 @@
 // (plusieurs rebonds : cœur blanc, dessous gris, liseré brillant à contre-jour). L'image est affinée d'une image à l'autre.
 // Tout est calculé pour une base à 1100 m ; des nuages réglés plus bas sont plus petits d'autant : vus du sol, ils se ressemblent.
 import * as THREE from 'three';
+import { GLSL_BRUME, brumeUniforms } from './sc3d-air.js';
 
 const BASE = 1100, TUILE = 15000, CARTE = 512, MOBILE = typeof navigator !== 'undefined' && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 const alea = s => () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -14,11 +15,11 @@ export function carteCiel() {
   const S = CARTE, N = S * S;
   const val = (C, g) => { const r = alea(g), G = Float32Array.from({ length: C * C }, r); return (x, y) => { const a = x * C, b = y * C, i = Math.floor(a), j = Math.floor(b); let f = a - i, h = b - j; f = f * f * (3 - 2 * f); h = h * h * (3 - 2 * h); const p = (j % C) * C, q = ((j + 1) % C) * C, k = i % C, l = (i + 1) % C; return (G[p + k] * (1 - f) + G[p + l] * f) * (1 - h) + (G[q + k] * (1 - f) + G[q + l] * f) * h; }; };
   const cel = (C, g) => { const r = alea(g), P = Float32Array.from({ length: C * C * 2 }, r); return (x, y) => { const a = x * C, b = y * C, i = Math.floor(a), j = Math.floor(b); let m = 9; for (let v = -1; v <= 1; v++) for (let u = -1; u <= 1; u++) { const q = (((j + v + C) % C) * C + ((i + u + C) % C)) * 2, dx = i + u + P[q] - a, dy = j + v + P[q + 1] - b, d = dx * dx + dy * dy; if (d < m) m = d; } return 1 - Math.min(1, Math.sqrt(m)); }; };
-  const a = val(5, 1), b = val(11, 2), c = val(23, 3), d = cel(11, 4), e = cel(24, 5), g = val(7, 7), h = val(15, 8), z = val(3, 9);
+  const a = val(5, 1), b = val(11, 2), c = val(23, 3), c2 = val(47, 6), d = cel(9, 4), e = cel(21, 5), g = val(7, 7), h = val(15, 8), z = val(3, 9);
   const R = new Float32Array(N), data = new Uint16Array(N * 4), demi = THREE.DataUtils.toHalfFloat, H = new Uint32Array(4097);
   for (let y = 0, i = 0; y < S; y++) for (let x = 0; x < S; x++, i++) {
     const u = x / S, v = y / S;
-    R[i] = a(u, v) * 0.34 + b(u, v) * 0.20 + c(u, v) * 0.08 + d(u, v) * 0.31 + e(u, v) * 0.07; H[(R[i] * 4096) | 0]++;
+    R[i] = a(u, v) * 0.32 + b(u, v) * 0.24 + c(u, v) * 0.13 + c2(u, v) * 0.05 + d(u, v) * 0.17 + e(u, v) * 0.09; H[(R[i] * 4096) | 0]++;
     data[i * 4 + 1] = demi(Math.max(0, Math.min(1, (g(u, v) * 0.65 + h(u, v) * 0.35 - 0.2) / 0.6))); data[i * 4 + 2] = demi(z(u, v)); data[i * 4 + 3] = demi(1);
   }
   const rang = new Float32Array(4098); for (let i = 0; i < 4097; i++) rang[i + 1] = rang[i] + H[i] / N;
@@ -90,25 +91,24 @@ vec4 carte(vec2 uv, float lod) {
 }
 float dens(vec3 q, float lod, bool fin, out float hf) {
   float h = (q.y - uBase) / uEp; hf = 0.0; if (h <= 0.0 || h >= 1.0) return 0.0;
-  vec2 uv = q.xz / ${TUILE}.0; vec4 m = carte(uv, lod);
-  float zone = textureLod(uMap, uv * 0.23 + 0.37, 0.0).b - 0.5, cv = (m.r - 1.0 + uCover * (1.0 + zone * 0.7)) / 0.45;
-  if (cv <= -0.25) return 0.0;
-  float couv = smoothstep(0.7, 1.0, uCover), n = textureLod(uNoise, q / 4300.0 + gAl, max(0.0, lod)).r;
-  cv = clamp(cv + (n - 0.55) * 0.42 * smoothstep(0.0, 0.25, h), 0.0, 1.0); if (cv <= 0.0) return 0.0;      // la silhouette change avec la hauteur
-  float top = mix(0.16 + 0.84 * m.g * m.g, 0.55 + 0.4 * m.g, couv) * (0.14 + 0.86 * sqrt(smoothstep(0.0, 0.9, cv)));
-  gTop = top; h -= (0.62 - n) * 210.0 / uEp; if (h <= 0.0) return 0.0;      // le dessous ondule
-  hf = h / top; if (hf >= 1.0) return 0.0;
-  // fond plat, flancs qui montent, sommet en dôme
-  float e = 1.0 - smoothstep(0.0, mix(0.70, 0.3, couv), cv), dp = smoothstep(0.0, 60.0 / uEp, h) * mix(clamp(1.18 - sqrt(e * e + 0.85 * hf * hf), 0.0, 1.0), sqrt(1.0 - hf * hf) * (1.0 - e), couv);
-  float x = dp * 1.12 - (1.0 - n) * mix(0.62, 0.60, couv); if (x <= 0.0) return 0.0;
-  // bourgeons : dessous effiloché, sommet en chou-fleur, de trois tailles
-  float haut = smoothstep(-0.05, 0.10, hf), garde = 1.0 - 0.75 * smoothstep(0.25, 0.9, x), k = mix(1.0 + 0.45 * e, 0.6, couv);      // un petit nuage est plus déchiqueté
- 
-  float g = textureLod(uNoise, q / 2300.0 + gAl + vec3(0.0, -uTemps * 0.0004, 0.0), max(0.0, lod + 0.9)).g; x -= mix(g * 0.5, 1.0 - g, haut) * 0.62 * k * garde;
+  // Le nuage penche et ondule en montant : aucun flanc droit comme un mur
+  vec3 w = textureLod(uNoise, q / 5200.0 + gAl, max(0.0, lod)).rgb; vec2 xz = q.xz + (w.rb - 0.45) * (300.0 + 1500.0 * h);
+  vec2 uv = xz / ${TUILE}.0; vec4 m = carte(uv, lod);
+  float couv = smoothstep(0.62, 0.95, uCover), zone = textureLod(uMap, uv * 0.23 + 0.37, 0.0).b - 0.5, cv = (m.r - 1.0 + uCover * (1.0 + zone * 0.8)) / 0.42;
+  if (cv <= -0.05) return 0.0; cv = clamp(cv + 0.03, 0.0, 1.0);
+  float top = mix((0.22 + 0.78 * m.g * m.g) * (0.22 + 0.78 * smoothstep(0.0, 0.75, cv)), 0.55 + 0.4 * m.g, couv); gTop = top;
+  float bas = (w.g - 0.5) * 90.0 / uEp; h -= bas; if (h <= 0.0) return 0.0; hf = h / top; if (hf >= 1.0) return 0.0;
+  // Présence : large et nette en bas, resserrée en dôme vers le haut ; le grand bruit y taille des tours
+  float n = textureLod(uNoise, q / 2700.0 + gAl * 1.7, max(0.0, lod + 0.4)).r, dome = 1.0 - pow(hf, 2.2), pied = smoothstep(0.0, 75.0 / uEp, h);
+  float p = mix(sqrt(cv) * (0.35 + 0.65 * dome), smoothstep(0.0, 0.3, cv) * (0.55 + 0.45 * dome), couv) * pied;
+  float x = p * 1.30 - (1.0 - n) * mix(0.95, 0.72, couv); if (x <= 0.0) return 0.0;
+  // Bourgeons : bosses rondes de trois tailles qui rongent le bord, dessous plus effiloché
+  float haut = smoothstep(0.0, 0.16, hf), k = mix(1.0, 0.55, couv), bord = 1.0 - smoothstep(0.10, 0.75, x);
+  float g = textureLod(uNoise, q / 1250.0 + gAl * 2.0 + vec3(0.0, -uTemps * 0.0005, 0.0), max(0.0, lod + 1.4)).g; x -= mix(g * 0.75, 1.0 - g, haut) * 0.46 * k * (0.35 + 0.65 * bord);
   if (x <= 0.0) return 0.0;
-  if (fin) { float g2 = textureLod(uNoise, q.zxy / 690.0 + gAl + vec3(0.0, -uTemps * 0.0012, 0.0), max(0.0, lod + 2.6)).g; x -= mix(g2, 1.0 - g2, haut) * 0.62 * k * (1.0 - smoothstep(0.0, 0.62, x)); }
+  if (fin) { float g2 = textureLod(uNoise, q.zxy / 430.0 + gAl * 3.0 + vec3(0.0, -uTemps * 0.0016, 0.0), max(0.0, lod + 3.0)).g; x -= mix(g2, 1.0 - g2, haut) * 0.30 * k * (1.0 - smoothstep(0.0, 0.45, x)); }
   else x -= 0.05;
-  return clamp(x * mix(3.6, 3.0, couv), 0.0, 1.0) * mix(0.55, 1.0, smoothstep(0.0, 0.5, hf)) * uDens;
+  return clamp(x * mix(4.2, 3.0, couv), 0.0, 1.0) * mix(0.5, 1.0, smoothstep(0.0, 0.45, hf)) * uDens;
 }
 void main() {
   vec2 px = gl_FragCoord.xy; vec3 rd = rayon((px + uDecal) / uTaille), ro = vec3(uOeil.x + uShift.x, uOeil.y, uOeil.z + uShift.z) * uK;
@@ -124,7 +124,7 @@ void main() {
     float t = t0, fin = 0.0, gros = max(42.0, t * 0.020); t += gros * j;
     for (int i = 0; i < 160; i++) {
       if (float(i) >= uSteps || t > t1 || T < 0.012) break;
-      vec3 p = ro + rd * t; float pas = max(9.0, t * 0.0036), lod = log2(max(1.0, t) * 0.0020 / 30.0), d = dens(p, lod, true, hf);
+      vec3 p = ro + rd * t; float pas = max(8.0, t * 0.0030), lod = log2(max(1.0, t) * 0.0020 / 30.0), d = dens(p, lod, true, hf);
       if (d > 0.0 && fin <= 0.0) { t = max(t0, t - gros) + pas * j; fin = gros / pas + 4.0; gros = pas; continue; }     // bord trouvé : on recule, puis on avance finement
       if (d > 0.0) {
         float od = 0.0, l = 16.0, s = 0.0, hh, base2 = hf, ep = gTop;
@@ -148,10 +148,11 @@ void main() {
   }
   // Cirrus : voiles de glace étirés par le vent, très haut
   if (uCirrus > 0.0 && rd.y > 0.015 && ro.y < 7000.0 && T > 0.02) {
-    float tc = (8200.0 - ro.y) / rd.y; vec2 c = (ro.xz + rd.xz * tc) * mat2(0.86, 0.5, -0.5, 0.86), g = c + (textureLod(uNoise, vec3(c / 30000.0, 0.2), 0.0).rb - 0.5) * 1700.0;
-    float lc = max(0.0, log2(tc / 26000.0)), v = textureLod(uNoise, vec3(g.x / 46000.0, g.y / 15000.0, 0.45), lc).r, st = textureLod(uNoise, vec3(g.x / 21000.0, g.y / 3400.0, 0.7), lc).b * 0.35 + textureLod(uNoise, vec3(g.x / 16000.0, g.y / 1500.0, 0.1), lc).r * 0.65;
-    float a = smoothstep(0.42, 0.95, v) * (0.25 + 0.75 * smoothstep(0.35, 0.95, st)) * uCirrus * smoothstep(0.015, 0.16, rd.y);
-    vec3 cc = uLight * (0.55 + 0.22 * min(4.0, hg(mu, 0.6))) + uAmbTop * 0.5; L += cc * a * T; T *= 1.0 - a; if (tm == 0.0) tm = tc;
+    float tc = (8200.0 - ro.y) / rd.y; vec2 c = (ro.xz + rd.xz * tc) * mat2(0.86, 0.5, -0.5, 0.86), g = c + (textureLod(uNoise, vec3(c / 52000.0, 0.2), 1.0).rb - 0.5) * vec2(300.0, 900.0);
+    float lc = max(0.0, log2(tc / 22000.0));
+    float v = textureLod(uNoise, vec3(g.x / 90000.0, g.y / 34000.0, 0.45), 0.0).r, st = textureLod(uNoise, vec3(g.x / 52000.0, g.y / 6500.0, 0.7), lc).r * 0.6 + textureLod(uNoise, vec3(g.x / 30000.0, g.y / 2300.0, 0.1), lc).r * 0.28 + textureLod(uNoise, vec3(g.x / 17000.0, g.y / 900.0, 0.3), lc).r * 0.12;
+    float a = smoothstep(0.38, 0.85, v) * smoothstep(0.30, 0.85, st + 0.25 * v - 0.08) * 0.62 * uCirrus * smoothstep(0.02, 0.22, rd.y);
+    vec3 cc = uLight * (0.24 + 0.10 * min(5.0, hg(mu, 0.6))) + uAmbTop * 0.8; L += cc * a * T; T *= 1.0 - a; if (tm == 0.0) tm = tc;
   }
   if (T > 0.998) return;
   oCol = vec4(L, 1.0 - T); oDst = vec4(tm / uK, 0.0, 0.0, 1.0);
@@ -169,7 +170,7 @@ void main() {
   oCol = c; oDst = vec4(dm, 0.0, 0.0, 1.0); if (uPart >= 1.0) return;
   vec4 a = uAvant * vec4(uOeil + rayon(uv) * (dm > 0.0 ? dm : uLoin) + uGlisse, 1.0); vec2 u = a.xy / a.w * 0.5 + 0.5;
   if (a.w <= 0.0 || any(lessThan(u, vec2(0.0))) || any(greaterThan(u, vec2(1.0)))) return;
-  vec4 h = texture(uHist, u); h = clamp(h, m - q * 1.6 - 0.004, m + q * 1.6 + 0.004);
+  vec4 h = texture(uHist, u); h = clamp(h, m - q * 2.4 - 0.004, m + q * 2.4 + 0.004);
   vec2 e = (fract(uc * uTaille) - 0.5) * 2.0; float pres = exp(-dot(e, e) * 1.6);          // un point mesuré tout près compte davantage
   oCol = mix(h, c, clamp(uPart * mix(0.45, 1.7, pres), 0.0, 1.0));
 }`;
@@ -184,14 +185,15 @@ export function makeVolClouds() {
     uSteps: { value: MOBILE ? 64 : 128 }, uSun: v3(0, 1, 0), uLight: { value: new THREE.Color(1, 1, 1) }, uAmbTop: { value: new THREE.Color(0.4, 0.5, 0.7) }, uAmbBot: { value: new THREE.Color(0.2, 0.22, 0.27) }, uHaze: { value: new THREE.Color(0.7, 0.78, 0.86) }, uShift: v3(), ...cadre
   };
   const brut = (u, fragmentShader) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: u, vertexShader: PLEIN, fragmentShader });
-  const marche = brut(uniforms, MARCHE), affine = brut({ ...cadre, uCur: { value: null }, uCurD: { value: null }, uHist: { value: null }, uHistD: { value: null }, uAvant: { value: new THREE.Matrix4() }, uGlisse: v3(), uGrand: v2(), uPart: { value: 1 }, uLoin: { value: 30000 } }, AFFINE);
+  const marche = brut(uniforms, MARCHE), marcheCube = brut(uniforms, MARCHE), affine = brut({ ...cadre, uCur: { value: null }, uCurD: { value: null }, uHist: { value: null }, uHistD: { value: null }, uAvant: { value: new THREE.Matrix4() }, uGlisse: v3(), uGrand: v2(), uPart: { value: 1 }, uLoin: { value: 30000 } }, AFFINE);
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uCol: { value: null }, uDst: { value: null } }, transparent: true, depthWrite: false, depthTest: true, fog: false,
+    uniforms: { uCol: { value: null }, uDst: { value: null }, uProche: { value: 0 }, ...brumeUniforms() }, transparent: true, depthWrite: false, depthTest: true, fog: false,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
     vertexShader: 'varying vec2 vUv2; varying vec3 vR; void main(){ vUv2 = position.xy * 0.5 + 0.5; vR = vec3((position.x + projectionMatrix[2][0]) / projectionMatrix[0][0], (position.y + projectionMatrix[2][1]) / projectionMatrix[1][1], -1.0); gl_Position = vec4(position.xy, 0.0, 1.0); }',
-    fragmentShader: `uniform sampler2D uCol, uDst; uniform mat4 projectionMatrix; varying vec2 vUv2; varying vec3 vR;
+    fragmentShader: `${GLSL_BRUME} uniform float uProche; uniform sampler2D uCol, uDst; uniform mat4 projectionMatrix; varying vec2 vUv2; varying vec3 vR;
       void main(){
-        vec4 c = texture2D(uCol, vUv2); if (c.a < 0.003) discard;
+        vec2 e = 1.2 / vec2(textureSize(uCol, 0)); vec4 c = texture2D(uCol, vUv2) * 0.36 + (texture2D(uCol, vUv2 + e) + texture2D(uCol, vUv2 - e) + texture2D(uCol, vUv2 + vec2(e.x, -e.y)) + texture2D(uCol, vUv2 + vec2(-e.x, e.y))) * 0.16; if (c.a < 0.003) discard;      // adoucit le grain du calcul
+        if (uBrA.w > 0.0 && uProche > 0.0) c *= 1.0 - uProche * mxBrF(normalize(vR) * mat3(viewMatrix) * max(texture2D(uDst, vUv2).r, 0.5), cameraPosition.y);      // brouillard et pluie passent devant les nuages
         vec4 cp = projectionMatrix * vec4(normalize(vR) * max(texture2D(uDst, vUv2).r, 0.5), 1.0);   // devant ou derrière les objets
         gl_FragDepth = clamp(cp.z / cp.w * 0.5 + 0.5, 0.0, 0.9999999);
         gl_FragColor = vec4(c.rgb / c.a, 1.0);
@@ -225,7 +227,7 @@ export function makeVolClouds() {
     renderer.autoClear = false; renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
     try {
       uniforms.uNoise.value = bruit3D(renderer); uniforms.uMap.value = carteCiel();
-      for (let i = v.n ? 1 : 8; i > 0; i--) {
+      for (let i = v.n ? 1 : 12; i > 0; i--) {
         const [x, y] = HALTON[v.f % 16]; uniforms.uDecal.value.set(x, y); uniforms.uImage.value = v.f++;
         quad.material = marche; renderer.setRenderTarget(v.cur); renderer.render(sc, cam0);
         A.uCur.value = v.cur.textures[0]; A.uCurD.value = v.cur.textures[1]; A.uHist.value = v.a.textures[0]; A.uHistD.value = v.a.textures[1]; A.uPart.value = Math.max(1 / (v.n + 1), 0.09);
@@ -239,13 +241,22 @@ export function makeVolClouds() {
     v.pv.copy(pv); v.oeil.copy(oeil); v.dir.copy(dir); v.glisse.copy(m.userData.glisse);
     mat.uniforms.uCol.value = v.a.textures[0]; mat.uniforms.uDst.value = v.a.textures[1];
   };
+  // Une face de la carte du ciel (sc3d-ciel.js) : les nuages vus dans cette direction, mêlés aux passages d'avant
+  Object.assign(marcheCube, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.ConstantAlphaFactor, blendDst: THREE.OneMinusConstantAlphaFactor, blendSrcAlpha: THREE.ConstantAlphaFactor, blendDstAlpha: THREE.OneMinusConstantAlphaFactor });
+  let nc = 0;
+  m.userData.versCube = (renderer, cam, rt, face, cote, part) => {
+    const e = cam.projectionMatrix.elements, [x, y] = HALTON[nc % 16], pas = uniforms.uSteps.value;
+    uniforms.uNoise.value = bruit3D(renderer); uniforms.uMap.value = carteCiel(); uniforms.uVue.value.copy(cam.matrixWorld); uniforms.uPj.value.set(e[0], e[5], 0, 0); uniforms.uOeil.value.setFromMatrixPosition(cam.matrixWorld);
+    uniforms.uTaille.value.set(cote, cote); uniforms.uTemps.value = m.userData.temps || 0; uniforms.uDecal.value.set(x, y); uniforms.uImage.value = nc++; uniforms.uSteps.value = MOBILE ? 40 : 72;
+    marcheCube.blendAlpha = part; quad.material = marcheCube; renderer.setRenderTarget(rt, face); renderer.render(sc, cam0); uniforms.uSteps.value = pas;
+  };
   m.userData.freeGpu = () => { for (const v of vues.values()) jette(v); vues.clear(); };
   return m;
 }
 
 /** Règle les nuages selon la météo. base : hauteur du dessous (m) ; clouds : 0 (clair) à 1 (couvert) ; lumiere, ambiance : couleurs. */
-export function reglerNuages(m, { base, clouds, soleil, lumiere, ambiance, brume, origine, jour }) {
-  const u = m.userData.reglages, S = Math.min(4, Math.max(0.25, base / BASE)), g = m.userData.glisse;
+export function reglerNuages(m, { base, clouds, soleil, lumiere, ambiance, brume, origine, jour, proche = 0 }) {
+  m.material.uniforms.uProche.value = proche; const u = m.userData.reglages, S = Math.min(4, Math.max(0.25, base / BASE)), g = m.userData.glisse;
   u.uK.value = 1 / S; u.uBase.value = base / S; u.uEp.value = 1500 + 1100 * clouds * clouds; u.uCover.value = clouds < 0.6 ? 0.20 + clouds * 0.78 : 0.67 + (clouds - 0.6) * 1.25;
   u.uDens.value = 0.85 + 0.35 * clouds; u.uCirrus.value = 0.62 * (1 - clouds) * (0.3 + 0.7 * jour);
   u.uSun.value.copy(soleil); u.uLight.value.copy(lumiere); u.uAmbTop.value.copy(ambiance); u.uAmbBot.value.copy(ambiance).multiplyScalar(0.72); u.uHaze.value.copy(brume);

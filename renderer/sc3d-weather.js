@@ -120,8 +120,9 @@ void main() {
   // goutte : un trait le long de sa chute, à peine plus large qu'un cheveu
   float sp = 1.0 + floor(h1(aS.w * 91.0) * 3.0) * 0.25; vec3 p = mod(aS.xyz * uBox + vec3(uOff.x, uOff.y * sp, uOff.z) - c + uBox * 0.5, uBox) - uBox * 0.5 + c; p.y += uBox.y * 0.22;
   vec4 v = viewMatrix * vec4(p, 1.0); float d = -v.z; vec3 dir = mat3(viewMatrix) * normalize(vec3(uVel.x, uVel.y * sp, uVel.z)), side = cross(dir, normalize(v.xyz)); side /= max(length(side), 1e-3);
-  float w = 0.006 + 0.005 * h1(aS.w * 33.0), ww = max(w, d * uPx * 1.25); vA = pow(w / ww, 0.75) * smoothstep(0.35, 1.4, d) * (1.0 - smoothstep(uBox.x * 0.32, uBox.x * 0.5, length(p.xz - c.xz)));
-  if (mxOpen(p, 0.05) < 0.5) return; gl_Position = projectionMatrix * vec4(v.xyz + dir * position.y * 0.55 * sp + side * position.x * ww, 1.0);
+  // aussi longue que la distance parcourue pendant la pose d'une photo (1/60 s), très fine, presque transparente
+  float w = 0.0022 + 0.0026 * h1(aS.w * 33.0), ww = max(w, d * uPx * 1.15); vA = pow(w / ww, 0.62) * smoothstep(0.7, 2.6, d) * (1.0 - smoothstep(uBox.x * 0.34, uBox.x * 0.5, length(p.xz - c.xz))) * (0.55 + 0.45 * h1(aS.w * 71.0));
+  if (mxOpen(p, 0.05) < 0.5) return; vS = d; gl_Position = projectionMatrix * vec4(v.xyz + dir * position.y * length(uVel) * 0.021 * sp + side * position.x * ww, 1.0);
 #elif MODE == 1
   // éclaboussure : une couronne de gouttelettes, là où la goutte touche
   float n = floor(uT * 3.2 + aS.w * 7.0), t = fract(uT * 3.2 + aS.w * 7.0); vec2 o = vec2(h1(n * 1.7 + aS.x * 311.0), h1(n * 2.3 + aS.y * 173.0)) - 0.5; float R = 22.0; vec2 q = (vec2(o.x, o.y)) * R * (0.25 + 0.75 * h1(aS.z * 57.0 + n)) + c.xz;
@@ -142,12 +143,12 @@ uniform vec3 uCol; varying vec2 vU; varying float vA; varying float vS;
 void main() {
   float a = vA;
 #if MODE == 0
-  a *= (1.0 - smoothstep(0.1, 1.0, abs(vU.x))) * smoothstep(-1.0, -0.6, vU.y) * (1.0 - smoothstep(-0.2, 1.0, vU.y)) * 0.75;
+  a *= (1.0 - smoothstep(0.0, 1.0, abs(vU.x))) * smoothstep(-1.0, -0.35, vU.y) * (1.0 - smoothstep(0.35, 1.0, vU.y)) * 0.62;
 #elif MODE == 1
   float t = vS, k = 0.0; for (int i = 0; i < 6; i++) { float f = float(i) / 5.0 * 2.0 - 1.0, x = f * (0.25 + 0.65 * t), y = -0.84 + (1.0 - f * f * 0.45) * 2.6 * t * (1.1 - t); k += 1.0 - smoothstep(0.05, 0.16, length(vU - vec2(x, y))); }
   k += (1.0 - smoothstep(0.03, 0.12, abs(length((vU - vec2(0.0, -0.84)) * vec2(1.0, 3.2)) - 0.85 * t))) * 0.45; a *= min(1.0, k) * 0.6;
 #else
-  float r = length(vU), an = atan(vU.y, vU.x) + vS * 90.0, b = 0.70 + 0.16 * sin(an * 3.0 + vS * 200.0) + 0.12 * sin(an * 7.0 + vS * 500.0); a *= 1.0 - smoothstep(b * 0.25, b, r);
+  float r = length(vU), an = atan(vU.y, vU.x) + vS * 90.0, b = 0.86 + 0.08 * sin(an * 3.0 + vS * 200.0) + 0.06 * sin(an * 5.0 + vS * 500.0); a *= pow(1.0 - smoothstep(0.0, b, r), 1.3) * 0.95;
 #endif
   if (a < 0.004) discard; gl_FragColor = vec4(uCol, a);
   #include <tonemapping_fragment>
@@ -164,8 +165,8 @@ function field(mode, count, box) {
 }
 /** Précipitations d'une scène : world.rain (gouttes et éclaboussures) et world.snow. */
 export function buildPrecip(world) {
-  world.rain = field(0, 20000, [36, 18, 36]); world.rain.name = '__rain'; const sp = world.splashes = field(1, 1600, [1, 1, 1]); sp.name = '__splash'; world.rain.add(sp);
-  world.snow = field(2, 22000, [30, 15, 30]); world.snow.name = '__snow'; world.meteo = { wet: -1, snow: -1, t: 0, ready: 0, at: -1e9, rx: 0, ry: 0, rz: 0 };
+  world.rain = field(0, 46000, [40, 20, 40]); world.rain.name = '__rain'; const sp = world.splashes = field(1, 1600, [1, 1, 1]); sp.name = '__splash'; world.rain.add(sp);
+  world.snow = field(2, 42000, [34, 17, 34]); world.snow.name = '__snow'; world.meteo = { wet: -1, snow: -1, t: 0, ready: 0, at: -1e9, rx: 0, ry: 0, rz: 0 };
   // Les réglages ne valent que pendant le dessin de cette scène (les vignettes des objets restent sèches)
   const s = world.scene, b = s.onBeforeRender, a = s.onAfterRender;
   s.onBeforeRender = function (...x) { const m = world.meteo, on = world.nature && world.nature.nat.sol !== false ? 1 : 0; METEO.x = Math.max(0, m.wet) * on; METEO.y = Math.max(0, m.snow) * on; METEO.z = m.t; METEO.w = m.rain || 0; ROOF.x = m.rx; ROOF.y = m.rz; ROOF.z = m.ry; ROOF.w = m.ready; b.apply(this, x); };
@@ -177,8 +178,8 @@ export function updatePrecip(world, dt, { camera, renderer, rain = 0, snow = 0, 
   const M = world.meteo; if (!M) return; M.t = (M.t + dt) % 3600; M.rain = rain > 0 ? 1 : 0;
   const go = (v, to, up, down) => (v < 0 || !playing ? to : to > v ? Math.min(to, v + dt / up) : Math.max(to, v - dt / down));      // scène ouverte sous la pluie : déjà mouillée
   M.wet = go(M.wet, rain > 0 ? 1 : 0, 14, 60); M.snow = go(M.snow, snow > 0 ? 1 : 0, 70, 45);
-  const wx = wind ? wind.x : 0, wz = wind ? wind.z : 0;
-  if (rain > 0) { const u = world.rain.userData.u, B = u.uBox.value, o = u.uOff.value, vy = -(8.2 + rain); u.uVel.value.set(wx * 0.55, vy, wz * 0.55); o.set(wrap(o.x + wx * 0.55 * dt, B.x), wrap(o.y + vy * dt, B.y * 4), wrap(o.z + wz * 0.55 * dt, B.z)); u.uN.value = Math.min(1, 0.6 * rain); u.uCol.value.setRGB(0.80, 0.87, 0.95).multiplyScalar(1.25 * light); const s = world.splashes.userData.u; s.uT.value = M.t; s.uN.value = Math.min(1, 0.65 * rain); s.uCol.value.copy(u.uCol.value); }
+  const wl = wind ? Math.hypot(wind.x, wind.z) : 0, wk = wl > 9 ? (9 + (wl - 9) * 0.22) / wl : 1, wx = wind ? wind.x * wk : 0, wz = wind ? wind.z * wk : 0;      // une goutte ne file jamais à l'horizontale
+  if (rain > 0) { const u = world.rain.userData.u, B = u.uBox.value, o = u.uOff.value, vy = -(8.4 + rain); u.uVel.value.set(wx * 0.62, vy, wz * 0.62); o.set(wrap(o.x + wx * 0.62 * dt, B.x), wrap(o.y + vy * dt, B.y * 4), wrap(o.z + wz * 0.62 * dt, B.z)); u.uN.value = Math.min(1, 0.6 * rain); u.uCol.value.setRGB(0.90, 0.95, 1.0).multiplyScalar(light); const s = world.splashes.userData.u; s.uT.value = M.t; s.uN.value = Math.min(1, 0.65 * rain); s.uCol.value.copy(u.uCol.value); }
   if (snow > 0) { const u = world.snow.userData.u, B = u.uBox.value, o = u.uOff.value; o.set(wrap(o.x + wx * 0.4 * dt, B.x), wrap(o.y - 0.95 * dt, B.y * 4), wrap(o.z + wz * 0.4 * dt, B.z)); u.uT.value = M.t; u.uCol.value.setRGB(0.95, 0.97, 1).multiplyScalar(1.9 * light); }
   if (renderer && camera && (rain > 0 || snow > 0 || M.wet > 0 || M.snow > 0)) {
     camera.getWorldPosition(_c); const now = performance.now(), far = Math.hypot(_c.x - M.rx, _c.z - M.rz) > SPAN * 0.16;

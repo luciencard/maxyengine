@@ -9,7 +9,8 @@ app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'maxy-labo-')));
 for (const s of ['force_high_performance_gpu', 'ignore-gpu-blocklist', 'disable-renderer-backgrounding']) app.commandLine.appendSwitch(s);
 app.commandLine.appendSwitch('force-device-scale-factor', '1');
 protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
-const PAGE = `<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/three/build/three.module.min.js","three/addons/":"/three/examples/jsm/"}}</script><canvas id="c" width="960" height="540"></canvas><script type="module" src="/labo/page.js"></script>`;
+const L = +process.env.L || 960, H = +process.env.H || 540;   // taille des photos
+const PAGE = `<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"/three/build/three.module.min.js","three/addons/":"/three/examples/jsm/"}}</script><canvas id="c" width="${L}" height="${H}"></canvas><script type="module" src="/labo/page.js"></script>`;
 const TYPES = { js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', wasm: 'application/wasm' };
 app.whenReady().then(() => {
   fs.mkdirSync(out, { recursive: true });

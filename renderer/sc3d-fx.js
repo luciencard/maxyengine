@@ -6,15 +6,15 @@ import { marksOf, MARK } from './sc3d-marks.js';
 
 const P = o => Object.assign({ gen: 2, playing: true, loop: true, rate: 30, burst: 0, life: 1, speed: 1, dir: 'up', spread: 20, size: 0.3, sizeEnd: 0.1, color: '#ffffff', colorEnd: '#ffffff', opacity: 1, gravity: 0, drag: 0, shape: 'point', radius: 0, blend: 'normal' }, o);
 export const PARTICLE_PRESETS = {
-  feu: P({ rate: 34, life: 1.05, speed: 1.5, spread: 9, size: 1.05, sizeEnd: 0.6, color: '#ffb54a', colorEnd: '#ff3a08', opacity: 0.9, gravity: -2.2, drag: 0.9, shape: 'disc', radius: 0.3, blend: 'add' }),
-  fumee: P({ rate: 13, life: 5, speed: 1.2, spread: 10, size: 0.7, sizeEnd: 3.2, color: '#8b8680', colorEnd: '#b5b1ac', opacity: 0.62, gravity: -0.35, drag: 0.35, shape: 'disc', radius: 0.25 }),
-  etincelles: P({ rate: 45, life: 1.1, speed: 5, spread: 48, size: 0.03, sizeEnd: 0.012, color: '#ffe9b0', colorEnd: '#ff7a1a', gravity: 9.81, drag: 0.25, blend: 'add' }),
+  feu: P({ rate: 46, life: 0.95, speed: 1.7, spread: 10, size: 0.95, sizeEnd: 0.45, color: '#ffb54a', colorEnd: '#ff3a08', opacity: 0.9, gravity: -2.2, drag: 0.9, shape: 'disc', radius: 0.3, blend: 'add' }),
+  fumee: P({ rate: 20, life: 6, speed: 1.3, spread: 9, size: 0.6, sizeEnd: 4.2, color: '#77726c', colorEnd: '#a8a49f', opacity: 0.5, gravity: -0.35, drag: 0.35, shape: 'disc', radius: 0.25 }),
+  etincelles: P({ rate: 130, life: 0.9, speed: 5.2, spread: 42, size: 0.016, sizeEnd: 0.006, color: '#ffe9b0', colorEnd: '#ff7a1a', gravity: 9.81, drag: 0.25, blend: 'add' }),
   pluie: P({ rate: 900, life: 1.1, speed: 9, dir: 'down', spread: 1, size: 0.016, sizeEnd: 0.016, color: '#cfdcea', colorEnd: '#cfdcea', opacity: 0.5, gravity: 2, shape: 'box', radius: 10 }),
   neige: P({ rate: 170, life: 8, speed: 1.1, dir: 'down', spread: 12, size: 0.045, sizeEnd: 0.045, color: '#ffffff', colorEnd: '#ffffff', opacity: 0.95, gravity: 0, drag: 0, shape: 'box', radius: 10 }),
   explosion: P({ loop: false, rate: 0, burst: 54, life: 1.7, speed: 13, spread: 180, size: 1.6, sizeEnd: 4.4, color: '#ffa63c', colorEnd: '#ff3d10', opacity: 1, gravity: -1.1, drag: 4.2, shape: 'sphere', radius: 0.5, blend: 'add' }),
-  magie: P({ rate: 55, life: 1.6, speed: 0.8, spread: 180, size: 0.09, sizeEnd: 0, color: '#8fe9ff', colorEnd: '#b46bff', gravity: -0.6, drag: 0.5, shape: 'sphere', radius: 0.7, blend: 'add' }),
-  poussiere: P({ rate: 12, life: 3.2, speed: 0.6, spread: 70, size: 0.5, sizeEnd: 2, color: '#b59a6f', colorEnd: '#c9b492', opacity: 0.3, gravity: 0.05, drag: 0.8, shape: 'disc', radius: 0.8 }),
-  sang: P({ loop: false, rate: 0, burst: 90, life: 2.4, speed: 4.4, spread: 34, size: 0.034, sizeEnd: 0.03, color: '#a10808', colorEnd: '#5c0202', opacity: 1, gravity: 9.81, drag: 0.15, shape: 'sphere', radius: 0.05 })
+  magie: P({ rate: 60, life: 1.8, speed: 0.7, spread: 180, size: 0.13, sizeEnd: 0, color: '#38b6ff', colorEnd: '#9a3dff', gravity: -0.6, drag: 0.5, shape: 'sphere', radius: 0.7, blend: 'add' }),
+  poussiere: P({ rate: 18, life: 4, speed: 0.7, spread: 74, size: 0.5, sizeEnd: 2.8, color: '#a88f68', colorEnd: '#c2ad8a', opacity: 0.22, gravity: 0.05, drag: 0.8, shape: 'disc', radius: 0.8 }),
+  sang: P({ loop: false, rate: 0, burst: 90, life: 2.4, speed: 4.4, spread: 34, size: 0.022, sizeEnd: 0.02, color: '#7c0505', colorEnd: '#4a0202', opacity: 1, gravity: 9.81, drag: 0.15, shape: 'sphere', radius: 0.05 })
 };
 export const PARTICLE_NAMES = { feu: 'Feu', fumee: 'Fumée', etincelles: 'Étincelles', pluie: 'Pluie', neige: 'Neige', explosion: 'Explosion', sang: 'Sang', magie: 'Magie', poussiere: 'Poussière' };
 /** Réglages d'origine (avant la version 2.38) : un effet jamais réglé à la main prend les nouveaux. */
@@ -33,9 +33,15 @@ export function particlePreset(name) {
   const key = String(name || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(), k = PARTICLE_PRESETS[key] ? key : 'feu';
   return { preset: k, ...JSON.parse(JSON.stringify(PARTICLE_PRESETS[k])) };
 }
+/** Réglages des versions 2.38 à 2.41 qui ont changé depuis. */
+const V2 = {
+  feu: { rate: 34, life: 1.05, speed: 1.5, spread: 9, size: 1.05, sizeEnd: 0.6 }, fumee: { rate: 13, life: 5, speed: 1.2, spread: 10, size: 0.7, sizeEnd: 3.2, color: '#8b8680', colorEnd: '#b5b1ac', opacity: 0.62 },
+  etincelles: { rate: 45, life: 1.1, speed: 5, spread: 48, size: 0.03, sizeEnd: 0.012 }, magie: { rate: 55, life: 1.6, speed: 0.8, size: 0.09, color: '#8fe9ff', colorEnd: '#b46bff' },
+  poussiere: { rate: 12, life: 3.2, speed: 0.6, spread: 70, size: 0.5, sizeEnd: 2, color: '#b59a6f', colorEnd: '#c9b492', opacity: 0.3 }, sang: { size: 0.034, sizeEnd: 0.03, color: '#a10808', colorEnd: '#5c0202' }
+};
 function upgrade(c) {
-  const o = OLD[c.preset], n = PARTICLE_PRESETS[c.preset];
-  if (c.gen === 2) return;
+  const o = OLD[c.preset], n = PARTICLE_PRESETS[c.preset], v = V2[c.preset];
+  if (c.gen === 2) { if (v && Object.keys(v).every(k => String(c[k]).toLowerCase() === String(v[k]).toLowerCase())) for (const k of Object.keys(v)) c[k] = n[k]; return; }
   // Tout ou rien : un effet dont un seul réglage a été changé garde ses tailles et ses vitesses (elles vont ensemble)
   if (o && Object.keys(o).every(k => c[k] == null || String(c[k]).toLowerCase() === String(o[k]).toLowerCase())) for (const k of Object.keys(o)) c[k] = n[k];
   c.gen = 2;
@@ -130,7 +136,7 @@ void main() {
   gl_Position = projectionMatrix * vec4(m, 1.0);
 }`;
 const FRAG = /* glsl */`
-uniform sampler2D uPuff; uniform sampler2D uNoise; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uAmb; uniform float uFloor; uniform float uTime; uniform vec4 uFog; uniform vec2 uFogR;
+uniform sampler2D uPuff; uniform sampler2D uNoise; uniform vec3 uSun; uniform vec3 uSunC; uniform vec3 uAmb; uniform float uFloor; uniform float uTime; uniform vec4 uFog; uniform vec2 uFogR; uniform float uEm;
 varying vec2 vU; varying vec4 vQ; varying vec4 vC; varying float vHeat; varying float vWy; varying float vZ; varying vec2 vRot; varying float vPx;
 const float IPI = 0.3183;
 // Couleur d'un feu selon sa chaleur : rouge sombre, orange, jaune, blanc chaud
@@ -140,44 +146,48 @@ vec3 feu(float h, vec3 tint) {
 }
 void main() {
   float k = vQ.w, t = vQ.z, seed = vQ.y, a = vC.a, add = 0.0, r = length(vU); vec3 c = vC.rgb, L = normalize(uSun);
-  if (k < 0.5) { a *= 1.0 - smoothstep(0.15, 1.0, r); add = vHeat < 0.0 ? 1.0 : 0.0; c *= add > 0.5 ? vec3(1.6) : (uSunC * 0.5 + uAmb) * IPI; }
+  if (k < 0.5) { a *= vHeat < 0.0 ? pow(max(0.0, 1.0 - r), 2.4) : 1.0 - smoothstep(0.15, 1.0, r); add = vHeat < 0.0 ? 1.0 : 0.0; c *= add > 0.5 ? c * uEm * 1.1 + vec3(0.9) * uEm * pow(1.0 - min(r, 1.0), 10.0) / max(c, vec3(0.2)) * 0.6 : (uSunC * 0.5 + uAmb) * IPI; }
   else if (k < 1.5 || (k > 2.5 && k < 3.5) || k > 10.5) {
     float cell = floor(seed * 3.999);
     vec4 q = texture2D(uPuff, (vU * 0.49 + 0.5 + vec2(mod(cell, 2.0), floor(cell / 2.0))) * 0.5);
     vec2 ns = texture2D(uNoise, vU * 0.22 + seed * 7.0 + vec2(0.0, -uTime * 0.05)).rg;
     float den = q.r * 1.25 - (ns.r * 0.9 + 0.1) * (0.18 + t * 0.95), al = smoothstep(0.0, 0.72, den); al *= al * (1.6 - 0.6 * al);      // la bouffée se défait par ses bords, en lambeaux
     vec2 n2 = q.gb * 2.0 - 1.0; n2 = vec2(n2.x * vRot.x - n2.y * vRot.y, n2.x * vRot.y + n2.y * vRot.x);
-    vec3 N = normalize(vec3(n2, sqrt(max(0.05, 1.0 - dot(n2, n2)))));
-    float d = clamp(dot(N, L) * 0.62 + 0.38, 0.0, 1.0), back = pow(clamp(-L.z, 0.0, 1.0), 3.0) * (1.0 - al) * 0.8, ao = 0.42 + 0.58 * q.a;
+    n2 = mix(n2, vU * 0.75, k < 1.5 ? 0.62 : 0.2); vec3 N = normalize(vec3(n2, sqrt(max(0.05, 1.0 - dot(n2, n2)))));
+    float d = clamp(dot(N, L) * 0.62 + 0.38, 0.0, 1.0), back = pow(clamp(-L.z, 0.0, 1.0), 3.0) * (1.0 - al) * 0.8, ao = k < 1.5 ? 0.72 + 0.28 * q.a : 0.42 + 0.58 * q.a;
+    if (k < 1.5) { float fil = texture2D(uNoise, vU * 0.62 + seed * 3.0 + vec2(uTime * 0.02, -uTime * 0.07)).g; den = q.r * (1.0 - smoothstep(0.35, 1.0, r)) * 1.5 - (ns.r * 0.65 + fil * 0.55) * (0.35 + t * 0.95) + 0.06; al = smoothstep(0.0, 0.95, den); al *= al * (1.5 - 0.5 * al); }      // fumée : des voiles qui se superposent, sans bord net
     vec3 lit = c * (uSunC * (d * ao + back) + uAmb * ao * (0.75 + 0.25 * N.y)) * IPI * 1.55;
     if (k > 10.5) { lit = c * (uSunC * (d * 0.6 + back) + uAmb) * IPI; al *= 0.8; }
     else if (k > 2.5) {
       // boule de feu : brûlante au départ, elle noircit en commençant par le dessus des volutes
       float h = smoothstep(0.16, 0.95, clamp(vHeat * (0.62 + 0.75 * ns.g + 0.45 * (1.0 - q.a)), 0.0, 1.0));
-      lit = vec3(0.17, 0.145, 0.125) * (uSunC * d * ao + uAmb * ao) * IPI * (1.0 - h) + feu(h, c) * smoothstep(0.02, 0.35, h) * (0.55 + 0.6 * ns.r);
+      lit = vec3(0.17, 0.145, 0.125) * (uSunC * d * ao + uAmb * ao) * IPI * (1.0 - h) + feu(h, c) * uEm * smoothstep(0.02, 0.35, h) * (0.35 + 0.95 * ns.r * (0.6 + 0.4 * q.a));
       al = smoothstep(0.0, 0.42, den + h * 0.14);
     }
     c = lit; a *= al;
   } else if (k < 2.5) {
-    // flamme : langues qui montent, rongées par un bruit qui défile
+    // flamme : langues qui montent, tordues à plusieurs échelles et rongées par un bruit qui défile
     vec2 p = vU; float y = p.y * 0.5 + 0.5;
-    vec2 w = texture2D(uNoise, vec2(p.x * 0.20 + seed * 5.0, y * 0.26 - uTime * 0.62 - seed * 3.0)).rg - 0.5; p.x += w.r * 1.15 * y;
-    float body = 1.0 - length(vec2(p.x / mix(0.78, 0.22, y * y), (p.y + 0.22) / (p.y > -0.22 ? 1.18 : 0.72))), f = body * 1.45 + w.g * 1.7 - t * 0.85 + 0.06;
-    a *= smoothstep(0.02, 0.34, f); c = feu(clamp(clamp(f, 0.0, 1.0) * 1.15 * (1.0 - t * 0.55) + 0.08, 0.0, 1.0), c); add = 0.62;
-  } else if (k < 4.5) { a *= (1.0 - smoothstep(0.0, 1.0, abs(vU.y))) * (1.0 - smoothstep(0.1, 1.0, abs(vU.x))) * vPx; c = c * 1.9 * (1.0 - t * 0.5) + vec3(0.5, 0.35, 0.15) * (1.0 - smoothstep(0.0, 0.4, abs(vU.x))) * (1.0 - t); add = 1.0; }
+    vec2 w = texture2D(uNoise, vec2(p.x * 0.17 + seed * 5.0, y * 0.22 - uTime * 0.55 - seed * 3.0)).rg - 0.5, w2 = texture2D(uNoise, vec2(p.x * 0.46 - seed * 9.0, y * 0.42 - uTime * 1.05 + seed)).rg - 0.5, w3 = texture2D(uNoise, vec2(p.x * 1.1 + seed * 2.0, y * 0.8 - uTime * 1.9)).rg - 0.5;
+    p.x += (w.r * 1.5 + w2.r * 0.8) * (0.15 + y); p.y += w2.g * 0.5 * y;
+    float body = 1.0 - length(vec2(p.x / mix(0.72, 0.16, y), (p.y + 0.30) / (p.y > -0.30 ? 1.22 : 0.62)));
+    float f = body * 1.25 + w.g * 1.5 + w2.g * 1.5 * (0.35 + y) + w3.g * 0.7 * y - t * 0.95 + 0.02;
+    a *= smoothstep(0.0, 0.55, f) * (1.0 - smoothstep(0.75, 1.0, abs(vU.x))) * smoothstep(-1.0, -0.72, vU.y); float h = clamp(f * 0.80 * (1.0 - t * 0.6) + 0.10 - y * 0.10, 0.0, 1.0);
+    c = feu(h, c) * 0.62 * uEm; add = 0.80;
+  } else if (k < 4.5) { a *= (1.0 - smoothstep(0.0, 1.0, abs(vU.y))) * (1.0 - smoothstep(0.1, 1.0, abs(vU.x))) * vPx; c = mix(vec3(2.0, 1.05, 0.30), vec3(1.5, 0.22, 0.01), smoothstep(0.0, 0.6, t + abs(vU.y) * 0.12)) * (0.45 + 0.75 * c) * 1.6 * uEm * (1.0 - t * 0.6); add = 1.0; }
   else if (k < 5.5) { a *= (1.0 - smoothstep(0.2, 1.0, abs(vU.x))) * (1.0 - smoothstep(0.35, 1.0, abs(vU.y))) * vPx; c *= (uAmb * 1.25 + uSunC * 0.25) * IPI; }
   else if (k < 6.5) {      // flocon : amas de cristaux, jamais un rond parfait
     float an = atan(vU.y, vU.x) + seed * 6.0, b = 0.60 + 0.22 * sin(an * 3.0 + seed * 20.0) + 0.16 * sin(an * 7.0 + seed * 50.0);
     a *= (1.0 - smoothstep(b * 0.35, b, r)) * min(1.0, vPx * vPx * 1.6); c *= (uAmb * 1.15 + uSunC * 0.55) * IPI;
   } else if (k < 7.5) {      // goutte de sang : liquide, brillante, plus claire en transparence sur les bords
     if (r > 1.0) discard; vec3 N = vec3(vU, sqrt(1.0 - r * r)); float sp = pow(max(0.0, dot(N, normalize(L + vec3(0.0, 0.0, 1.0)))), 60.0);
-    c = c * mix(vec3(0.42, 0.22, 0.24), vec3(1.35), smoothstep(0.55, 1.0, r)) * (uSunC * (dot(N, L) * 0.5 + 0.5) + uAmb) * IPI + uSunC * sp * 0.35 + uAmb * (pow(1.0 - N.z, 3.0) * 0.06 + 0.05 * smoothstep(0.55, 0.9, N.y));
+    c = c * mix(vec3(0.34, 0.15, 0.15), vec3(0.85, 0.7, 0.7), smoothstep(0.35, 1.0, r)) * (uSunC * (dot(N, L) * 0.5 + 0.5) + uAmb) * IPI + uSunC * sp * 0.22 + uAmb * (pow(1.0 - N.z, 4.0) * 0.022 + 0.018 * smoothstep(0.6, 0.9, N.y));
     a *= (1.0 - smoothstep(0.86, 1.0, r)) * vPx;
   } else if (k < 8.5) {      // éclat : petit morceau anguleux
     vec2 q = abs(vU) * vec2(1.0 + seed, 1.4); if (max(q.x + q.y * 0.6, q.y) > 0.95) discard;
-    vec3 N = normalize(vec3(vRot * (vU.x > 0.1 ? 0.8 : -0.7), 0.6)); c = c * (uSunC * max(0.0, dot(N, L)) + uAmb) * IPI + vec3(1.8, 0.35, 0.05) * exp(-t * 9.0); a *= vPx;
-  } else if (k < 9.5) { a *= pow(max(0.0, 1.0 - r), 2.2); add = 1.0; }
-  else { float g = max(0.0, 1.0 - r); a *= g * g * g + 0.25 * exp(-r * r * 14.0); c *= 4.0; add = 1.0; }
+    vec3 N = normalize(vec3(vRot * (vU.x > 0.1 ? 0.8 : -0.7), 0.6)); c = c * (uSunC * max(0.0, dot(N, L)) + uAmb) * IPI + vec3(1.8, 0.35, 0.05) * uEm * exp(-t * 9.0); a *= vPx;
+  } else if (k < 9.5) { a *= pow(max(0.0, 1.0 - r), 2.2); c *= uEm; add = 1.0; }
+  else { float g = max(0.0, 1.0 - r); a *= g * g * g + 0.25 * exp(-r * r * 14.0); c *= 4.0 * uEm; add = 1.0; }
   // ni couture avec le sol, ni image plate devant la caméra
   if ((k > 0.5 && k < 3.5) || k > 9.5) a *= smoothstep(uFloor - 0.02, uFloor + 0.10 + 0.21 * (1.0 - t), vWy);
   if (k < 4.5 || k > 9.5) a *= smoothstep(0.15, 1.3, vZ); else if (k < 8.5) a *= smoothstep(0.1, 0.5, vZ);      // une étincelle qui frôle l'œil remplirait l'écran
@@ -206,13 +216,14 @@ function layersOf(c) {
   };
   const main = { ...base }, L = [main], more = o => L.push({ ...base, add: false, down: false, ...o });
   if (look === 'flamme') {
-    const k = main.size / 1.05, n = main.rate / 34;
+    const k = main.size / 0.95, n = main.rate / 46;
     Object.assign(main, { turb: 1.4, wind: 0.25, spin: 0, fade: 0.5 });
-    more({ look: LOOK.fumee, rate: 7 * n, life: 2.8, speed: 1.5 * k, spread: 14, size: 0.5 * k, sizeEnd: 2.1 * k, c0: col('#45403c'), c1: col('#8a8580'), opacity: 0.30, gravity: -0.8, drag: 0.4, y: 1.1 * k, turb: 0.6, wind: 0.5, born: 0.25 });
-    more({ look: LOOK.etincelle, rate: 7 * n, life: 1.5, speed: 2.3 * k, spread: 24, size: 0.016 * Math.sqrt(k), sizeEnd: 0.006, opacity: 1, gravity: -1.1, drag: 0.5, y: 0.3 * k, turb: 5, stretch: 0.022, wind: 0.4 });
+    more({ look: LOOK.flamme, rate: 26 * n, life: 0.6, speed: 1.2 * k, spread: 16, size: 0.55 * k, sizeEnd: 0.2 * k, opacity: 0.8, radius: main.radius * 1.15, turb: 1.8, wind: 0.25, spin: 0, fade: 0.5 });      // petites flammes du pied
+    more({ look: LOOK.fumee, rate: 11 * n, life: 3.6, speed: 1.6 * k, spread: 12, size: 0.5 * k, sizeEnd: 3 * k, c0: col('#35302c'), c1: col('#7d7873'), opacity: 0.30, gravity: -0.8, drag: 0.4, y: 1.1 * k, turb: 0.6, wind: 0.5, born: 0.25 });
+    more({ look: LOOK.etincelle, rate: 14 * n, life: 1.7, speed: 2.5 * k, spread: 22, size: 0.012 * Math.sqrt(k), sizeEnd: 0.006, opacity: 1, gravity: -1.1, drag: 0.5, y: 0.3 * k, turb: 5, stretch: 0.022, wind: 0.4 });
     more({ look: LOOK.lueur, rate: 0, burst: 0, glow: 1, size: 5.2 * k, c0: main.c0.clone().lerp(main.c1, 0.45), opacity: 0.30 });
   } else if (look === 'fumee') Object.assign(main, { turb: 0.55, wind: p === 'poussiere' ? 0.8 : 0.45, spin: 0.35, born: 0.15, fade: 0.6 });
-  else if (look === 'etincelle') Object.assign(main, { stretch: 0.026, bounce: 0.4, fade: 0.3, born: 0.01 });
+  else if (look === 'etincelle') Object.assign(main, { stretch: 0.042, bounce: 0.35, fade: 0.4, born: 0.01, vary: 0.7, pow: 1.6 });
   else if (look === 'goutte') Object.assign(main, { stretch: 0.045, born: 0.02, fade: 0.05, wind: 1.2, floor: true });
   else if (look === 'flocon') Object.assign(main, { turb: 0.7, wind: 0.9, spin: 1.5, floor: true });
   else if (look === 'boule') {
@@ -228,11 +239,17 @@ function layersOf(c) {
     one(1, { look: LOOK.eclair, life: 0.16, size: 11 * k, sizeEnd: 15 * k, c0: col('#ffe9c4'), c1: col('#ff9a45'), opacity: 1, y: 0.6 * k, fade: 0.95 });
     one(1, { look: LOOK.lueur, life: 0.8, size: 17 * k, sizeEnd: 17 * k, c0: col('#ffb060'), c1: col('#ff5a1c'), opacity: 1.1, fade: 1 });
   } else if (look === 'sang') {
-    const k = main.size / 0.034, v = main.speed / 4.4, n = main.burst / 90, B = (cnt, o) => more({ rate: main.rate * cnt / 90, burst: Math.round(cnt * n), ...o });
+    const k = main.size / 0.022, v = main.speed / 4.4, n = main.burst / 90, B = (cnt, o) => more({ rate: main.rate * cnt / 90, burst: Math.round(cnt * n), ...o });
     Object.assign(main, { stretch: 0.016, stain: 1, born: 0.005, fade: 0.02, pow: 1.5, vary: 1.1, pool: 0.75 * k * Math.min(1.6, Math.sqrt(n || 0.4)) });
-    B(16, { speed: 5.2 * v, spread: main.spread * 0.55, size: 0.055 * k, sizeEnd: 0.05 * k, drag: 0.1, stretch: 0.055, stain: 2, vary: 0.7, pow: 1.2, born: 0.005, fade: 0.02 });      // filets
-    B(9, { look: LOOK.brume, life: 0.55, speed: 2.6 * v, spread: main.spread * 0.9, size: 0.14 * k, sizeEnd: 0.75 * k, c0: main.c0.clone().multiplyScalar(1.7), c1: main.c0.clone().multiplyScalar(1.2), opacity: 0.30, gravity: 1, drag: 4, turb: 0.5, born: 0.02, fade: 0.9, wind: 0.3 });
-  } else if (p === 'magie') Object.assign(main, { turb: 2.4, fade: 0.6 });
+    B(16, { speed: 5.2 * v, spread: main.spread * 0.55, size: 0.034 * k, sizeEnd: 0.03 * k, drag: 0.1, stretch: 0.075, stain: 2, vary: 0.7, pow: 1.2, born: 0.005, fade: 0.02 });      // filets
+    B(130, { speed: 5 * v, spread: main.spread * 1.15, size: 0.0065 * k, sizeEnd: 0.006 * k, drag: 1.4, stretch: 0.012, vary: 1.2, pow: 1.1, born: 0.005, fade: 0.1, life: 1.2, floor: true });      // fines gouttelettes
+    B(9, { look: LOOK.brume, life: 0.55, speed: 2.6 * v, spread: main.spread * 0.9, size: 0.14 * k, sizeEnd: 0.75 * k, c0: main.c0.clone().multiplyScalar(1.5), c1: main.c0.clone(), opacity: 0.20, gravity: 1, drag: 4, turb: 0.5, born: 0.02, fade: 0.9, wind: 0.3 });
+  } else if (p === 'magie') {
+    const k = main.size / 0.13, n = main.rate / 60;
+    Object.assign(main, { turb: 2.2, fade: 0.6, vary: 1 });
+    more({ add: true, rate: 150 * n, life: 1.3, size: 0.028 * k, sizeEnd: 0.004, opacity: 1, turb: 4, fade: 0.5, vary: 0.8 });      // poudre de lumière
+    more({ add: true, rate: 7 * n, life: 1.4, speed: 0.15, size: 1.5 * k, sizeEnd: 2.1 * k, radius: main.radius * 0.4, opacity: 0.10, turb: 0.4, born: 0.4, fade: 0.6 });      // halo
+  }
   for (const l of L) l.max = Math.ceil(l.rate * l.life * 1.35) + l.burst * (l.trail ? l.trail + 1 : 1) + (l.glow ? 1 : 0) + 4;
   return L;
 }
@@ -249,17 +266,20 @@ export class Particles {
     this.n = 0; this.time = 0; this.frame = 0; this.started = false; this.playing = cfg.playing !== false; this.floor = -1e4; this.floorAt = 0;
     const g = quad(); for (const k of ATTR) g.setAttribute(k, new THREE.InstancedBufferAttribute(F(4), 4).setUsage(THREE.DynamicDrawUsage)); g.instanceCount = 0;
     const V = value => ({ value });
-    this.u = { uPuff: V(puffTexture()), uNoise: V(noiseTexture()), uSun: V(new THREE.Vector3(0, 1, 0)), uSunC: V(new THREE.Color(2, 2, 2)), uAmb: V(new THREE.Color(1, 1, 1)), uFloor: V(-1e4), uTime: V(0), uFog: V(new THREE.Vector4()), uFogR: V(new THREE.Vector2(1, 2)), uPx: V(0.001) };
+    this.u = { uPuff: V(puffTexture()), uNoise: V(noiseTexture()), uSun: V(new THREE.Vector3(0, 1, 0)), uSunC: V(new THREE.Color(2, 2, 2)), uAmb: V(new THREE.Color(1, 1, 1)), uFloor: V(-1e4), uTime: V(0), uFog: V(new THREE.Vector4()), uFogR: V(new THREE.Vector2(1, 2)), uEm: V(1), uPx: V(0.001) };
     const mat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, uniforms: this.u, transparent: true, depthWrite: false, side: THREE.DoubleSide,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor
     });
     const m = this.points = new THREE.Mesh(g, mat);
     m.frustumCulled = false; m.userData.isFx = true; m.userData.box = new THREE.Box3(); m.raycast = THREE.Object3D.prototype.raycast; m.renderOrder = 3;
+    // Un feu éclaire ce qui l'entoure. Une explosion non : ajouter une lampe en plein jeu ferait recompiler toutes les matières.
+    if (cfg.loop !== false && this.layers[0].look === LOOK.flamme) { const L = this.lamp = new THREE.PointLight('#ff8a3a', 0, 14 * num(cfg.size, 1), 1.8); L.position.y = 0.75 * num(cfg.size, 1); L.userData.isFx = true; L.raycast = THREE.Object3D.prototype.raycast; }
     this.eye = new THREE.Vector3(); this.order = []; this.depth = F(1); this.sort = this.layers.some(l => l.look >= 1 && l.look <= 3) && max < 1500; this.grounded = this.layers.some(l => l.look !== LOOK.doux);
     m.onBeforeRender = (renderer, scene, camera) => {
       this.eye.setFromMatrixPosition(camera.matrixWorld);
       this.u.uPx.value = camera.isPerspectiveCamera ? 2 * Math.tan(camera.fov * Math.PI / 360) / Math.max(1, renderer.getDrawingBufferSize(_v2).y) : 0.001;
+      this.u.uEm.value = renderer.toneMapping === THREE.NoToneMapping ? 0.8 : 0.85 / Math.pow(Math.max(0.15, renderer.toneMappingExposure), 0.85);      // un feu garde son éclat, que l'œil soit réglé pour midi ou pour la nuit
       this.light(scene, camera);
     };
   }
@@ -346,6 +366,7 @@ export class Particles {
     }
     if (preview && c.loop === false && this.n === 0 && this.time > life + 1.2) this.restart();      // éditeur : un effet unique est rejoué après une pause
     this.move(dt); this.fill(m, emitter.visible);
+    if (this.lamp) { const T = this.time, k = this.n ? Math.min(1, this.n / Math.max(1, this.baseRate * 0.6)) : 0; this.lamp.intensity = k * 26 * num(c.size, 1) * this.u.uEm.value * (0.82 + 0.10 * Math.sin(T * 11.3) + 0.08 * Math.sin(T * 23.7 + 1) + 0.05 * Math.sin(T * 41 + 2)); this.lamp.position.x = 0.06 * Math.sin(T * 9.1); this.lamp.position.z = 0.06 * Math.sin(T * 12.7 + 2); }
     return this.n;
   }
   move(dt) {
@@ -376,11 +397,11 @@ export class Particles {
     const q = i * 3, v = this.vel, sp = Math.hypot(v[q], v[q + 1], v[q + 2]); if (sp < 1e-3) return;
     const back = Math.min(this.age[i], dt * 5); _pd.set(v[q] / sp, v[q + 1] / sp, v[q + 2] / sp); _o.set(ox, oy, oz).addScaledVector(_pd, -sp * Math.max(0, back - dt));
     const h = w.surface(_o, _pd, sp * back + 0.02); if (!h) return;
-    const M = marksOf(w), cos = Math.max(0.16, -_pd.dot(h.normal)), r = l.size * this.k[i], wall = Math.abs(h.normal.y) < 0.45, big = r * (3.6 + Math.min(9, sp) * 0.55) * (l.stain === 2 ? 1.35 : 1);
+    const M = marksOf(w), cos = Math.max(0.16, -_pd.dot(h.normal)), r = l.size * this.k[i], wall = Math.abs(h.normal.y) < 0.45, big = r * (5.2 + Math.min(9, sp) * 0.85) * (l.stain === 2 ? 1.35 : 1);
     // plus le choc est rasant, plus la tache est allongée, comme de vraies projections
     M.add(MARK.tache, h.point, h.normal, Math.max(0.035, big), { object: h.object, from: this, color: l.c0, dir: _pd, long: Math.min(3.2, 1 / cos) });
-    if (wall && r > 0.03 && Math.random() < 0.6) {
-      const wide = 0.035 + r * 1.3;
+    if (wall && r > 0.022 && Math.random() < 0.55) {
+      const wide = 0.022 + r * 1.1;
       M.add(MARK.coulure, h.point, h.normal, wide, { object: h.object, from: this, color: l.c0, dir: _n.set(0, 1, 0), long: (0.25 + Math.random() * 0.75) / wide, hang: true, delay: 0.25 + Math.random() * 0.5 });
     }
     this.kill(i);

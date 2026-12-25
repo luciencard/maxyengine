@@ -312,7 +312,7 @@ export async function buildObject(def, resolveUrl, opts = {}) {
     if (!def.particles || def.particles.rate == null) def.particles = { ...particlePreset(def.particles && def.particles.preset), ...(def.particles || {}) };
     obj = new THREE.Group();
     const fx = new Particles(def.particles);
-    obj.userData.fx = fx;
+    obj.userData.fx = fx; if (fx.lamp) obj.add(fx.lamp);
     obj.add(fx.points);
   } else if (def.kind === 'camera') {
     obj = new THREE.PerspectiveCamera(def.camera ? +def.camera.fov || 60 : 60, 4 / 3, 0.05, 2000);

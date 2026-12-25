@@ -11,16 +11,16 @@ function atlasTexture() {
   const noise = (x, y) => n1(x, y) * 0.55 + n1(x * 2.1 + 9, y * 2.1) * 0.3 + n1(x * 4.3, y * 4.3 + 5) * 0.15;
   for (let c = 0; c < 4; c++) {
     // 0 à 2 : projections, de plus en plus calmes ; 3 : goutte tombée droit, presque ronde
-    const drops = [], calm = [1, 0.8, 0.45, 0.12][c], rays = Math.round((10 + R() * 8) * (0.5 + calm * 0.5)), core = [0.27, 0.33, 0.42, 0.62][c];
+    const drops = [], calm = [1, 0.8, 0.45, 0.12][c], rays = Math.round((14 + R() * 12) * (0.4 + calm * 0.6)), core = [0.27, 0.33, 0.42, 0.62][c];
     for (let k = 0; k < rays; k++) {      // projections : un filet qui finit en goutte, et des gouttelettes au bout
       const a = R() * Math.PI * 2, far = Math.min(0.94, core * 0.95 + (0.03 + Math.pow(R(), 2.6) * 0.62) * calm), w = 0.010 + R() * R() * 0.034;
-      for (let q = 0; q <= 8; q++) { const f = q / 8, d = core * 0.7 + (far - core * 0.7) * f; drops.push([Math.cos(a) * d, Math.sin(a) * d, w * (1.5 - f) * (f > 0.6 ? 0.8 : 1)]); }
+      for (let q = 0; q <= 8; q++) { const f = q / 8, d = core * 0.7 + (far - core * 0.7) * f; drops.push([Math.cos(a) * d, Math.sin(a) * d, w * (1.2 - f) * (f > 0.55 ? 0.45 : 0.8)]); }
       drops.push([Math.cos(a) * far, Math.sin(a) * far, w * 1.5]); if (R() > 0.45 && far < 0.8) drops.push([Math.cos(a) * (far + 0.06 + R() * 0.12), Math.sin(a) * (far + 0.06 + R() * 0.12), w * (0.5 + R() * 0.6)]);
     }
-    for (let k = 0; k < 46 * calm; k++) { const a = R() * 6.283, d = core + R() * (0.95 - core); drops.push([Math.cos(a) * d, Math.sin(a) * d, 0.004 + R() * R() * R() * 0.030]); }
+    for (let k = 0; k < 130 * calm; k++) { const a = R() * 6.283, d = core + R() * (0.95 - core); drops.push([Math.cos(a) * d, Math.sin(a) * d, 0.004 + R() * R() * R() * 0.030]); }
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
       const u = (x + 0.5) / S * 2 - 1, v = (y + 0.5) / S * 2 - 1, a = Math.atan2(v, u), d = Math.hypot(u, v);
-      let f = Math.max(0, 1 - Math.pow(d / (core * (0.82 + 0.36 * noise(Math.cos(a) * 3 + c * 11 + 20, Math.sin(a) * 3 + 20))), 3)) * 1.1;
+      let f = Math.max(0, 1 - Math.pow(d / (core * (0.62 + 0.76 * noise(Math.cos(a) * 3 + c * 11 + 20, Math.sin(a) * 3 + 20))), 3)) * 1.1;
       for (const [px, py, r] of drops) { const e = ((u - px) ** 2 + (v - py) ** 2) / (r * r * 2.2); if (e < 1) f += (1 - e) * (1 - e) * 0.9; }
       const soot = Math.max(0, 1 - d * (1.05 + 0.5 * noise(Math.cos(a) * 5 + c * 7 + 30, Math.sin(a) * 5 + 30))) * (0.55 + 0.75 * noise(u * 9 + c * 5 + 30, v * 9 + 30));
       const k = (((c >> 1) * S + y) * W + (c & 1) * S + x) * 4, edge = Math.min(1, (1 - Math.max(Math.abs(u), Math.abs(v))) * 12);
@@ -38,7 +38,7 @@ export class Marks {
     this.world = world; this.now = { value: 0 }; this.next = 0; this.info = []; this.count = 0;
     const g = new THREE.PlaneGeometry(1, 1); this.a = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4).setUsage(THREE.DynamicDrawUsage); this.c = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 3), 3).setUsage(THREE.DynamicDrawUsage);
     g.setAttribute('aMark', this.a); g.setAttribute('aTint', this.c);
-    const mat = new THREE.MeshStandardMaterial({ defines: { STANDARD: '', MAXY_SEC: '' }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6, roughness: 0.3, envMapIntensity: 0.34 });
+    const mat = new THREE.MeshStandardMaterial({ defines: { STANDARD: '', MAXY_SEC: '' }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6, roughness: 0.3, envMapIntensity: 0.22 });
     mat.onBeforeCompile = sh => {
       Object.assign(sh.uniforms, { uAtlas: { value: atlasTexture() }, uNow: this.now });
       sh.vertexShader = 'attribute vec4 aMark; attribute vec3 aTint; varying vec4 vMk; varying vec3 vTi; varying vec2 vPu; varying float vSz;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vMk = aMark; vTi = aTint; vPu = uv; vSz = length(instanceMatrix[0].xyz);');
@@ -58,13 +58,13 @@ float mkN(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
       float w = 0.20 * (1.0 - 0.45 * smoothstep(0.0, run, y)), body = (1.0 - smoothstep(w * 0.4, w, abs(x))) * step(y, run) * smoothstep(0.0, 0.03, y), head = 1.0 - smoothstep(0.0, 1.0, length(vec2(x / 0.34, (y - run) / 0.045)));
       h = max(body * 0.55, head);
     } else h = smoothstep(mix(0.9, 0.10, 1.0 - exp(-age * 14.0)), 1.0, h + 0.10) * step(0.06, h) + h * 0.35;
-    al = smoothstep(0.05, 0.16, h); mkH = smoothstep(0.0, 0.8, h);
+    al = smoothstep(0.06, 0.20, h); mkH = smoothstep(0.05, 0.95, h);
     if (kind > 3.5) { al *= 0.35 * (1.0 - smoothstep(6.0, 14.0, age)); mkR = 0.05; }
     else {
       // fin : rouge vif qui laisse voir le sol ; épais : presque noir. En séchant, il brunit et perd son brillant, les bords d'abord
-      vec3 thin = vTi * vec3(1.25, 0.9, 0.8), deep = vTi * vec3(0.42, 0.10, 0.10);
+      vec3 thin = vTi * vec3(0.80, 0.55, 0.5), deep = vTi * vec3(0.26, 0.07, 0.07);
       float sec = clamp(dry * 1.5 - mkH * 0.5, 0.0, 1.0); col = mix(thin, deep, smoothstep(0.15, 0.85, mkH)); col = mix(col, vec3(dot(vTi, vec3(0.16)), dot(vTi, vec3(0.045)), dot(vTi, vec3(0.03))) + vec3(0.004), sec);
-      al *= mix(0.86, 0.97, mkH); mkR = mix(0.055, 0.62, sec);
+      al *= mix(0.86, 0.97, mkH); mkR = mix(mix(0.42, 0.16, mkH), 0.7, sec);
     }
   } else { al = clamp(tx.g * 1.15, 0.0, 0.93); col = mix(vec3(0.050, 0.042, 0.036), vec3(0.006), clamp(tx.g * 1.2, 0.0, 1.0)); col += vec3(1.6, 0.28, 0.03) * smoothstep(0.62, 0.9, tx.b * tx.g * 1.5) * exp(-age * 1.1); mkR = 0.96; }
   al *= 1.0 - smoothstep(0.9, 1.0, vMk.w > 900.0 ? (vMk.w - 1000.0) : 0.0);
@@ -72,10 +72,10 @@ float mkN(float x) { float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * 
   diffuseColor = vec4(col, al);`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mkR;')
         .replace('#include <normal_fragment_maps>', `
-  { vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float hh = mkH * min(vSz, 1.0) * 0.016, dhx = clamp(dFdx(hh), -0.004, 0.004), dhy = clamp(dFdy(hh), -0.004, 0.004);
+  { vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition); float hh = mkH * min(vSz, 1.0) * 0.006, dhx = clamp(dFdx(hh), -0.004, 0.004), dhy = clamp(dFdy(hh), -0.004, 0.004);
     vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx); float det = dot(dpx, r1); if (abs(det) > 1e-12) normal = normalize(abs(det) * normal - sign(det) * (dhx * r1 + dhy * r2)); }`);
     };
-    mat.customProgramCacheKey = () => 'maxy-marques-1';
+    mat.customProgramCacheKey = () => 'maxy-marques-2';
     const m = this.mesh = new THREE.InstancedMesh(g, mat, MAX); m.count = 0; m.frustumCulled = false; m.receiveShadow = true; m.name = '__marques'; m.raycast = THREE.Object3D.prototype.raycast; m.renderOrder = -0.5; m.userData.box = new THREE.Box3(); m.userData.isFx = true;
     world.scene.add(m);
   }

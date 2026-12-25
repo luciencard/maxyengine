@@ -27,9 +27,11 @@ export function usedBy(roots) {
 /** Un monde (buildWorld) entier : ses objets, son ciel, et les images calculées pour l'eau, les nuages et les reflets. */
 function worldUse(world) {
   const u = usedBy([world.scene, world.envScene, world.sim && world.sim.scene]);
+  if (world.cielCarte) { const C = world.cielCarte; for (const x of [C.nuages, C.fini, C.mat, C.sc.children[0].geometry]) u.others.add(x); }
   world.scene.traverse(o => { if (o.userData.freeGpu) u.others.add({ dispose: o.userData.freeGpu }); });
   if (world.envRT) u.others.add(world.envRT);
   if (world.pmrem) u.others.add(world.pmrem);
+  if (world.air) u.others.add(world.air);
   if (world.sim && world.sim.a) { u.others.add(world.sim.a); u.others.add(world.sim.b); }
   return u;
 }
