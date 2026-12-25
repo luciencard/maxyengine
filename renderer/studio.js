@@ -262,6 +262,8 @@ async function createObject(kind, extra = {}, parent = null) {
   // Un terrain ou une mer va avec un vrai ciel : il s'allume tout seul la première fois
   const env = S.scene.environment, nu = S.type === '3d' && (kind === 'terrain' || kind === 'water') && env && !(env.nature && (env.nature.realistic || env.nature.choisi)) && !env.hdri;
   if (nu) { env.nature = { ...core.defaultNature(), realistic: true }; view.setEnvironment(env); toast('Ciel réaliste activé : règle-le dans l\'Inspecteur de la scène.'); }
+  // Le sol plat de départ et un terrain au même endroit se mélangeraient : le sol, s'il n'a pas été touché, est désactivé
+  if (kind === 'terrain') for (const x of S.scene.objects) if (x.kind === 'plane' && x.name === 'Sol' && !x.parent && x.active !== false && !x.script && !(x.mesh && x.mesh.texture) && x.position.every(v => v === 0)) { x.active = false; await view.updateObject(x); }
   await view.addObject(def);
   if (kind === 'terrain' && view.orbit) { view.orbit.target.set(0, 2, 0); view.camera.position.set(0, 24, 52); }
   select(def.id);

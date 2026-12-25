@@ -314,6 +314,7 @@ async function callTool(ctx, name, a = {}) {
         if (kind === 'terrain' || kind === 'water') {      // comme dans l'éditeur : un terrain va avec un vrai ciel, allumé une seule fois
           const e = sc.data.environment = sc.data.environment || {}; if (!e.hdri && !(e.nature && (e.nature.realistic || e.nature.choisi))) e.nature = { ...(e.nature || {}), realistic: true };
         }
+        if (kind === 'terrain') for (const x of sc.data.objects) if (x.kind === 'plane' && x.name === 'Sol' && !x.parent && x.active !== false && !x.script && !(x.mesh && x.mesh.texture) && x.position.every(v => v === 0)) x.active = false;      // le sol plat de départ se mélangerait au terrain
         if (kind === 'terrain') { if (a.preset) { if (!TERRAINS.includes(a.preset)) throw new Error(`Relief inconnu : ${a.preset}. Reliefs : ${TERRAINS.join(', ')}.`); o.terrain.preset = a.preset; } if (a.seed) o.terrain.seed = Math.round(+a.seed) || 1; }
         if (a.physics) { o.rigidbody.enabled = true; o.collider = true; }
         if (kind === 'camera' && !sc.data.objects.some(x => x.kind === 'camera')) o.camera.main = true;
