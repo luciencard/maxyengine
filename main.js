@@ -817,7 +817,8 @@ async function appelIa(win, method, p) {
   }
   if (method === 'kroma') {
     if (p.action === 'list') return require('./kroma2d/electron/mcp-server.cjs').MCP_TOOLS.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema }));
-    await askRenderer(win, 'kroma', {}, 60000); const r = await kroma.outil(String(p.tool), p.args || {}); if (r && r.isError) throw new Error((r.content || []).map(c => c.text || '').join('\n') || 'Kroma2D a refusé.');
+    await askRenderer(win, 'kroma', {}, 60000); if (p.tool === 'export_asset' && !(p.args && p.args.outputPath) && (!p.args || !p.args.format || p.args.format === 'png')) return `Image enregistrée dans le projet : ${await kroma.enregistre()}`;
+    const r = await kroma.outil(String(p.tool), p.args || {}); if (r && r.isError) throw new Error((r.content || []).map(c => c.text || '').join('\n') || 'Kroma2D a refusé.');
     return r && Array.isArray(r.content) ? r.content.map(c => c.text || `(${c.type})`).join('\n') : r;
   }
   return askRenderer(win, method, p, 60000);

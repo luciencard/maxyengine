@@ -5,7 +5,7 @@ const Module = require('module'), path = require('path'), fs = require('fs'), { 
 const electron = require('electron'), { app, dialog, BrowserWindow, ipcMain, shell } = electron;
 const K = path.join(__dirname, 'kroma2d'), PRELOAD = path.join(K, 'electron', 'preload.cjs'), PORT = 43310;
 
-let lance = false, invite = null, hote = null, dossier = null, direct = true, facade = null, ouvrir = null, fini = null;
+let lance = false, invite = null, hote = null, dossier = null, facade = null, ouvrir = null, fini = null;
 const poignees = new Map(), ecoutes = [], appels = new Map(), contenus = new Set(), modifiees = new Set();      // modifiees : images du projet ouvertes ici, que l'enregistrement remplace
 const IMAGES = /\.(png|jpe?g|webp|gif|bmp|svg)$/i;
 
@@ -50,11 +50,11 @@ const vraie = w => (w instanceof BrowserWindow ? w : hote);
 const fauxDialogue = new Proxy(dialog, { get(d, k) {
   if (k === 'showSaveDialog') return async (w, o = {}) => {
     const nom = path.basename(o.defaultPath || 'image.png');
-    if (direct && dossier) { const p = libre(nom); fini = p; return { canceled: false, filePath: p }; }
+    if (dossier) { const p = libre(nom); fini = p; return { canceled: false, filePath: p }; }
     return d.showSaveDialog(vraie(w), { ...o, defaultPath: dossier && !path.isAbsolute(o.defaultPath || '') ? path.join(assets(), nom) : o.defaultPath });
   };
   if (k === 'showOpenDialog') return async (w, o = {}) => {
-    if (direct && dossier && (o.properties || []).includes('openDirectory')) { const p = path.join(assets(), 'kroma2d'); fs.mkdirSync(p, { recursive: true }); return { canceled: false, filePaths: [p] }; }
+    if (dossier && (o.properties || []).includes('openDirectory')) { const p = path.join(assets(), 'kroma2d'); fs.mkdirSync(p, { recursive: true }); return { canceled: false, filePaths: [p] }; }
     return d.showOpenDialog(vraie(w), { ...o, defaultPath: o.defaultPath || (dossier ? assets() : undefined) });
   };
   if (k === 'showMessageBox') return (w, o) => d.showMessageBox(vraie(w), o || w);
@@ -111,12 +111,19 @@ function accueille(win, dir) {
 }
 function demarre2(contents) { demarre(); relie(contents); }
 
-ipcMain.handle('kroma:etat', e => ({ occupe: !!(invite && !invite.isDestroyed() && hote && hote.webContents !== e.sender), version: VERSION(), ressources: !!installee(), direct }));
-ipcMain.handle('kroma:direct', (_e, on) => (direct = !!on));
+ipcMain.handle('kroma:etat', e => ({ occupe: !!(invite && !invite.isDestroyed() && hote && hote.webContents !== e.sender), version: VERSION(), ressources: !!installee() }));
+/** Le dessin ouvert devient une image dans les assets ; l'enregistrer de nouveau remplace la même image. */
+async function enregistre() {
+  const texte = r => ((r && r.content) || []).map(c => c.text || '').join(''); let nom = 'Dessin'; try { nom = JSON.parse(texte(await outil('get_project_info', {}))).projectName || nom; } catch { /* sans nom */ }
+  fs.mkdirSync(assets(), { recursive: true }); const p = libre(nom + '.png'), r = await outil('export_asset', { format: 'png', outputPath: p });
+  if ((r && r.isError) || !fs.existsSync(p)) throw new Error(texte(r) || 'Kroma2D ne répond pas (export_asset)');
+  modifiees.add(p); const rel = path.relative(dossier, p).split(path.sep).join('/'); dis('kroma:ecrit', rel); return rel;
+}
+ipcMain.handle('kroma:enregistre', e => { if (!dossier || !hote || hote.webContents !== e.sender) throw new Error("Ouvre d'abord l'onglet Kroma2D."); return enregistre(); });
 ipcMain.handle('kroma:modifie', async (e, rel) => {
   const p = path.resolve(dossier || '', String(rel || '')); if (!dossier || !hote || hote.webContents !== e.sender || !p.startsWith(dossier + path.sep) || !IMAGES.test(p)) throw new Error('Image introuvable');
   const r = await outil('exchange_file', { action: 'import', filePath: p }); modifiees.add(p); return r;
 });
 ipcMain.handle('kroma:site', () => shell.openExternal('https://kroma2d.web.app'));
 
-module.exports = { accueille, outil, installee, get ouvert() { return !!invite && !invite.isDestroyed(); } };
+module.exports = { accueille, outil, enregistre, installee, get ouvert() { return !!invite && !invite.isDestroyed(); } };

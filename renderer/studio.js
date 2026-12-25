@@ -2110,7 +2110,7 @@ async function editInKroma(rel) {
 }
 if (studio.kroma) {
   studio.kroma.onSaved(rel => { toast(`Ajouté au projet : ${rel}`); refreshTree(); });
-  $('#kromaDirect').onclick = async () => { const on = await studio.kroma.direct(!$('#kromaDirect').classList.contains('on')); $('#kromaDirect').classList.toggle('on', on); };
+  $('#kromaSave').onclick = async () => { const b = $('#kromaSave'); b.disabled = true; try { await openKroma(); await studio.kroma.save(); } catch (e) { toast(cleanErr(e), true); } finally { b.disabled = false; } };
   $('#kromaReload').onclick = () => { $('#kromaBox').innerHTML = ''; kromaPret = null; setTimeout(() => openKroma().catch(() => {}), 300); };
 }
 /** Montre la palette de peinture quand un terrain est sélectionné. */

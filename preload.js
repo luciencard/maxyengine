@@ -122,7 +122,7 @@ contextBridge.exposeInMainWorld('studio', {
   },
   kroma: {
     state: () => ipcRenderer.invoke('kroma:etat'),
-    direct: (on) => ipcRenderer.invoke('kroma:direct', on),
+    save: () => ipcRenderer.invoke('kroma:enregistre'),
     edit: (rel) => ipcRenderer.invoke('kroma:modifie', rel),
     site: () => ipcRenderer.invoke('kroma:site'),
     onSaved: (cb) => ipcRenderer.on('kroma:ecrit', (_e, rel) => cb(rel))
