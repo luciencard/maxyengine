@@ -568,7 +568,7 @@ function renderObj3D(box, o) {
       ${t.gen === 2 ? lbl('Horizon') + check('terrain.horizon', t.horizon !== false, 'Le paysage continue au loin (décor)') : ''}
       ${lbl('Sol déformable')}${check('terrain.deformable', !!t.deformable, 'Le sable se creuse (traces, empreintes)')}
       <div class="full in-note">Changer le relief ou la graine recrée le terrain et efface la peinture (Ctrl+Z pour revenir en arrière).</div>
-      <div class="full in-sub">Couleurs</div>
+      <div class="full in-sub">Couleur</div>
       ${lbl('Sable')}${color('terrain.colors.sand', c.sand)}${lbl('Herbe')}${color('terrain.colors.grass', c.grass)}
       ${lbl('Roche')}${color('terrain.colors.rock', c.rock)}${lbl('Neige')}${color('terrain.colors.snow', c.snow)}
       ${lbl('Niveau du sable', 'terrain.levels.sand', 0.02)}${num('terrain.levels.sand', lv.sand ?? 0.4, 0.1)}

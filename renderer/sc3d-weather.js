@@ -8,14 +8,16 @@ const roof = new THREE.WebGLRenderTarget(SIZE, SIZE, { type: THREE.HalfFloatType
 // Objets simples, et non des vecteurs : toutes les copies de matériaux partagent alors la même valeur
 const METEO = { x: 0, y: 0, z: 0, w: 0 };      // mouillé, enneigé, temps, pluie en cours
 const ROOF = { x: 0, y: 0, z: 0, w: 0 };       // centre (x, z), hauteur de référence, carte prête
+const EAUX = new Float32Array(16);                  // jusqu'à 4 plans d'eau : centre (x, z), demi-côté, hauteur. Ni neige ni flaque sous l'eau.
 const ROOF_GLSL = /* glsl */`
-uniform sampler2D uMxRoof[1]; uniform vec4 uMxRoofP; uniform vec4 uMeteo;
+uniform sampler2D uMxRoof[1]; uniform vec4 uMxRoofP; uniform vec4 uMeteo; uniform vec4 uMxEaux[4];
+float mxHorsEau(vec3 p) { float o = 1.0; for (int k = 0; k < 4; k++) { vec4 e = uMxEaux[k]; if (max(abs(p.x - e.x), abs(p.z - e.y)) < e.z) o *= 1.0 - smoothstep(0.0, 0.22, e.w - p.y); } return o; }
 // 1 à l'air libre, 0 à l'abri
 float mxOpen(vec3 p, float soft) {
   if (uMxRoofP.w < 0.5) return 1.0; vec2 q = (p.xz - uMxRoofP.xy) / ${SPAN.toFixed(1)}; if (max(abs(q.x), abs(q.y)) > 0.495) return 1.0;
   float h = texture2D(uMxRoof[0], vec2(q.x, -q.y) + 0.5).r + uMxRoofP.z; return 1.0 - smoothstep(0.12, 0.12 + soft, h - p.y);
 }`;
-const uniforms = () => ({ uMeteo: { value: METEO }, uMxRoofP: { value: ROOF }, uMxRoof: { value: [roof.texture] } });
+const uniforms = () => ({ uMeteo: { value: METEO }, uMxRoofP: { value: ROOF }, uMxRoof: { value: [roof.texture] }, uMxEaux: { value: EAUX } });
 
 // ---------------------------------------------------------------- Surfaces mouillées ou enneigées
 // Ajouté aux matériaux réalistes de three.js la première fois qu'il pleut ou qu'il neige (MAXY_METEO) : sans météo, aucun coût.
@@ -39,7 +41,7 @@ vec2 mxRonds(vec2 p, float t) {
 const SURFACE_MAIN = /* glsl */`
 #if defined(MAXY_METEO) && !defined(MAXY_SEC)
 if (uMeteo.x + uMeteo.y > 0.002) {
-  vec3 mxW = -vViewPosition * mat3(viewMatrix) + cameraPosition, mxWn = normalize(normal * mat3(viewMatrix)); float mxO = mxOpen(mxW + mxWn * 0.12, 0.5), mxD = length(vViewPosition);
+  vec3 mxW = -vViewPosition * mat3(viewMatrix) + cameraPosition, mxWn = normalize(normal * mat3(viewMatrix)); float mxO = mxOpen(mxW + mxWn * 0.12, 0.5) * mxHorsEau(mxW), mxD = length(vViewPosition);
   if (uMeteo.x > 0.002 && mxO > 0.0) {
     float wet = uMeteo.x * mxO * (0.45 + 0.55 * smoothstep(-0.2, 0.5, mxWn.y));
     // seules les surfaces poreuses foncent ; le métal et le verre gardent leur couleur et brillent seulement
@@ -166,16 +168,18 @@ function field(mode, count, box) {
 /** Précipitations d'une scène : world.rain (gouttes et éclaboussures) et world.snow. */
 export function buildPrecip(world) {
   world.rain = field(0, 46000, [40, 20, 40]); world.rain.name = '__rain'; const sp = world.splashes = field(1, 1600, [1, 1, 1]); sp.name = '__splash'; world.rain.add(sp);
-  world.snow = field(2, 42000, [34, 17, 34]); world.snow.name = '__snow'; world.meteo = { wet: -1, snow: -1, t: 0, ready: 0, at: -1e9, rx: 0, ry: 0, rz: 0 };
+  world.snow = field(2, 42000, [34, 17, 34]); world.snow.name = '__snow'; world.meteo = { wet: -1, snow: -1, t: 0, ready: 0, at: -1e9, rx: 0, ry: 0, rz: 0, eaux: new Float32Array(16) };
   // Les réglages ne valent que pendant le dessin de cette scène (les vignettes des objets restent sèches)
   const s = world.scene, b = s.onBeforeRender, a = s.onAfterRender;
-  s.onBeforeRender = function (...x) { const m = world.meteo, on = world.nature && world.nature.nat.sol !== false ? 1 : 0; METEO.x = Math.max(0, m.wet) * on; METEO.y = Math.max(0, m.snow) * on; METEO.z = m.t; METEO.w = m.rain || 0; ROOF.x = m.rx; ROOF.y = m.rz; ROOF.z = m.ry; ROOF.w = m.ready; b.apply(this, x); };
+  s.onBeforeRender = function (...x) { const m = world.meteo, on = world.nature && world.nature.nat.sol !== false ? 1 : 0; METEO.x = Math.max(0, m.wet) * on; METEO.y = Math.max(0, m.snow) * on; METEO.z = m.t; METEO.w = m.rain || 0; ROOF.x = m.rx; ROOF.y = m.rz; ROOF.z = m.ry; ROOF.w = m.ready; EAUX.set(m.eaux); b.apply(this, x); };
   s.onAfterRender = function (...x) { a.apply(this, x); METEO.x = METEO.y = 0; };
 }
 const wrap = (v, n) => ((v % n) + n) % n;
 /** À chaque image : chute, vent, sol qui se mouille ou se couvre de neige. */
-export function updatePrecip(world, dt, { camera, renderer, rain = 0, snow = 0, wind, light = 1, playing = false } = {}) {
-  const M = world.meteo; if (!M) return; M.t = (M.t + dt) % 3600; M.rain = rain > 0 ? 1 : 0;
+export function updatePrecip(world, dt, { camera, renderer, rain = 0, snow = 0, wind, light = 1, playing = false, eaux = [] } = {}) {
+  const M = world.meteo; if (!M) return; M.eaux.fill(0);
+  eaux.slice(0, 4).forEach((m, k) => { const d = m.userData.water.def; m.getWorldPosition(_c); M.eaux[k * 4] = _c.x; M.eaux[k * 4 + 1] = _c.z; M.eaux[k * 4 + 2] = d.horizon ? 1e6 : (+d.size || 300) / 2; M.eaux[k * 4 + 3] = _c.y; });
+  M.t = (M.t + dt) % 3600; M.rain = rain > 0 ? 1 : 0;
   const go = (v, to, up, down) => (v < 0 || !playing ? to : to > v ? Math.min(to, v + dt / up) : Math.max(to, v - dt / down));      // scène ouverte sous la pluie : déjà mouillée
   M.wet = go(M.wet, rain > 0 ? 1 : 0, 14, 60); M.snow = go(M.snow, snow > 0 ? 1 : 0, 70, 45);
   const wl = wind ? Math.hypot(wind.x, wind.z) : 0, wk = wl > 9 ? (9 + (wl - 9) * 0.22) / wl : 1, wx = wind ? wind.x * wk : 0, wz = wind ? wind.z * wk : 0;      // une goutte ne file jamais à l'horizontale

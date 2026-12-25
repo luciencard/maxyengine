@@ -949,7 +949,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   }
   seaLight(world, list);
   sousLEau(world, camera, N);
-  updatePrecip(world, dt, { camera, renderer, rain: W.rain, snow: W.snow, wind: gw, light: N.Eh * 0.36 + 0.02 + N.flash * 1.5, playing });
+  updatePrecip(world, dt, { camera, renderer, rain: W.rain, snow: W.snow, wind: gw, light: N.Eh * 0.36 + 0.02 + N.flash * 1.5, playing, eaux: list });
   if (renderer) {
     renderer.toneMappingExposure = N.expo;
     // Reflets : le ciel physique rendu en carte d'environnement, au plus deux fois par seconde
