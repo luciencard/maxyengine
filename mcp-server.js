@@ -60,6 +60,7 @@ const ctx = {
   libDir: path.join(__dirname, 'library'),
   get dataDir() { return process.env.MAXY_DATA || path.dirname(packsDir()); },      // données de MaxyEngine : outils installés (C++)
   bridge,
+  enregistre: () => bridge('enregistre', {}, 4000).catch(() => {}),      // l'éditeur ouvert écrit d'abord ce qu'il avait en attente
   packs: {   // packs installés depuis le magasin (relus à chaque fois : un pack a pu être ajouté entre-temps)
     items: () => { PACKS.reset(); return PACKS.items(); }, resolve: rel => PACKS.resolve(rel)
   },

@@ -25,7 +25,7 @@ const fmt = v => String(+(+v || 0).toFixed(3));
 const base = p => p.split('/').pop();
 const stem = p => base(p).replace(/\.[^.]+$/, '');
 const ext = p => core.extOf(p);
-const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const debounce = (fn, ms) => { let t = 0; const f = (...a) => { clearTimeout(t); t = setTimeout(() => { t = 0; fn(...a); }, ms); }; f.flush = async () => { if (t) { clearTimeout(t); t = 0; await fn(); } }; return f; };      // flush : ce qui attendait se fait tout de suite
 
 const LUTIN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="50" r="38" fill="#855cd6" stroke="#5b3da8" stroke-width="4"/><ellipse cx="36" cy="44" rx="7" ry="9" fill="#fff"/><ellipse cx="60" cy="44" rx="7" ry="9" fill="#fff"/><circle cx="37" cy="46" r="4" fill="#2a1f4a"/><circle cx="61" cy="46" r="4" fill="#2a1f4a"/><path d="M36 64 Q48 74 60 64" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
 
@@ -120,7 +120,8 @@ async function refreshTree() {
   S.config = p.config; S.tree = p.tree; S.base = p.assetBase;
   renderFolders(); renderAssets();
 }
-async function writeText(rel, text) { markOwnWrite(rel); await studio.writeFile(DIR, rel, text); }
+const ecrits = new Map();      // dernier texte écrit par l'éditeur : un fichier différent sur le disque vient d'ailleurs
+async function writeText(rel, text) { markOwnWrite(rel); ecrits.set(rel, text); await studio.writeFile(DIR, rel, text); }
 // Studio son : musiques et effets sonores enregistrés en WAV dans assets/sons
 function soundStudio() {
   if (!studio.writeBinary) return toast('Le Studio son est disponible dans l\u2019application MaxyEngine pour ordinateur.', true);
@@ -1722,6 +1723,8 @@ async function syncFromDisk() {
     try { const disk = await studio.readFile(DIR, S.scenePath); if (disk !== JSON.stringify(S.scene, null, 2)) await loadScene(); } catch { /* scène illisible */ }
   }
 }
+/** Rien ne se perd entre l'éditeur et un assistant : ce qui attendait est enregistré, puis le disque est relu. */
+async function aJour() { await saveScene.flush(); await syncFromDisk(); }
 // Claude Desktop, Codex (ChatGPT) et Antigravity (Gemini) pilotent MaxyEngine par mcp-server.js.
 const fmtLog = l => `[${l.level}]${l.who ? ' ' + l.who + ' :' : ''} ${l.text}${l.loc ? ` (${l.loc.rel}, ligne ${l.loc.line})` : ''}`;
 if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
@@ -1735,7 +1738,7 @@ if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
       out = { rect: { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) }, view: S.mode !== 'edit' ? 'Vue Jeu (jeu en cours)' : 'Vue Scène (jeu arrêté)' };
     } else if (method === 'play') {
       if (S.mode !== 'edit') stop();
-      await syncFromDisk();
+      await aJour();
       // La console peut être vidée au lancement : on repère la dernière ligne d'avant
       const mark = S.logs[S.logs.length - 1];
       await play();
@@ -1745,6 +1748,8 @@ if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
     } else if (method === 'stop') {
       if (S.mode !== 'edit') stop();
       out = 'Jeu arrêté.';
+    } else if (method === 'enregistre') {
+      await saveScene.flush(); out = true;
     } else if (method === 'peindre') {
       out = await peintTerrain(params);
     } else if (method === 'kroma') {
@@ -1761,7 +1766,7 @@ async function poseModele(t, placer) {
   await refreshTree(); log('ok', `${t.genre === 'ia' ? 'Créé par IA' : 'Importé'} : ${t.rel}`);
   if (!placer || S.type !== '3d') { toast(`Ajouté au projet : ${t.rel}`); return ''; }
   if (S.mode !== 'edit') { toast(`« ${t.nom} » est dans les assets : arrête le jeu pour le poser.`); return ''; }
-  if (S.active !== 'scene') activateTab('scene');
+  if (S.active !== 'scene') activateTab('scene'); await aJour();
   const p = Array.isArray(placer.position) && placer.position.length === 3 ? placer.position.map(Number) : null, def = await createObject('model', { name: placer.nom || t.nom, model: t.rel, ...(p ? { position: [...p] } : {}) }); if (!def) return '';
   if (!p) { const s = S.scene.objects.find(x => x.kind === 'terrain' && x.active !== false), h = s && core.terrainHeightLocal(s.terrain, (def.position[0] - s.position[0]) / (s.scale[0] || 1), (def.position[2] - s.position[2]) / (s.scale[2] || 1)); if (h != null) { def.position[1] = s.position[1] + h * (s.scale[1] || 1); await view.updateObject(def); } }
   const o = view.world.byId.get(def.id); o.updateMatrixWorld(true); const b = core.worldBox(o), T = b.isEmpty() ? null : [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z];
@@ -1770,6 +1775,7 @@ async function poseModele(t, placer) {
     def.scale = [k, k, k].map(v => +v.toPrecision(5)); def.position[1] = +(sol + (sol - b.min.y) * k).toFixed(4);
     await view.updateObject(def); select(def.id); saveScene(); view.focus(def.id);
   }
+  await saveScene.flush();
   toast(`« ${def.name} » ajouté à la scène.`); return def.name;
 }
 const mcp = mcpPanel({ hote: $('#mcpBox'), api: studio.ia3d, ai: studio.ai, icon, esc, toast, cleanErr, images: () => filesBy(['png', 'jpg', 'jpeg', 'webp']).filter(f => f.startsWith('assets/')), trois: () => S.type === '3d', assistants: () => aiDialog(), pose: poseModele });
@@ -1781,7 +1787,7 @@ document.querySelectorAll('[data-itab]').forEach(b => b.onclick = () => showInsp
 const RELIEFS = ['raise', 'lower', 'smooth', 'flatten', 'montagne', 'canyon', 'dune'], ARBRES = ['chene', 'bouleau', 'pin', 'sapin', 'palmier', 'buisson', 'cactus', 'rocher'];
 /** Peinture du terrain demandée par un assistant : les mêmes pinceaux qu'à la souris, dans le même ordre. */
 async function peintTerrain({ terrain, fill, strokes = [] }) {
-  if (S.type !== '3d') throw new Error('Le terrain se peint dans un projet 3D.'); if (S.mode !== 'edit') stop(); await syncFromDisk();
+  if (S.type !== '3d') throw new Error('Le terrain se peint dans un projet 3D.'); if (S.mode !== 'edit') stop(); await aJour();
   const def = S.scene.objects.find(o => o.kind === 'terrain' && (!terrain || o.name.toLowerCase() === String(terrain).toLowerCase())); if (!def) throw new Error('Pas de terrain dans la scène ouverte : crée-le avec add_object (kind terrain).');
   const t = def.terrain, obj = view.world.byId.get(def.id), SOLS = ['herbe', 'sable', 'terre', 'desert', 'canyon', 'roche', 'gravier', 'neige', 'auto', 'hautes', 'fleurs', 'nu'];
   for (const c of strokes) if (![...RELIEFS, ...SOLS, ...ARBRES, 'gomme'].includes(c.brush)) throw new Error(`Pinceau inconnu : ${c.brush}`);
@@ -1796,7 +1802,7 @@ async function peintTerrain({ terrain, fill, strokes = [] }) {
       else core.paintTerrain(obj, c.brush, +x, +z, r, Math.min(1, f));
     }
   }
-  if (relief) core.setTerrainHeights(t, core.terrainHeights(t)); core.savePaint(t); await view.updateObject(def); saveScene(); if (S.sel === def.id) renderInsp();
+  if (relief) core.setTerrainHeights(t, core.terrainHeights(t)); core.savePaint(t); await view.updateObject(def); saveScene(); await saveScene.flush(); if (S.sel === def.id) renderInsp();
   return `Terrain « ${def.name} » peint : ${strokes.length} trait${strokes.length > 1 ? 's' : ''}, ${Object.values(t.plantes || {}).reduce((a, l) => a + l.length / 4, 0)} plantes au total.`;
 }
 async function aiDialog() {
@@ -2628,7 +2634,11 @@ document.querySelectorAll('.un-sash').forEach(s => s.addEventListener('mousedown
 
 // ---------------- Changements faits par un autre outil ----------------
 studio.onChanged(async files => {
-  const external = files.filter(rel => { const t = ignoreDisk.get(rel); return !(t && Date.now() - t < 1200); });
+  const external = [];
+  for (const rel of files) {
+    const t = ignoreDisk.get(rel); if (!(t && Date.now() - t < 1200)) { external.push(rel); continue; }
+    if (ecrits.has(rel)) try { if (await studio.readFile(DIR, rel) !== ecrits.get(rel)) external.push(rel); } catch { /* fichier supprimé */ }      // un assistant a écrit juste après nous
+  }
   if (!external.length) return;
   await refreshTree();
   for (const rel of external) {

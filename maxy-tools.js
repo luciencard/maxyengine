@@ -212,7 +212,9 @@ function tacheTexte(t) {
   if (t.etat !== 'fini') return { id: t.id, etat: 'encours', pourcent: t.pct, suite: 'Appelle task_status avec cet id.' };
   return { id: t.id, etat: 'fini', fichier: t.rel, ...(t.objet ? { objet: t.objet } : {}), ...(t.credit ? { credit_a_afficher: t.credit } : {}), ...(t.credits !== undefined ? { credits_utilises: t.credits } : {}) };
 }
+const TOUCHE_SCENE = new Set(['get_project', 'read_file', 'write_file', 'create_script', 'add_object', 'update_object', 'remove_object', 'create_scene']);
 async function callTool(ctx, name, a = {}) {
+  if (TOUCHE_SCENE.has(name) && ctx.enregistre) await ctx.enregistre();
   const J = v => ({ text: typeof v === 'string' ? v : JSON.stringify(v, null, 2) });
   switch (name) {
     case 'maxyengine_status': case 'maxystudio_status': return J(await ctx.status());
@@ -309,6 +311,9 @@ async function callTool(ctx, name, a = {}) {
         if (a.model) o.model = String(a.model);
         if (a.color && o.mesh) o.mesh.color = String(a.color);
         if (kind === 'particles' && a.preset) o.particles = { preset: PARTICLES.includes(a.preset) ? a.preset : 'feu' };
+        if (kind === 'terrain' || kind === 'water') {      // comme dans l'éditeur : un terrain va avec un vrai ciel, allumé une seule fois
+          const e = sc.data.environment = sc.data.environment || {}; if (!e.hdri && !(e.nature && (e.nature.realistic || e.nature.choisi))) e.nature = { ...(e.nature || {}), realistic: true };
+        }
         if (kind === 'terrain') { if (a.preset) { if (!TERRAINS.includes(a.preset)) throw new Error(`Relief inconnu : ${a.preset}. Reliefs : ${TERRAINS.join(', ')}.`); o.terrain.preset = a.preset; } if (a.seed) o.terrain.seed = Math.round(+a.seed) || 1; }
         if (a.physics) { o.rigidbody.enabled = true; o.collider = true; }
         if (kind === 'camera' && !sc.data.objects.some(x => x.kind === 'camera')) o.camera.main = true;

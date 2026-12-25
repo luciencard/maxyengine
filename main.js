@@ -830,7 +830,7 @@ async function bridgeCall(win, method, params = {}) {
     const img = await win.webContents.capturePage(r.rect);
     return { png: img.toPNG().toString('base64'), view: r.view };
   }
-  if (!['play', 'stop', 'console'].includes(method)) throw new Error('Méthode inconnue.');
+  if (!['play', 'stop', 'console', 'enregistre'].includes(method)) throw new Error('Méthode inconnue.');
   return askRenderer(win, method, params);
 }
 function startBridge() {

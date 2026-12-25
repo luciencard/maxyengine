@@ -81,7 +81,8 @@ module.exports = ({ userData, safeStorage, version, readZip, bases = {}, avis = 
           .map(([k, a]) => ({ id: k, nom: a.name, image: a.thumbnail_url, auteur: Object.keys(a.authors || {}).join(', '), licence: 'CC0', triangles: a.polycount }));
       },
       async importe(dir, id, signal) {
-        if (!/^[\w-]+$/.test(id)) throw new Error('Modèle inconnu.'); const f = await demande('polyhaven', `${B.polyhaven}/files/${id}`), g = f.gltf && (f.gltf['1k'] || Object.values(f.gltf)[0]); if (!g || !g.gltf) throw new Error('Ce modèle n\u2019existe pas en glTF.');
+        if (!/^[\w-]+$/.test(id)) throw new Error('Modèle inconnu.'); const deja = `assets/modeles/${propre(id)}/${propre(id)}.gltf`; if (fs.existsSync(dansProjet(dir, deja))) return { rel: deja, credit: '' };      // déjà téléchargé : le même fichier resert
+        const f = await demande('polyhaven', `${B.polyhaven}/files/${id}`), g = f.gltf && (f.gltf['1k'] || Object.values(f.gltf)[0]); if (!g || !g.gltf) throw new Error('Ce modèle n\u2019existe pas en glTF.');
         const base = place(dir, 'modeles', propre(id)), rel = `${base}/${propre(id)}.gltf`; const autres = Object.entries(g.gltf.include || {});
         for (const [nom, x] of autres) pose(dir, `${base}/${nom}`, await telecharge(x.url, signal)); pose(dir, rel, await telecharge(g.gltf.url, signal)); return { rel, credit: '' };
       }
