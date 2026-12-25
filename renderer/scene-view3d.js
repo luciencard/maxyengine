@@ -29,6 +29,23 @@ function iconSprite(kind) {
   return s;
 }
 
+/** La grille du sol : un trait par mètre, un plus marqué tous les 10 m. Un trait trop fin pour l'écran s'efface au lieu de scintiller. */
+function grille() {
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+    vertexShader: 'varying vec2 p; void main() { p = (modelMatrix * vec4(position, 1.0)).xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `varying vec2 p;
+      float traits(float pas) { vec2 q = p / pas, f = fwidth(q), d = abs(fract(q - 0.5) - 0.5) / max(f, 1e-5), v = (1.0 - min(d, 1.0)) * (1.0 - smoothstep(0.08, 0.3, f)); return max(v.x, v.y); }
+      void main() {
+        vec2 a = 1.0 - min(abs(p) / max(fwidth(p), 1e-5), 1.0); float m = traits(1.0) * 0.42, d = traits(10.0) * 0.6, x = max(a.x, a.y) * 0.8, bord = 1.0 - smoothstep(80.0, 100.0, length(p));
+        float o = max(max(m, d), x) * bord; if (o < 0.01) discard; gl_FragColor = vec4(mix(vec3(0.04, 0.045, 0.055), vec3(0.1, 0.11, 0.13), x), o);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }), g = new THREE.Mesh(new THREE.PlaneGeometry(200, 200).rotateX(-Math.PI / 2), mat);
+  g.raycast = () => {}; g.renderOrder = 3; return g;
+}
+
 export class SceneView3D {
   constructor(container, opts) {
     this.el = container;
@@ -64,8 +81,7 @@ export class SceneView3D {
     });
     this.gizmo.addEventListener('objectChange', () => this.opts.onLiveTransform && this.selected && this.opts.onLiveTransform(this.defOf(this.selected)));
     this.helperRoot = new THREE.Group();
-    this.grid = new THREE.GridHelper(200, 200, 0x5a5d66, 0x3a3c42);
-    this.grid.material.transparent = true; this.grid.material.opacity = 0.55;
+    this.grid = grille();
     this.helperRoot.add(this.grid);
     this.box = new THREE.Box3Helper(new THREE.Box3(), 0xffa733);
     this.box.visible = false;
