@@ -18,9 +18,10 @@ const TITLES = {
   maxyengine_status: 'Projets ouverts', get_guide: 'Guide MaxyEngine', get_project: 'Résumé du projet', list_files: 'Fichiers du projet',
   read_file: 'Lire un fichier', write_file: 'Écrire un fichier', create_script: 'Créer un script', check_script: 'Vérifier un script', add_object: 'Ajouter un objet',
   update_object: 'Modifier un objet', remove_object: 'Supprimer un objet', create_scene: 'Créer une scène', search_library: 'Chercher dans la bibliothèque',
-  import_library_asset: 'Importer un asset', run_game: 'Lancer le jeu', stop_game: 'Arrêter le jeu', get_console: 'Lire la console', screenshot: 'Capture du jeu'
+  import_library_asset: 'Importer un asset', search_models: 'Chercher un modèle 3D', import_model: 'Importer un modèle 3D', generate_3d: 'Créer un modèle 3D par IA',
+  task_status: 'Suivre une création', paint_terrain: 'Peindre le terrain', kroma2d: 'Kroma2D Studio', run_game: 'Lancer le jeu', stop_game: 'Arrêter le jeu', get_console: 'Lire la console', screenshot: 'Capture du jeu'
 };
-const READ_ONLY = new Set(['check_script', 'maxyengine_status', 'get_guide', 'get_project', 'list_files', 'read_file', 'search_library', 'get_console', 'screenshot']);
+const READ_ONLY = new Set(['check_script', 'maxyengine_status', 'get_guide', 'get_project', 'list_files', 'read_file', 'search_library', 'search_models', 'task_status', 'get_console', 'screenshot']);
 const ICONS = [{ src: 'https://maxyengine.web.app/logo.svg', mimeType: 'image/svg+xml' }];
 
 // ---------- Pont vers MaxyEngine ouvert ----------
@@ -91,7 +92,7 @@ async function handle(msg) {
           protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: 'maxyengine', title: 'MaxyEngine', version: VERSION, websiteUrl: 'https://maxyengine.web.app', icons: ICONS },
-          instructions: "MaxyEngine est un moteur de jeu 2D/3D (Windows, macOS, Linux). Commence par maxyengine_status puis get_guide. Les scripts sont en MaxyCode (.mc, blocs Scratch en texte), en JavaScript (.js, classe Maxy.Script) ou en C++ (.cpp, compilé, pour les calculs lourds à virgule), en C# (.cs, classe qui hérite de Script), ou en Python 3 (.py, paquet maxycode déjà installé : from maxycode import Script, maxy) ou en Rattle (.rt, proche de Rust : conseillé, car create_script et check_script renvoient les erreurs avec leur ligne avant le lancement). Utilise create_script, add_object et update_object plutôt que d'éditer les scènes à la main. Après une modification, lance run_game pour lire la console, puis screenshot pour voir le jeu."
+          instructions: "MaxyEngine est un moteur de jeu 2D/3D (Windows, macOS, Linux). Commence par maxyengine_status puis get_guide. Pour un décor : paint_terrain peint le terrain (relief, sols, arbres), search_models et import_model apportent de vrais modèles 3D gratuits. generate_3d crée un modèle par IA mais utilise les crédits de la personne : seulement à sa demande. kroma2d dessine et anime en 2D. Les scripts sont en MaxyCode (.mc, blocs Scratch en texte), en JavaScript (.js, classe Maxy.Script) ou en C++ (.cpp, compilé, pour les calculs lourds à virgule), en C# (.cs, classe qui hérite de Script), ou en Python 3 (.py, paquet maxycode déjà installé : from maxycode import Script, maxy) ou en Rattle (.rt, proche de Rust : conseillé, car create_script et check_script renvoient les erreurs avec leur ligne avant le lancement). Utilise create_script, add_object et update_object plutôt que d'éditer les scènes à la main. Après une modification, lance run_game pour lire la console, puis screenshot pour voir le jeu."
         });
       }
       case 'ping': return ok(id, {});

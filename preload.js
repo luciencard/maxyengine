@@ -93,6 +93,21 @@ contextBridge.exposeInMainWorld('studio', {
     onRequest: (cb) => ipcRenderer.on('mcp:req', (_e, id, method, params) => cb(id, method, params)),
     reply: (id, ok, value) => ipcRenderer.invoke('mcp:res', id, ok, value)
   },
+  ia3d: {
+    etat: () => ipcRenderer.invoke('ia:etat'),
+    regle: (id, r) => ipcRenderer.invoke('ia:regle', id, r),
+    cle: (id, k, v) => ipcRenderer.invoke('ia:cle', id, k, v),
+    depense: (on) => ipcRenderer.invoke('ia:depense', on),
+    page: (id) => ipcRenderer.invoke('ia:page', id),
+    solde: (id) => ipcRenderer.invoke('ia:solde', id),
+    cherche: (id, q) => ipcRenderer.invoke('ia:cherche', id, q),
+    importe: (id, modele, o) => ipcRenderer.invoke('ia:importe', id, modele, o),
+    genere: (o) => ipcRenderer.invoke('ia:genere', o),
+    annule: (id) => ipcRenderer.invoke('ia:annule', id),
+    place: (id, objet) => ipcRenderer.invoke('ia:place', id, objet),
+    taches: () => ipcRenderer.invoke('ia:taches'),
+    onTache: (cb) => ipcRenderer.on('ia:tache', (_e, t) => cb(t))
+  },
   net: { ticket: (dir) => ipcRenderer.invoke('net:ticket', dir) },
   publish: {
     account: () => ipcRenderer.invoke('publish:account'),

@@ -12,6 +12,7 @@ import { AnimEditor, newClip } from './anim-editor.js';
 import { compileRattle, rattleApi, rtTemplate } from './rattle.js';
 import { MAXY_DTS, JSCONFIG, jsTemplate, pyTemplate } from './maxyjs-types.js';
 import { openSoundStudio } from './sound-studio.js';
+import { mcpPanel } from './mcp-panel.js';
 import { terrainPalette } from './terrain-paint.js';
 import { compileMaxyCode, originalLine, originOf, findImports, STDLIB } from './maxycode.js';
 
@@ -1744,12 +1745,60 @@ if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
     } else if (method === 'stop') {
       if (S.mode !== 'edit') stop();
       out = 'Jeu arrêté.';
+    } else if (method === 'peindre') {
+      out = await peintTerrain(params);
+    } else if (method === 'kroma') {
+      if (S.active !== 'kroma') activateTab('kroma'); await openKroma(); out = true;
     } else if (method === 'console') {
       out = S.logs.slice(-(params.limit || 50)).map(fmtLog);
     } else throw new Error('Méthode inconnue.');
     studio.ai.reply(id, true, out);
   } catch (e) { studio.ai.reply(id, false, cleanErr(e)); }
 });
+// ---------- Onglet MCP : modèles trouvés ou créés, posés dans la scène à la bonne taille ----------
+/** Pose un modèle du projet. taille : sa plus grande dimension en mètres (0 : sa taille d'origine) ; position : [x, sol, z]. */
+async function poseModele(t, placer) {
+  await refreshTree(); log('ok', `${t.genre === 'ia' ? 'Créé par IA' : 'Importé'} : ${t.rel}`);
+  if (!placer || S.type !== '3d') { toast(`Ajouté au projet : ${t.rel}`); return ''; }
+  if (S.mode !== 'edit') { toast(`« ${t.nom} » est dans les assets : arrête le jeu pour le poser.`); return ''; }
+  if (S.active !== 'scene') activateTab('scene');
+  const p = Array.isArray(placer.position) && placer.position.length === 3 ? placer.position.map(Number) : null, def = await createObject('model', { name: placer.nom || t.nom, model: t.rel, ...(p ? { position: [...p] } : {}) }); if (!def) return '';
+  if (!p) { const s = S.scene.objects.find(x => x.kind === 'terrain' && x.active !== false), h = s && core.terrainHeightLocal(s.terrain, (def.position[0] - s.position[0]) / (s.scale[0] || 1), (def.position[2] - s.position[2]) / (s.scale[2] || 1)); if (h != null) { def.position[1] = s.position[1] + h * (s.scale[1] || 1); await view.updateObject(def); } }
+  const o = view.world.byId.get(def.id); o.updateMatrixWorld(true); const b = core.worldBox(o), T = b.isEmpty() ? null : [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z];
+  if (T) {
+    const g = Math.max(...T), k = +placer.taille > 0 ? +placer.taille / g : 1, sol = def.position[1];
+    def.scale = [k, k, k].map(v => +v.toPrecision(5)); def.position[1] = +(sol + (sol - b.min.y) * k).toFixed(4);
+    await view.updateObject(def); select(def.id); saveScene(); view.focus(def.id);
+  }
+  toast(`« ${def.name} » ajouté à la scène.`); return def.name;
+}
+const mcp = mcpPanel({ hote: $('#mcpBox'), api: studio.ia3d, ai: studio.ai, icon, esc, toast, cleanErr, images: () => filesBy(['png', 'jpg', 'jpeg', 'webp']).filter(f => f.startsWith('assets/')), trois: () => S.type === '3d', assistants: () => aiDialog(), pose: poseModele });
+function showInsp(tab) {
+  document.querySelectorAll('[data-itab]').forEach(b => b.classList.toggle('active', b.dataset.itab === tab));
+  $('#insp').hidden = tab !== 'insp'; mcp.montre(tab === 'mcp');
+}
+document.querySelectorAll('[data-itab]').forEach(b => b.onclick = () => showInsp(b.dataset.itab));
+const RELIEFS = ['raise', 'lower', 'smooth', 'flatten', 'montagne', 'canyon', 'dune'], ARBRES = ['chene', 'bouleau', 'pin', 'sapin', 'palmier', 'buisson', 'cactus', 'rocher'];
+/** Peinture du terrain demandée par un assistant : les mêmes pinceaux qu'à la souris, dans le même ordre. */
+async function peintTerrain({ terrain, fill, strokes = [] }) {
+  if (S.type !== '3d') throw new Error('Le terrain se peint dans un projet 3D.'); if (S.mode !== 'edit') stop(); await syncFromDisk();
+  const def = S.scene.objects.find(o => o.kind === 'terrain' && (!terrain || o.name.toLowerCase() === String(terrain).toLowerCase())); if (!def) throw new Error('Pas de terrain dans la scène ouverte : crée-le avec add_object (kind terrain).');
+  const t = def.terrain, obj = view.world.byId.get(def.id), SOLS = ['herbe', 'sable', 'terre', 'desert', 'canyon', 'roche', 'gravier', 'neige', 'auto', 'hautes', 'fleurs', 'nu'];
+  for (const c of strokes) if (![...RELIEFS, ...SOLS, ...ARBRES, 'gomme'].includes(c.brush)) throw new Error(`Pinceau inconnu : ${c.brush}`);
+  snapshot(); if (fill) core.fillTerrain(t, fill); let relief = false;
+  for (const c of strokes.slice(0, 500)) {
+    const pts = Array.isArray(c.points) && c.points.length ? c.points : [[c.x || 0, c.z || 0]], r = Math.max(0.5, Math.min(200, +c.radius || 8)), f = Math.max(0.05, Math.min(5, +c.strength || 1)), chemin = [];
+    pts.forEach((p, i) => { const q = pts[i - 1]; if (q) { const n = Math.min(400, Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / (r * 0.4))); for (let k = 1; k < n; k++) chemin.push([q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n]); } chemin.push(p); });
+    const plat = c.height !== undefined ? +c.height : core.terrainHeightLocal(t, chemin[0][0], chemin[0][1]) || 0;
+    for (const [x, z] of chemin) {
+      if (c.soil !== true && RELIEFS.includes(c.brush)) { relief = true; for (let i = 0; i < 6; i++) core.sculptTerrain(t, c.brush, +x, +z, r, (chemin.length > 1 && !['smooth', 'flatten', 'canyon'].includes(c.brush) ? f / 3 : f) / 6, plat); if (c.brush === 'canyon' || c.brush === 'dune') core.paintTerrain(obj, c.brush === 'canyon' ? 'canyon' : 'desert', +x, +z, r * 1.25, 0.8); }
+      else if (ARBRES.includes(c.brush) || c.brush === 'gomme') core.plante(t, c.brush, +x, +z, r, Math.max(0.6, +c.spacing || 5), +c.size || 1, Math.min(400, Math.ceil(8 * r * r / Math.max(1, (+c.spacing || 5) ** 2)) + 4));
+      else core.paintTerrain(obj, c.brush, +x, +z, r, Math.min(1, f));
+    }
+  }
+  if (relief) core.setTerrainHeights(t, core.terrainHeights(t)); core.savePaint(t); await view.updateObject(def); saveScene(); if (S.sel === def.id) renderInsp();
+  return `Terrain « ${def.name} » peint : ${strokes.length} trait${strokes.length > 1 ? 's' : ''}, ${Object.values(t.plantes || {}).reduce((a, l) => a + l.length / 4, 0)} plantes au total.`;
+}
 async function aiDialog() {
   if (!studio.ai) return toast('Disponible dans l\u2019application MaxyEngine pour ordinateur.', true);
   const list = await studio.ai.list();
@@ -1763,11 +1812,11 @@ async function aiDialog() {
     <p class="m-note">Autre outil compatible MCP : <a href="#" id="aiCopy">copier la configuration</a>.</p>`, { ok: 'Fermer', cancel: '' });
   const body = $('#modalBody');
   body.querySelectorAll('[data-aion]').forEach(b => b.onclick = async () => {
-    try { const r = await studio.ai.connect(b.dataset.aion); toast(`${r.label} est connecté. ${r.note}`); $('#modalOk').click(); aiDialog(); }
+    try { const r = await studio.ai.connect(b.dataset.aion); toast(`${r.label} est connecté. ${r.note}`); $('#modalOk').click(); mcp.recharge(); aiDialog(); }
     catch (e) { toast(cleanErr(e), true); }
   });
   body.querySelectorAll('[data-aioff]').forEach(b => b.onclick = async () => {
-    try { await studio.ai.disconnect(b.dataset.aioff); $('#modalOk').click(); aiDialog(); } catch (e) { toast(cleanErr(e), true); }
+    try { await studio.ai.disconnect(b.dataset.aioff); $('#modalOk').click(); mcp.recharge(); aiDialog(); } catch (e) { toast(cleanErr(e), true); }
   });
   const cp = body.querySelector('#aiCopy');
   if (cp) cp.onclick = async e => { e.preventDefault(); await navigator.clipboard.writeText(await studio.ai.config()); toast('Configuration MCP copiée.'); };
@@ -2459,6 +2508,7 @@ const MENUS = {
     { label: 'Console', ic: 'terminal', key: 'Ctrl+Maj+C', fn: () => showBottom('console') },
     { label: 'Studio son', ic: 'music', key: 'Ctrl+Maj+M', fn: soundStudio },
     { label: 'Kroma2D (dessin, animation, effets)', ic: 'palette', fn: () => activateTab('kroma') },
+    { label: 'MCP : assistants, bibliothèques, modèles par IA', ic: 'plug', fn: () => showInsp('mcp') },
     { label: 'Profiler', ic: 'sliders', key: 'F3', fn: toggleProfiler },
     '-',
     { label: 'Disposition par défaut', ic: 'grid', fn: () => { const m = $('#main'); m.style.removeProperty('--hier-w'); m.style.removeProperty('--insp-w'); m.style.removeProperty('--bottom-h'); localStorage.removeItem('studio.layout'); } }

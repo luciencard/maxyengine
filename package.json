@@ -43,6 +43,7 @@
       "maxy-tools.js",
       "maxy-packs.js",
       "maxy-guard.js",
+      "maxy-ia.js",
       "langue.js",
       "kroma.js",
       "kroma2d/**",

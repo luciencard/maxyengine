@@ -3,7 +3,7 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
 const acorn = createRequire(import.meta.url)('../../vendor/acorn/acorn.js');
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), R = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
-const JS = ['studio', 'editor', 'plugins', 'publish', 'sound-studio', 'anim-editor', 'ui-editor', 'store', 'export', 'scene-view3d', 'scene-view2d', 'maxy-catalog', 'maxy-perf', 'sc3d-fx', 'sc3d-nature', 'sc3d-core', 'sc3d-terrain'].map(f => `renderer/${f}.js`), HTML = ['hub', 'studio', 'editor'].map(f => `renderer/${f}.html`);
+const JS = ['studio', 'terrain-paint', 'mcp-panel', 'editor', 'plugins', 'publish', 'sound-studio', 'anim-editor', 'ui-editor', 'store', 'export', 'scene-view3d', 'scene-view2d', 'maxy-catalog', 'maxy-perf', 'sc3d-fx', 'sc3d-nature', 'sc3d-core', 'sc3d-terrain'].map(f => `renderer/${f}.js`), HTML = ['hub', 'studio', 'editor'].map(f => `renderer/${f}.html`);
 const found = new Map(), V = '\u0001';
 const ok = s => /[A-Za-zÀ-ÿ]{2}/.test(s) && !/^[\w./:#-]*$/.test(s.replace(/^[A-ZÀ-Ý][a-zà-ÿ]+$/, ' ')) && !/[{};]|=>|^\.|^#|^--|px\b|var\(|^\w+\(|https?:|^[a-z-]+: /.test(s.replace(/\{\d+\}/g, ''));
 function add(raw, f) { let n = 0; const s = raw.replace(/\s+/g, ' ').trim().replace(/\u0001/g, () => `{${n++}}`); if (!s || s.length > 900 || !ok(s)) return; if (!found.has(s)) found.set(s, f); }

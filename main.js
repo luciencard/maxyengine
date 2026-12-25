@@ -783,8 +783,48 @@ ipcMain.handle('mcp:res', (_e, id, ok, value) => {
   mcpWaits.delete(id);
   ok ? w.resolve(value) : w.reject(new Error(String(value)));
 });
+// ---------- Services en ligne : bibliothèques de modèles 3D et création de modèles par IA (panneau MCP) ----------
+const ia = require('./maxy-ia.js')({
+  userData: () => app.getPath('userData'), safeStorage, version: app.getVersion(), readZip: readZipBuffer,
+  ...(!app.isPackaged && process.env.MAXY_IA_ESSAI ? { bases: JSON.parse(process.env.MAXY_IA_ESSAI) } : {}),      // essais : un faux serveur local
+  avis: t => { for (const [id, dir] of projectWins) { const w = BrowserWindow.fromId(id); if (dir === t.dir && w && !w.isDestroyed()) w.webContents.send('ia:tache', t); } }
+});
+const dossierDe = e => { const w = BrowserWindow.fromWebContents(e.sender), d = w && projectWins.get(w.id); if (!d) throw new Error('Ouvre un projet.'); return d; };
+let pontPort = 0;
+const etatIa = () => ({ services: ia.resume(), depense: ia.depense(), pont: pontPort });
+ipcMain.handle('ia:etat', etatIa);
+ipcMain.handle('ia:regle', (_e, id, r) => { ia.regle(id, r); return etatIa(); });
+ipcMain.handle('ia:cle', (_e, id, k, v) => { ia.metCle(id, k, v); return etatIa(); });
+ipcMain.handle('ia:depense', (_e, on) => { ia.depense(!!on); return etatIa(); });
+ipcMain.handle('ia:page', (_e, id) => { const s = ia.SERVICES[id]; if (s) shell.openExternal(s.page || s.site); });
+ipcMain.handle('ia:solde', (_e, id) => ia.solde(id));
+ipcMain.handle('ia:cherche', (_e, id, q) => ia.cherche(id, q));
+ipcMain.handle('ia:importe', (e, id, modele, o) => ia.importe(dossierDe(e), id, modele, o));
+ipcMain.handle('ia:genere', (e, o) => ia.genere(dossierDe(e), o));
+ipcMain.handle('ia:annule', (_e, id) => ia.annule(id));
+ipcMain.handle('ia:place', (_e, id, objet) => ia.place3d(id, objet));
+ipcMain.handle('ia:taches', e => { const d = dossierDe(e); return ia.liste().filter(t => t.dir === d); });
+/** Les mêmes services pour les assistants IA. Une création payante demande la case « Les assistants peuvent utiliser mes crédits ». */
+async function appelIa(win, method, p) {
+  const dir = projectWins.get(win.id);
+  if (method === 'ia:etat') return ia.resume().map(({ id, nom, genre, actif, pret, modeles, modele }) => ({ id, nom, genre, actif, pret, modele, modeles: modeles.map(m => m[0]) }));
+  if (method === 'ia:cherche') return ia.cherche(p.service, p.query);
+  if (method === 'ia:importe') return ia.etatTache(ia.importe(dir, p.service, p.id, { nom: p.name, placer: p.placer }).id, 25000);
+  if (method === 'ia:tache') return ia.etatTache(p.id, 25000);
+  if (method === 'ia:genere') {
+    if (!ia.depense()) throw new Error("La personne n'a pas encore permis aux assistants d'utiliser ses crédits : dans MaxyEngine, onglet MCP à droite, elle doit cocher « Les assistants IA peuvent utiliser mes crédits ».");
+    return ia.genere(dir, p);
+  }
+  if (method === 'kroma') {
+    if (p.action === 'list') return require('./kroma2d/electron/mcp-server.cjs').MCP_TOOLS.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema }));
+    await askRenderer(win, 'kroma', {}, 60000); const r = await kroma.outil(String(p.tool), p.args || {}); if (r && r.isError) throw new Error((r.content || []).map(c => c.text || '').join('\n') || 'Kroma2D a refusé.');
+    return r && Array.isArray(r.content) ? r.content.map(c => c.text || `(${c.type})`).join('\n') : r;
+  }
+  return askRenderer(win, method, p, 60000);
+}
 /** Actions dans une fenêtre de projet : lancer, arrêter, console, capture (serveur MCP). */
 async function bridgeCall(win, method, params = {}) {
+  if (/^(ia:(etat|cherche|importe|tache|genere)|kroma|peindre)$/.test(method)) return appelIa(win, method, params);
   if (method === 'screenshot') {
     const r = await askRenderer(win, 'viewRect', {});
     const img = await win.webContents.capturePage(r.rect);
@@ -816,7 +856,7 @@ function startBridge() {
     });
   });
   server.listen(0, '127.0.0.1', () => {
-    const info = { port: server.address().port, token, recent: recentFile(), pid: process.pid };
+    pontPort = server.address().port; const info = { port: pontPort, token, recent: recentFile(), pid: process.pid };
     try { fs.writeFileSync(bridgeFile(), JSON.stringify(info), { mode: 0o600 }); } catch (e) { console.warn('bridge', e); }
   });
   app.on('will-quit', () => { try { const b = JSON.parse(fs.readFileSync(bridgeFile(), 'utf8')); if (b.pid === process.pid) fs.unlinkSync(bridgeFile()); } catch { /* déjà supprimé */ } });
