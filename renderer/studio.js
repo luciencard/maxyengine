@@ -1813,11 +1813,11 @@ async function aiDialog() {
   const row = a => `<div class="ai-row"><div><b>${esc(a.label)}</b><span>${!a.installed ? 'Pas installé sur cet ordinateur' : a.connected ? 'Connecté à MaxyEngine' : 'Installé, pas encore connecté'}</span></div>
     ${a.installed ? (a.connected ? `<button class="un-btn sm" data-aioff="${a.id}">Déconnecter</button>` : `<button class="un-btn sm primary" data-aion="${a.id}">Connecter</button>`) : ''}</div>`;
   const groups = [...new Set(list.map(a => a.group))];
-  const p = modal('Serveur MCP de MaxyEngine', `<p class="m-note" style="margin-top:0">Connecte un assistant IA à MaxyEngine : il pourra lire et modifier tes scripts et tes scènes, ajouter des objets, importer des assets de la bibliothèque, lancer le jeu, lire la console et voir une capture du jeu. Il utilise ton propre compte ; MaxyEngine n'envoie rien ailleurs.</p>
+  const p = modal('Serveur MCP de MaxyEngine', `<p class="m-note" style="margin-top:0">Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.</p>
     ${groups.map(g => `<div class="ai-group">${esc(g)}</div><div class="ai-list">${list.filter(a => a.group === g).map(row).join('')}</div>`).join('')}
     <p class="m-note">Claude Code (application et CLI) partagent le même réglage, Codex (application et CLI) aussi : en connecter un connecte les deux.</p>
     <p class="m-note">Après « Connecter », ouvre une nouvelle session de l'assistant, puis demande-lui par exemple : « Dans MaxyEngine, ajoute un ennemi qui suit le joueur ». MaxyEngine doit rester ouvert pour lancer le jeu et faire des captures.</p>
-    <p class="m-note">Autre outil compatible MCP : <a href="#" id="aiCopy">copier la configuration</a>.</p>`, { ok: 'Fermer', cancel: '' });
+    <p class="m-note">Autre outil compatible MCP : <a href="#" id="aiCopy" style="color:#6ea8ff">copier la configuration</a>.</p>`, { ok: 'Fermer', cancel: '' });
   const body = $('#modalBody');
   body.querySelectorAll('[data-aion]').forEach(b => b.onclick = async () => {
     try { const r = await studio.ai.connect(b.dataset.aion); toast(`${r.label} est connecté. ${r.note}`); $('#modalOk').click(); mcp.recharge(); aiDialog(); }

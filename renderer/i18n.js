@@ -80,7 +80,7 @@
     if (root.nodeType === 3) { if (!skipped(root.parentElement)) text(root); return; }
     if (root.nodeType !== 1 || skipped(root)) return;
     attrs(root);
-    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeType === 1 && n.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: n => { if (n.nodeType !== 1 || !n.matches(SKIP)) return NodeFilter.FILTER_ACCEPT; if (n.tagName === 'TEXTAREA') attrs(n); return NodeFilter.FILTER_REJECT; } });      // zone de saisie : seulement son texte d'exemple
     while (w.nextNode()) { const n = w.currentNode; if (n.nodeType === 3) text(n); else attrs(n); }
   }
   function watch() {

@@ -1680,4 +1680,5 @@
 "{0} : crédits insuffisants, ou abonnement nécessaire pour utiliser l’API.":"{0}: क्रेडिट कम हैं, या API के लिए सदस्यता चाहिए।",
 "Ajouté au projet : {0}":"प्रोजेक्ट में जोड़ा गया: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” एसेट्स में है: उसे रखने के लिए गेम रोकें।",
-"Un coffre au trésor en bois avec des ferrures en or":"सोने की जड़ाई वाला लकड़ी का ख़ज़ाने का संदूक"}}
+"Un coffre au trésor en bois avec des ferrures en or":"सोने की जड़ाई वाला लकड़ी का ख़ज़ाने का संदूक",
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"एक एआई सहायक जोड़ो: यह तुम्हारा प्रोजेक्ट पढ़ और बदल सकता है, ऑब्जेक्ट जोड़ सकता है, गेम चला सकता है और उसे देख सकता है। यह तुम्हारे अपने खाते का उपयोग करता है।"}}

@@ -1679,3 +1679,4 @@
 1678|Ditambahkan ke proyek: {0}
 1679|“{0}” ada di aset: hentikan gim untuk menaruhnya.
 1680|Peti harta karun kayu dengan hiasan emas
+1681|Hubungkan asisten AI: ia bisa membaca dan mengubah proyekmu, menambah objek, menjalankan game, dan melihatnya. Ia memakai akunmu sendiri.

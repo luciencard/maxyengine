@@ -1679,3 +1679,4 @@
 1678|Dodano do projektu: {0}
 1679|„{0}” jest w zasobach: zatrzymaj grę, aby go postawić.
 1680|Drewniana skrzynia ze skarbem i złotymi okuciami
+1681|Połącz asystenta AI: może czytać i zmieniać twój projekt, dodawać obiekty, uruchamiać grę i ją widzieć. Korzysta z twojego własnego konta.

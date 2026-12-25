@@ -1679,3 +1679,4 @@
 1678|Aggiunto al progetto: {0}
 1679|«{0}» è negli asset: ferma il gioco per posizionarlo.
 1680|Un forziere di legno con finiture d'oro
+1681|Collega un assistente IA: potrà leggere e modificare il tuo progetto, aggiungere oggetti, avviare il gioco e vederlo. Usa il tuo account.

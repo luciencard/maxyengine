@@ -1679,3 +1679,4 @@
 1678|Adăugat în proiect: {0}
 1679|„{0}” este în resurse: oprește jocul ca să îl plasezi.
 1680|Un cufăr cu comori din lemn, cu feronerie de aur
+1681|Conectează un asistent AI: poate citi și modifica proiectul tău, poate adăuga obiecte, poate porni jocul și îl poate vedea. Folosește propriul tău cont.

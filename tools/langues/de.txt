@@ -1679,3 +1679,4 @@
 1678|Zum Projekt hinzugefügt: {0}
 1679|„{0}“ liegt in den Assets: Stoppe das Spiel, um es zu platzieren.
 1680|Eine hölzerne Schatztruhe mit goldenen Beschlägen
+1681|Verbinde einen KI-Assistenten: Er kann dein Projekt lesen und ändern, Objekte hinzufügen, das Spiel starten und es sehen. Er nutzt dein eigenes Konto.

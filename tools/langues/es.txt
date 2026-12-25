@@ -1679,3 +1679,4 @@
 1678|Añadido al proyecto: {0}
 1679|«{0}» está en los assets: detén el juego para colocarlo.
 1680|Un cofre del tesoro de madera con herrajes de oro
+1681|Conecta un asistente de IA: podrá leer y modificar tu proyecto, añadir objetos, ejecutar el juego y verlo. Usa tu propia cuenta.

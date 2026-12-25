@@ -1679,3 +1679,4 @@
 1678|Đã thêm vào dự án: {0}
 1679|“{0}” nằm trong tài nguyên: dừng trò chơi để đặt nó.
 1680|Rương kho báu bằng gỗ viền vàng
+1681|Kết nối một trợ lý AI: nó có thể đọc và sửa dự án của bạn, thêm đối tượng, chạy trò chơi và nhìn thấy trò chơi. Nó dùng tài khoản của chính bạn.

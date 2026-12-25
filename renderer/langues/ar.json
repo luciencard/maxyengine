@@ -1680,4 +1680,5 @@
 "{0} : crédits insuffisants, ou abonnement nécessaire pour utiliser l’API.":"‏{0}: الرصيد غير كافٍ، أو يلزم اشتراك لاستخدام API.",
 "Ajouté au projet : {0}":"أُضيف إلى المشروع: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"«{0}» موجود في الأصول: أوقف اللعبة لوضعه.",
-"Un coffre au trésor en bois avec des ferrures en or":"صندوق كنز خشبي بزخارف ذهبية"}}
+"Un coffre au trésor en bois avec des ferrures en or":"صندوق كنز خشبي بزخارف ذهبية",
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"وصّل مساعد ذكاء اصطناعي: يمكنه قراءة مشروعك وتعديله وإضافة كائنات وتشغيل اللعبة ورؤيتها. وهو يستخدم حسابك الخاص."}}

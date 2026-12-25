@@ -1679,3 +1679,4 @@
 1678|Toegevoegd aan het project: {0}
 1679|“{0}” staat in de assets: stop de game om het te plaatsen.
 1680|Een houten schatkist met gouden beslag
+1681|Verbind een AI-assistent: die kan je project lezen en wijzigen, objecten toevoegen, het spel starten en het zien. Hij gebruikt je eigen account.

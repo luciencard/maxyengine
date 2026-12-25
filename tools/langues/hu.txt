@@ -1679,3 +1679,4 @@
 1678|Hozzáadva a projekthez: {0}
 1679|„{0}” az assetek között van: állítsd le a játékot az elhelyezéshez.
 1680|Fából készült kincsesláda arany vasalatokkal
+1681|Csatlakoztass egy MI-asszisztenst: olvashatja és módosíthatja a projektedet, objektumokat adhat hozzá, elindíthatja a játékot és láthatja is. A saját fiókodat használja.

@@ -1679,3 +1679,4 @@
 1678|Imeongezwa kwenye mradi: {0}
 1679|“{0}” iko kwenye rasilimali: simamisha mchezo ili kuiweka.
 1680|Sanduku la hazina la mbao lenye mapambo ya dhahabu
+1681|Unganisha msaidizi wa AI: anaweza kusoma na kubadilisha mradi wako, kuongeza vitu, kuendesha mchezo na kuuona. Hutumia akaunti yako mwenyewe.

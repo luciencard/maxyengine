@@ -1679,3 +1679,4 @@
 1678|Přidáno do projektu: {0}
 1679|„{0}“ je v assetech: zastav hru, abys ho umístil.
 1680|Dřevěná truhla s pokladem a zlatým kováním
+1681|Připoj asistenta AI: může číst a upravovat tvůj projekt, přidávat objekty, spouštět hru a vidět ji. Používá tvůj vlastní účet.

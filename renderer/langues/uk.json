@@ -1680,4 +1680,5 @@
 "{0} : crédits insuffisants, ou abonnement nécessaire pour utiliser l’API.":"{0}: бракує кредитів, або для API потрібна підписка.",
 "Ajouté au projet : {0}":"Додано до проєкту: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"«{0}» є в ресурсах: зупини гру, щоб поставити.",
-"Un coffre au trésor en bois avec des ferrures en or":"Дерев’яна скриня зі скарбами та золотим окуттям"}}
+"Un coffre au trésor en bois avec des ferrures en or":"Дерев’яна скриня зі скарбами та золотим окуттям",
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Підключи ШІ-помічника: він зможе читати й змінювати твій проєкт, додавати об’єкти, запускати гру та бачити її. Він використовує твій власний обліковий запис."}}

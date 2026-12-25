@@ -1679,3 +1679,4 @@
 1678|Projeye eklendi: {0}
 1679|“{0}” varlıklarda: yerleştirmek için oyunu durdur.
 1680|Altın kaplamalı ahşap bir hazine sandığı
+1681|Bir yapay zekâ asistanı bağla: projeni okuyup değiştirebilir, nesne ekleyebilir, oyunu çalıştırıp görebilir. Kendi hesabını kullanır.

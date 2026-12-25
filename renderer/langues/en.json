@@ -1680,4 +1680,5 @@
 "{0} : crédits insuffisants, ou abonnement nécessaire pour utiliser l’API.":"{0}: not enough credits, or a subscription is needed to use the API.",
 "Ajouté au projet : {0}":"Added to the project: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” is in the assets: stop the game to place it.",
-"Un coffre au trésor en bois avec des ferrures en or":"A wooden treasure chest with gold fittings"}}
+"Un coffre au trésor en bois avec des ferrures en or":"A wooden treasure chest with gold fittings",
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Connect an AI assistant: it can read and change your project, add objects, run the game and see it. It uses your own account."}}

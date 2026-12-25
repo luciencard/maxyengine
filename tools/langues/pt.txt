@@ -1679,3 +1679,4 @@
 1678|Adicionado ao projeto: {0}
 1679|“{0}” está nos assets: pare o jogo para colocá-lo.
 1680|Um baú do tesouro de madeira com ferragens de ouro
+1681|Conecte um assistente de IA: ele poderá ler e modificar seu projeto, adicionar objetos, executar o jogo e vê-lo. Ele usa sua própria conta.

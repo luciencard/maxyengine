@@ -1680,4 +1680,5 @@
 "{0} : crédits insuffisants, ou abonnement nécessaire pour utiliser l’API.":"{0}: för få krediter, eller så krävs ett abonnemang för API:et.",
 "Ajouté au projet : {0}":"Tillagt i projektet: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"”{0}” finns bland assets: stoppa spelet för att placera den.",
-"Un coffre au trésor en bois avec des ferrures en or":"En skattkista av trä med guldbeslag"}}
+"Un coffre au trésor en bois avec des ferrures en or":"En skattkista av trä med guldbeslag",
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Anslut en AI-assistent: den kan läsa och ändra ditt projekt, lägga till objekt, köra spelet och se det. Den använder ditt eget konto."}}
