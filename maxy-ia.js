@@ -48,7 +48,7 @@ module.exports = ({ userData, safeStorage, version, readZip, bases = {}, avis = 
   const CODES = { 401: 'clé refusée. Vérifie que tu as collé la clé entière.', 402: 'crédits insuffisants, ou abonnement nécessaire pour utiliser l\u2019API.', 403: 'accès refusé pour cette clé.', 429: 'trop de demandes en même temps. Réessaie dans une minute.' };
   function message(id, code, j) {
     const d = j && (j.message || (j.error && (j.error.message || j.error)) || j.detail || j.error_message); const base = CODES[code] || (code >= 500 ? 'le service est en panne pour le moment.' : 'demande refusée.');
-    return `${SERVICES[id].nom} : ${base}${d && typeof d === 'string' ? ` (${d.slice(0, 200)})` : ''}`;
+    return `${SERVICES[id].nom} : ${base}${![401, 402].includes(code) && d && typeof d === 'string' ? ` (${d.slice(0, 200)})` : ''}`;
   }
   async function demande(id, url, { method = 'GET', headers = {}, json, body, signal } = {}) {
     let r; const h = { 'User-Agent': AGENT, ...headers }; if (json !== undefined) { h['Content-Type'] = 'application/json'; body = JSON.stringify(json); }

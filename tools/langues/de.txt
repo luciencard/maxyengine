@@ -1614,3 +1614,68 @@
 1613|{0} Kopien hinzugefügt.
 1614|Linie
 1615|Kreis
+1616|Neu laden
+1617|Im Projekt speichern
+1618|Jede in Kroma2D gespeicherte Datei landet sofort in den Assets des Projekts
+1619|Zeichnen, Animation, Effekte, Musik und Video
+1620|Kroma2D ist bereits in einem anderen Projekt geöffnet.
+1621|Schließe das andere Projekt und klicke dann auf Neu laden.
+1622|In Kroma2D bearbeiten
+1623|Kroma2D (Zeichnen, Animation, Effekte)
+1624|MCP: Assistenten, Bibliotheken, KI-Modelle
+1625|Klänge, 3D-Modelle und KI: Installiere auch die App Kroma2D, dann nutzt MaxyEngine sie mit.
+1626|Realistischer Himmel aktiviert: Stelle ihn im Inspektor der Szene ein.
+1627|Male dein Gelände mit der Maus und der Palette der Szenenansicht: Relief, Sand, Gras, Erde, Wüste, Canyon, Bäume…
+1628|Automatisches Relief
+1629|Wenn du Relief oder Startwert änderst, wird das Gelände neu erstellt und die Bemalung gelöscht (Strg+Z macht es rückgängig).
+1630|Berg
+1631|Wüste
+1632|Canyonfels
+1633|Kies
+1634|Busch
+1635|Kaktus
+1636|Hohes Gras
+1637|Blumen
+1638|Böden
+1639|Pflanzen
+1640|Gelände bemalen
+1641|Alles füllen
+1642|Klicke und ziehe auf dem Gelände. Esc zum Beenden.
+1643|Wähle einen Pinsel und male dann in der Ansicht.
+1644|API-Schlüssel
+1645|Schlüssel gespeichert
+1646|Schlüssel fehlt
+1647|Kostenlos, ohne Schlüssel
+1648|Schlüssel holen
+1649|Schlüssel hier einfügen
+1650|Fehlgeschlagen
+1651|Noch einmal platzieren
+1652|KI-Assistenten
+1653|KI-Assistenten verbinden
+1654|KI-Assistenten dürfen mein Guthaben verwenden
+1655|MCP-Server aktiv, Port {0}
+1656|Verbundene Assistenten: {0}
+1657|Claude, ChatGPT oder Gemini können dein Spiel mit dir in MaxyEngine bauen.
+1658|Modellbibliotheken
+1659|Auf Englisch suchen: chair, tree…
+1660|Zu nennende Urheber stehen in assets/CREDITS.txt.
+1661|Modelle bereitgestellt von {0}
+1662|Nichts gefunden. Versuche ein anderes englisches Wort.
+1663|3D-Modell mit KI erstellen
+1664|Ganzen Ort mit KI erstellen
+1665|Atlas erfindet einen Ort aus einem Text oder Bild und liefert ihn als 3D-Modell. Das dauert mehrere Minuten.
+1666|Neue Erstellung
+1667|Automatisch
+1668|Mit
+1669|Keins, ich beschreibe es
+1670|Mit Texturen
+1671|Erstellen (nutzt dein {0}-Guthaben)
+1672|Hake oben einen Dienst an und füge deinen Schlüssel ein, um Modelle zu erstellen.
+1673|{0}-Schlüssel gespeichert und auf diesem Computer verschlüsselt.
+1674|Gültiger Schlüssel
+1675|Gültiger Schlüssel, {0} Credits
+1676|{0}: Schlüssel abgelehnt. Prüfe, ob du den ganzen Schlüssel eingefügt hast.
+1677|{0}: Guthaben reicht nicht, oder für die API ist ein Abo nötig.
+1678|Zum Projekt hinzugefügt: {0}
+1679|„{0}“ liegt in den Assets: Stoppe das Spiel, um es zu platzieren.
+1680|Eine hölzerne Schatztruhe mit goldenen Beschlägen

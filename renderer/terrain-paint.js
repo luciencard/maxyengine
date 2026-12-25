@@ -12,7 +12,7 @@ export function terrainPalette({ hote, icon, etat, quand }) {
   const curseur = (k, nom, min, max, pas, u = '') => `<label><span>${nom}</span><b data-v="${k}">${(+etat[k]).toLocaleString()}${u}</b><input type="range" data-k="${k}" data-u="${u}" min="${min}" max="${max}" step="${pas}" value="${etat[k]}"></label>`;
   function dessine() {
     const [, , outils] = ONGLETS.find(o => o[0] === etat.mode), herbe = ['hautes', 'fleurs'].includes(etat.tool);
-    el.innerHTML = `<div class="tp-h"><span>${icon('palette', 14)}</span><b>Peindre le terrain</b><button data-plier title="${etat.ferme ? 'Ouvrir' : 'Réduire'}">${icon(etat.ferme ? 'chevronRight' : 'chevronDown', 14)}</button></div>${etat.ferme ? '' : `
+    el.innerHTML = `<div class="tp-h"><span>${icon('palette', 14)}</span><b>Peindre le terrain</b><button data-plier title="${etat.ferme ? 'Ouvrir' : 'Fermer'}">${icon(etat.ferme ? 'chevronRight' : 'chevronDown', 14)}</button></div>${etat.ferme ? '' : `
       <div class="tp-o">${ONGLETS.map(([k, n]) => `<button data-mode="${k}" class="${k === etat.mode ? 'on' : ''}">${n}</button>`).join('')}</div>
       <div class="tp-g">${outils.map(([k, n]) => `<button data-tool="${k}" class="${k === etat.tool ? 'on' : ''}" title="${n}">${k === 'auto' || k === 'gomme' ? `<i>${icon('trash', 18)}</i>` : `<img src="pinceaux/${etat.mode}-${k}.webp" alt="" draggable="false">`}<span>${n}</span></button>`).join('')}</div>
       <div class="tp-c">${curseur('radius', 'Rayon', 1, 60, 0.5, ' m')}${etat.mode === 'plante' && !herbe ? curseur('spacing', 'Espace', 1, 25, 0.5, ' m') + curseur('size', 'Taille', 0.3, 3, 0.05, ' x') : curseur('strength', 'Force', 0.1, 3, 0.1)}</div>

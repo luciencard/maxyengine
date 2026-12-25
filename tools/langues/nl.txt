@@ -1614,3 +1614,68 @@
 1613|{0} kopieën toegevoegd.
 1614|Lijn
 1615|Cirkel
+1616|Herladen
+1617|Opslaan in het project
+1618|Elk bestand dat je in Kroma2D opslaat, komt meteen in de assets van het project
+1619|Tekenen, animatie, effecten, muziek en video
+1620|Kroma2D is al geopend in een ander project.
+1621|Sluit dat andere project en klik daarna op Herladen.
+1622|Bewerken in Kroma2D
+1623|Kroma2D (tekenen, animatie, effecten)
+1624|MCP: assistenten, bibliotheken, AI-modellen
+1625|Geluiden, 3D-modellen en AI: installeer ook de app Kroma2D, dan gebruikt MaxyEngine ze.
+1626|Realistische lucht ingeschakeld: stel hem in via de Inspector van de scène.
+1627|Schilder je terrein met de muis en het palet van de scèneweergave: reliëf, zand, gras, aarde, woestijn, canyon, bomen…
+1628|Automatisch reliëf
+1629|Het reliëf of de seed wijzigen maakt het terrein opnieuw en wist het schilderwerk (Ctrl+Z om terug te gaan).
+1630|Berg
+1631|Woestijn
+1632|Canyonrots
+1633|Grind
+1634|Struik
+1635|Cactus
+1636|Hoog gras
+1637|Bloemen
+1638|Bodems
+1639|Planten
+1640|Terrein schilderen
+1641|Alles vullen
+1642|Klik en sleep over het terrein. Esc om te stoppen.
+1643|Kies een penseel en schilder in de weergave.
+1644|API-sleutel
+1645|Sleutel opgeslagen
+1646|Sleutel nodig
+1647|Gratis, zonder sleutel
+1648|Sleutel ophalen
+1649|Plak hier je sleutel
+1650|Mislukt
+1651|Nog eens plaatsen
+1652|AI-assistenten
+1653|AI-assistent verbinden
+1654|AI-assistenten mogen mijn tegoed gebruiken
+1655|MCP-server actief, poort {0}
+1656|Verbonden assistenten: {0}
+1657|Claude, ChatGPT of Gemini kunnen samen met jou je game bouwen in MaxyEngine.
+1658|Modelbibliotheken
+1659|Zoek in het Engels: chair, tree…
+1660|Makers die je moet vermelden staan in assets/CREDITS.txt.
+1661|Modellen geleverd door {0}
+1662|Niets gevonden. Probeer een ander Engels woord.
+1663|3D-model maken met AI
+1664|Hele plek maken met AI
+1665|Atlas verzint een plek uit een tekst of afbeelding en geeft die als 3D-model. Reken op enkele minuten.
+1666|Nieuwe creatie
+1667|Automatisch
+1668|Met
+1669|Geen, ik beschrijf het
+1670|Met texturen
+1671|Maken (gebruikt je {0}-tegoed)
+1672|Vink hierboven een dienst aan en plak je sleutel om modellen te maken.
+1673|{0}-sleutel opgeslagen en versleuteld op deze computer.
+1674|Geldige sleutel
+1675|Geldige sleutel, {0} credits
+1676|{0}: sleutel geweigerd. Controleer of je de hele sleutel hebt geplakt.
+1677|{0}: te weinig tegoed, of een abonnement is nodig voor de API.
+1678|Toegevoegd aan het project: {0}
+1679|“{0}” staat in de assets: stop de game om het te plaatsen.
+1680|Een houten schatkist met gouden beslag

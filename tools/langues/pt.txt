@@ -1614,3 +1614,68 @@
 1613|{0} cópias adicionadas.
 1614|Linha
 1615|Círculo
+1616|Recarregar
+1617|Salvar no projeto
+1618|Cada arquivo salvo no Kroma2D vai direto para os assets do projeto
+1619|Desenho, animação, efeitos, música e vídeo
+1620|O Kroma2D já está aberto em outro projeto.
+1621|Feche esse outro projeto e clique em Recarregar.
+1622|Editar no Kroma2D
+1623|Kroma2D (desenho, animação, efeitos)
+1624|MCP: assistentes, bibliotecas, modelos por IA
+1625|Sons, modelos 3D e IA: instale também o aplicativo Kroma2D e o MaxyEngine vai usá-los.
+1626|Céu realista ativado: ajuste-o no Inspetor da cena.
+1627|Pinte seu terreno com o mouse e a paleta da vista Cena: relevo, areia, grama, terra, deserto, cânion, árvores…
+1628|Relevo automático
+1629|Mudar o relevo ou a semente recria o terreno e apaga a pintura (Ctrl+Z para voltar).
+1630|Montanha
+1631|Deserto
+1632|Rocha de cânion
+1633|Cascalho
+1634|Arbusto
+1635|Cacto
+1636|Capim
+1637|Flores
+1638|Solos
+1639|Plantas
+1640|Pintar o terreno
+1641|Preencher tudo
+1642|Clique e arraste no terreno. Esc para parar.
+1643|Escolha um pincel e pinte na vista.
+1644|Chave de API
+1645|Chave salva
+1646|Falta a chave
+1647|Grátis, sem chave
+1648|Obter uma chave
+1649|Cole sua chave aqui
+1650|Falhou
+1651|Colocar de novo
+1652|Assistentes de IA
+1653|Conectar um assistente de IA
+1654|Os assistentes de IA podem usar meus créditos
+1655|Servidor MCP ativo, porta {0}
+1656|Assistentes conectados: {0}
+1657|Claude, ChatGPT ou Gemini podem construir seu jogo com você, dentro do MaxyEngine.
+1658|Bibliotecas de modelos
+1659|Buscar, em inglês: chair, tree…
+1660|Os autores a citar estão em assets/CREDITS.txt.
+1661|Modelos fornecidos por {0}
+1662|Nada encontrado. Tente outra palavra, em inglês.
+1663|Criar um modelo 3D por IA
+1664|Criar um lugar inteiro por IA
+1665|O Atlas inventa um lugar a partir de um texto ou de uma imagem e o entrega como modelo 3D. Leva vários minutos.
+1666|Nova criação
+1667|Automático
+1668|Com
+1669|Nenhuma, eu descrevo
+1670|Com as texturas
+1671|Criar (usa seus créditos {0})
+1672|Marque um serviço acima e cole sua chave para criar modelos.
+1673|Chave {0} salva e criptografada neste computador.
+1674|Chave válida
+1675|Chave válida, {0} créditos
+1676|{0}: chave recusada. Verifique se você colou a chave inteira.
+1677|{0}: créditos insuficientes, ou é preciso uma assinatura para usar a API.
+1678|Adicionado ao projeto: {0}
+1679|“{0}” está nos assets: pare o jogo para colocá-lo.
+1680|Um baú do tesouro de madeira com ferragens de ouro

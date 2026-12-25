@@ -1763,7 +1763,7 @@ if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
 // ---------- Onglet MCP : modèles trouvés ou créés, posés dans la scène à la bonne taille ----------
 /** Pose un modèle du projet. taille : sa plus grande dimension en mètres (0 : sa taille d'origine) ; position : [x, sol, z]. */
 async function poseModele(t, placer) {
-  await refreshTree(); log('ok', `${t.genre === 'ia' ? 'Créé par IA' : 'Importé'} : ${t.rel}`);
+  await refreshTree(); log('ok', `Ajouté au projet : ${t.rel}`);
   if (!placer || S.type !== '3d') { toast(`Ajouté au projet : ${t.rel}`); return ''; }
   if (S.mode !== 'edit') { toast(`« ${t.nom} » est dans les assets : arrête le jeu pour le poser.`); return ''; }
   if (S.active !== 'scene') activateTab('scene'); await aJour();
@@ -2094,7 +2094,7 @@ function openKroma() {
   return (kromaPret = (async () => {
     const e = await studio.kroma.state();
     if (e.occupe) { box.innerHTML = '<div class="kr-msg"><b>Kroma2D est déjà ouvert dans un autre projet.</b><span>Ferme cet autre projet, puis clique sur Recharger.</span></div>'; kromaPret = null; throw new Error('Kroma2D est déjà ouvert dans un autre projet.'); }
-    $('#kromaInfo').textContent = `Kroma2D ${e.version}` + (e.ressources ? '' : ' · Sons, modèles 3D et IA : installe aussi l\u2019application Kroma2D, MaxyEngine les utilisera.');
+    $('#kromaInfo').innerHTML = `<span>Kroma2D ${esc(e.version)}</span>` + (e.ressources ? '' : ' · <span>Sons, modèles 3D et IA : installe aussi l\u2019application Kroma2D, MaxyEngine les utilisera.</span>');
     box.innerHTML = ''; const w = document.createElement('webview'); w.setAttribute('src', 'about:blank#kroma2d'); w.setAttribute('allowpopups', ''); box.appendChild(w);
     await new Promise(ok => { const f = () => { if (/index\.html/.test(w.getURL())) { w.removeEventListener('did-finish-load', f); ok(); } }; w.addEventListener('did-finish-load', f); });
     await new Promise(ok => setTimeout(ok, 1200));

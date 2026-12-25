@@ -1614,3 +1614,68 @@
 1613|{0} copie aggiunte.
 1614|Linea
 1615|Cerchio
+1616|Ricarica
+1617|Salva nel progetto
+1618|Ogni file salvato in Kroma2D arriva subito negli asset del progetto
+1619|Disegno, animazione, effetti, musica e video
+1620|Kroma2D è già aperto in un altro progetto.
+1621|Chiudi l'altro progetto, poi fai clic su Ricarica.
+1622|Modifica in Kroma2D
+1623|Kroma2D (disegno, animazione, effetti)
+1624|MCP: assistenti, librerie, modelli con IA
+1625|Suoni, modelli 3D e IA: installa anche l'app Kroma2D e MaxyEngine li userà.
+1626|Cielo realistico attivato: regolalo nell'Inspector della scena.
+1627|Dipingi il terreno con il mouse e la tavolozza della vista Scena: rilievo, sabbia, erba, terra, deserto, canyon, alberi…
+1628|Rilievo automatico
+1629|Cambiare il rilievo o il seme ricrea il terreno e cancella la pittura (Ctrl+Z per tornare indietro).
+1630|Montagna
+1631|Deserto
+1632|Roccia da canyon
+1633|Ghiaia
+1634|Cespuglio
+1635|Cactus
+1636|Erba alta
+1637|Fiori
+1638|Suoli
+1639|Piante
+1640|Dipingi il terreno
+1641|Riempi tutto
+1642|Fai clic e trascina sul terreno. Esc per fermarti.
+1643|Scegli un pennello, poi dipingi nella vista.
+1644|Chiave API
+1645|Chiave salvata
+1646|Chiave da aggiungere
+1647|Gratis, senza chiave
+1648|Ottieni una chiave
+1649|Incolla qui la tua chiave
+1650|Non riuscito
+1651|Posiziona di nuovo
+1652|Assistenti IA
+1653|Collega un assistente IA
+1654|Gli assistenti IA possono usare i miei crediti
+1655|Server MCP attivo, porta {0}
+1656|Assistenti collegati: {0}
+1657|Claude, ChatGPT o Gemini possono costruire il gioco con te, dentro MaxyEngine.
+1658|Librerie di modelli
+1659|Cerca, in inglese: chair, tree…
+1660|Gli autori da citare sono in assets/CREDITS.txt.
+1661|Modelli forniti da {0}
+1662|Nessun risultato. Prova un'altra parola, in inglese.
+1663|Crea un modello 3D con l'IA
+1664|Crea un luogo intero con l'IA
+1665|Atlas inventa un luogo da un testo o da un'immagine e te lo dà come modello 3D. Ci vogliono diversi minuti.
+1666|Nuova creazione
+1667|Automatico
+1668|Con
+1669|Nessuna, lo descrivo
+1670|Con le texture
+1671|Crea (usa i tuoi crediti {0})
+1672|Spunta un servizio qui sopra e incolla la tua chiave per creare modelli.
+1673|Chiave {0} salvata e cifrata su questo computer.
+1674|Chiave valida
+1675|Chiave valida, {0} crediti
+1676|{0}: chiave rifiutata. Controlla di aver incollato la chiave intera.
+1677|{0}: crediti insufficienti, o serve un abbonamento per usare l'API.
+1678|Aggiunto al progetto: {0}
+1679|«{0}» è negli asset: ferma il gioco per posizionarlo.
+1680|Un forziere di legno con finiture d'oro

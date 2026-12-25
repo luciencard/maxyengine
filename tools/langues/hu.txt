@@ -1614,3 +1614,68 @@
 1613|{0} másolat hozzáadva.
 1614|Vonal
 1615|Kör
+1616|Újratöltés
+1617|Mentés a projektbe
+1618|Minden Kroma2D-ben mentett fájl azonnal a projekt assetjei közé kerül
+1619|Rajz, animáció, effektek, zene és videó
+1620|A Kroma2D már meg van nyitva egy másik projektben.
+1621|Zárd be a másik projektet, majd kattints az Újratöltésre.
+1622|Szerkesztés a Kroma2D-ben
+1623|Kroma2D (rajz, animáció, effektek)
+1624|MCP: asszisztensek, könyvtárak, MI-modellek
+1625|Hangok, 3D modellek és MI: telepítsd a Kroma2D alkalmazást is, és a MaxyEngine használni fogja.
+1626|Valósághű égbolt bekapcsolva: a jelenet Ellenőrzőjében állíthatod be.
+1627|Fesd a terepet egérrel a Jelenet nézet palettájával: domborzat, homok, fű, föld, sivatag, kanyon, fák…
+1628|Automatikus domborzat
+1629|A domborzat vagy a mag módosítása újraépíti a terepet és törli a festést (Ctrl+Z a visszalépéshez).
+1630|Hegy
+1631|Sivatag
+1632|Kanyonszikla
+1633|Kavics
+1634|Bokor
+1635|Kaktusz
+1636|Magas fű
+1637|Virágok
+1638|Talajok
+1639|Növények
+1640|Terep festése
+1641|Mindent kitölt
+1642|Kattints és húzd az egeret a terepen. Esc: befejezés.
+1643|Válassz ecsetet, majd fess a nézetben.
+1644|API-kulcs
+1645|Kulcs mentve
+1646|Kulcs szükséges
+1647|Ingyenes, kulcs nélkül
+1648|Kulcs beszerzése
+1649|Illeszd be ide a kulcsot
+1650|Nem sikerült
+1651|Elhelyezés újra
+1652|MI-asszisztensek
+1653|MI-asszisztens csatlakoztatása
+1654|Az MI-asszisztensek használhatják a kreditjeimet
+1655|MCP-kiszolgáló fut, port: {0}
+1656|Csatlakoztatott asszisztensek: {0}
+1657|A Claude, a ChatGPT vagy a Gemini veled együtt építheti a játékot a MaxyEngine-ben.
+1658|Modellkönyvtárak
+1659|Keresés angolul: chair, tree…
+1660|A megnevezendő szerzők az assets/CREDITS.txt fájlban vannak.
+1661|A modelleket biztosítja: {0}
+1662|Nincs találat. Próbálj másik angol szót.
+1663|3D modell készítése MI-vel
+1664|Teljes helyszín készítése MI-vel
+1665|Az Atlas szövegből vagy képből kitalál egy helyszínt, és 3D modellként adja át. Több percig tart.
+1666|Új alkotás
+1667|Automatikus
+1668|Szolgáltatás
+1669|Nincs, leírom
+1670|Textúrákkal
+1671|Létrehozás ({0}-kreditet használ)
+1672|Jelölj be fent egy szolgáltatást, és illeszd be a kulcsot modellek készítéséhez.
+1673|{0}-kulcs mentve és titkosítva ezen a számítógépen.
+1674|Érvényes kulcs
+1675|Érvényes kulcs, {0} kredit
+1676|{0}: a kulcs elutasítva. Ellenőrizd, hogy a teljes kulcsot beillesztetted-e.
+1677|{0}: nincs elég kredit, vagy előfizetés kell az API-hoz.
+1678|Hozzáadva a projekthez: {0}
+1679|„{0}” az assetek között van: állítsd le a játékot az elhelyezéshez.
+1680|Fából készült kincsesláda arany vasalatokkal

@@ -1614,3 +1614,68 @@
 1613|Přidané kopie: {0}.
 1614|Řada
 1615|Kruh
+1616|Znovu načíst
+1617|Uložit do projektu
+1618|Každý soubor uložený v Kroma2D se hned objeví v assetech projektu
+1619|Kreslení, animace, efekty, hudba a video
+1620|Kroma2D je už otevřená v jiném projektu.
+1621|Zavři ten druhý projekt a klikni na Znovu načíst.
+1622|Upravit v Kroma2D
+1623|Kroma2D (kreslení, animace, efekty)
+1624|MCP: asistenti, knihovny, modely pomocí AI
+1625|Zvuky, 3D modely a AI: nainstaluj také aplikaci Kroma2D a MaxyEngine je použije.
+1626|Realistická obloha zapnuta: nastav ji v Inspektoru scény.
+1627|Maluj terén myší pomocí palety v pohledu Scéna: reliéf, písek, tráva, hlína, poušť, kaňon, stromy…
+1628|Automatický reliéf
+1629|Změna reliéfu nebo semínka vytvoří terén znovu a smaže malbu (Ctrl+Z pro návrat).
+1630|Hora
+1631|Poušť
+1632|Skála kaňonu
+1633|Štěrk
+1634|Keř
+1635|Kaktus
+1636|Vysoká tráva
+1637|Květiny
+1638|Povrchy
+1639|Rostliny
+1640|Malovat terén
+1641|Vyplnit vše
+1642|Klikni a táhni po terénu. Esc pro ukončení.
+1643|Vyber štětec a pak maluj v pohledu.
+1644|Klíč API
+1645|Klíč uložen
+1646|Chybí klíč
+1647|Zdarma, bez klíče
+1648|Získat klíč
+1649|Sem vlož svůj klíč
+1650|Nepovedlo se
+1651|Umístit znovu
+1652|Asistenti AI
+1653|Připojit asistenta AI
+1654|Asistenti AI smějí používat moje kredity
+1655|Server MCP běží, port {0}
+1656|Připojení asistenti: {0}
+1657|Claude, ChatGPT nebo Gemini mohou stavět hru s tebou přímo v MaxyEngine.
+1658|Knihovny modelů
+1659|Hledej anglicky: chair, tree…
+1660|Autoři, které je třeba uvést, jsou v assets/CREDITS.txt.
+1661|Modely poskytuje {0}
+1662|Nic nenalezeno. Zkus jiné anglické slovo.
+1663|Vytvořit 3D model pomocí AI
+1664|Vytvořit celé místo pomocí AI
+1665|Atlas vymyslí místo z textu nebo obrázku a dodá ho jako 3D model. Trvá to několik minut.
+1666|Nový výtvor
+1667|Automaticky
+1668|Služba
+1669|Žádný, popíšu to
+1670|S texturami
+1671|Vytvořit (použije tvoje kredity {0})
+1672|Zaškrtni nahoře službu a vlož klíč, abys mohl vytvářet modely.
+1673|Klíč {0} uložen a zašifrován v tomto počítači.
+1674|Platný klíč
+1675|Platný klíč, kredity: {0}
+1676|{0}: klíč odmítnut. Zkontroluj, že je vložený celý.
+1677|{0}: málo kreditů, nebo API vyžaduje předplatné.
+1678|Přidáno do projektu: {0}
+1679|„{0}“ je v assetech: zastav hru, abys ho umístil.
+1680|Dřevěná truhla s pokladem a zlatým kováním

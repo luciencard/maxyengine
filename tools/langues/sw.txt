@@ -1614,3 +1614,68 @@
 1613|Nakala {0} zimeongezwa.
 1614|Mstari
 1615|Duara
+1616|Pakia upya
+1617|Hifadhi kwenye mradi
+1618|Kila faili unalohifadhi katika Kroma2D huingia mara moja kwenye rasilimali za mradi
+1619|Uchoraji, uhuishaji, madoido, muziki na video
+1620|Kroma2D tayari imefunguliwa katika mradi mwingine.
+1621|Funga mradi huo, kisha bofya Pakia upya.
+1622|Hariri katika Kroma2D
+1623|Kroma2D (uchoraji, uhuishaji, madoido)
+1624|MCP: wasaidizi, maktaba, modeli za AI
+1625|Sauti, modeli za 3D na AI: sakinisha pia programu ya Kroma2D, MaxyEngine itazitumia.
+1626|Anga halisi imewashwa: irekebishe kwenye Kikaguzi cha tukio.
+1627|Paka ardhi yako kwa kipanya ukitumia paleti ya mwonekano wa Tukio: miinuko, mchanga, nyasi, udongo, jangwa, korongo, miti…
+1628|Miinuko ya kiotomatiki
+1629|Kubadilisha miinuko au mbegu huunda ardhi upya na kufuta rangi (Ctrl+Z kurudi nyuma).
+1630|Mlima
+1631|Jangwa
+1632|Mwamba wa korongo
+1633|Kokoto
+1634|Kichaka
+1635|Dungusi
+1636|Nyasi ndefu
+1637|Maua
+1638|Aina za ardhi
+1639|Mimea
+1640|Paka ardhi
+1641|Jaza yote
+1642|Bofya na uburute kwenye ardhi. Esc kusimama.
+1643|Chagua brashi, kisha paka kwenye mwonekano.
+1644|Ufunguo wa API
+1645|Ufunguo umehifadhiwa
+1646|Ufunguo unahitajika
+1647|Bure, bila ufunguo
+1648|Pata ufunguo
+1649|Bandika ufunguo wako hapa
+1650|Imeshindwa
+1651|Weka tena
+1652|Wasaidizi wa AI
+1653|Unganisha msaidizi wa AI
+1654|Wasaidizi wa AI wanaweza kutumia salio langu
+1655|Seva ya MCP inafanya kazi, mlango {0}
+1656|Wasaidizi waliounganishwa: {0}
+1657|Claude, ChatGPT au Gemini wanaweza kujenga mchezo pamoja nawe ndani ya MaxyEngine.
+1658|Maktaba za modeli
+1659|Tafuta kwa Kiingereza: chair, tree…
+1660|Waandishi wa kutajwa wameorodheshwa katika assets/CREDITS.txt.
+1661|Modeli zimetolewa na {0}
+1662|Hakuna kilichopatikana. Jaribu neno lingine la Kiingereza.
+1663|Unda modeli ya 3D kwa AI
+1664|Unda mahali pote kwa AI
+1665|Atlas hubuni mahali kutoka maandishi au picha, kisha hukupa kama modeli ya 3D. Huchukua dakika kadhaa.
+1666|Uundaji mpya
+1667|Kiotomatiki
+1668|Kwa
+1669|Hakuna, nitaeleza
+1670|Pamoja na maumbile yake
+1671|Unda (hutumia salio lako la {0})
+1672|Weka tiki kwenye huduma hapo juu na ubandike ufunguo wako ili kuunda modeli.
+1673|Ufunguo wa {0} umehifadhiwa na kusimbwa kwenye kompyuta hii.
+1674|Ufunguo ni halali
+1675|Ufunguo ni halali, salio {0}
+1676|{0}: ufunguo umekataliwa. Hakikisha umebandika ufunguo wote.
+1677|{0}: salio halitoshi, au usajili unahitajika kutumia API.
+1678|Imeongezwa kwenye mradi: {0}
+1679|“{0}” iko kwenye rasilimali: simamisha mchezo ili kuiweka.
+1680|Sanduku la hazina la mbao lenye mapambo ya dhahabu

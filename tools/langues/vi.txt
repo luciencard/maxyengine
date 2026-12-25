@@ -1614,3 +1614,68 @@
 1613|Đã thêm {0} bản sao.
 1614|Đường thẳng
 1615|Vòng tròn
+1616|Tải lại
+1617|Lưu vào dự án
+1618|Mỗi tệp lưu trong Kroma2D sẽ vào ngay tài nguyên của dự án
+1619|Vẽ, hoạt hình, hiệu ứng, nhạc và video
+1620|Kroma2D đang mở trong một dự án khác.
+1621|Đóng dự án đó rồi bấm Tải lại.
+1622|Sửa trong Kroma2D
+1623|Kroma2D (vẽ, hoạt hình, hiệu ứng)
+1624|MCP: trợ lý, thư viện, mô hình AI
+1625|Âm thanh, mô hình 3D và AI: hãy cài thêm ứng dụng Kroma2D, MaxyEngine sẽ dùng chúng.
+1626|Đã bật bầu trời chân thực: chỉnh trong Trình kiểm tra của cảnh.
+1627|Tô địa hình bằng chuột với bảng màu ở khung Cảnh: địa thế, cát, cỏ, đất, sa mạc, hẻm núi, cây…
+1628|Địa thế tự động
+1629|Đổi địa thế hoặc hạt giống sẽ tạo lại địa hình và xoá phần đã tô (Ctrl+Z để quay lại).
+1630|Núi
+1631|Sa mạc
+1632|Đá hẻm núi
+1633|Sỏi
+1634|Bụi cây
+1635|Xương rồng
+1636|Cỏ cao
+1637|Hoa
+1638|Mặt đất
+1639|Thực vật
+1640|Tô địa hình
+1641|Tô toàn bộ
+1642|Bấm và kéo trên địa hình. Esc để dừng.
+1643|Chọn một cây cọ rồi tô trong khung nhìn.
+1644|Khoá API
+1645|Đã lưu khoá
+1646|Cần khoá
+1647|Miễn phí, không cần khoá
+1648|Lấy khoá
+1649|Dán khoá của bạn vào đây
+1650|Thất bại
+1651|Đặt thêm lần nữa
+1652|Trợ lý AI
+1653|Kết nối trợ lý AI
+1654|Trợ lý AI được dùng tín dụng của tôi
+1655|Máy chủ MCP đang chạy, cổng {0}
+1656|Trợ lý đã kết nối: {0}
+1657|Claude, ChatGPT hoặc Gemini có thể cùng bạn làm trò chơi ngay trong MaxyEngine.
+1658|Thư viện mô hình
+1659|Tìm bằng tiếng Anh: chair, tree…
+1660|Tác giả cần ghi công nằm trong assets/CREDITS.txt.
+1661|Mô hình do {0} cung cấp
+1662|Không tìm thấy gì. Thử một từ tiếng Anh khác.
+1663|Tạo mô hình 3D bằng AI
+1664|Tạo cả một nơi bằng AI
+1665|Atlas tưởng tượng ra một nơi từ văn bản hoặc hình ảnh rồi trả về dưới dạng mô hình 3D. Mất vài phút.
+1666|Tác phẩm mới
+1667|Tự động
+1668|Với
+1669|Không, tôi sẽ mô tả
+1670|Kèm hoạ tiết
+1671|Tạo (dùng tín dụng {0} của bạn)
+1672|Đánh dấu một dịch vụ ở trên và dán khoá để tạo mô hình.
+1673|Khoá {0} đã được lưu và mã hoá trên máy tính này.
+1674|Khoá hợp lệ
+1675|Khoá hợp lệ, {0} tín dụng
+1676|{0}: khoá bị từ chối. Kiểm tra xem bạn đã dán đủ khoá chưa.
+1677|{0}: không đủ tín dụng, hoặc API cần gói đăng ký.
+1678|Đã thêm vào dự án: {0}
+1679|“{0}” nằm trong tài nguyên: dừng trò chơi để đặt nó.
+1680|Rương kho báu bằng gỗ viền vàng

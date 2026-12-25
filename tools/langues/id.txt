@@ -1614,3 +1614,68 @@
 1613|{0} salinan ditambahkan.
 1614|Garis
 1615|Lingkaran
+1616|Muat ulang
+1617|Simpan ke proyek
+1618|Setiap file yang disimpan di Kroma2D langsung masuk ke aset proyek
+1619|Gambar, animasi, efek, musik, dan video
+1620|Kroma2D sudah terbuka di proyek lain.
+1621|Tutup proyek itu, lalu klik Muat ulang.
+1622|Edit di Kroma2D
+1623|Kroma2D (gambar, animasi, efek)
+1624|MCP: asisten, pustaka, model AI
+1625|Suara, model 3D, dan AI: pasang juga aplikasi Kroma2D, MaxyEngine akan memakainya.
+1626|Langit realistis aktif: atur di Inspektor adegan.
+1627|Lukis medan dengan mouse memakai palet tampilan Adegan: relief, pasir, rumput, tanah, gurun, ngarai, pohon…
+1628|Relief otomatis
+1629|Mengubah relief atau benih membuat ulang medan dan menghapus lukisan (Ctrl+Z untuk kembali).
+1630|Gunung
+1631|Gurun
+1632|Batu ngarai
+1633|Kerikil
+1634|Semak
+1635|Kaktus
+1636|Rumput tinggi
+1637|Bunga
+1638|Tanah
+1639|Tanaman
+1640|Lukis medan
+1641|Isi semua
+1642|Klik dan seret di medan. Esc untuk berhenti.
+1643|Pilih kuas, lalu lukis di tampilan.
+1644|Kunci API
+1645|Kunci tersimpan
+1646|Perlu kunci
+1647|Gratis, tanpa kunci
+1648|Dapatkan kunci
+1649|Tempel kuncimu di sini
+1650|Gagal
+1651|Taruh lagi
+1652|Asisten AI
+1653|Hubungkan asisten AI
+1654|Asisten AI boleh memakai kreditku
+1655|Server MCP aktif, port {0}
+1656|Asisten terhubung: {0}
+1657|Claude, ChatGPT, atau Gemini bisa membuat gim bersamamu di dalam MaxyEngine.
+1658|Pustaka model
+1659|Cari dalam bahasa Inggris: chair, tree…
+1660|Pembuat yang harus disebut ada di assets/CREDITS.txt.
+1661|Model disediakan oleh {0}
+1662|Tidak ada hasil. Coba kata bahasa Inggris lain.
+1663|Buat model 3D dengan AI
+1664|Buat satu tempat utuh dengan AI
+1665|Atlas menciptakan tempat dari teks atau gambar, lalu memberikannya sebagai model 3D. Perlu beberapa menit.
+1666|Kreasi baru
+1667|Otomatis
+1668|Dengan
+1669|Tidak ada, saya jelaskan
+1670|Dengan teksturnya
+1671|Buat (memakai kredit {0} kamu)
+1672|Centang layanan di atas dan tempel kuncimu untuk membuat model.
+1673|Kunci {0} disimpan dan dienkripsi di komputer ini.
+1674|Kunci sah
+1675|Kunci sah, {0} kredit
+1676|{0}: kunci ditolak. Pastikan kamu menempel seluruh kunci.
+1677|{0}: kredit tidak cukup, atau API memerlukan langganan.
+1678|Ditambahkan ke proyek: {0}
+1679|“{0}” ada di aset: hentikan gim untuk menaruhnya.
+1680|Peti harta karun kayu dengan hiasan emas

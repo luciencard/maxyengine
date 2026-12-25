@@ -1614,3 +1614,68 @@
 1613|Dodane kopie: {0}.
 1614|Linia
 1615|Okrąg
+1616|Wczytaj ponownie
+1617|Zapisz w projekcie
+1618|Każdy plik zapisany w Kroma2D od razu trafia do zasobów projektu
+1619|Rysunek, animacja, efekty, muzyka i wideo
+1620|Kroma2D jest już otwarta w innym projekcie.
+1621|Zamknij tamten projekt, a potem kliknij Wczytaj ponownie.
+1622|Edytuj w Kroma2D
+1623|Kroma2D (rysunek, animacja, efekty)
+1624|MCP: asystenci, biblioteki, modele AI
+1625|Dźwięki, modele 3D i AI: zainstaluj też aplikację Kroma2D, a MaxyEngine z nich skorzysta.
+1626|Włączono realistyczne niebo: ustaw je w Inspektorze sceny.
+1627|Maluj teren myszą, używając palety widoku Scena: rzeźba, piasek, trawa, ziemia, pustynia, kanion, drzewa…
+1628|Automatyczna rzeźba
+1629|Zmiana rzeźby lub ziarna tworzy teren od nowa i usuwa malowanie (Ctrl+Z, aby cofnąć).
+1630|Góra
+1631|Pustynia
+1632|Skała kanionu
+1633|Żwir
+1634|Krzew
+1635|Kaktus
+1636|Wysoka trawa
+1637|Kwiaty
+1638|Podłoża
+1639|Rośliny
+1640|Maluj teren
+1641|Wypełnij wszystko
+1642|Kliknij i przeciągnij po terenie. Esc, aby zakończyć.
+1643|Wybierz pędzel, a potem maluj w widoku.
+1644|Klucz API
+1645|Klucz zapisany
+1646|Brak klucza
+1647|Za darmo, bez klucza
+1648|Zdobądź klucz
+1649|Wklej tu swój klucz
+1650|Nie udało się
+1651|Postaw jeszcze raz
+1652|Asystenci AI
+1653|Połącz asystenta AI
+1654|Asystenci AI mogą używać moich kredytów
+1655|Serwer MCP działa, port {0}
+1656|Połączeni asystenci: {0}
+1657|Claude, ChatGPT lub Gemini mogą budować grę razem z tobą w MaxyEngine.
+1658|Biblioteki modeli
+1659|Szukaj po angielsku: chair, tree…
+1660|Autorzy do podania są w assets/CREDITS.txt.
+1661|Modele dostarcza {0}
+1662|Nic nie znaleziono. Spróbuj innego słowa po angielsku.
+1663|Utwórz model 3D z AI
+1664|Utwórz całe miejsce z AI
+1665|Atlas wymyśla miejsce na podstawie tekstu lub obrazu i oddaje je jako model 3D. Zajmuje to kilka minut.
+1666|Nowe dzieło
+1667|Automatycznie
+1668|Usługa
+1669|Brak, opiszę to
+1670|Z teksturami
+1671|Utwórz (zużywa twoje kredyty {0})
+1672|Zaznacz usługę powyżej i wklej klucz, aby tworzyć modele.
+1673|Klucz {0} zapisany i zaszyfrowany na tym komputerze.
+1674|Klucz prawidłowy
+1675|Klucz prawidłowy, kredyty: {0}
+1676|{0}: klucz odrzucony. Sprawdź, czy wklejono cały klucz.
+1677|{0}: za mało kredytów albo API wymaga abonamentu.
+1678|Dodano do projektu: {0}
+1679|„{0}” jest w zasobach: zatrzymaj grę, aby go postawić.
+1680|Drewniana skrzynia ze skarbem i złotymi okuciami

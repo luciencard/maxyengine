@@ -1614,3 +1614,68 @@
 1613|{0} copias añadidas.
 1614|Línea
 1615|Círculo
+1616|Recargar
+1617|Guardar en el proyecto
+1618|Cada archivo guardado en Kroma2D llega enseguida a los assets del proyecto
+1619|Dibujo, animación, efectos, música y vídeo
+1620|Kroma2D ya está abierto en otro proyecto.
+1621|Cierra ese otro proyecto y haz clic en Recargar.
+1622|Editar en Kroma2D
+1623|Kroma2D (dibujo, animación, efectos)
+1624|MCP: asistentes, bibliotecas, modelos con IA
+1625|Sonidos, modelos 3D e IA: instala también la aplicación Kroma2D y MaxyEngine los usará.
+1626|Cielo realista activado: ajústalo en el Inspector de la escena.
+1627|Pinta tu terreno con el ratón y la paleta de la vista Escena: relieve, arena, hierba, tierra, desierto, cañón, árboles…
+1628|Relieve automático
+1629|Cambiar el relieve o la semilla recrea el terreno y borra la pintura (Ctrl+Z para volver atrás).
+1630|Montaña
+1631|Desierto
+1632|Roca de cañón
+1633|Grava
+1634|Arbusto
+1635|Cactus
+1636|Hierbas
+1637|Flores
+1638|Suelos
+1639|Plantas
+1640|Pintar el terreno
+1641|Rellenar todo
+1642|Haz clic y arrastra sobre el terreno. Esc para parar.
+1643|Elige un pincel y pinta en la vista.
+1644|Clave API
+1645|Clave guardada
+1646|Falta la clave
+1647|Gratis, sin clave
+1648|Obtener una clave
+1649|Pega tu clave aquí
+1650|Ha fallado
+1651|Colocar otra vez
+1652|Asistentes de IA
+1653|Conectar un asistente de IA
+1654|Los asistentes de IA pueden usar mis créditos
+1655|Servidor MCP activo, puerto {0}
+1656|Asistentes conectados: {0}
+1657|Claude, ChatGPT o Gemini pueden construir tu juego contigo, dentro de MaxyEngine.
+1658|Bibliotecas de modelos
+1659|Buscar, en inglés: chair, tree…
+1660|Los autores que hay que citar están en assets/CREDITS.txt.
+1661|Modelos ofrecidos por {0}
+1662|No se ha encontrado nada. Prueba otra palabra, en inglés.
+1663|Crear un modelo 3D con IA
+1664|Crear un lugar entero con IA
+1665|Atlas inventa un lugar a partir de un texto o una imagen y te lo da como modelo 3D. Tarda varios minutos.
+1666|Nueva creación
+1667|Automático
+1668|Con
+1669|Ninguna, lo describo
+1670|Con sus texturas
+1671|Crear (usa tus créditos de {0})
+1672|Marca un servicio más arriba y pega tu clave para crear modelos.
+1673|Clave de {0} guardada y cifrada en este ordenador.
+1674|Clave válida
+1675|Clave válida, {0} créditos
+1676|{0}: clave rechazada. Comprueba que has pegado la clave entera.
+1677|{0}: créditos insuficientes, o hace falta una suscripción para usar la API.
+1678|Añadido al proyecto: {0}
+1679|«{0}» está en los assets: detén el juego para colocarlo.
+1680|Un cofre del tesoro de madera con herrajes de oro

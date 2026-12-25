@@ -1614,3 +1614,68 @@
 1613|{0} kopior tillagda.
 1614|Linje
 1615|Cirkel
+1616|Läs in igen
+1617|Spara i projektet
+1618|Varje fil du sparar i Kroma2D hamnar direkt i projektets assets
+1619|Teckning, animation, effekter, musik och video
+1620|Kroma2D är redan öppet i ett annat projekt.
+1621|Stäng det andra projektet och klicka sedan på Läs in igen.
+1622|Redigera i Kroma2D
+1623|Kroma2D (teckning, animation, effekter)
+1624|MCP: assistenter, bibliotek, AI-modeller
+1625|Ljud, 3D-modeller och AI: installera även appen Kroma2D så använder MaxyEngine dem.
+1626|Realistisk himmel på: ställ in den i scenens Inspektör.
+1627|Måla terrängen med musen och paletten i scenvyn: relief, sand, gräs, jord, öken, kanjon, träd…
+1628|Automatisk relief
+1629|Om du ändrar reliefen eller fröet skapas terrängen om och målningen raderas (Ctrl+Z för att ångra).
+1630|Berg
+1631|Öken
+1632|Kanjonsten
+1633|Grus
+1634|Buske
+1635|Kaktus
+1636|Högt gräs
+1637|Blommor
+1638|Mark
+1639|Växter
+1640|Måla terrängen
+1641|Fyll allt
+1642|Klicka och dra på terrängen. Esc för att sluta.
+1643|Välj en pensel och måla sedan i vyn.
+1644|API-nyckel
+1645|Nyckel sparad
+1646|Nyckel saknas
+1647|Gratis, utan nyckel
+1648|Skaffa en nyckel
+1649|Klistra in din nyckel här
+1650|Misslyckades
+1651|Placera igen
+1652|AI-assistenter
+1653|Anslut en AI-assistent
+1654|AI-assistenter får använda mina krediter
+1655|MCP-server aktiv, port {0}
+1656|Anslutna assistenter: {0}
+1657|Claude, ChatGPT eller Gemini kan bygga spelet med dig i MaxyEngine.
+1658|Modellbibliotek
+1659|Sök på engelska: chair, tree…
+1660|Upphovspersoner att ange finns i assets/CREDITS.txt.
+1661|Modeller från {0}
+1662|Inget hittades. Prova ett annat engelskt ord.
+1663|Skapa en 3D-modell med AI
+1664|Skapa en hel plats med AI
+1665|Atlas hittar på en plats från en text eller bild och ger dig den som 3D-modell. Det tar flera minuter.
+1666|Nytt verk
+1667|Automatiskt
+1668|Med
+1669|Ingen, jag beskriver
+1670|Med texturer
+1671|Skapa (använder dina {0}-krediter)
+1672|Kryssa i en tjänst ovan och klistra in din nyckel för att skapa modeller.
+1673|{0}-nyckeln är sparad och krypterad på den här datorn.
+1674|Giltig nyckel
+1675|Giltig nyckel, {0} krediter
+1676|{0}: nyckeln nekades. Kontrollera att du klistrade in hela nyckeln.
+1677|{0}: för få krediter, eller så krävs ett abonnemang för API:et.
+1678|Tillagt i projektet: {0}
+1679|”{0}” finns bland assets: stoppa spelet för att placera den.
+1680|En skattkista av trä med guldbeslag

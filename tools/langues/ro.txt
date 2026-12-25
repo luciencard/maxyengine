@@ -1614,3 +1614,68 @@
 1613|{0} copii adăugate.
 1614|Linie
 1615|Cerc
+1616|Reîncarcă
+1617|Salvează în proiect
+1618|Fiecare fișier salvat în Kroma2D ajunge imediat în resursele proiectului
+1619|Desen, animație, efecte, muzică și video
+1620|Kroma2D este deja deschis în alt proiect.
+1621|Închide celălalt proiect, apoi apasă pe Reîncarcă.
+1622|Editează în Kroma2D
+1623|Kroma2D (desen, animație, efecte)
+1624|MCP: asistenți, biblioteci, modele cu IA
+1625|Sunete, modele 3D și IA: instalează și aplicația Kroma2D, iar MaxyEngine le va folosi.
+1626|Cer realist activat: reglează-l în Inspectorul scenei.
+1627|Pictează terenul cu mouse-ul și paleta din vizualizarea Scenă: relief, nisip, iarbă, pământ, deșert, canion, copaci…
+1628|Relief automat
+1629|Schimbarea reliefului sau a seminței recreează terenul și șterge pictura (Ctrl+Z pentru a reveni).
+1630|Munte
+1631|Deșert
+1632|Rocă de canion
+1633|Pietriș
+1634|Tufiș
+1635|Cactus
+1636|Iarbă înaltă
+1637|Flori
+1638|Soluri
+1639|Plante
+1640|Pictează terenul
+1641|Umple tot
+1642|Apasă și trage pe teren. Esc pentru a opri.
+1643|Alege o pensulă, apoi pictează în vizualizare.
+1644|Cheie API
+1645|Cheie salvată
+1646|Lipsește cheia
+1647|Gratuit, fără cheie
+1648|Obține o cheie
+1649|Lipește cheia aici
+1650|Eșuat
+1651|Mai pune o dată
+1652|Asistenți IA
+1653|Conectează un asistent IA
+1654|Asistenții IA îmi pot folosi creditele
+1655|Server MCP activ, port {0}
+1656|Asistenți conectați: {0}
+1657|Claude, ChatGPT sau Gemini pot construi jocul împreună cu tine, în MaxyEngine.
+1658|Biblioteci de modele
+1659|Caută în engleză: chair, tree…
+1660|Autorii care trebuie citați sunt în assets/CREDITS.txt.
+1661|Modele oferite de {0}
+1662|Nimic găsit. Încearcă alt cuvânt, în engleză.
+1663|Creează un model 3D cu IA
+1664|Creează un loc întreg cu IA
+1665|Atlas inventează un loc dintr-un text sau o imagine și îl oferă ca model 3D. Durează câteva minute.
+1666|Creație nouă
+1667|Automat
+1668|Cu
+1669|Niciuna, descriu eu
+1670|Cu texturi
+1671|Creează (folosește creditele tale {0})
+1672|Bifează un serviciu mai sus și lipește cheia pentru a crea modele.
+1673|Cheia {0} a fost salvată și criptată pe acest computer.
+1674|Cheie validă
+1675|Cheie validă, {0} credite
+1676|{0}: cheie refuzată. Verifică dacă ai lipit toată cheia.
+1677|{0}: credite insuficiente sau este nevoie de abonament pentru API.
+1678|Adăugat în proiect: {0}
+1679|„{0}” este în resurse: oprește jocul ca să îl plasezi.
+1680|Un cufăr cu comori din lemn, cu feronerie de aur

@@ -1614,3 +1614,68 @@
 1613|{0} kopya eklendi.
 1614|Çizgi
 1615|Daire
+1616|Yeniden yükle
+1617|Projeye kaydet
+1618|Kroma2D'de kaydedilen her dosya hemen projenin varlıklarına gelir
+1619|Çizim, animasyon, efektler, müzik ve video
+1620|Kroma2D zaten başka bir projede açık.
+1621|O projeyi kapat, sonra Yeniden yükle'ye tıkla.
+1622|Kroma2D'de düzenle
+1623|Kroma2D (çizim, animasyon, efektler)
+1624|MCP: asistanlar, kitaplıklar, yapay zekâ modelleri
+1625|Sesler, 3B modeller ve yapay zekâ: Kroma2D uygulamasını da kur, MaxyEngine onları kullanır.
+1626|Gerçekçi gökyüzü açıldı: sahnenin Denetçi panelinden ayarla.
+1627|Arazini Sahne görünümündeki paletle fareyle boya: kabartma, kum, çimen, toprak, çöl, kanyon, ağaçlar…
+1628|Otomatik kabartma
+1629|Kabartmayı veya tohumu değiştirmek araziyi yeniden oluşturur ve boyayı siler (geri almak için Ctrl+Z).
+1630|Dağ
+1631|Çöl
+1632|Kanyon kayası
+1633|Çakıl
+1634|Çalı
+1635|Kaktüs
+1636|Uzun otlar
+1637|Çiçekler
+1638|Zeminler
+1639|Bitkiler
+1640|Araziyi boya
+1641|Hepsini doldur
+1642|Arazide tıklayıp sürükle. Durmak için Esc.
+1643|Bir fırça seç, sonra görünümde boya.
+1644|API anahtarı
+1645|Anahtar kaydedildi
+1646|Anahtar gerekli
+1647|Ücretsiz, anahtarsız
+1648|Anahtar al
+1649|Anahtarını buraya yapıştır
+1650|Başarısız
+1651|Yeniden yerleştir
+1652|Yapay zekâ asistanları
+1653|Yapay zekâ asistanı bağla
+1654|Yapay zekâ asistanları kredilerimi kullanabilir
+1655|MCP sunucusu çalışıyor, bağlantı noktası {0}
+1656|Bağlı asistanlar: {0}
+1657|Claude, ChatGPT veya Gemini, MaxyEngine içinde oyununu seninle birlikte yapabilir.
+1658|Model kitaplıkları
+1659|İngilizce ara: chair, tree…
+1660|Adı belirtilecek yazarlar assets/CREDITS.txt dosyasında.
+1661|Modelleri sağlayan: {0}
+1662|Bir şey bulunamadı. Başka bir İngilizce kelime dene.
+1663|Yapay zekâ ile 3B model oluştur
+1664|Yapay zekâ ile bütün bir yer oluştur
+1665|Atlas bir metinden veya görselden bir yer tasarlar ve 3B model olarak verir. Birkaç dakika sürer.
+1666|Yeni çalışma
+1667|Otomatik
+1668|Hizmet
+1669|Yok, ben anlatacağım
+1670|Dokularıyla
+1671|Oluştur ({0} kredilerini kullanır)
+1672|Model oluşturmak için yukarıdan bir hizmet işaretle ve anahtarını yapıştır.
+1673|{0} anahtarı bu bilgisayara şifrelenerek kaydedildi.
+1674|Geçerli anahtar
+1675|Geçerli anahtar, {0} kredi
+1676|{0}: anahtar reddedildi. Anahtarın tamamını yapıştırdığından emin ol.
+1677|{0}: kredi yetersiz veya API için abonelik gerekiyor.
+1678|Projeye eklendi: {0}
+1679|“{0}” varlıklarda: yerleştirmek için oyunu durdur.
+1680|Altın kaplamalı ahşap bir hazine sandığı
