@@ -32,7 +32,7 @@ const LUTIN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96
 const S = {
   config: null, type: '2d', tree: [], base: '', scenePath: 'scenes/Main.scene', scene: null,
   sel: null, selAsset: null, mode: 'edit', paused: false, undo: [], redo: [], lastSnap: { key: '', t: 0 },
-  models: new Map(), saved: new Map(), tabs: ['scene', 'ui', 'game', 'kroma'], active: 'scene', selUi: null, folder: 'assets',
+  models: new Map(), saved: new Map(), tabs: ['scene', 'ui', 'game'], active: 'scene', selUi: null, folder: 'assets',
   folderOpen: new Set(['', 'assets', 'scripts', 'scenes']), collapsed: new Set(), closedComps: new Set(), sculpt: { tool: null, radius: 8, strength: 1 },
   logs: [], levels: { log: true, warn: true, error: true }, collapse: false, clearOnPlay: true, problems: {}
 };
@@ -1002,6 +1002,7 @@ function renderFolders() {
     };
   });
 }
+const KROMA_IMG = /\.(png|jpe?g|webp|gif|bmp|svg)$/i;
 function renderAssets() {
   const box = $('#assets');
   const q = $('#assetSearch').value.trim().toLowerCase();
@@ -1031,6 +1032,7 @@ function renderAssets() {
       else if (k === 'anim') openAnim(p);
       else if (k === 'model' && S.type === '3d') createObject('model', { name: stem(p), model: p });
       else if (k === 'image' && S.type !== '3d') createObject('sprite', { costume: p });
+      else if (studio.kroma && KROMA_IMG.test(p)) editInKroma(p);
       else selectAsset(p);
     };
     el.ondragstart = e => { e.dataTransfer.setData('text/sc-asset', p); e.dataTransfer.effectAllowed = 'copyMove'; };
@@ -1078,7 +1080,7 @@ function assetMenu(p, isDir) {
     k === 'model' && S.type === '3d' && { label: 'Ajouter à la scène', ic: 'plus', fn: () => createObject('model', { name: stem(p), model: p }) },
     k === 'image' && S.type !== '3d' && { label: 'Nouveau lutin avec cette image', ic: 'sprite', fn: () => createObject('sprite', { costume: p }) },
     k === 'image' && S.type === '3d' && studio.writeBinary && ['png', 'jpg', 'jpeg', 'webp'].includes(ext(p)) && { label: 'Créer une version KTX2', ic: 'image', fn: () => makeKtx2(p) },
-    ...(!isDir && studio.kroma && /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(p) ? [{ label: 'Modifier dans Kroma2D', ic: 'palette', fn: () => editInKroma(p) }] : []),
+    ...(!isDir && studio.kroma && KROMA_IMG.test(p) ? [{ label: 'Modifier dans Kroma2D', ic: 'palette', fn: () => editInKroma(p) }] : []),
     { label: 'Renommer…', ic: 'edit', fn: () => renameAsset(p) },
     { label: 'Supprimer', ic: 'trash', fn: () => deleteAsset(p) },
     '-',
@@ -1143,9 +1145,11 @@ async function afterImport(list) {
   selectAsset(list[0]);
 }
 $('#importBtn').onclick = importAssets;
+if (studio.kroma) $('#kromaBtn').onclick = () => activateTab('kroma'); else $('#kromaBtn').remove();
 $('#createBtn').onclick = e => menuAt(e.currentTarget, ['Créer',
   { label: 'Script MaxyCode', ic: 'fileCode', fn: () => newScript('Script', 'when app run\n') },
   { label: 'Musique ou effet sonore', ic: 'music', fn: soundStudio },
+  ...(studio.kroma ? [{ label: 'Kroma2D (dessin, animation, effets)', ic: 'palette', fn: () => activateTab('kroma') }] : []),
   { label: 'Dossier', ic: 'folderPlus', fn: async () => { const n = await ask('Nom du dossier', 'Nouveau dossier'); if (n) { await studio.mkdir(DIR, (S.folder ? S.folder + '/' : '') + n.replace(/[<>:"/\\|?*]/g, '')); await refreshTree(); } } }
 ]);
 // Glisser des fichiers depuis l'explorateur
@@ -1307,14 +1311,15 @@ function closeTab(rel, force) {
   if (force && m) { m.dispose(); S.models.delete(rel); }
   if (S.active === rel) activateTab('scene'); else renderTabs();
 }
-const FIXED_TABS = ['scene', 'ui', 'game', 'kroma'];
+// Kroma2D s'ouvre depuis Assets : son onglet n'apparaît qu'à ce moment, et se ferme comme un script (le dessin reste ouvert derrière).
+const FIXED_TABS = ['scene', 'ui', 'game'], VIEW_TABS = [...FIXED_TABS, 'kroma'];
 function renderTabs() {
   const box = $('#centerTabs');
   box.innerHTML = S.tabs.map(t => {
     const fixed = FIXED_TABS.includes(t);
     const label = t === 'scene' ? 'Scène' : t === 'game' ? 'Jeu' : t === 'ui' ? 'Interface' : t === 'kroma' ? 'Kroma2D' : base(t);
     const ic = t === 'scene' ? (S.type === '3d' ? 'box' : 'image') : t === 'game' ? 'gamepad' : t === 'ui' ? 'app' : t === 'kroma' ? 'palette' : 'fileCode';
-    return `<button class="un-tab${S.active === t ? ' active' : ''}" data-tab="${esc(t)}" title="${esc(fixed ? label : t)}">${icon(ic, 13)}<span>${esc(label)}</span>${fixed ? '' : isDirty(t) ? '<span class="dot"></span>' : `<span class="x" data-close>${icon('x', 11)}</span>`}</button>`;
+    return `<button class="un-tab${S.active === t ? ' active' : ''}" data-tab="${esc(t)}" title="${esc(fixed || t === 'kroma' ? label : t)}">${icon(ic, 13)}<span>${esc(label)}</span>${fixed ? '' : isDirty(t) ? '<span class="dot"></span>' : `<span class="x" data-close>${icon('x', 11)}</span>`}</button>`;
   }).join('');
   box.querySelectorAll('[data-tab]').forEach(b => {
     b.onclick = e => e.target.closest('[data-close]') ? closeTab(b.dataset.tab) : activateTab(b.dataset.tab);
@@ -1322,14 +1327,15 @@ function renderTabs() {
   });
 }
 function activateTab(t) {
+  if (t === 'kroma' && !S.tabs.includes(t)) S.tabs.push(t);
   S.active = t;
   $('#sceneView').hidden = t !== 'scene';
   $('#gameView').hidden = t !== 'game';
   $('#uiView').hidden = t !== 'ui';
   $('#kromaView').classList.toggle('kr-off', t !== 'kroma'); document.body.classList.toggle('kroma-on', t === 'kroma'); if (t === 'kroma') openKroma().catch(() => {});
-  $('#codeView').hidden = FIXED_TABS.includes(t);
+  $('#codeView').hidden = VIEW_TABS.includes(t);
   if (t === 'ui' && uiEd) uiEd.render();
-  if (!FIXED_TABS.includes(t) && editor) {
+  if (!VIEW_TABS.includes(t) && editor) {
     editor.setModel(S.models.get(t));
     renderBreakpoints(t);
     updateInspection();
@@ -1846,7 +1852,7 @@ async function openInEditor(id, rel = null, line = 1) {
   if (!ed) { toast("VS Code n'est pas installé : Fichier > Installer VS Code.", true); return; }
   await saveAll();
   await ensureJsSetup();
-  const file = rel || (S.active && !FIXED_TABS.includes(S.active) ? S.active : null);
+  const file = rel || (S.active && !VIEW_TABS.includes(S.active) ? S.active : null);
   try {
     await studio.editors.open(ed.id, DIR, file, line);
     status(`Ouvert dans ${ed.label}. Les changements enregistrés là-bas reviennent tout seuls ici.`);
@@ -2493,6 +2499,7 @@ const MENUS = {
     { label: 'Importer des assets…', ic: 'download', fn: importAssets },
     { label: 'Créer un script', ic: 'fileCode', fn: () => newScript('Script', 'when app run\n') },
     { label: 'Studio son (musique, effets sonores)…', ic: 'music', fn: soundStudio },
+    ...(studio.kroma ? [{ label: 'Kroma2D (dessin, animation, effets)', ic: 'palette', fn: () => activateTab('kroma') }] : []),
     '-',
     { label: 'Afficher le dossier assets', ic: 'external', fn: () => studio.reveal(DIR, 'assets') },
     { label: 'Actualiser', ic: 'refresh', fn: async () => { await refreshTree(); toast('Fichiers actualisés'); } }
@@ -2515,7 +2522,6 @@ const MENUS = {
     { label: 'Projet', ic: 'folder', key: 'Ctrl+5', fn: () => showBottom('project') },
     { label: 'Console', ic: 'terminal', key: 'Ctrl+Maj+C', fn: () => showBottom('console') },
     { label: 'Studio son', ic: 'music', key: 'Ctrl+Maj+M', fn: soundStudio },
-    { label: 'Kroma2D (dessin, animation, effets)', ic: 'palette', fn: () => activateTab('kroma') },
     { label: 'MCP : assistants, bibliothèques, modèles par IA', ic: 'plug', fn: () => showInsp('mcp') },
     { label: 'Profiler', ic: 'sliders', key: 'F3', fn: toggleProfiler },
     '-',
