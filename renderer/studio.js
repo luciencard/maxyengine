@@ -31,7 +31,7 @@ const LUTIN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96
 const S = {
   config: null, type: '2d', tree: [], base: '', scenePath: 'scenes/Main.scene', scene: null,
   sel: null, selAsset: null, mode: 'edit', paused: false, undo: [], redo: [], lastSnap: { key: '', t: 0 },
-  models: new Map(), saved: new Map(), tabs: ['scene', 'ui', 'game'], active: 'scene', selUi: null, folder: 'assets',
+  models: new Map(), saved: new Map(), tabs: ['scene', 'ui', 'game', 'kroma'], active: 'scene', selUi: null, folder: 'assets',
   folderOpen: new Set(['', 'assets', 'scripts', 'scenes']), collapsed: new Set(), closedComps: new Set(), sculpt: { tool: null, radius: 8, strength: 1 },
   logs: [], levels: { log: true, warn: true, error: true }, collapse: false, clearOnPlay: true, problems: {}
 };
@@ -1074,6 +1074,7 @@ function assetMenu(p, isDir) {
     k === 'model' && S.type === '3d' && { label: 'Ajouter à la scène', ic: 'plus', fn: () => createObject('model', { name: stem(p), model: p }) },
     k === 'image' && S.type !== '3d' && { label: 'Nouveau lutin avec cette image', ic: 'sprite', fn: () => createObject('sprite', { costume: p }) },
     k === 'image' && S.type === '3d' && studio.writeBinary && ['png', 'jpg', 'jpeg', 'webp'].includes(ext(p)) && { label: 'Créer une version KTX2', ic: 'image', fn: () => makeKtx2(p) },
+    ...(!isDir && studio.kroma && /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(p) ? [{ label: 'Modifier dans Kroma2D', ic: 'palette', fn: () => editInKroma(p) }] : []),
     { label: 'Renommer…', ic: 'edit', fn: () => renameAsset(p) },
     { label: 'Supprimer', ic: 'trash', fn: () => deleteAsset(p) },
     '-',
@@ -1302,13 +1303,13 @@ function closeTab(rel, force) {
   if (force && m) { m.dispose(); S.models.delete(rel); }
   if (S.active === rel) activateTab('scene'); else renderTabs();
 }
-const FIXED_TABS = ['scene', 'ui', 'game'];
+const FIXED_TABS = ['scene', 'ui', 'game', 'kroma'];
 function renderTabs() {
   const box = $('#centerTabs');
   box.innerHTML = S.tabs.map(t => {
     const fixed = FIXED_TABS.includes(t);
-    const label = t === 'scene' ? 'Scène' : t === 'game' ? 'Jeu' : t === 'ui' ? 'Interface' : base(t);
-    const ic = t === 'scene' ? (S.type === '3d' ? 'box' : 'image') : t === 'game' ? 'gamepad' : t === 'ui' ? 'app' : 'fileCode';
+    const label = t === 'scene' ? 'Scène' : t === 'game' ? 'Jeu' : t === 'ui' ? 'Interface' : t === 'kroma' ? 'Kroma2D' : base(t);
+    const ic = t === 'scene' ? (S.type === '3d' ? 'box' : 'image') : t === 'game' ? 'gamepad' : t === 'ui' ? 'app' : t === 'kroma' ? 'palette' : 'fileCode';
     return `<button class="un-tab${S.active === t ? ' active' : ''}" data-tab="${esc(t)}" title="${esc(fixed ? label : t)}">${icon(ic, 13)}<span>${esc(label)}</span>${fixed ? '' : isDirty(t) ? '<span class="dot"></span>' : `<span class="x" data-close>${icon('x', 11)}</span>`}</button>`;
   }).join('');
   box.querySelectorAll('[data-tab]').forEach(b => {
@@ -1321,6 +1322,7 @@ function activateTab(t) {
   $('#sceneView').hidden = t !== 'scene';
   $('#gameView').hidden = t !== 'game';
   $('#uiView').hidden = t !== 'ui';
+  $('#kromaView').classList.toggle('kr-off', t !== 'kroma'); document.body.classList.toggle('kroma-on', t === 'kroma'); if (t === 'kroma') openKroma().catch(() => {});
   $('#codeView').hidden = FIXED_TABS.includes(t);
   if (t === 'ui' && uiEd) uiEd.render();
   if (!FIXED_TABS.includes(t) && editor) {
@@ -2028,6 +2030,32 @@ function setSculpt(tool) {
   if (tool) activateTab('scene');
   if (palette) palette.dessine();
 }
+// ---------- Kroma2D : le studio 2D (dessin, animation, effets, musique, vidéo) dans un onglet ----------
+let kromaPret = null;
+function openKroma() {
+  const box = $('#kromaBox');
+  if (!studio.kroma) { box.innerHTML = '<div class="kr-msg">Kroma2D est disponible dans l\u2019application MaxyEngine pour ordinateur.</div>'; return Promise.reject(new Error('Kroma2D')); }
+  if (kromaPret) return kromaPret;
+  return (kromaPret = (async () => {
+    const e = await studio.kroma.state();
+    if (e.occupe) { box.innerHTML = '<div class="kr-msg"><b>Kroma2D est déjà ouvert dans un autre projet.</b><span>Ferme cet autre projet, puis clique sur Recharger.</span></div>'; kromaPret = null; throw new Error('Kroma2D est déjà ouvert dans un autre projet.'); }
+    $('#kromaInfo').textContent = `Kroma2D ${e.version}` + (e.ressources ? '' : ' · Sons, modèles 3D et IA : installe aussi l\u2019application Kroma2D, MaxyEngine les utilisera.');
+    box.innerHTML = ''; const w = document.createElement('webview'); w.setAttribute('src', 'about:blank#kroma2d'); w.setAttribute('allowpopups', ''); box.appendChild(w);
+    await new Promise(ok => { const f = () => { if (/index\.html/.test(w.getURL())) { w.removeEventListener('did-finish-load', f); ok(); } }; w.addEventListener('did-finish-load', f); });
+    await new Promise(ok => setTimeout(ok, 1200));
+    return w;
+  })());
+}
+/** Ouvre une image du projet dans Kroma2D ; l'enregistrer la remet dans les assets. */
+async function editInKroma(rel) {
+  activateTab('kroma');
+  try { await openKroma(); await studio.kroma.edit(rel); status(`« ${base(rel)} » ouvert dans Kroma2D`); } catch (e) { toast(cleanErr(e), true); }
+}
+if (studio.kroma) {
+  studio.kroma.onSaved(rel => { toast(`Ajouté au projet : ${rel}`); refreshTree(); });
+  $('#kromaDirect').onclick = async () => { const on = await studio.kroma.direct(!$('#kromaDirect').classList.contains('on')); $('#kromaDirect').classList.toggle('on', on); };
+  $('#kromaReload').onclick = () => { $('#kromaBox').innerHTML = ''; kromaPret = null; setTimeout(() => openKroma().catch(() => {}), 300); };
+}
 /** Montre la palette de peinture quand un terrain est sélectionné. */
 function syncPalette() {
   const o = S.type === '3d' && S.mode === 'edit' && S.scene && S.scene.objects.find(x => x.id === S.sel), on = !!(o && o.kind === 'terrain');
@@ -2430,6 +2458,7 @@ const MENUS = {
     { label: 'Projet', ic: 'folder', key: 'Ctrl+5', fn: () => showBottom('project') },
     { label: 'Console', ic: 'terminal', key: 'Ctrl+Maj+C', fn: () => showBottom('console') },
     { label: 'Studio son', ic: 'music', key: 'Ctrl+Maj+M', fn: soundStudio },
+    { label: 'Kroma2D (dessin, animation, effets)', ic: 'palette', fn: () => activateTab('kroma') },
     { label: 'Profiler', ic: 'sliders', key: 'F3', fn: toggleProfiler },
     '-',
     { label: 'Disposition par défaut', ic: 'grid', fn: () => { const m = $('#main'); m.style.removeProperty('--hier-w'); m.style.removeProperty('--insp-w'); m.style.removeProperty('--bottom-h'); localStorage.removeItem('studio.layout'); } }

@@ -44,6 +44,8 @@
       "maxy-packs.js",
       "maxy-guard.js",
       "langue.js",
+      "kroma.js",
+      "kroma2d/**",
       "compilers/**",
       "packs.json",
       "maxy-publish.js",

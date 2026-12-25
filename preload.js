@@ -105,5 +105,12 @@ contextBridge.exposeInMainWorld('studio', {
     open: (url) => ipcRenderer.invoke('publish:open', url),
     onProgress: (cb) => ipcRenderer.on('publish:progress', (_e, text, pct) => cb(text, pct))
   },
+  kroma: {
+    state: () => ipcRenderer.invoke('kroma:etat'),
+    direct: (on) => ipcRenderer.invoke('kroma:direct', on),
+    edit: (rel) => ipcRenderer.invoke('kroma:modifie', rel),
+    site: () => ipcRenderer.invoke('kroma:site'),
+    onSaved: (cb) => ipcRenderer.on('kroma:ecrit', (_e, rel) => cb(rel))
+  },
   onChanged: (cb) => ipcRenderer.on('project:changed', (_e, files) => cb(files))
 });

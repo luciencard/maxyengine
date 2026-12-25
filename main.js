@@ -501,6 +501,7 @@ async function buildPlayArchive(dir, spec) {
 
 // ---------- Fenêtres ----------
 let hubWin = null;
+const kroma = require('./kroma.js');
 const watchers = new Map();
 const projectWins = new Map(); // id de fenêtre -> dossier du projet
 let lastProjectWin = null;
@@ -522,8 +523,9 @@ async function openProjectWindow(dir) {
   const win = new BrowserWindow({
     width: 1500, height: 920, minWidth: 1080, minHeight: 680, title: `${project.config.name} - MaxyEngine`,
     backgroundColor: '#1e1f22', icon: path.join(ROOT, 'build', 'icon.png'),
-    webPreferences: { preload: path.join(ROOT, 'preload.js'), contextIsolation: true }
+    webPreferences: { preload: path.join(ROOT, 'preload.js'), contextIsolation: true, webviewTag: true }
   });
+  kroma.accueille(win, dir);
   win.loadURL('app://studio/studio/studio.html?dir=' + encodeURIComponent(dir));
   projectWins.set(win.id, dir); lastProjectWin = win;
   win.on('focus', () => { lastProjectWin = win; });
