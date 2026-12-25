@@ -162,9 +162,9 @@ void mxSurface() {
   float gust = 0.72 + 0.56 * smoothstep(0.24, 0.76, ocN(gu) * 0.62 + ocN(gu * 2.7) * 0.38);   // risées : le vent marque la mer par plaques
   // Le spectre : houle, petites vagues, rides
   vec2 u0 = p0 * ocK.x + ocDec[0], u1 = p0 * ocK.y + ocDec[1], u2 = p0 * ocK.z + ocDec[2];
-  vec4 e0 = texture2D(ocE[0], u0) * part.x, e1 = texture2D(ocE[1], u1) * part.y * gust, e2 = texture2D(ocE[2], u2) * part.y * gust, d0 = texture2D(ocD[0], u0), d1 = texture2D(ocD[1], u1);
+  vec4 e0 = texture(ocM, vec3(u0, 3.0)) * part.x, e1 = texture(ocM, vec3(u1, 4.0)) * part.y * gust, e2 = texture(ocM, vec3(u2, 5.0)) * part.y * gust, d0 = texture(ocM, vec3(u0, 0.0)), d1 = texture(ocM, vec3(u1, 1.0));
   // Au loin, un deuxième relevé tourné se mêle au premier : aucun motif répété, même vu d'avion
-  float tour = smoothstep(200.0, 900.0, mxVd) * 0.785; vec2 r0 = texture2D(ocE[0], mat2(0.8, 0.6, -0.6, 0.8) * w * (ocK.x * 1.31)).xy, r1 = texture2D(ocE[1], mat2(0.6, 0.8, -0.8, 0.6) * w * (ocK.y * 0.77)).xy;
+  float tour = smoothstep(200.0, 900.0, mxVd) * 0.785; vec2 r0 = texture(ocM, vec3(mat2(0.8, 0.6, -0.6, 0.8) * w * (ocK.x * 1.31), 3.0)).xy, r1 = texture(ocM, vec3(mat2(0.6, 0.8, -0.8, 0.6) * w * (ocK.y * 0.77), 4.0)).xy;
   e0.xy = e0.xy * cos(tour) + mat2(0.8, -0.6, 0.6, 0.8) * r0 * (sin(tour) * part.x); e1.xy = e1.xy * cos(tour) + mat2(0.6, -0.8, 0.8, 0.6) * r1 * (sin(tour) * part.y * gust);
   vec4 se = e0 + e1 + e2; vec2 pli = 1.0 + se.zw;
   sl += se.xy / max(vec2(0.4), pli);

@@ -75,8 +75,11 @@ class Mer {
     this.N = N; this.lance = false; this.cle = ''; this.t = null;
     const rt = (w, h, count, o) => new THREE.WebGLRenderTarget(w, h, { count, type, depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, ...o });
     this.h0 = rt(N * E, N, 1); this.a = rt(N * E, N, 2); this.b = rt(N * E, N, 2);
-    const fin = { type: THREE.HalfFloatType, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 8 };
+    const fin = { type: THREE.HalfFloatType };
     this.out = Array.from({ length: E }, () => [rt(N, N, 2, fin), rt(N, N, 2, fin)]); this.tour = 0;
+    // Une carte graphique lit 16 images au plus par matière : les six images des vagues sont rangées dans une seule, en couches (D0 D1 D2 E0 E1 E2)
+    const pile = this.pile = new THREE.DataArrayTexture(new Uint16Array(N * N * 4 * E * 2), N, N, E * 2);
+    Object.assign(pile, { format: THREE.RGBAFormat, type: THREE.HalfFloatType, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true });
     const bruit = this.bruit = new THREE.DataTexture(hasard(), BRUIT, BRUIT, THREE.RGBAFormat, THREE.FloatType); bruit.needsUpdate = true;
     const mat = (uniforms, fragmentShader) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, uniforms, vertexShader: 'in vec3 position; void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: TETE + fragmentShader });
     const FREQ = `ivec2 px = ivec2(gl_FragCoord.xy); int e = px.x / ${N}; ivec2 c = ivec2(px.x - e * ${N}, px.y), n = c - ivec2(greaterThanEqual(c, ivec2(${N / 2}))) * ${N};`;
@@ -122,7 +125,7 @@ class Mer {
       }
       const pas = saut ? 24 : 1, dt = saut ? 0.25 : t - this.t;      // au départ : 6 s de mer d'avance, pour que l'écume soit déjà là
       for (let i = pas - 1; i >= 0; i--) this.image(renderer, P, t - i * dt, dt);
-      this.t = t;
+      this.empile(renderer); this.t = t;
     } finally { renderer.setRenderTarget(prev); renderer.autoClear = auto; renderer.xr.enabled = xr; renderer.shadowMap.autoUpdate = vis; }
   }
   image(renderer, P, t, dt) {
@@ -136,31 +139,42 @@ class Mer {
     for (let e = 0; e < N_ECH; e++) { f.uE.value = e; f.uAv.value = this.out[e][this.tour].textures[0]; f.uSeuil.value = [0.70, 0.62, 0.36][e] + P.ecume; f.uVie.value = [0.24, 0.5, 1.6][e]; this.passe(renderer, this.mFin, this.out[e][apres]); }
     this.tour = apres;
   }
-  images() { return this.out.map(o => o[this.tour].textures); }
-  dispose() { for (const r of [this.h0, this.a, this.b, ...this.out.flat()]) r.dispose(); for (const m of [this.mSpectre, this.mTemps, this.mFft, this.mFin]) m.dispose(); this.bruit.dispose(); this.quad.geometry.dispose(); }
+  /** Copie les six résultats dans les couches de l'image lue par l'eau, puis prépare ses versions réduites. */
+  empile(renderer) {
+    const gl = renderer.getContext(), P = renderer.properties, S = renderer.state, E = N_ECH; renderer.initTexture(this.pile); const tex = P.get(this.pile).__webglTexture;
+    S.activeTexture(gl.TEXTURE0); S.bindTexture(gl.TEXTURE_2D_ARRAY, tex);
+    for (let e = 0; e < E; e++) {
+      S.bindFramebuffer(gl.FRAMEBUFFER, P.get(this.out[e][this.tour]).__webglFramebuffer);
+      for (let i = 0; i < 2; i++) { gl.readBuffer(gl.COLOR_ATTACHMENT0 + i); gl.copyTexSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i * E + e, 0, 0, this.N, this.N); }
+      gl.readBuffer(gl.COLOR_ATTACHMENT0);
+    }
+    gl.generateMipmap(gl.TEXTURE_2D_ARRAY); S.unbindTexture();
+  }
+  dispose() { for (const r of [this.h0, this.a, this.b, ...this.out.flat()]) r.dispose(); for (const m of [this.mSpectre, this.mTemps, this.mFft, this.mFin]) m.dispose(); this.bruit.dispose(); this.pile.dispose(); this.quad.geometry.dispose(); }
 }
 
 /** Réglages partagés avec le dessin de l'eau. */
 export function fftUniforms() {
-  return { ocD: { value: [null, null, null] }, ocE: { value: [null, null, null] }, ocK: { value: new THREE.Vector3(1, 1, 1) }, ocDec: { value: Array.from({ length: N_ECH }, () => new THREE.Vector2()) }, ocPentes: { value: new Float32Array(N_VAR) }, ocFin: { value: 256 } };
+  return { ocM: { value: null }, ocK: { value: new THREE.Vector3(1, 1, 1) }, ocDec: { value: Array.from({ length: N_ECH }, () => new THREE.Vector2()) }, ocPentes: { value: new Float32Array(N_VAR) }, ocFin: { value: 256 } };
 }
 /** Prépare les vagues de l'image en cours. origine : décalage du monde (grandes cartes). */
 export function fftImage(st, renderer, origine) {
   const P = st.oc && st.oc.spectre, u = st.uniforms; if (!P) return;
   if (!st.mer || st.merDe !== renderer) { if (st.mer) st.mer.dispose(); st.mer = new Mer(renderer, /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) ? 128 : 256); st.merDe = renderer; u.ocFin.value = st.mer.N; }
   st.mer.avance(renderer, P, u.ocT.value);
-  st.mer.images().forEach((t, i) => { u.ocD.value[i] = t[0]; u.ocE.value[i] = t[1]; u.ocK.value.setComponent(i, 1 / P.L[i]); u.ocDec.value[i].set(((origine.x / P.L[i]) % 1 + 1) % 1, ((origine.z / P.L[i]) % 1 + 1) % 1); });
+  u.ocM.value = st.mer.pile;
+  P.L.forEach((_, i) => { u.ocK.value.setComponent(i, 1 / P.L[i]); u.ocDec.value[i].set(((origine.x / P.L[i]) % 1 + 1) % 1, ((origine.z / P.L[i]) % 1 + 1) % 1); });
   u.ocPentes.value.set(P.pentes);
 }
 export function fftLibere(st) { if (st.mer) { st.mer.dispose(); st.mer = null; } }
 
 export const GLSL_FFT = /* glsl */`
-uniform sampler2D ocD[${N_ECH}], ocE[${N_ECH}]; uniform vec3 ocK; uniform vec2 ocDec[${N_ECH}]; uniform float ocPentes[${N_VAR}], ocFin;
+uniform highp sampler2DArray ocM; uniform vec3 ocK; uniform vec2 ocDec[${N_ECH}]; uniform float ocPentes[${N_VAR}], ocFin;
 // Déplacement de la surface (x, hauteur, z). f : taille de la maille : une vague plus petite s'efface. w : part de la houle, part des petites vagues
 vec3 ocDep(vec2 p, float f, vec2 w) {
   vec3 l = max(vec3(0.0), log2(max(vec3(1e-4), f * ocK * ocFin)) + 0.4);
-  vec3 d = textureLod(ocD[0], p * ocK.x + ocDec[0], l.x).xyz * w.x + textureLod(ocD[1], p * ocK.y + ocDec[1], l.y).xyz * w.y;
-  if (f < 0.6) d += textureLod(ocD[2], p * ocK.z + ocDec[2], l.z).xyz * w.y * (1.0 - smoothstep(0.2, 0.6, f));
+  vec3 d = textureLod(ocM, vec3(p * ocK.x + ocDec[0], 0.0), l.x).xyz * w.x + textureLod(ocM, vec3(p * ocK.y + ocDec[1], 1.0), l.y).xyz * w.y;
+  if (f < 0.6) d += textureLod(ocM, vec3(p * ocK.z + ocDec[2], 2.0), l.z).xyz * w.y * (1.0 - smoothstep(0.2, 0.6, f));
   return d;
 }
 // Pentes trop fines pour un pixel de taille f : elles deviennent de la rugosité
