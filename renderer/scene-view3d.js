@@ -43,6 +43,7 @@ export class SceneView3D {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.autoClear = false;
+    this.renderer.domElement.style.background = '#000';
     container.appendChild(this.renderer.domElement);
     this.renderer.domElement.tabIndex = 0;
 
@@ -70,7 +71,8 @@ export class SceneView3D {
     this.box.visible = false;
     this.helperRoot.add(this.box);
     // Cercle du pinceau de sculpture du terrain
-    this.brush = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 64).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffa733, transparent: true, opacity: 0.9, depthTest: false }));
+    this.brush = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(96 * 3), 3)), new THREE.LineBasicMaterial({ color: 0xffa733, transparent: true, opacity: 0.95, depthTest: false }));
+    this.brush.frustumCulled = false;
     this.brush.renderOrder = 20; this.brush.visible = false;
     this.helperRoot.add(this.brush);
     this.sculpt = null; this.stroke = null; this.hover = null;
@@ -161,7 +163,7 @@ export class SceneView3D {
     else this.gizmo.detach();
   }
   setTool(t) { this.tool = t; this.applyTool(); }
-  /** Sculpture du terrain sélectionné : { tool: raise|lower|smooth|flatten, radius, strength } ou null. */
+  /** Pinceau sur le terrain sélectionné : { mode: relief|sol|plante, tool, radius, strength, spacing, size } ou null. */
   setSculpt(s) { this.sculpt = s; if (!s) { this.brush.visible = false; this.stroke = null; } this.applyTool(); }
   sculptTarget() { return this.sculpt && this.selected && this.selected.userData.def.kind === 'terrain' ? this.selected : null; }
   terrainHit(clientX, clientY) {
@@ -176,27 +178,24 @@ export class SceneView3D {
   applyBrush(dt) {
     const obj = this.sculptTarget();
     if (!obj || !this.stroke || !this.hover) return;
-    const def = obj.userData.def, t = def.terrain, H = core.terrainHeights(t);
-    const res = Math.round(Math.sqrt(H.length)) - 1, N = res + 1, size = +t.size || 60, step = size / res;
-    const local = obj.worldToLocal(this.hover.clone());
-    const r = Math.max(0.2, this.sculpt.radius / (Math.abs(obj.scale.x) || 1));
-    const ci = (local.x / size + 0.5) * res, cj = (local.z / size + 0.5) * res, rc = r / step;
-    const k = (this.sculpt.strength || 1) * dt, tool = this.sculpt.tool;
-    for (let j = Math.max(0, Math.floor(cj - rc)); j <= Math.min(res, Math.ceil(cj + rc)); j++) {
-      for (let i = Math.max(0, Math.floor(ci - rc)); i <= Math.min(res, Math.ceil(ci + rc)); i++) {
-        const d = Math.hypot((i - ci) * step, (j - cj) * step);
-        if (d > r) continue;
-        const w = 0.5 + 0.5 * Math.cos(Math.PI * d / r), q = j * N + i;
-        if (tool === 'raise') H[q] += 4 * k * w;
-        else if (tool === 'lower') H[q] -= 4 * k * w;
-        else if (tool === 'flatten') H[q] += (this.stroke.flat - H[q]) * Math.min(1, 6 * k * w);
-        else if (tool === 'smooth') {
-          const avg = (H[j * N + Math.max(0, i - 1)] + H[j * N + Math.min(res, i + 1)] + H[Math.max(0, j - 1) * N + i] + H[Math.min(res, j + 1) * N + i]) / 4;
-          H[q] += (avg - H[q]) * Math.min(1, 8 * k * w);
-        }
-      }
+    const def = obj.userData.def, t = def.terrain, S = this.sculpt, sc = Math.abs(obj.scale.x) || 1, r = Math.max(0.2, S.radius / sc), k = (S.strength || 1) * dt;
+    // le trait suit la souris sans trou, même si elle va vite
+    const fin = obj.worldToLocal(this.hover.clone()), deb = this.stroke.last || fin, n = Math.min(24, Math.max(1, Math.ceil(Math.hypot(fin.x - deb.x, fin.z - deb.z) / (r * 0.3))));
+    for (let i = 1; i <= n; i++) {
+      const x = deb.x + (fin.x - deb.x) * i / n, z = deb.z + (fin.z - deb.z) * i / n;
+      if (S.mode === 'sol') core.paintTerrain(obj, S.tool, x, z, r, Math.min(1, 9 * k / Math.sqrt(n) + (n > 1 ? 0.12 : 0)));
+      else if (S.mode === 'plante') { if (S.tool === 'gomme' || this.stroke.moved || (this.stroke.t = (this.stroke.t || 0) + dt) > 0.08 || !this.stroke.last) { if (core.plante(t, S.tool, x, z, r, Math.max(0.6, S.spacing || 5), S.size || 1, S.tool === 'gomme' ? 1 : 5)) this.stroke.plantes = true; if (i === n) this.stroke.t = 0; } }
+      else core.sculptTerrain(t, S.tool, x, z, r, k / Math.sqrt(n), this.stroke.flat);
+      // relief et matière ensemble : un canyon peint sa roche, une dune son sable
+      if (S.mode !== 'sol' && S.mode !== 'plante' && (S.tool === 'canyon' || S.tool === 'dune')) this.stroke.peint = [S.tool === 'canyon' ? 'canyon' : 'desert', x, z, r * (S.tool === 'canyon' ? 1.25 : 1), Math.min(1, 6 * k)];
     }
+    this.stroke.last = fin;
+    if (S.mode === 'plante' && S.tool === 'gomme') core.paintTerrain(obj, 'nu', fin.x, fin.z, r, Math.min(1, 9 * k));
+    if (S.mode === 'plante') { if (this.stroke.plantes) { this.stroke.plantes = false; this.stroke.fait = true; obj.userData.plantes.change('arbres'); } return; }
+    if (S.mode === 'sol') return;
     core.refreshTerrainGeometry(obj.geometry, t);
+    if (this.stroke.peint) core.paintTerrain(obj, ...this.stroke.peint);
+    if (obj.userData.plantes) obj.userData.plantes.change();
   }
   applyTool() {
     if (this.sculptTarget()) { this.gizmo.enabled = false; if (this.gizmo.getHelper) this.gizmo.getHelper().visible = false; else this.gizmo.visible = false; return; }
@@ -251,8 +250,9 @@ export class SceneView3D {
     if (this.stroke) this.applyBrush(dt);
     if (this.sculptTarget() && this.hover) {
       this.brush.visible = true;
-      this.brush.position.copy(this.hover).add(new THREE.Vector3(0, 0.05, 0));
-      this.brush.scale.setScalar(this.sculpt.radius);
+      const o = this.sculptTarget(), t = o.userData.def.terrain, P = this.brush.geometry.attributes.position, v = new THREE.Vector3(), R = this.sculpt.radius;
+      for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2; v.set(this.hover.x + Math.cos(a) * R, this.hover.y, this.hover.z + Math.sin(a) * R); const h = core.terrainHeightWorld(o, v.x, v.z); P.setXYZ(i, v.x, (h == null ? this.hover.y : h) + 0.06, v.z); }
+      P.needsUpdate = true;
     } else this.brush.visible = false;
     if (this.selected && !this.sculptTarget()) { this.box.box.copy(core.worldBox(this.selected)); this.box.visible = !this.box.box.isEmpty(); }
     else this.box.visible = false;
@@ -349,7 +349,8 @@ export class SceneView3D {
         const obj = this.sculptTarget();
         if (obj) {
           const t = obj.userData.def.terrain;
-          core.setTerrainHeights(t, core.terrainHeights(t));
+          if (!this.sculpt.mode || this.sculpt.mode === 'relief') { core.setTerrainHeights(t, core.terrainHeights(t)); if (obj.userData.plantes) obj.userData.plantes.change(); }
+          if (this.sculpt.mode !== 'plante' || this.sculpt.tool === 'gomme') core.savePaint(t);
           this.opts.onChange && this.opts.onChange(obj.userData.def);
         }
         return;

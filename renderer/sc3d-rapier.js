@@ -66,12 +66,19 @@ export function rapierWorld(R, game) {
     return { d: R.ColliderDesc.heightfield(res, res, H, { x: size * Math.abs(_s.x), y: _s.y, z: size * Math.abs(_s.z) }), pos: new THREE.Vector3(), rot: new THREE.Quaternion() };
   }
 
+  /** Troncs, cactus et rochers peints : des cylindres fixes. */
+  function troncs(o) {
+    const P = o.userData.plantes; if (!P) return []; o.matrixWorld.decompose(_p, _q, _s); const s = _s.clone(), k = (Math.abs(s.x) + Math.abs(s.z)) / 2;
+    return P.obstacles().slice(0, 6000).map(t => ({ d: R.ColliderDesc.cylinder(Math.max(0.05, t.h * Math.abs(s.y) / 2), Math.max(0.03, t.r * k)), pos: new THREE.Vector3(t.x * s.x, (t.y + t.h / 2) * s.y, t.z * s.z), rot: new THREE.Quaternion() }));
+  }
+
   // ---------- Un corps par objet ----------
   /** Taille, forme et place des morceaux : si l'un de ces nombres change, les formes sont refaites. */
   function shapeState(r, out) {
     let n = 0; const root = r.obj; out[n++] = r.dynamic ? 1 : 0;
     root.matrixWorld.decompose(_p, _q, _s); out[n++] = _s.x; out[n++] = _s.y; out[n++] = _s.z;
     (function walk(o) {
+      if (o.userData.isFx) return;
       if (o !== root) { const p = o.position, q = o.quaternion, s = o.scale; out[n++] = p.x; out[n++] = p.y; out[n++] = p.z; out[n++] = q.x; out[n++] = q.y; out[n++] = q.z; out[n++] = q.w; out[n++] = s.x; out[n++] = s.y; out[n++] = s.z; }
       out[n++] = o.id; out[n++] = o.visible && (!o.userData.def || o.userData.def.collider) ? 1 : 0; if (o.geometry) { out[n++] = o.geometry.id; out[n++] = o.geometry.attributes.position ? o.geometry.attributes.position.version : 0; }
       if (!o.isSkinnedMesh) for (const c of o.children) if (!c.isBone) walk(c);
@@ -83,7 +90,7 @@ export function rapierWorld(R, game) {
     for (const c of r.colliders) { byCollider.delete(c.handle); world.removeCollider(c, true); }
     r.colliders = []; r.reach = 0;
     const def = r.obj.userData.def, body = game.bodies.get(r.obj), rb = def.rigidbody || {}; frameOf(r.obj);
-    const list = isTerrain(r.obj) ? [ground(r.obj)] : pieces(r.obj).map(m => describe(m, r.dynamic));
+    const list = isTerrain(r.obj) ? [ground(r.obj), ...troncs(r.obj)] : pieces(r.obj).map(m => describe(m, r.dynamic));
     for (const x of list) {
       if (!x) continue;
       x.d.setTranslation(x.pos.x, x.pos.y, x.pos.z).setRotation(x.rot).setFriction(rb.friction == null ? 0.6 : +rb.friction).setRestitution(body ? body.bounce : +rb.bounce || 0)

@@ -26,6 +26,9 @@ export { PARTICLE_PRESETS, PARTICLE_NAMES, particlePreset, Particles, updateEffe
 import { keepDry } from './sc3d-weather.js';
 import { pickObject, lastHit } from './sc3d-pick.js';
 import { PRESETS2, heights2, relief, hollows } from './sc3d-terrain.js';
+import { applique, couches, enregistre, peint, remplit } from './sc3d-peinture.js';
+import { Plantes, PLANTES, plante, hauteurPlante } from './sc3d-plantes.js';
+export { PLANTES, plante, hauteurPlante };
 import { setCascades } from './sc3d-cascades.js';
 import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
@@ -302,7 +305,8 @@ export async function buildObject(def, resolveUrl, opts = {}) {
     if (!def.terrain) { def.terrain = defaultTerrain(); generateTerrain(def.terrain); }
     obj = new THREE.Mesh(buildTerrainGeometry(def.terrain), terrainMaterial(def.terrain, def.terrain.gen === 2 && def.terrain.preset !== 'plage' ? relief(def.terrain).ochre : 0));
     obj.castShadow = true; obj.receiveShadow = true;
-    if (def.terrain.gen === 2 && def.terrain.horizon !== false && !['plat', 'plage'].includes(def.terrain.preset)) obj.add(buildHorizon(obj.geometry, def.terrain, obj.material));
+    { const t = def.terrain, res = terrainRes(t); obj.userData.plantes = new Plantes(obj, { H: () => terrainHeights(t), N: res + 1, size: +t.size || 60, terrain: t }); }
+    if (def.terrain.gen === 2 && def.terrain.horizon !== false && (def.terrain.main || !['plat', 'plage'].includes(def.terrain.preset))) obj.add(buildHorizon(obj.geometry, def.terrain, obj.material));
   } else if (def.kind === 'tree') {
     obj = buildTree(def.tree || (def.tree = defaultTree())); markShared(obj, shared);
   } else if (def.kind === 'rock') {
@@ -434,9 +438,9 @@ export const TERRAIN_PRESETS = PRESETS2;
 export const newSeed = () => 1 + Math.floor(Math.random() * 99998);
 export function defaultTerrain() {
   return {
-    gen: 2, preset: 'hasard', seed: newSeed(), size: 160, res: 192, height: 18, erosion: 0.5, horizon: true,
+    gen: 2, preset: 'plat', main: true, seed: newSeed(), size: 200, res: 192, height: 18, erosion: 0.5, horizon: true,
     colors: { sand: '#d9b98a', grass: '#5f7f3c', rock: '#857c70', snow: '#f2f4f7' },
-    levels: { sand: 0.4, snow: 24 }, data: ''
+    levels: { sand: -60, snow: 60 }, data: ''
   };
 }
 function hash2(x, y, seed) {
@@ -621,7 +625,7 @@ export function buildTerrainGeometry(t) {
   const res = terrainRes(t), size = +t.size || 60;
   const g = new THREE.PlaneGeometry(size, size, res, res).rotateX(-Math.PI / 2);
   g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
-  g.setAttribute('aMat', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 4), 4));
+  for (const a of ['aMat', 'aMat2']) g.setAttribute(a, new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 4), 4));
   refreshTerrainGeometry(g, t);
   return g;
 }
@@ -655,7 +659,16 @@ function buildHorizon(g, t, material) {
   if (up < 0) { f.setIndex(idx.map((v, i) => (i % 3 === 1 ? idx[i + 1] : i % 3 === 2 ? idx[i - 1] : v))); f.computeVertexNormals(); }
   const bn = g.attributes.normal; for (let i = 0; i < side; i++) nrm.setXYZ(i, bn.getX(at[i][0]), bn.getY(at[i][0]), bn.getZ(at[i][0]));
   for (let k = 0; k < n; k++) groundAt(k, pos[k * 3 + 1], nrm.getY(k), 0, pos[k * 3], pos[k * 3 + 2], sandL, snowL, span, dry, mat, col);
-  f.setAttribute('color', col); f.setAttribute('aMat', mat);
+  const mat2 = new THREE.BufferAttribute(new Float32Array(n * 4), 4); f.setAttribute('color', col); f.setAttribute('aMat', mat); f.setAttribute('aMat2', mat2); const auto = mat.array.slice();
+  g.userData.farPaint = () => {
+    const A = g.attributes.aMat.array, B = g.attributes.aMat2.array, W = new Float32Array(side * 8), moy = new Float32Array(8);
+    for (let i = 0; i < side; i++) { const k = at[i][0] * 4; for (let q = 0; q < 4; q++) { W[i * 8 + q] = A[k + q]; W[i * 8 + 4 + q] = B[k + q]; moy[q] += A[k + q] / side; moy[4 + q] += B[k + q] / side; } }
+    if (!t.paint && !t.main) { mat.array.set(auto); mat2.array.fill(0); mat.needsUpdate = mat2.needsUpdate = true; return; }
+    const lisse = new Float32Array(side * 8); for (let q = 0; q < 8; q++) { let s = 0; const R = 14; for (let i = -R; i <= R; i++) s += W[((i + side) % side) * 8 + q]; for (let i = 0; i < side; i++) { lisse[i * 8 + q] = s / (2 * R + 1); s += W[((i + R + 1) % side) * 8 + q] - W[((i - R + side) % side) * 8 + q]; } }
+    for (let r = 0; r <= rings; r++) { const d = far * (Math.pow(60, r / rings) - 1) / 59, e = Math.exp(-d / (size * 0.02)), loin = 1 - Math.exp(-d / (size * 0.9)); for (let i = 0; i < side; i++) { const k = r * side + i; for (let q = 0; q < 4; q++) { const v = o => (W[i * 8 + o] * e + lisse[i * 8 + o] * (1 - e)) * (1 - loin) + moy[o] * loin; if (q < 3) mat.array[k * 4 + q] = t.main ? v(q) : auto[k * 4 + q] * loin + v(q) * (1 - loin); mat2.array[k * 4 + q] = v(4 + q) * (t.main ? 1 : 1 - loin); } } }
+    mat.needsUpdate = mat2.needsUpdate = true;
+  };
+  g.userData.farPaint();
   const m = new THREE.Mesh(f, material); m.name = '__horizon'; m.receiveShadow = true; m.raycast = THREE.Object3D.prototype.raycast; m.userData.box = new THREE.Box3(); m.userData.isFx = true;
   g.userData.far = h => { for (let i = 0; i < side; i++) pos[i * 3 + 1] = h[at[i][0]]; f.attributes.position.needsUpdate = true; };
   return m;
@@ -671,9 +684,41 @@ export function refreshTerrainGeometry(g, t) {
   const sandL = lv.sand == null ? 0.4 : +lv.sand, snowL = lv.snow == null ? 12 : +lv.snow;
   const mat = g.attributes.aMat, N = terrainRes(t) + 1, hol = hollows(H, N, (+t.size || 60) / (N - 1)), dry = dryness(t), span = Math.max(1.5, snowL * 0.16);
   for (let k = 0; k < pos.count; k++) groundAt(k, H[k], nrm.getY(k), hol[k], pos.getX(k), pos.getZ(k), sandL, snowL, span, dry, mat, col);
-  const far = g.userData.far; if (far) far(H);
+  g.userData.auto = mat.array.slice(); applique(t, N, g.userData.auto, mat, g.attributes.aMat2);
+  const far = g.userData.far; if (far) { far(H); g.userData.farPaint(); }
   col.needsUpdate = true;
   if (mat) mat.needsUpdate = true;
+}
+// ---------- Pinceau ----------
+/** Peint une matière sous (x, z), en mètres dans le repère du terrain, et met à jour le dessin. */
+export function paintTerrain(obj, matiere, x, z, rayon, force) {
+  const t = obj.userData.def.terrain, g = obj.geometry, N = terrainRes(t) + 1; if (!g.userData.auto) return;
+  peint(t, N, +t.size || 60, matiere, x, z, rayon, force); applique(t, N, g.userData.auto, g.attributes.aMat, g.attributes.aMat2); if (obj.userData.plantes) obj.userData.plantes.change('herbe');
+}
+export function fillTerrain(t, matiere) { remplit(t, terrainRes(t) + 1, matiere); }
+export function savePaint(t) { enregistre(t, terrainRes(t) + 1); }
+export function terrainPaint(t) { return couches(t, terrainRes(t) + 1); }
+/**
+ * Un coup de pinceau sur le relief. outil : raise, lower, smooth, flatten, montagne, dune, canyon ; k = force x temps ; plat = hauteur au début du trait.
+ */
+export function sculptTerrain(t, outil, x, z, r, k, plat = 0) {
+  const H = terrainHeights(t), res = terrainRes(t), N = res + 1, size = +t.size || 60, step = size / res, ci = (x / size + 0.5) * res, cj = (z / size + 0.5) * res, rc = r / step;
+  for (let j = Math.max(0, Math.floor(cj - rc)); j <= Math.min(res, Math.ceil(cj + rc)); j++) for (let i = Math.max(0, Math.floor(ci - rc)); i <= Math.min(res, Math.ceil(ci + rc)); i++) {
+    const d = Math.hypot((i - ci) * step, (j - cj) * step); if (d > r) continue;
+    const w = 0.5 + 0.5 * Math.cos(Math.PI * d / r), q = j * N + i, X = (i / res - 0.5) * size, Z = (j / res - 0.5) * size;
+    if (outil === 'raise') H[q] += 4 * k * w;
+    else if (outil === 'lower') H[q] -= 4 * k * w;
+    else if (outil === 'flatten') H[q] += (plat - H[q]) * Math.min(1, 6 * k * w);
+    else if (outil === 'smooth') { const m = (H[j * N + Math.max(0, i - 1)] + H[j * N + Math.min(res, i + 1)] + H[Math.max(0, j - 1) * N + i] + H[Math.min(res, j + 1) * N + i]) / 4; H[q] += (m - H[q]) * Math.min(1, 8 * k * w); }
+    else if (outil === 'montagne') {      // crêtes : un bruit plié, de plus en plus fin
+      const f = 1 / Math.max(14, r * 1.1), n1 = 1 - Math.abs(fbm(X * f + 50, Z * f + 50, 17, 3) * 2 - 1), n2 = 1 - Math.abs(fbm(X * f * 3 + 9, Z * f * 3 + 9, 23, 3) * 2 - 1); H[q] += 7 * k * w * w * (0.15 + n1 * n1 * 1.1 + n2 * n2 * 0.35);
+    } else if (outil === 'dune') {      // dunes : pente douce au vent, versant raide derrière
+      const u = (X * 0.8 + Z * 0.6) / 26 + (fbm(X / 60 + 7, Z / 60 + 7, 31, 2) - 0.5) * 3, f = u - Math.floor(u), p = f < 0.7 ? f / 0.7 : (1 - f) / 0.3; H[q] += 3.2 * k * w * (p * p * (3 - 2 * p));
+    } else if (outil === 'canyon') {      // canyon : parois en marches, fond plat
+      const bord = (fbm(X / 9 + 3, Z / 9 + 3, 41, 3) - 0.5) * 0.55, e = Math.min(1, Math.max(0, (1 - d / r + bord * (d / r)) * 1.7)), m = e * 4, a = Math.floor(m), marche = Math.min(1, (a + smooth(0.55, 1, m - a)) / 4), cible = plat - Math.min(26, r * 0.95) * marche;
+      if (H[q] > cible) H[q] += (cible - H[q]) * Math.min(1, 5 * k);
+    }
+  }
 }
 /** Hauteur exacte (sur les triangles) en coordonnées locales, ou null hors du terrain. */
 export function terrainHeightLocal(t, x, z) {

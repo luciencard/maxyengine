@@ -412,3 +412,18 @@ body.un textarea.f:focus { border-color: var(--accent); }
 .tm-cell:hover { border-color: #8a8d99; }
 .tm-cell.on { border: 2px solid var(--accent, #4c97ff); box-shadow: 0 0 0 1px #000 inset; }
 .tm-cell i { position: absolute; right: 2px; bottom: 2px; width: 6px; height: 6px; border-radius: 1px; background: #fff; box-shadow: 0 0 0 1px #000; }
+
+/* Palette « Peindre le terrain » dans la vue Scène */
+.tp { position: absolute; left: 10px; top: 10px; z-index: 6; width: 226px; max-height: calc(100% - 20px); overflow: auto; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); font-size: 12px; }
+.tp[hidden] { display: none; }
+.tp-h { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 6px 0 9px; border-bottom: 1px solid var(--line); background: var(--panel-2); position: sticky; top: 0; z-index: 1; }
+.tp-h b { flex: 1; font-weight: 600; } .tp-h span { display: inline-flex; color: var(--muted); }
+.tp-h button { width: 22px; height: 22px; border: 0; border-radius: 4px; background: none; color: var(--text-2); cursor: pointer; display: grid; place-items: center; } .tp-h button:hover { background: var(--hover); }
+.tp-o { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 8px 8px 6px; padding: 2px; border-radius: 6px; background: #1c1d20; }
+.tp-o button { height: 22px; border: 0; border-radius: 4px; background: none; color: var(--text-2); font: inherit; cursor: pointer; } .tp-o button.on { background: var(--accent); color: #fff; }
+.tp-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 0 8px; }
+.tp-g button { padding: 0; border: 2px solid transparent; border-radius: 6px; background: #1c1d20; color: var(--text-2); cursor: pointer; overflow: hidden; font: inherit; font-size: 10.5px; }
+.tp-g button:hover { border-color: var(--line-2); color: var(--text); } .tp-g button.on { border-color: var(--accent); color: #fff; }
+.tp-g img, .tp-g i { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } .tp-g span { display: block; padding: 2px 3px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-c { padding: 8px 9px 2px; display: grid; gap: 5px; } .tp-c label { display: grid; grid-template-columns: 1fr auto; align-items: center; } .tp-c b { font-weight: 500; color: var(--text-2); } .tp-c input { grid-column: 1 / -1; margin: 1px 0 0; }
+.tp > .un-btn { margin: 4px 9px 2px; } .tp p { margin: 5px 9px 9px; color: var(--muted); font-size: 11px; line-height: 1.35; }

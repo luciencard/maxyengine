@@ -881,6 +881,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   world.waterList = null;
   world.waterTime = (world.waterTime || 0) + dt;
   FLORA.uTime.value = world.waterTime;
+  for (const f of SUIVIS) f(world, camera);
   // Vagues sur la plage : niveau de la première eau, montée selon la houle
   const list = waters(world), sea = list[0];
   FLORA.uShoreOn.value = sea ? 1 : 0;
@@ -1093,13 +1094,15 @@ function updateSeabed(world, sea, list) {
   }
 }
 export const FLORA_SUN = { value: 1 };
+/** Ce qui suit la caméra à chaque image (plantes peintes) : fonctions (monde, caméra). */
+export const SUIVIS = [];
 export const FLORA = {
   uTime: { value: 0 }, uWind: { value: new THREE.Vector3(1.2, 1.2, 0.35) },
   uShoreOn: { value: 0 }, uShoreLevel: { value: 0 }
 };
 export const TREE_SPECIES = [['chene', 'Chêne'], ['bouleau', 'Bouleau'], ['pin', 'Pin'], ['sapin', 'Sapin'], ['palmier', 'Palmier']];
 export function defaultTree() { return { species: 'chene', seed: 1, height: 9 }; }
-const TREES = {
+export const TREES = {
   chene: { trunk: 0.42, depth: 4, kids: [5, 3, 3, 2], angle: [0.85, 0.65, 0.6, 0.55], lenK: [0.5, 0.62, 0.6, 0.6], up: 0.22, droop: 0, wobble: 0.5, rad: 0.028, leaf: 'feuillu', leafSize: 1.45, leafN: 8, bark: 'chene', sides: 10 },
   bouleau: { trunk: 0.42, depth: 3, kids: [6, 3, 3], angle: [0.55, 0.6, 0.7], lenK: [0.42, 0.55, 0.6], up: 0.35, droop: 0.35, wobble: 0.35, rad: 0.016, leaf: 'bouleau', leafSize: 1.0, leafN: 9, bark: 'bouleau', sides: 8 },
   pin: { trunk: 0.66, depth: 3, kids: [6, 3, 2], angle: [1.05, 0.7, 0.6], lenK: [0.3, 0.6, 0.6], up: 0.5, droop: 0, wobble: 0.45, rad: 0.022, leaf: 'aiguilles', leafSize: 1.4, leafN: 7, bark: 'pin', sides: 9 },
@@ -1138,17 +1141,17 @@ function barkTexture(kind) {
     }
   }));
 }
-function leafTexture(kind) {
+export function leafTexture(kind) {
   if (TEX['l' + kind]) return TEX['l' + kind];
   const rnd = rand(kind.length * 331 + 9);
-  return (TEX['l' + kind] = canvasTex(256, 256, (g, w, h) => {
-    g.clearRect(0, 0, w, h);
+  return (TEX['l' + kind] = canvasTex(512, 512, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.scale(2, 2);
     if (kind === 'aiguilles') {
       // Rameau d'aiguilles
       g.strokeStyle = '#4a3a28'; g.lineWidth = 3; g.beginPath(); g.moveTo(128, 250); g.lineTo(128, 10); g.stroke();
-      for (let i = 0; i < 760; i++) {
-        const y = 14 + rnd() * 236, side = rnd() < 0.5 ? -1 : 1, L = (24 + rnd() * 26) * (0.55 + 0.45 * (y / 256)), a = side * (0.6 + rnd() * 0.5);
-        const v = 0.7 + rnd() * 0.5; g.strokeStyle = `rgb(${32 * v},${70 * v},${40 * v})`; g.lineWidth = 2.6;
+      for (let i = 0; i < 560; i++) {
+        const y = 14 + rnd() * 236, side = rnd() < 0.5 ? -1 : 1, L = (34 + rnd() * 44) * (0.55 + 0.45 * (y / 256)), a = side * (0.6 + rnd() * 0.5);
+        const v = 0.7 + rnd() * 0.6, j = rnd(); g.strokeStyle = `rgb(${(38 + 14 * j) * v},${(74 + 8 * j) * v},${(34 - 6 * j) * v})`; g.lineWidth = 1.6;
         g.beginPath(); g.moveTo(128, y); g.lineTo(128 + Math.sin(a) * L, y - Math.cos(a) * L * 0.6); g.stroke();
       }
     } else if (kind === 'palme') {
@@ -1178,37 +1181,42 @@ function leafTexture(kind) {
   }));
 }
 // Balancement dans le vent (troncs, branches, feuilles) : même calcul pour tous, décalé selon la place de l'arbre
-function swayShader(sh, leaf) {
+export function swayShader(sh, leaf) {
   sh.uniforms.uFTime = FLORA.uTime; sh.uniforms.uFWind = FLORA.uWind;
   sh.vertexShader = 'attribute vec2 aW; uniform float uFTime; uniform vec3 uFWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
   {
-    vec3 org = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+    #ifdef USE_INSTANCING
+    mat4 mxM = modelMatrix * instanceMatrix;
+    #else
+    mat4 mxM = modelMatrix;
+    #endif
+    vec3 org = (mxM * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
     float ph = dot(org.xz, vec2(0.13, 0.17)) + aW.y;
     float sw = sin(uFTime * 1.05 + ph) * 0.55 + sin(uFTime * 2.3 + ph * 1.7) * 0.25;
     vec2 wd = length(uFWind.xy) > 0.01 ? normalize(uFWind.xy) : vec2(0.0);
-    mat3 inv = transpose(mat3(modelMatrix));
+    mat3 inv = transpose(mat3(mxM)); inv /= max(1e-4, dot(inv[1], inv[1]));
     vec3 lw = inv * vec3(wd.x, 0.0, wd.y);
     transformed += lw * (0.6 + 0.4 * sw) * aW.x * uFWind.z * 0.22;
     ${leaf ? 'transformed += vec3(sin(uFTime * 6.7 + aW.y * 9.0), sin(uFTime * 5.3 + aW.y * 4.0) * 0.6, cos(uFTime * 7.3 + aW.y * 6.0)) * 0.035 * uFWind.z * min(1.0, aW.x + 0.3);' : ''}
   }`);
 }
 const MATS = {};
-function treeMaterials(P) {
+export function treeMaterials(P) {
   const key = P.bark + '|' + (P.leaf || 'palme');
   if (MATS[key]) return MATS[key];
   const bark = new THREE.MeshStandardMaterial({ map: barkTexture(P.bark), bumpMap: barkTexture(P.bark), bumpScale: 2.2, vertexColors: true, roughness: 0.95, metalness: 0 });
   bark.onBeforeCompile = sh => swayShader(sh, false); bark.customProgramCacheKey = () => 'maxy-bark';
-  const leaf = new THREE.MeshStandardMaterial({ map: leafTexture(P.palm ? 'palme' : P.leaf), alphaTest: 0.42, alphaToCoverage: true, vertexColors: true, side: THREE.DoubleSide, roughness: 0.72, metalness: 0 });
+  const leaf = new THREE.MeshStandardMaterial({ map: leafTexture(P.palm ? 'palme' : P.leaf), alphaTest: 0.42, alphaToCoverage: true, vertexColors: true, side: THREE.DoubleSide, roughness: 0.86, metalness: 0, envMapIntensity: 0.6 });
   leaf.onBeforeCompile = sh => {
     swayShader(sh, true);
     // Lumière qui traverse les feuilles (vert plus vif à contre-jour)
-    sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * vec3(0.07, 0.11, 0.03);');
+    sh.uniforms.mxJour = FLORA_SUN; sh.fragmentShader = 'uniform float mxJour;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += diffuseColor.rgb * vec3(0.13, 0.19, 0.05) * mxJour;');
   };
   leaf.customProgramCacheKey = () => 'maxy-leaf';
   return (MATS[key] = { bark, leaf });
 }
 /** Petit constructeur de maillage : sommets, normales, uv, balancement (aW), triangles. */
-function meshBuf() {
+export function meshBuf() {
   const b = { p: [], n: [], uv: [], w: [], c: [], i: [] };
   b.v = (p, n, u, v, sway, ph, col = 1) => { b.p.push(p.x, p.y, p.z); b.n.push(n.x, n.y, n.z); b.uv.push(u, v); b.w.push(sway, ph); const c = typeof col === 'number' ? [col, col, col] : col; b.c.push(c[0], c[1], c[2]); return b.p.length / 3 - 1; };
   b.geo = () => {
@@ -1223,16 +1231,16 @@ function meshBuf() {
 const _ta = new THREE.Vector3(), _tb = new THREE.Vector3(), _tc = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 /** Arbre complet : tronc et branches (tubes continus), puis feuillage (bouquets de feuilles ou palmes). */
 const TREE_CACHE = new Map();
-function treeGeometry(t) {
+export function treeGeometry(t) {
   const P = TREES[t.species] || TREES.chene, H = Math.max(1.5, Math.min(40, +t.height || 9)), seed = (t.seed | 0) || 1;
   const key = `${t.species}|${seed}|${H.toFixed(2)}`;
   if (TREE_CACHE.has(key)) return TREE_CACHE.get(key);
   const rnd = rand(seed * 7919 + 17 + (t.species || '').length * 131);
-  const bark = meshBuf(), leaves = meshBuf(), r0 = H * P.rad * (0.85 + rnd() * 0.3);
+  const seg = [], bark = meshBuf(), leaves = meshBuf(), r0 = H * P.rad * (0.85 + rnd() * 0.3);
   const swayAt = p => Math.pow(Math.max(0, p.y) / H, 1.5) * (H / 10);
   // Tube le long d'une suite de points
   const tube = (pts, rads, sides) => {
-    let vAcc = 0; const base = bark.p.length / 3;
+    let vAcc = 0; const base = bark.p.length / 3, i0 = bark.i.length;
     for (let k = 0; k < pts.length; k++) {
       const tg = _ta.subVectors(pts[Math.min(pts.length - 1, k + 1)], pts[Math.max(0, k - 1)]).normalize();
       const ref = Math.abs(tg.y) < 0.95 ? _up : _tc.set(1, 0, 0);
@@ -1248,6 +1256,7 @@ function treeGeometry(t) {
         bark.i.push(a, b, a + 1, a + 1, b, b + 1);
       }
     }
+    seg.push([i0, bark.i.length, rads[0]]);
   };
   const tips = []; let crownC = null, crownR = 1;
   const leafQuad = (c, size, n, tilt) => {
@@ -1342,7 +1351,7 @@ function treeGeometry(t) {
     }
   }
   const out = { bark: bark.geo(), leaves: leaves.geo(), r0, H };
-  TREE_CACHE.set(key, out);
+  out.bark.userData.seg = seg; TREE_CACHE.set(key, out);
   return out;
 }
 /** L'objet « tree » de la scène (rebâti à l'identique à partir de l'espèce, de la graine et de la hauteur). */
@@ -1367,9 +1376,9 @@ export function terrainMaterial(t = {}, ochre = 0) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 });
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, { uSunK: FLORA_SUN, uTc: { value: cols } }, SEA, MIRROR, CSH);
-    sh.vertexShader = 'attribute vec4 aMat; varying vec4 vMat; varying vec3 vTW; varying vec3 vWN;\n' + sh.vertexShader
-      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n  vMat = aMat; vTW = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = mat3(modelMatrix) * objectNormal;');
-    sh.fragmentShader = `varying vec4 vMat; varying vec3 vTW; varying vec3 vWN; uniform vec3 uTc[4]; uniform float uSunK; vec3 mxCaus;
+    sh.vertexShader = 'attribute vec4 aMat; attribute vec4 aMat2; varying vec4 vMat; varying vec4 vMat2; varying vec3 vTW; varying vec3 vWN;\n' + sh.vertexShader
+      .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n  vMat = aMat; vMat2 = aMat2; vTW = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = mat3(modelMatrix) * objectNormal;');
+    sh.fragmentShader = `varying vec4 vMat; varying vec4 vMat2; varying vec3 vTW; varying vec3 vWN; uniform vec3 uTc[4]; uniform float uSunK; vec3 mxCaus;
 ${GLSL_OCEAN}
 uniform sampler2D uMir; uniform mat4 uMirMat; uniform float uMirOn;${GLSL_CIEL}
 ${GLSL_OMBRE}
@@ -1415,7 +1424,8 @@ vec3 mxGrain(vec2 p) {
     // Limites nettes et irrégulières entre les matières
     vec3 m3 = clamp(vMat.xyz, 0.0, 1.0); float jag = (n2 - 0.5) * 0.9 + (n3 - 0.5) * 0.9 + (n4 - 0.5) * 0.35;
     m3 = smoothstep(0.28, 0.72, m3 + jag * 4.0 * m3 * (1.0 - m3) * vec3(0.7, 1.0, 1.0));
-    float snow = m3.z, rock = m3.y * (1.0 - snow), sand = m3.x * (1.0 - snow) * (1.0 - rock), grass = clamp(1.0 - sand - rock - snow, 0.0, 1.0), hol = vMat.w;
+    vec4 m4 = clamp(vMat2, 0.0, 1.0); m4 = smoothstep(0.28, 0.72, m4 + jag * 4.0 * m4 * (1.0 - m4) * vec4(1.0, 0.75, 0.9, 1.0)); m4 /= max(1.0, m4.x + m4.y + m4.z + m4.w); float peint = 1.0 - (m4.x + m4.y + m4.z + m4.w); m3 *= vec3(peint);
+    float snow = m3.z, rock = m3.y * (1.0 - snow), sand = m3.x * (1.0 - snow) * (1.0 - rock), grass = clamp(peint - sand - rock - snow, 0.0, 1.0), hol = vMat.w;
     // Herbe : la couleur choisie, ramenée vers des verts naturels, avec des zones grasses, sèches et de la terre
     float gl = dot(uTc[1], vec3(0.22, 0.71, 0.07)); vec3 gr = mix(uTc[1], gl * vec3(1.12, 1.0, 0.36), 0.5) * 0.62;
     gr *= mix(vec3(1.42, 1.12, 0.78), vec3(0.72, 0.86, 0.62), smoothstep(0.32, 0.68, n1 + hol * 0.35));
@@ -1463,6 +1473,30 @@ vec3 mxGrain(vec2 p) {
       rc *= 0.45 + 0.55 * ro.y; rc = mix(rc, rc * vec3(0.72, 0.80, 0.52), smoothstep(0.55, 0.8, n2 + (normalize(vWN).y - 0.6) * 0.5) * 0.5 * (1.0 - sand));   // mousse et lichen sur le plat
       c = mix(c, rc, rock);
     }
+    float reliefP = 0.0;
+    if (m4.x > 0.01) {                                                                                                  // terre : mottes, petits cailloux, plaques humides
+      float mo = tF(P.xz * 1.7 + 8.0), fi = mix(0.5, tN(Q * 9.0) * 0.6 + tN(P.xz * 23.0) * 0.4, kF); vec3 ca = mxGrain(Q * 7.0) * smoothstep(0.075, 0.008, px); float pi = step(0.84, ca.y) * ca.x;
+      vec3 te = mix(vec3(0.115, 0.070, 0.040), vec3(0.235, 0.150, 0.088), clamp(mo * 0.75 + fi * 0.45 - 0.1, 0.0, 1.0)) * (0.82 + 0.36 * n1); te = mix(te, vec3(0.215, 0.165, 0.125) * (0.7 + 0.6 * ca.z), pi * 0.7);
+      c = mix(c, te, m4.x); reliefP += m4.x * (mo * 0.085 + fi * 0.022 + pi * 0.022);
+    }
+    if (m4.y > 0.01) {                                                                                                  // désert : sable ocre, rides et grandes ondes de vent
+      float g8 = mix(0.5, ocN(W * 26.0), gVis), wv8 = (ocN(W * 0.8) - 0.5) * 2.6 + (ocN(W * 0.21) - 0.5) * 3.4, f8 = fract(dot(W, vec2(0.74, 0.67)) * 5.2 + wv8), r8 = f8 < 0.72 ? f8 / 0.72 : (1.0 - f8) / 0.28; r8 = r8 * r8 * (3.0 - 2.0 * r8) * mVis;
+      float o8 = sin(dot(W, vec2(0.62, 0.78)) * 1.35 + ocN(W * 0.17) * 9.0) * 0.5 + 0.5;
+      vec3 de = mix(vec3(0.42, 0.165, 0.050), vec3(0.66, 0.315, 0.115), clamp(sv * 0.6 + g8 * 0.25 + o8 * 0.2, 0.0, 1.0)) * (0.92 + 0.16 * big) * (1.0 + (r8 - 0.5) * 0.16 * smoothstep(0.14, 0.02, px)) * (1.0 + (grain2 - 0.5) * 0.22);
+      c = mix(c, de, m4.y); reliefP += m4.y * (r8 * 0.010 + o8 * 0.045 * smoothstep(1.2, 0.2, px) + g8 * 0.0012 + mxGr); mxGlint = max(mxGlint, m4.y * step(0.988, ocH1(floor(W * 55.0))) * gVis);
+    }
+    if (m4.z > 0.01) {                                                                                                  // canyon : grès rouge en couches, coulées claires, éboulis sur le plat
+      vec3 k8 = mxRoche(P, normalize(vWN), kM, kF); float y8 = P.y * 1.15 + n1 * 3.0 + n2 * 0.8 + k8.x * 0.4, b8 = tN(vec2(y8 * 0.55, 3.1)) * 0.6 + tN(vec2(y8 * 1.9, 8.7)) * 0.4, l8 = mix(0.5, tN(vec2(y8 * 7.0, 1.3)), kM), plat8 = smoothstep(0.75, 0.95, normalize(vWN).y);
+      vec3 ro8 = mix(vec3(0.27, 0.085, 0.040), vec3(0.52, 0.205, 0.090), smoothstep(0.25, 0.60, b8)); ro8 = mix(ro8, vec3(0.70, 0.46, 0.29), smoothstep(0.60, 0.80, b8)); k8.y = mix(k8.y, 1.0, plat8); ro8 *= (0.72 + 0.56 * l8) * (0.55 + 0.45 * k8.y) * (0.80 + 0.45 * k8.x);
+      float co8 = tN(vec2(dot(P.xz, vec2(0.8, 0.6)) * 1.1, P.y * 0.05)); ro8 *= mix(1.0, 0.72, smoothstep(0.62, 0.85, co8) * (1.0 - plat8));
+      vec3 eb = mix(vec3(0.33, 0.125, 0.060), vec3(0.50, 0.235, 0.125), n3) * (0.75 + 0.5 * n4); ro8 = mix(ro8, eb, plat8 * smoothstep(0.35, 0.6, n2 + 0.12) * 0.85);
+      c = mix(c, ro8, m4.z); reliefP += m4.z * (k8.x * 0.26 + k8.y * 0.05 + l8 * 0.10 * (1.0 - plat8) + b8 * 0.08);
+    }
+    if (m4.w > 0.01) {                                                                                                  // gravier : trois tailles de cailloux
+      vec3 a8 = mxGrain(Q * 11.0), d8 = mxGrain(P.xz * 27.0 + 4.0); float v8 = smoothstep(0.09, 0.02, px), ba = step(0.35, a8.y) * a8.x, h8 = max(ba, d8.x * 0.55); vec3 t8 = ba > d8.x * 0.55 ? vec3(a8.z, a8.y, 0.0) : vec3(d8.z, d8.y, 0.0);
+      vec3 gv = mix(vec3(0.20, 0.185, 0.165), vec3(0.44, 0.415, 0.38), t8.x) * mix(vec3(1.0), vec3(1.10, 0.98, 0.86), step(0.6, t8.y)) * (0.35 + 0.75 * h8); gv = mix(vec3(0.265, 0.250, 0.225) * (0.85 + 0.3 * n3), gv, v8);
+      c = mix(c, gv, m4.w); reliefP += m4.w * h8 * 0.030 * v8;
+    }
     c *= 1.0 - 0.30 * clamp(hol, 0.0, 1.0) * (1.0 - snow);                                                                // creux : moins de ciel
     c = mix(c, uTc[3] * (0.90 + 0.10 * n2) * mix(vec3(1.0), vec3(0.86, 0.93, 1.06), clamp(hol, 0.0, 1.0)), snow);
     float seche = 1.0;
@@ -1506,7 +1540,7 @@ vec3 mxGrain(vec2 p) {
     }
     sandB += (rip * 0.007 + bosse * 0.045) * seche * seche;
     mxBump += sandB * sand * (1.0 - rock);
-    mxBump *= 1.0 - mxFilm * 0.8;
+    mxBump += reliefP; mxBump *= 1.0 - mxFilm * 0.8;
     diffuseColor.rgb = c;
   }`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  totalEmissiveRadiance += mxCaus * ombreNuage(vTW);')
@@ -1537,6 +1571,6 @@ vec3 mxGrain(vec2 p) {
     normal = normalize(mix(normalize(abs(det) * normal - grad), normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), mxFilm * 0.74));
   }`);
   };
-  mat.customProgramCacheKey = () => 'maxy-terrain-7';
+  mat.customProgramCacheKey = () => 'maxy-terrain-8';
   return mat;
 }

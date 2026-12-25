@@ -252,7 +252,7 @@
     W.canvas = document.createElement('canvas');
     W.canvas.className = 'sc3d-canvas';
     W.canvas.addEventListener('webglcontextrestored', () => { if (W.shadows) W.shadows.force(); });
-    Object.assign(W.canvas.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '1' });
+    Object.assign(W.canvas.style, { position: 'absolute', left: '0', top: '0', width: '100%', height: '100%', pointerEvents: 'none', zIndex: '1', background: '#000' });   // fond noir : le bord adouci des feuilles laisserait voir la page blanche derrière
     const box = stageBox();
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     box.appendChild(W.canvas);
@@ -527,10 +527,22 @@
     }
     return best;
   }
+  // Physique classique : on ne traverse pas les troncs et les rochers peints sur un terrain
+  let _tr = null;
+  function horsDesTroncs(obj, me) {
+    _tr = _tr || new core.THREE.Vector3(); const R = Math.min(me.max.x - me.min.x, me.max.z - me.min.z) / 2; let dx = 0, dz = 0;
+    for (const t of W.terrains) {
+      const P = t.userData.plantes; if (!P || !P.liste.length || !t.visible) continue; const l = P.troncs || (P.troncs = P.obstacles());
+      _tr.set((me.min.x + me.max.x) / 2, me.min.y, (me.min.z + me.max.z) / 2); t.worldToLocal(_tr); const s = t.scale.x || 1;
+      for (const o of l) { const x = _tr.x - o.x, z = _tr.z - o.z, d = o.r + R / s; if (x > d || x < -d || z > d || z < -d || _tr.y > o.y + o.h || _tr.y + (me.max.y - me.min.y) / s < o.y) continue; const q = Math.hypot(x, z); if (q < d && q > 1e-4) { dx += x / q * (d - q) * s; dz += z / q * (d - q) * s; } }
+    }
+    if (dx || dz) { obj.position.x += dx; obj.position.z += dz; me.min.x += dx; me.max.x += dx; me.min.z += dz; me.max.z += dz; }
+  }
   function groundOnTerrain(obj, body, blocked) {
     if (!W.terrains.size || W.terrains.has(obj)) return;
     const me = core.worldBox(obj);
     if (me.isEmpty()) return;
+    horsDesTroncs(obj, me);
     const cx = (me.min.x + me.max.x) / 2, cz = (me.min.z + me.max.z) / 2;
     let h = groundAt(cx, cz, obj);
     if (h == null) return;

@@ -12,6 +12,7 @@ import { AnimEditor, newClip } from './anim-editor.js';
 import { compileRattle, rattleApi, rtTemplate } from './rattle.js';
 import { MAXY_DTS, JSCONFIG, jsTemplate, pyTemplate } from './maxyjs-types.js';
 import { openSoundStudio } from './sound-studio.js';
+import { terrainPalette } from './terrain-paint.js';
 import { compileMaxyCode, originalLine, originOf, findImports, STDLIB } from './maxycode.js';
 
 hydrateIcons();
@@ -31,7 +32,7 @@ const S = {
   config: null, type: '2d', tree: [], base: '', scenePath: 'scenes/Main.scene', scene: null,
   sel: null, selAsset: null, mode: 'edit', paused: false, undo: [], redo: [], lastSnap: { key: '', t: 0 },
   models: new Map(), saved: new Map(), tabs: ['scene', 'ui', 'game'], active: 'scene', selUi: null, folder: 'assets',
-  folderOpen: new Set(['', 'assets', 'scripts', 'scenes']), collapsed: new Set(), closedComps: new Set(), sculpt: { tool: null, radius: 4, strength: 1 },
+  folderOpen: new Set(['', 'assets', 'scripts', 'scenes']), collapsed: new Set(), closedComps: new Set(), sculpt: { tool: null, radius: 8, strength: 1 },
   logs: [], levels: { log: true, warn: true, error: true }, collapse: false, clearOnPlay: true, problems: {}
 };
 let view = null, monaco = null, editor = null;
@@ -194,7 +195,7 @@ function uniqueName(name, exceptId) {
 
 // ---------------- Sélection ----------------
 function select(id, { fromView } = {}) {
-  if (S.sculpt.tool && id !== S.sel) setSculpt(null, false);
+  if (S.sculpt.tool && id !== S.sel) setSculpt(null);
   S.sel = id;
   S.selAsset = null;
   if (id) S.selUi = null;
@@ -239,7 +240,7 @@ async function createObject(kind, extra = {}, parent = null) {
     const label = { empty: 'Objet vide', light: 'Lumière', camera: 'Caméra', model: 'Modèle', terrain: 'Terrain', particles: 'Particules', water: 'Océan', tree: 'Arbre' }[kind] || core.SHAPE_NAMES[kind] || kind;
     const spawn = spawnPoint();
     if (kind === 'plane' || kind === 'model' || kind === 'tree' || kind === 'rock') spawn[1] = 0;
-    if (kind === 'terrain') { spawn[0] = 0; spawn[1] = 0; spawn[2] = 0; }
+    if (kind === 'terrain') { spawn[0] = 0; spawn[1] = S.scene.objects.some(o => o.kind === 'plane' && Math.abs(o.position[1]) < 0.03) ? 0.05 : 0; spawn[2] = 0; }
     def = core.defaultObject(kind, uniqueName(extra.name || label), Object.assign({ position: spawn }, extra));
     def.name = uniqueName(def.name);
     def.parent = parent;
@@ -256,7 +257,11 @@ async function createObject(kind, extra = {}, parent = null) {
     def = { id: core.newId(), name: uniqueName(extra.name || stem(costume) || 'Lutin'), kind: 'sprite', x: extra.x || 0, y: extra.y || 0, size: 100, direction: 90, visible: true, rotationStyle: 'all around', draggable: false, costumes: [costume], sounds: [], script: '' };
   }
   S.scene.objects.push(def);
+  // Un terrain ou une mer va avec un vrai ciel : il s'allume tout seul la première fois
+  const env = S.scene.environment, nu = S.type === '3d' && (kind === 'terrain' || kind === 'water') && env && !(env.nature && (env.nature.realistic || env.nature.choisi)) && !env.hdri;
+  if (nu) { env.nature = { ...core.defaultNature(), realistic: true }; view.setEnvironment(env); toast('Ciel réaliste activé : règle-le dans l\'Inspecteur de la scène.'); }
   await view.addObject(def);
+  if (kind === 'terrain' && view.orbit) { view.orbit.target.set(0, 2, 0); view.camera.position.set(0, 24, 52); }
   select(def.id);
   saveScene();
   status(`« ${def.name} » créé`);
@@ -341,6 +346,7 @@ function setPath(obj, path, value) {
 const getPath = (obj, path) => path.split('.').reduce((o, k) => o == null ? o : o[k], obj);
 function applyChange(target, path, value, how) {
   snapshot((target.id || 'env') + path);
+  if (path === 'nature.realistic' && target.nature) target.nature.choisi = true;
   setPath(target, path, value);
   if (how === 'transform') view.setTransform(target);
   else if (how === 'env' || how === 'env+insp') view.setEnvironment(S.scene.environment);
@@ -351,7 +357,7 @@ function applyChange(target, path, value, how) {
   else if (how === 'ui') uiEd.render();
   else if (how === 'ui+insp') { uiEd.render(); renderInsp(); }
   else if (how === 'uiName') { target.name = uniqueUiName(String(value).trim() || 'Élément', target.id); uiEd.render(); }
-  else if (how === 'terrainGen') { const t = target.terrain; if (path !== 'terrain.height' && path !== 'terrain.erosion') t.gen = 2; core.generateTerrain(t); view.updateObject(target); if (path === 'terrain.preset' || path === 'terrain.seed') renderInsp(); }
+  else if (how === 'terrainGen') { const t = target.terrain; if (path !== 'terrain.height' && path !== 'terrain.erosion') { t.gen = 2; t.paint = ''; const plat = t.preset === 'plat'; if (path === 'terrain.preset' && !!t.main !== plat) { t.main = plat; t.levels = plat ? { sand: -60, snow: 60 } : { sand: 0.4, snow: 24 }; } } core.generateTerrain(t); view.updateObject(target); if (path === 'terrain.preset' || path === 'terrain.seed') renderInsp(); }
   else if (how === 'particlePreset') { Object.assign(target.particles, core.particlePreset(value)); view.updateObject(target); renderInsp(); }
   if (how === 'rebuild+insp' || how === 'env+insp') renderInsp();
   if (path === 'active' || path === 'visible') renderHier();
@@ -493,6 +499,7 @@ const isMc = rel => /\.(mc|sc)$/i.test(rel || '');
 const scriptOptions = () => [['', '(aucun)'], ...filesBy(SCRIPT_EXT).map(f => [f, f])];
 
 function renderInsp() {
+  syncPalette();
   const box = $('#insp');
   if (!S.scene) { box.innerHTML = ''; return; }
   if (S.selAsset) return renderAssetInsp(box, S.selAsset);
@@ -546,8 +553,9 @@ function renderObj3D(box, o) {
   }
   if (o.kind === 'terrain') {
     const t = o.terrain, c = t.colors || {}, lv = t.levels || {};
-    const tools = [['raise', 'Lever'], ['lower', 'Abaisser'], ['smooth', 'Lisser'], ['flatten', 'Aplatir']];
-    html += comp('terrain', 'mountain', 'Terrain', `${lbl('Relief')}${selectF('terrain.preset', t.preset, core.TERRAIN_PRESETS)}
+    html += comp('terrain', 'mountain', 'Terrain', `<div class="full in-note">Peins ton terrain à la souris avec la palette de la vue Scène : relief, sable, herbe, terre, désert, canyon, arbres…</div>
+      <div class="full in-sub">Relief automatique</div>
+      ${lbl('Relief')}${selectF('terrain.preset', t.preset, core.TERRAIN_PRESETS)}
       ${lbl('Graine', 'terrain.seed', 0.2)}<div class="in-row2">${num('terrain.seed', t.seed, 1)}<button class="un-btn sm" data-act="terrainSeed" title="${t.preset === 'hasard' ? 'Un tout autre paysage' : 'Un autre relief du même type'}">${icon('refresh', 12)}Autre</button></div>${t.preset === 'hasard' ? `<div class="full in-note">Paysage tiré : ${esc((core.TERRAIN_PRESETS.find(p => p[0] === core.terrainKind(t)) || [0, ''])[1])}. Clique sur « Autre » pour en changer.</div>` : ''}
       ${lbl('Hauteur', 'terrain.height', 0.05)}${num('terrain.height', t.height, 0.5)}
       ${lbl('Taille', 'terrain.size', 0.2)}${num('terrain.size', t.size, 1)}
@@ -555,12 +563,7 @@ function renderObj3D(box, o) {
       ${lbl('Érosion', 'terrain.erosion', 0.01)}${num('terrain.erosion', t.erosion ?? (t.gen === 2 ? 0.5 : 0), 0.1)}
       ${t.gen === 2 ? lbl('Horizon') + check('terrain.horizon', t.horizon !== false, 'Le paysage continue au loin (décor)') : ''}
       ${lbl('Sol déformable')}${check('terrain.deformable', !!t.deformable, 'Le sable se creuse (traces, empreintes)')}
-      <div class="full in-note">Changer le relief, la graine ou la hauteur recrée le terrain (Ctrl+Z pour revenir en arrière).</div>
-      <div class="full in-sub">Sculpter</div>
-      <div class="full in-tools">${tools.map(([k, l]) => `<button class="un-btn sm${S.sculpt.tool === k ? ' on' : ''}" data-sculpt="${k}">${l}</button>`).join('')}</div>
-      ${lbl('Rayon')}<div class="in-row2"><input type="range" data-brush="radius" min="1" max="20" step="0.5" value="${S.sculpt.radius}"><span class="in-l" style="width:34px;text-align:right" data-bout="radius">${fmt(S.sculpt.radius)}</span></div>
-      ${lbl('Force')}<div class="in-row2"><input type="range" data-brush="strength" min="0.1" max="3" step="0.1" value="${S.sculpt.strength}"><span class="in-l" style="width:34px;text-align:right" data-bout="strength">${fmt(S.sculpt.strength)}</span></div>
-      <div class="full in-note">${S.sculpt.tool ? 'Clique et glisse sur le terrain dans la vue Scène. Échap pour arrêter de sculpter.' : 'Choisis un outil, puis peins le relief dans la vue Scène.'}</div>
+      <div class="full in-note">Changer le relief ou la graine recrée le terrain et efface la peinture (Ctrl+Z pour revenir en arrière).</div>
       <div class="full in-sub">Couleurs</div>
       ${lbl('Sable')}${color('terrain.colors.sand', c.sand)}${lbl('Herbe')}${color('terrain.colors.grass', c.grass)}
       ${lbl('Roche')}${color('terrain.colors.rock', c.rock)}${lbl('Neige')}${color('terrain.colors.snow', c.snow)}
@@ -645,12 +648,6 @@ function renderObj3D(box, o) {
   box.innerHTML = html;
   bindInsp(box, o, k => /^(position|rotation|scale)\./.test(k) ? 'transform' : k === 'name' ? 'name' : (k === 'kind' || k === 'light.type' || k === 'model' || k === 'mesh.normalMap') ? 'rebuild+insp'
     : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'particles.preset' ? 'particlePreset' : 'rebuild');
-  box.querySelectorAll('[data-sculpt]').forEach(b => b.onclick = () => setSculpt(S.sculpt.tool === b.dataset.sculpt ? null : b.dataset.sculpt));
-  box.querySelectorAll('[data-brush]').forEach(r => r.oninput = () => {
-    S.sculpt[r.dataset.brush] = +r.value;
-    box.querySelector(`[data-bout="${r.dataset.brush}"]`).textContent = fmt(+r.value);
-    if (S.sculpt.tool) view.setSculpt({ ...S.sculpt });
-  });
 }
 function renderSprite(box, o) {
   const thumbs = (list, kind) => `<div class="full in-list">${list.map((rel, i) => `<div class="in-item">${kind === 'image' ? `<img src="${esc(resolveUrl(rel))}" alt="">` : `<span style="flex:none;color:#ff9f6b">${icon('volume', 18)}</span>`}<span title="${esc(rel)}">${esc(base(rel))}</span>
@@ -2022,11 +2019,24 @@ async function addAnimTo(o) {
 }
 
 // ---------------- Sculpture du terrain ----------------
-function setSculpt(tool, render = true) {
+let palette = null;
+/** Ce que la palette demande à la vue : l'herbe haute et les fleurs sont des couches du sol, le reste des plantes est posé une par une. */
+function brushFor() { const b = S.sculpt; return b.tool ? { ...b, mode: ['hautes', 'fleurs'].includes(b.tool) ? 'sol' : b.mode } : null; }
+function setSculpt(tool) {
   S.sculpt.tool = tool || null;
-  if (view && view.setSculpt) view.setSculpt(tool ? { ...S.sculpt } : null);
-  if (tool) { activateTab('scene'); status('Sculpture : clique et glisse sur le terrain. Échap pour arrêter.'); }
-  if (render) renderInsp();
+  if (view && view.setSculpt) view.setSculpt(brushFor());
+  if (tool) activateTab('scene');
+  if (palette) palette.dessine();
+}
+/** Montre la palette de peinture quand un terrain est sélectionné. */
+function syncPalette() {
+  const o = S.type === '3d' && S.mode === 'edit' && S.scene && S.scene.objects.find(x => x.id === S.sel), on = !!(o && o.kind === 'terrain');
+  if (!palette && !on) return;
+  palette = palette || terrainPalette({ hote: $('#sceneCanvas'), icon, etat: S.sculpt, quand: {
+    outil: () => setSculpt(S.sculpt.tool), reglage: () => { if (S.sculpt.tool && view.setSculpt) view.setSculpt(brushFor()); },
+    remplir: m => { const t = S.scene.objects.find(x => x.id === S.sel); if (!t || !t.terrain) return; snapshot(); core.fillTerrain(t.terrain, m); view.updateObject(t); saveScene(); }
+  } });
+  palette.montre(on);
 }
 
 // ---------------- Débogueur : points d'arrêt, pas à pas, variables, profileur ----------------
@@ -2482,6 +2492,7 @@ const typing = e => { const t = e.target; return t && (t.tagName === 'INPUT' || 
 window.addEventListener('keydown', e => {
   if ($('#modalBack').classList.contains('show')) return;
   if (e.key === 'Escape' && S.sculpt.tool) { e.preventDefault(); setSculpt(null); return; }
+  if (S.sculpt.tool && !typing(e) && !e.ctrlKey && (e.key === '[' || e.key === ']') && palette) { e.preventDefault(); palette.rayon(e.key === ']' ? 1.2 : 1 / 1.2); return; }
   if (e.key === 'F3' && !typing(e)) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) toggleProfiler(); return; }
   if (e.key === 'F5' && !e.ctrlKey) { e.preventDefault(); e.stopPropagation(); if (S.mode === 'edit') play(true); return; }
   if (e.key === 'F8' && DBG.resume) { e.preventDefault(); e.stopPropagation(); debugContinue(false); return; }

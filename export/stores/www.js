@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 // Tous les modules du moteur (sc3d-core importe sc3d-nature, maxyjs importe maxynet) : un oubli empêche le jeu de démarrer
-const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-terrain.js', 'sc3d-fx.js', 'sc3d-marks.js', 'sc3d-weather.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-fft.js', 'sc3d-nuages.js', 'sc3d-ciel.js', 'sc3d-air.js', 'sc3d-pick.js', 'sc3d-bvh-worker.js', 'sc3d-shadows.js', 'sc3d-free.js', 'sc3d-batch.js', 'sc3d-lod.js', 'sc3d-lod-worker.js', 'meshopt-simplifier.js', 'sc3d-cascades.js', 'sc3d-ktx2.js', 'sc3d-grid.js', 'sc3d-rapier.js', 'sc3d-nav.js', 'sc3d-post.js', 'sc3d-ext.js', 'sc2d.js', 'sc2d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxywasm.js', 'maxycs.js', 'maxynet.js'];
+const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-terrain.js', 'sc3d-fx.js', 'sc3d-marks.js', 'sc3d-weather.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-fft.js', 'sc3d-nuages.js', 'sc3d-ciel.js', 'sc3d-air.js', 'sc3d-peinture.js', 'sc3d-plantes.js', 'sc3d-pick.js', 'sc3d-bvh-worker.js', 'sc3d-shadows.js', 'sc3d-free.js', 'sc3d-batch.js', 'sc3d-lod.js', 'sc3d-lod-worker.js', 'meshopt-simplifier.js', 'sc3d-cascades.js', 'sc3d-ktx2.js', 'sc3d-grid.js', 'sc3d-rapier.js', 'sc3d-nav.js', 'sc3d-post.js', 'sc3d-ext.js', 'sc2d.js', 'sc2d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxywasm.js', 'maxycs.js', 'maxynet.js'];
 const IGNORE = r => /\.(sb3|cpp|hpp|h|cs)$/i.test(r) || /^(types\/|jsconfig\.json$|exports?\/)/.test(r) || /(^|\/)(\.|Thumbs\.db$)/.test(r);
 
 /**
