@@ -354,7 +354,7 @@ function applyChange(target, path, value, how) {
   setPath(target, path, value);
   if (how === 'transform') view.setTransform(target);
   else if (how === 'env' || how === 'env+insp') view.setEnvironment(S.scene.environment);
-  else if (how === 'rebuild' || how === 'rebuild+insp') view.updateObject(target);
+  else if (how === 'rebuild' || how === 'rebuild+insp') { view.updateObject(target); const e = target.kind === 'water' && document.querySelector('[data-k="water.state"]'); if (e) e.value = core.seaState(target.water); }
   else if (how === 'name') { target.name = uniqueName(String(value).trim() || 'Objet', target.id); view.updateObject(target); renderHier(); }
   else if (how === 'draw') view.updateObject(target);
   else if (how === 'draw+insp') { view.updateObject(target); renderInsp(); }
@@ -362,6 +362,7 @@ function applyChange(target, path, value, how) {
   else if (how === 'ui+insp') { uiEd.render(); renderInsp(); }
   else if (how === 'uiName') { target.name = uniqueUiName(String(value).trim() || 'Élément', target.id); uiEd.render(); }
   else if (how === 'terrainGen') { const t = target.terrain; if (path !== 'terrain.height' && path !== 'terrain.erosion') { t.gen = 2; t.paint = ''; const plat = t.preset === 'plat'; if (path === 'terrain.preset' && !!t.main !== plat) { t.main = plat; t.levels = plat ? { sand: -60, snow: 60 } : { sand: 0.4, snow: 24 }; } } core.generateTerrain(t); view.updateObject(target); if (path === 'terrain.preset' || path === 'terrain.seed') renderInsp(); }
+  else if (how === 'seaState') { delete target.water.state; Object.assign(target.water, core.SEA_STATES[value] || {}); view.updateObject(target); renderInsp(); }
   else if (how === 'particlePreset') { Object.assign(target.particles, core.particlePreset(value)); view.updateObject(target); renderInsp(); }
   if (how === 'rebuild+insp' || how === 'env+insp') renderInsp();
   if (path === 'active' || path === 'visible') renderHier();
@@ -456,7 +457,7 @@ function createItems(parent = null) {
     { label: 'Rocher (galet ou cassé)', ic: 'sphere', fn: () => createObject('rock', { name: 'Rocher', rock: { ...core.defaultRock(), seed: 1 + Math.floor(Math.random() * 9999) } }) },
     { label: 'Arbre (généré)', ic: 'tree', fn: () => createObject('tree', { tree: { ...core.defaultTree(), seed: 1 + Math.floor(Math.random() * 9999) } }, parent) },
     { label: 'Océan (vagues réalistes)', ic: 'globe', fn: () => createObject('water', { name: 'Océan', water: core.defaultWater() }, parent) },
-    { label: 'Lac (eau calme)', ic: 'globe', fn: () => createObject('water', { name: 'Lac', water: { ...core.defaultWater(), size: 60, height: 0.12, length: 9, choppiness: 0.2, deep: '#14404a', shallow: '#2f7d6e', horizon: false } }, parent) },
+    { label: 'Lac (eau calme)', ic: 'globe', fn: () => createObject('water', { name: 'Lac', water: { ...core.defaultWater(), size: 60, height: 0.05, length: 9, choppiness: 0.2, deep: '#14404a', shallow: '#2f7d6e', horizon: false } }, parent) },
     '-', 'Particules', ...Object.entries(core.PARTICLE_NAMES).map(([k, l]) => ({ label: l, ic: 'sparkles', fn: () => {
       const extra = { name: l, particles: core.particlePreset(k) };
       if (k === 'pluie' || k === 'neige') { const p = spawnPoint(); p[1] = 10; extra.position = p; }
@@ -596,12 +597,14 @@ function renderObj3D(box, o) {
     html += comp('water', 'globe', 'Eau', `${lbl('Taille (m)', 'water.size', 1)}${num('water.size', w.size, 10)}
       ${lbl('Détail')}${selectF('water.detail', 'ultra', [['ultra', 'Realistic Water']])}
       <div class="full in-sub">Vagues</div>
+      ${lbl('État de la mer')}${selectF('water.state', core.seaState(w), [['', '(personnalisé)'], ...Object.entries(core.SEA_NAMES)])}
       ${lbl('Vagues')}${check('water.waves', w.waves !== false, 'Activées')}
       ${lbl('Hauteur (m)', 'water.height', 0.02)}${num('water.height', w.height, 0.1)}
       ${lbl('Longueur (m)', 'water.length', 0.2)}${num('water.length', w.length, 1)}
       ${lbl('Vitesse')}${range('water.speed', w.speed, 0.1, 3, 0.05)}
       ${lbl('Direction (°)')}${range('water.direction', w.direction, 0, 360, 1)}
       ${lbl('Crêtes pointues')}${range('water.choppiness', w.choppiness, 0, 1, 0.01)}
+      ${lbl('Rides du vent')}${range('water.ripples', w.ripples ?? 1, 0, 1, 0.01)}
       <div class="full in-sub">Aspect</div>
       ${lbl('Eau profonde')}${color('water.deep', w.deep)}${lbl('Crêtes')}${color('water.shallow', w.shallow)}
       ${lbl('Opacité')}${range('water.opacity', w.opacity, 0.3, 1, 0.01)}
@@ -651,7 +654,7 @@ function renderObj3D(box, o) {
   html += `<div class="in-add"><button class="un-btn" data-act="addComp">${icon('plus', 13)}Ajouter un composant</button></div>`;
   box.innerHTML = html;
   bindInsp(box, o, k => /^(position|rotation|scale)\./.test(k) ? 'transform' : k === 'name' ? 'name' : (k === 'kind' || k === 'light.type' || k === 'model' || k === 'mesh.normalMap') ? 'rebuild+insp'
-    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'particles.preset' ? 'particlePreset' : 'rebuild');
+    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'particles.preset' ? 'particlePreset' : k === 'water.state' ? 'seaState' : 'rebuild');
 }
 function renderSprite(box, o) {
   const thumbs = (list, kind) => `<div class="full in-list">${list.map((rel, i) => `<div class="in-item">${kind === 'image' ? `<img src="${esc(resolveUrl(rel))}" alt="">` : `<span style="flex:none;color:#ff9f6b">${icon('volume', 18)}</span>`}<span title="${esc(rel)}">${esc(base(rel))}</span>

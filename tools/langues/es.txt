@@ -1680,3 +1680,10 @@
 1679|«{0}» está en los assets: detén el juego para colocarlo.
 1680|Un cofre del tesoro de madera con herrajes de oro
 1681|Conecta un asistente de IA: podrá leer y modificar tu proyecto, añadir objetos, ejecutar el juego y verlo. Usa tu propia cuenta.
+1682|Estado del mar
+1683|Espejo
+1684|En calma
+1685|Olas pequeñas
+1686|Agitado
+1687|Tormenta
+1688|Rizos del viento

@@ -1680,3 +1680,10 @@
 1679|„{0}” az assetek között van: állítsd le a játékot az elhelyezéshez.
 1680|Fából készült kincsesláda arany vasalatokkal
 1681|Csatlakoztass egy MI-asszisztenst: olvashatja és módosíthatja a projektedet, objektumokat adhat hozzá, elindíthatja a játékot és láthatja is. A saját fiókodat használja.
+1682|A tenger állapota
+1683|Tükörsima
+1684|Nyugodt
+1685|Kis hullámok
+1686|Zajló
+1687|Vihar
+1688|Szélfodrok

@@ -569,7 +569,12 @@
     const box = core.worldBox(obj);
     if (box.isEmpty()) return;
     const h = Math.max(0.2, box.max.y - box.min.y);
-    const sub = Math.max(0, Math.min(1, (hit.height - box.min.y) / h));
+    // Une coque repose sur toute sa surface : on prend l'eau sous son centre et vers ses quatre bords, pas une seule ride
+    let eau = hit.height; const lx = (box.max.x - box.min.x) * 0.35, lz = (box.max.z - box.min.z) * 0.35;
+    if (lx + lz > 0.7) { let n = 1; for (const [a, b] of [[lx, 0], [-lx, 0], [0, lz], [0, -lz]]) { const q = core.waterAt(W.world, p.x + a, p.z + b); if (q) { eau += q.height; n++; } } eau /= n; }
+    const sub = Math.max(0, Math.min(1, (eau - box.min.y) / h));
+    // vitesse à laquelle l'eau monte ou descend sous l'objet : il la suit en douceur au lieu de sautiller
+    const w0 = obj.userData.eau, dv = w0 && sub > 0 ? (eau - w0.y) / Math.max(dt, 1e-3) : 0, ve = w0 && Math.abs(dv) < 6 ? w0.v + (dv - w0.v) * Math.min(1, dt * 12) : 0; obj.userData.eau = { y: eau, v: ve };
     const wasIn = obj.userData.inWater;
     obj.userData.inWater = sub > 0;
     // option « Au lancement » décochée : pas d'éclaboussure pour les objets posés au-dessus de l'eau qui y tombent au démarrage
@@ -580,9 +585,11 @@
     if (def.reactive !== false && sub > 0 && sub < 1 && mv > 0.012 && mv < 4) core.disturb(W.world, p.x, p.z, Math.max(0.35, (box.max.x - box.min.x + box.max.z - box.min.z) * 0.22), Math.min(0.3, (mv / Math.max(dt, 1e-3)) * 0.05), false, wp.x, wp.z);
     if (wp) wp.copy(p); else obj.userData.wPrev = p.clone();
     if (sub <= 0 || def.floating === false) return;
-    body.v.y += W.gravity * body.gravity * sub * 2.1 * dt;
+    // Un objet large et plat (barque, radeau, planche) déplace plus d'eau : il flotte plus haut, sans se remplir
+    const large = Math.min(1, Math.max(0, Math.min(lx, lz) / 0.35 / h - 0.8) / 0.7);
+    body.v.y += W.gravity * body.gravity * sub * (2.1 + 2.1 * large) * dt;
     const k = Math.max(0, 1 - 1.6 * sub * dt);
-    body.v.x *= k; body.v.y *= Math.max(0, 1 - 4.5 * sub * dt); body.v.z *= k;
+    body.v.x *= k; body.v.y = ve + (body.v.y - ve) * Math.max(0, 1 - 6 * sub * dt); body.v.z *= k;
     if (sub > 0.15) body.grounded = true;
   }
   // ---------- Marcher vers un but en contournant les obstacles (sc3d-nav.js) ----------

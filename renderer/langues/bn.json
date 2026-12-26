@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"প্রকল্পে যোগ হয়েছে: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” অ্যাসেটে আছে: বসাতে গেম থামান।",
 "Un coffre au trésor en bois avec des ferrures en or":"সোনার কারুকাজ করা কাঠের গুপ্তধনের সিন্দুক",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"একটি এআই সহকারী যুক্ত করো: এটি তোমার প্রকল্প পড়তে ও বদলাতে, বস্তু যোগ করতে, গেম চালাতে ও দেখতে পারবে। এটি তোমার নিজের অ্যাকাউন্ট ব্যবহার করে।"}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"একটি এআই সহকারী যুক্ত করো: এটি তোমার প্রকল্প পড়তে ও বদলাতে, বস্তু যোগ করতে, গেম চালাতে ও দেখতে পারবে। এটি তোমার নিজের অ্যাকাউন্ট ব্যবহার করে।",
+"État de la mer":"সমুদ্রের অবস্থা",
+"Miroir":"আয়না",
+"Calme":"শান্ত",
+"Petites vagues":"ছোট ঢেউ",
+"Agitée":"উত্তাল",
+"Tempête":"ঝড়",
+"Rides du vent":"বাতাসের মৃদু ঢেউ"}}

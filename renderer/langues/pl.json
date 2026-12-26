@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Dodano do projektu: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"„{0}” jest w zasobach: zatrzymaj grę, aby go postawić.",
 "Un coffre au trésor en bois avec des ferrures en or":"Drewniana skrzynia ze skarbem i złotymi okuciami",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Połącz asystenta AI: może czytać i zmieniać twój projekt, dodawać obiekty, uruchamiać grę i ją widzieć. Korzysta z twojego własnego konta."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Połącz asystenta AI: może czytać i zmieniać twój projekt, dodawać obiekty, uruchamiać grę i ją widzieć. Korzysta z twojego własnego konta.",
+"État de la mer":"Stan morza",
+"Miroir":"Lustro",
+"Calme":"Spokojne",
+"Petites vagues":"Małe fale",
+"Agitée":"Wzburzone",
+"Tempête":"Sztorm",
+"Rides du vent":"Zmarszczki od wiatru"}}

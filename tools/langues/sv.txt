@@ -1680,3 +1680,10 @@
 1679|”{0}” finns bland assets: stoppa spelet för att placera den.
 1680|En skattkista av trä med guldbeslag
 1681|Anslut en AI-assistent: den kan läsa och ändra ditt projekt, lägga till objekt, köra spelet och se det. Den använder ditt eget konto.
+1682|Sjögång
+1683|Spegelblank
+1684|Lugn
+1685|Små vågor
+1686|Grov
+1687|Storm
+1688|Vindkrusningar

@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Đã thêm vào dự án: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” nằm trong tài nguyên: dừng trò chơi để đặt nó.",
 "Un coffre au trésor en bois avec des ferrures en or":"Rương kho báu bằng gỗ viền vàng",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Kết nối một trợ lý AI: nó có thể đọc và sửa dự án của bạn, thêm đối tượng, chạy trò chơi và nhìn thấy trò chơi. Nó dùng tài khoản của chính bạn."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Kết nối một trợ lý AI: nó có thể đọc và sửa dự án của bạn, thêm đối tượng, chạy trò chơi và nhìn thấy trò chơi. Nó dùng tài khoản của chính bạn.",
+"État de la mer":"Tình trạng biển",
+"Miroir":"Phẳng như gương",
+"Calme":"Êm",
+"Petites vagues":"Sóng nhỏ",
+"Agitée":"Động",
+"Tempête":"Bão",
+"Rides du vent":"Gợn sóng do gió"}}

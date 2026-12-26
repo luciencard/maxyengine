@@ -1680,3 +1680,10 @@
 1679|„{0}“ je v assetech: zastav hru, abys ho umístil.
 1680|Dřevěná truhla s pokladem a zlatým kováním
 1681|Připoj asistenta AI: může číst a upravovat tvůj projekt, přidávat objekty, spouštět hru a vidět ji. Používá tvůj vlastní účet.
+1682|Stav moře
+1683|Zrcadlo
+1684|Klidné
+1685|Malé vlny
+1686|Rozbouřené
+1687|Bouře
+1688|Vlnky od větru

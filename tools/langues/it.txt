@@ -1680,3 +1680,10 @@
 1679|«{0}» è negli asset: ferma il gioco per posizionarlo.
 1680|Un forziere di legno con finiture d'oro
 1681|Collega un assistente IA: potrà leggere e modificare il tuo progetto, aggiungere oggetti, avviare il gioco e vederlo. Usa il tuo account.
+1682|Stato del mare
+1683|Specchio
+1684|Calmo
+1685|Piccole onde
+1686|Agitato
+1687|Tempesta
+1688|Increspature del vento

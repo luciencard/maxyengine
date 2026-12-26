@@ -1680,3 +1680,10 @@
 1679|„{0}” este în resurse: oprește jocul ca să îl plasezi.
 1680|Un cufăr cu comori din lemn, cu feronerie de aur
 1681|Conectează un asistent AI: poate citi și modifica proiectul tău, poate adăuga obiecte, poate porni jocul și îl poate vedea. Folosește propriul tău cont.
+1682|Starea mării
+1683|Oglindă
+1684|Calmă
+1685|Valuri mici
+1686|Agitată
+1687|Furtună
+1688|Încrețituri de vânt

@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"เพิ่มลงโปรเจกต์แล้ว: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” อยู่ในแอสเซต: หยุดเกมเพื่อวาง",
 "Un coffre au trésor en bois avec des ferrures en or":"หีบสมบัติไม้ประดับทอง",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"เชื่อมต่อผู้ช่วย AI: มันอ่านและแก้ไขโปรเจกต์ของคุณ เพิ่มวัตถุ รันเกม และมองเห็นเกมได้ โดยใช้บัญชีของคุณเอง"}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"เชื่อมต่อผู้ช่วย AI: มันอ่านและแก้ไขโปรเจกต์ของคุณ เพิ่มวัตถุ รันเกม และมองเห็นเกมได้ โดยใช้บัญชีของคุณเอง",
+"État de la mer":"สภาพทะเล",
+"Miroir":"เรียบเหมือนกระจก",
+"Calme":"สงบ",
+"Petites vagues":"คลื่นเล็ก",
+"Agitée":"คลื่นแรง",
+"Tempête":"พายุ",
+"Rides du vent":"ระลอกคลื่นลม"}}

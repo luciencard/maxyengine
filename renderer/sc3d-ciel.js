@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 
 const MOBILE = typeof navigator !== 'undefined' && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-export const COTE = MOBILE ? 192 : 384, COUCHE = 30;      // COUCHE : calque réservé aux objets du ciel qui se reflètent
+export const COTE = MOBILE ? 192 : 512, COUCHE = 30;      // COUCHE : calque réservé aux objets du ciel qui se reflètent
 const ORDRE = [2, 0, 4, 1, 5];      // haut, puis les quatre côtés (le bas ne sert pas)
 const PLEIN = 'in vec3 position; void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
@@ -12,7 +12,23 @@ export const cielUniforms = () => ({ uCiel: { value: null }, uCielOn: { value: 0
 /** Couleur du ciel dans la direction R (monde) ; ect : étendue du reflet, en radians. */
 export const GLSL_CIEL = /* glsl */`
 uniform samplerCube uCiel; uniform float uCielOn;
-vec3 cielVers(vec3 R, float ect) { return textureLod(uCiel, R, clamp(log2(max(1.0, ect * ${(COTE / (Math.PI / 2)).toFixed(1)})), 0.0, ${MOBILE ? '5.0' : '6.0'})).rgb; }`;
+// Eau lisse : lecture très adoucie (B-spline) dans la face du cube, pour que le bord des nuages reflétés ne montre aucun carreau
+vec3 cielNet(vec3 R) {
+  vec3 a = abs(R), n, u, v; float m;
+  if (a.x >= a.y && a.x >= a.z) { m = a.x; n = vec3(sign(R.x), 0.0, 0.0); u = vec3(0.0, 0.0, 1.0); v = vec3(0.0, 1.0, 0.0); }
+  else if (a.y >= a.z) { m = a.y; n = vec3(0.0, sign(R.y), 0.0); u = vec3(1.0, 0.0, 0.0); v = vec3(0.0, 0.0, 1.0); }
+  else { m = a.z; n = vec3(0.0, 0.0, sign(R.z)); u = vec3(1.0, 0.0, 0.0); v = vec3(0.0, 1.0, 0.0); }
+  vec2 tc = (vec2(dot(R, u), dot(R, v)) / m * 0.5 + 0.5) * ${COTE}.0 - 0.5, b = floor(tc), f = tc - b, f2 = f * f, f3 = f2 * f, o = 1.0 - f;
+  vec2 w0 = o * o * o / 6.0, w1 = (3.0 * f3 - 6.0 * f2 + 4.0) / 6.0, w3 = f3 / 6.0, g0 = w0 + w1, g1 = 1.0 - g0, w2 = g1 - w3;
+  vec2 h0 = (b - 0.5 + w1 / g0) / ${COTE / 2}.0 - 1.0, h1 = (b + 1.5 + w3 / g1) / ${COTE / 2}.0 - 1.0;
+  return mix(mix(textureLod(uCiel, n + u * h1.x + v * h1.y, 0.0).rgb, textureLod(uCiel, n + u * h0.x + v * h1.y, 0.0).rgb, g0.x),
+    mix(textureLod(uCiel, n + u * h1.x + v * h0.y, 0.0).rgb, textureLod(uCiel, n + u * h0.x + v * h0.y, 0.0).rgb, g0.x), g0.y);
+}
+vec3 cielVers(vec3 R, float ect) {
+  float l = log2(max(1.0, ect * ${(COTE / (Math.PI / 2)).toFixed(1)}));
+  if (l < 1.0) return mix(cielNet(R), textureLod(uCiel, R, 1.0).rgb, l);
+  return textureLod(uCiel, R, min(l, ${MOBILE ? '5.0' : '6.0'})).rgb;
+}`;
 
 function creer() {
   const opt = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, generateMipmaps: false };

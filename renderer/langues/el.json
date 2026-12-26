@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Προστέθηκε στο έργο: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"Το «{0}» είναι στα assets: σταμάτησε το παιχνίδι για να το τοποθετήσεις.",
 "Un coffre au trésor en bois avec des ferrures en or":"Ένα ξύλινο σεντούκι θησαυρού με χρυσά ελάσματα",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Σύνδεσε έναν βοηθό ΤΝ: μπορεί να διαβάζει και να αλλάζει το έργο σου, να προσθέτει αντικείμενα, να εκκινεί το παιχνίδι και να το βλέπει. Χρησιμοποιεί τον δικό σου λογαριασμό."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Σύνδεσε έναν βοηθό ΤΝ: μπορεί να διαβάζει και να αλλάζει το έργο σου, να προσθέτει αντικείμενα, να εκκινεί το παιχνίδι και να το βλέπει. Χρησιμοποιεί τον δικό σου λογαριασμό.",
+"État de la mer":"Κατάσταση θάλασσας",
+"Miroir":"Καθρέφτης",
+"Calme":"Ήρεμη",
+"Petites vagues":"Μικρά κύματα",
+"Agitée":"Ταραγμένη",
+"Tempête":"Καταιγίδα",
+"Rides du vent":"Ρυτιδισμοί ανέμου"}}

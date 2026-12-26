@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Přidáno do projektu: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"„{0}“ je v assetech: zastav hru, abys ho umístil.",
 "Un coffre au trésor en bois avec des ferrures en or":"Dřevěná truhla s pokladem a zlatým kováním",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Připoj asistenta AI: může číst a upravovat tvůj projekt, přidávat objekty, spouštět hru a vidět ji. Používá tvůj vlastní účet."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Připoj asistenta AI: může číst a upravovat tvůj projekt, přidávat objekty, spouštět hru a vidět ji. Používá tvůj vlastní účet.",
+"État de la mer":"Stav moře",
+"Miroir":"Zrcadlo",
+"Calme":"Klidné",
+"Petites vagues":"Malé vlny",
+"Agitée":"Rozbouřené",
+"Tempête":"Bouře",
+"Rides du vent":"Vlnky od větru"}}

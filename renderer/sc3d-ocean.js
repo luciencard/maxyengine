@@ -14,7 +14,7 @@ export function oceanUniforms() {
     ocOm: { value: new THREE.Vector4() }, ocAmp: { value: new THREE.Vector4() }, ...fftUniforms(),
     ocTer: { value: null }, ocTerOn: { value: 0 }, ocTerInv: { value: new THREE.Matrix4() }, ocTerInfo: { value: new THREE.Vector4(60, 96, 0, 1) },
     ocLight: { value: new THREE.Vector3(1.6, 1.55, 1.45) }, ocLDir: { value: new THREE.Vector3(0.3, 0.8, 0.4).normalize() }, ocRain: { value: 0 },
-    ocSig: { value: new THREE.Vector3(0.468, 0.083, 0.054) }
+    ocSig: { value: new THREE.Vector3(0.468, 0.083, 0.054) }, ocCalme: { value: 0 }
   };
 }
 
@@ -22,7 +22,9 @@ export function oceanUniforms() {
 export function oceanSetup(st, shore, origin) {
   const w = st.def, u = st.uniforms, f = st.factor || 1, wind = st.wind || { speed: 5.2, dir: 0 };
   const H = w.waves === false ? 0 : Math.max(0, +w.height || 0) * f, L = Math.max(2, +w.length || 36);
-  const swell = Math.pow(H / 1.2, 0.7), ws = Math.max(0, wind.speed), boost = 0.58 + Math.min(1.45, ws * 0.064), amp = swell * boost;
+  // Sous 60 cm, la mer se calme vraiment : la houle suit la hauteur réglée, et les rides du vent s'effacent avec elle (à 0 : un miroir)
+  const swell = H < 0.6 ? 0.6156 * Math.pow(H / 0.6, 1.3) : Math.pow(H / 1.2, 0.7), ws = Math.max(0, wind.speed), boost = 0.58 + Math.min(1.45, ws * 0.064), amp = swell * boost;
+  const rides = Math.max(0.03, Math.min(1, H) * Math.max(0, Math.min(1, w.ripples == null ? 1 : +w.ripples || 0)));
   const chop = 0.3 + Math.max(0, Math.min(1, +w.choppiness || 0)) * 1.36, om = Math.sqrt(36 / L);
   const O = { swell, amp, chop, ws, speed: +w.speed || 1, run: (0.14 + 0.38 * amp) * (0.75 + 0.25 * Math.min(1.8, ws * 0.08)) * Math.min(1, swell * 2.5) };
   // Axe de la côte (moyenne autour du rivage) ; sans côte, la houle suit la direction réglée
@@ -33,10 +35,10 @@ export function oceanSetup(st, shore, origin) {
   // Au large : houle vers la côte (ou la direction réglée), et mer du vent
   const k0 = shore && shore.off ? 0.55 : 1; let hx = -off[0] * (1 - k0) + user[0] * k0, hz = -off[1] * (1 - k0) + user[1] * k0; const hl = Math.hypot(hx, hz);
   if (hl < 0.2) { hx = user[0]; hz = user[1]; } else { hx /= hl; hz /= hl; }
-  O.spectre = spectre({ hs: 1.28 * amp, longueur: L, houle: [hx, hz], vent: [Math.sin(wind.dir), Math.cos(wind.dir)], vitesse: ws, force: swell, chop });
+  O.spectre = spectre({ hs: 1.28 * amp, longueur: L, houle: [hx, hz], vent: [Math.sin(wind.dir), Math.cos(wind.dir)], vitesse: ws, force: swell, rides, chop });
   O.wd = [Math.sin(wind.dir), Math.cos(wind.dir)];
   st.oc = O;
-  u.ocSwell.value = swell; u.ocChop.value = chop; u.ocRun.value = O.run; u.ocWind.value.set(O.wd[0], O.wd[1], ws);
+  u.ocCalme.value = 1 - ss(0.15, 0.95, rides); u.ocSwell.value = swell; u.ocChop.value = chop; u.ocRun.value = O.run; u.ocWind.value.set(O.wd[0], O.wd[1], ws);
   u.ocAlong.value.set(T[0], T[1], O.al0); u.ocOrig.value.set(origin.x, origin.z);
   u.ocOm.value.set(...O.om); u.ocAmp.value.set(...O.a);
 }

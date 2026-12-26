@@ -1680,3 +1680,10 @@
 1679|“{0}” varlıklarda: yerleştirmek için oyunu durdur.
 1680|Altın kaplamalı ahşap bir hazine sandığı
 1681|Bir yapay zekâ asistanı bağla: projeni okuyup değiştirebilir, nesne ekleyebilir, oyunu çalıştırıp görebilir. Kendi hesabını kullanır.
+1682|Deniz durumu
+1683|Ayna gibi
+1684|Sakin
+1685|Küçük dalgalar
+1686|Dalgalı
+1687|Fırtına
+1688|Rüzgâr kırışıkları

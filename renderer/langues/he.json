@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"נוסף לפרויקט: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"״{0}״ נמצא בנכסים: עצרו את המשחק כדי להציב אותו.",
 "Un coffre au trésor en bois avec des ferrures en or":"תיבת אוצר מעץ עם פרזול זהב",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"חבר עוזר בינה מלאכותית: הוא יכול לקרוא ולשנות את הפרויקט שלך, להוסיף אובייקטים, להפעיל את המשחק ולראות אותו. הוא משתמש בחשבון שלך."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"חבר עוזר בינה מלאכותית: הוא יכול לקרוא ולשנות את הפרויקט שלך, להוסיף אובייקטים, להפעיל את המשחק ולראות אותו. הוא משתמש בחשבון שלך.",
+"État de la mer":"מצב הים",
+"Miroir":"מראה",
+"Calme":"רגוע",
+"Petites vagues":"גלים קטנים",
+"Agitée":"גלי",
+"Tempête":"סערה",
+"Rides du vent":"אדוות רוח"}}

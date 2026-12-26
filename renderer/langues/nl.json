@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Toegevoegd aan het project: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” staat in de assets: stop de game om het te plaatsen.",
 "Un coffre au trésor en bois avec des ferrures en or":"Een houten schatkist met gouden beslag",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Verbind een AI-assistent: die kan je project lezen en wijzigen, objecten toevoegen, het spel starten en het zien. Hij gebruikt je eigen account."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Verbind een AI-assistent: die kan je project lezen en wijzigen, objecten toevoegen, het spel starten en het zien. Hij gebruikt je eigen account.",
+"État de la mer":"Toestand van de zee",
+"Miroir":"Spiegelglad",
+"Calme":"Kalm",
+"Petites vagues":"Kleine golven",
+"Agitée":"Ruw",
+"Tempête":"Storm",
+"Rides du vent":"Windrimpels"}}

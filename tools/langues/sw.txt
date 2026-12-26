@@ -1680,3 +1680,10 @@
 1679|“{0}” iko kwenye rasilimali: simamisha mchezo ili kuiweka.
 1680|Sanduku la hazina la mbao lenye mapambo ya dhahabu
 1681|Unganisha msaidizi wa AI: anaweza kusoma na kubadilisha mradi wako, kuongeza vitu, kuendesha mchezo na kuuona. Hutumia akaunti yako mwenyewe.
+1682|Hali ya bahari
+1683|Kioo
+1684|Tulivu
+1685|Mawimbi madogo
+1686|Imechafuka
+1687|Dhoruba
+1688|Viwimbi vya upepo

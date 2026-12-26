@@ -20,13 +20,14 @@ function hasard() {
 /**
  * Le spectre d'une mer : deux systèmes de vagues, la houle (hauteur et longueur réglées) et la mer du vent (vitesse du vent).
  * hs : hauteur significative de la houle (m) ; longueur : m ; houle, vent : direction [x, z] ; force : 0 (lac) à 1 et plus.
+ * rides : part des petites vagues du vent, de 0 (eau lisse) à 1 (pleine mer).
  */
-export function spectre({ hs, longueur, houle, vent, vitesse, force, chop }) {
+export function spectre({ hs, longueur, houle, vent, vitesse, force, rides = 1, chop }) {
   const lp = Math.max(longueur, hs * 15), U = Math.max(0.6, vitesse), L0 = Math.max(200, Math.min(1400, lp * 10)), L1 = L0 / 6.13, L2 = L1 / 7.31;
   const P = {
     L: [L0, L1, L2], c1: 5 * 2 * Math.PI / L1, c2: 5 * 2 * Math.PI / L2,
     h: { kp: 2 * Math.PI / lp, d: houle, A: 0 }, v: { kp: 2 * Math.PI / Math.max(1.2, Math.min(0.28 * U * U, lp * 0.6)), d: vent, A: 0 },
-    f0: Math.min(1.3, force), f1: Math.min(1, 0.35 + force)
+    f0: Math.min(1.3, force), f1: Math.min(1, 0.35 + force) * rides
   };
   // Intégrales : énergie de la houle (hauteur voulue), pentes de la mer du vent (mesures de Cox et Munk)
   let m0 = 0, mv = 0; const pas = 1.03;
@@ -39,7 +40,7 @@ export function spectre({ hs, longueur, houle, vent, vitesse, force, chop }) {
   let gros = 0; for (let k = 0.01; k < K_FIN; k *= pas) gros += k * k * energie(P, k) * k * (pas - 1);
   P.ecume = Math.max(-0.08, Math.min(0.10, (U - 7) * 0.006));      // plus le vent est fort, plus les crêtes blanchissent
   P.chop = Math.min(chop, 0.44 / Math.sqrt(Math.max(1e-6, gros)));      // au-delà, les vagues se retourneraient sur elles-mêmes
-  P.cle = [hs, lp, U, force, chop, ...houle, ...vent].map(v => v.toFixed(4)).join('|');
+  P.cle = [hs, lp, U, force, rides, chop, ...houle, ...vent].map(v => v.toFixed(4)).join('|');
   return P;
 }
 const formeHoule = (k, kp) => { const r = Math.sqrt(k / kp) - 1; return Math.pow(k, -3) * Math.exp(-1.25 * (kp / k) ** 2 - k / (kp * 7)) * Math.pow(3.3, Math.exp(-r * r / 0.0128)); };
@@ -176,6 +177,13 @@ vec3 ocDep(vec2 p, float f, vec2 w) {
   vec3 d = textureLod(ocM, vec3(p * ocK.x + ocDec[0], 0.0), l.x).xyz * w.x + textureLod(ocM, vec3(p * ocK.y + ocDec[1], 1.0), l.y).xyz * w.y;
   if (f < 0.6) d += textureLod(ocM, vec3(p * ocK.z + ocDec[2], 2.0), l.z).xyz * w.y * (1.0 - smoothstep(0.2, 0.6, f));
   return d;
+}
+// Lecture très lissée (B-spline cubique) : de près, on ne voit plus les cases de l'image des vagues
+vec4 ocLisse(vec2 uv, float couche) {
+  vec2 tc = uv * ocFin - 0.5, b = floor(tc), f = tc - b, f2 = f * f, f3 = f2 * f, o = 1.0 - f;
+  vec2 w0 = o * o * o / 6.0, w1 = (3.0 * f3 - 6.0 * f2 + 4.0) / 6.0, w3 = f3 / 6.0, g0 = w0 + w1, g1 = 1.0 - g0, w2 = g1 - w3;
+  vec2 h0 = (b - 0.5 + w1 / g0) / ocFin, h1 = (b + 1.5 + w3 / g1) / ocFin;
+  return mix(mix(textureLod(ocM, vec3(h1, couche), 0.0), textureLod(ocM, vec3(h0.x, h1.y, couche), 0.0), g0.x), mix(textureLod(ocM, vec3(h1.x, h0.y, couche), 0.0), textureLod(ocM, vec3(h0, couche), 0.0), g0.x), g0.y);
 }
 // Pentes trop fines pour un pixel de taille f : elles deviennent de la rugosité
 float ocRestePentes(float f) {

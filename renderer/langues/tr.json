@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Projeye eklendi: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” varlıklarda: yerleştirmek için oyunu durdur.",
 "Un coffre au trésor en bois avec des ferrures en or":"Altın kaplamalı ahşap bir hazine sandığı",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Bir yapay zekâ asistanı bağla: projeni okuyup değiştirebilir, nesne ekleyebilir, oyunu çalıştırıp görebilir. Kendi hesabını kullanır."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Bir yapay zekâ asistanı bağla: projeni okuyup değiştirebilir, nesne ekleyebilir, oyunu çalıştırıp görebilir. Kendi hesabını kullanır.",
+"État de la mer":"Deniz durumu",
+"Miroir":"Ayna gibi",
+"Calme":"Sakin",
+"Petites vagues":"Küçük dalgalar",
+"Agitée":"Dalgalı",
+"Tempête":"Fırtına",
+"Rides du vent":"Rüzgâr kırışıkları"}}

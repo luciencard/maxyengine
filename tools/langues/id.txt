@@ -1680,3 +1680,10 @@
 1679|“{0}” ada di aset: hentikan gim untuk menaruhnya.
 1680|Peti harta karun kayu dengan hiasan emas
 1681|Hubungkan asisten AI: ia bisa membaca dan mengubah proyekmu, menambah objek, menjalankan game, dan melihatnya. Ia memakai akunmu sendiri.
+1682|Keadaan laut
+1683|Cermin
+1684|Tenang
+1685|Ombak kecil
+1686|Bergelora
+1687|Badai
+1688|Riak angin

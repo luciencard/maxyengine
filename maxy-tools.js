@@ -82,7 +82,7 @@ function object3D(kind, name) {
   if (kind === 'plane') o.scale = [10, 1, 10];
   if (kind === 'terrain') o.terrain = { gen: 2, preset: 'hasard', seed: 1 + Math.floor(Math.random() * 99998), size: 160, res: 192, height: 18, erosion: 0.5, horizon: true, colors: { sand: '#d9b98a', grass: '#5f7f3c', rock: '#857c70', snow: '#f2f4f7' }, levels: { sand: 0.4, snow: 24 }, data: '' };
   if (kind === 'particles') o.particles = { preset: 'feu' };
-  if (kind === 'water') o.water = { size: 300, detail: 'ultra', waves: true, height: 1.2, length: 36, speed: 1, direction: 0, choppiness: 0.55, deep: '#06324f', shallow: '#1b8a8f', foam: true, opacity: 0.95, floating: true, splashes: true, startSplash: true, reactive: true, horizon: true, reflections: true };
+  if (kind === 'water') o.water = { size: 300, detail: 'ultra', waves: true, height: 0.15, length: 16, speed: 1, direction: 0, choppiness: 0.3, ripples: 1, deep: '#06324f', shallow: '#1b8a8f', foam: true, opacity: 0.95, floating: true, splashes: true, startSplash: true, reactive: true, horizon: true, reflections: true };
   if (kind === 'tree') o.tree = { species: 'chene', seed: 1 + Math.floor(Math.random() * 9998), height: 9 };
   return o;
 }

@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Hozzáadva a projekthez: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"„{0}” az assetek között van: állítsd le a játékot az elhelyezéshez.",
 "Un coffre au trésor en bois avec des ferrures en or":"Fából készült kincsesláda arany vasalatokkal",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Csatlakoztass egy MI-asszisztenst: olvashatja és módosíthatja a projektedet, objektumokat adhat hozzá, elindíthatja a játékot és láthatja is. A saját fiókodat használja."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Csatlakoztass egy MI-asszisztenst: olvashatja és módosíthatja a projektedet, objektumokat adhat hozzá, elindíthatja a játékot és láthatja is. A saját fiókodat használja.",
+"État de la mer":"A tenger állapota",
+"Miroir":"Tükörsima",
+"Calme":"Nyugodt",
+"Petites vagues":"Kis hullámok",
+"Agitée":"Zajló",
+"Tempête":"Vihar",
+"Rides du vent":"Szélfodrok"}}

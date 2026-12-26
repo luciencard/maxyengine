@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"プロジェクトに追加：{0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"「{0}」はアセットにあります。配置するにはゲームを止めてください。",
 "Un coffre au trésor en bois avec des ferrures en or":"金の金具が付いた木の宝箱",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"AIアシスタントを接続しよう。プロジェクトの読み取りと変更、オブジェクトの追加、ゲームの実行と確認ができます。使うのは自分のアカウントです。"}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"AIアシスタントを接続しよう。プロジェクトの読み取りと変更、オブジェクトの追加、ゲームの実行と確認ができます。使うのは自分のアカウントです。",
+"État de la mer":"海の状態",
+"Miroir":"鏡",
+"Calme":"穏やか",
+"Petites vagues":"小さな波",
+"Agitée":"荒れ",
+"Tempête":"嵐",
+"Rides du vent":"風のさざ波"}}

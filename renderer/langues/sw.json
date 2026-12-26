@@ -1681,4 +1681,11 @@
 "Ajouté au projet : {0}":"Imeongezwa kwenye mradi: {0}",
 "« {0} » est dans les assets : arrête le jeu pour le poser.":"“{0}” iko kwenye rasilimali: simamisha mchezo ili kuiweka.",
 "Un coffre au trésor en bois avec des ferrures en or":"Sanduku la hazina la mbao lenye mapambo ya dhahabu",
-"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Unganisha msaidizi wa AI: anaweza kusoma na kubadilisha mradi wako, kuongeza vitu, kuendesha mchezo na kuuona. Hutumia akaunti yako mwenyewe."}}
+"Connecte un assistant IA : il pourra lire et modifier ton projet, ajouter des objets, lancer le jeu et le voir. Il utilise ton propre compte.":"Unganisha msaidizi wa AI: anaweza kusoma na kubadilisha mradi wako, kuongeza vitu, kuendesha mchezo na kuuona. Hutumia akaunti yako mwenyewe.",
+"État de la mer":"Hali ya bahari",
+"Miroir":"Kioo",
+"Calme":"Tulivu",
+"Petites vagues":"Mawimbi madogo",
+"Agitée":"Imechafuka",
+"Tempête":"Dhoruba",
+"Rides du vent":"Viwimbi vya upepo"}}
