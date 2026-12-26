@@ -144,7 +144,19 @@ vec2 mxRain(vec2 p, float t) {
 vec2 mxUv(vec3 p) { vec4 c = uPV * vec4(p, 1.0); return c.xy / max(c.w, 1e-4) * 0.5 + 0.5; }
 vec4 mxFond(vec2 uv) { float z = texture2D(uRefrD, uv).r; vec4 p = uPVi * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); return vec4(p.xyz / p.w, z < 0.9999999 ? 1.0 : 0.0); }
 vec2 mxMir(vec3 p) { vec4 c = uReflMat * vec4(p, 1.0); return c.xy / max(c.w, 1e-3); }
-float mxMirD(vec2 uv, vec3 P, vec3 R) { uv = clamp(uv, 0.002, 0.998); float z = texture2D(uReflD, uv).r; if (z > 0.99999) return 60.0; vec4 q = uReflInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 d = q.xyz / q.w - P; if (dot(d, d) > 14400.0) return 60.0; return length(d) * sign(dot(d.xz, R.xz) + 0.35); }
+float mxMirD(vec2 uv, vec3 P, vec3 R) { uv = clamp(uv, 0.002, 0.998); float z = textureLod(uReflD, uv, 0.0).r; if (z > 0.99999) return 60.0; vec4 q = uReflInv * vec4(uv * 2.0 - 1.0, z * 2.0 - 1.0, 1.0); vec3 d = q.xyz / q.w - P; if (dot(d, d) > 14400.0) return 60.0; return length(d) * sign(dot(d.xz, R.xz) + 0.35); }
+// Objets reflétés, moyenne de plusieurs points voisins. On mélange les couleurs, jamais les distances : entre une rame et le ciel, une distance moyenne ne touche rien
+vec4 mxMirObjets(vec3 P, vec3 R, float lod) {
+  vec2 t = 1.0 / vec2(textureSize(uReflD, 0)), m0 = mxMir(P + R * 8.0); vec4 s = vec4(0.0);
+  for (int i = 0; i < 8; i++) {
+    float a = float(i) * 2.39996; vec2 o = vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / 8.0) * 1.8 * t;
+    vec2 m = mxMir(P + R * clamp(mxMirD(m0 + o, P, R), 0.5, 60.0)) + o, b = max(vec2(0.0), abs(m - 0.5) - 0.48);
+    m = clamp(m, 0.004, 0.996);
+    // objet placé devant l'eau, pas derrière : il ne s'y reflète pas
+    s += textureLod(uRefl, m, lod) * (1.0 - smoothstep(0.0, 0.4, max(b.x, b.y))) * smoothstep(-0.6, 0.2, mxMirD(m, P, R));
+  }
+  return s / 8.0;
+}
 float mxGgx(vec3 N, vec3 V, vec3 L, float a) {
   vec3 H = normalize(V + L); float nh = max(0.0, dot(N, H)), nv = max(1e-4, dot(N, V)), nl = max(0.0, dot(N, L));
   if (nl <= 0.0) return 0.0;
@@ -219,14 +231,8 @@ void mxSurface() {
     // Reflet réel (ciel, nuages, objets), déformé par les vagues
     vec3 mR = reflect(-mxV, mxN); mR.y = abs(mR.y) * 0.2 + max(0.004, mR.y) * 0.8; mR = normalize(mR);
     vec3 mP = vec3(vWorldWater.x, ocTide, vWorldWater.z);
-    // distance de ce qui se reflète ici (rocher proche ou ciel lointain), puis le vrai point touché
-    vec2 m0 = mxMir(mP + mR * 8.0); float md = clamp(mxMirD(m0, mP, mR), 0.5, 60.0);
-    float loin = md > 59.0 ? 1.0 : 0.0; vec2 m1 = mxMir(mP + mR * md), mo = max(vec2(0.0), abs(m1 - 0.5) - 0.48);
-    float ok = 1.0 - smoothstep(0.0, 0.4, max(mo.x, mo.y));
-    m1 = clamp(m1, 0.004, 0.996);
-    if (loin < 0.5) ok *= smoothstep(-0.6, 0.2, mxMirD(m1, mP, mR));   // objet placé devant l'eau, pas derrière : il ne s'y reflète pas
     // seulement les objets (le ciel vient de sa carte), flous selon les rides trop fines pour l'écran
-    vec4 ob = textureLod(uRefl, m1, clamp(log2(1.0 + (sqrt(mxVar) * 1.3 + 0.003) * float(textureSize(uRefl, 0).y)) - 1.0, 0.0, 6.0)) * ok;
+    vec4 ob = mxMirObjets(mP, mR, clamp(log2(1.0 + (sqrt(mxVar) * 1.3 + 0.003) * float(textureSize(uRefl, 0).y)) - 1.0, 0.0, 6.0));
     mxSky = mxSky * (1.0 - min(ob.a, 1.0)) + ob.rgb;
   }
   #endif`)
@@ -345,7 +351,7 @@ void mxSurface() {
   };
   mat.forceSinglePass = true;   // sinon three dessine les deux côtés en deux fois et la vue de dessous se croit au-dessus
   mat.defines = { ...mat.defines, MAXY_SEC: '' };
-  mat.customProgramCacheKey = () => 'maxy-ocean-6';
+  mat.customProgramCacheKey = () => 'maxy-ocean-7';
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = false;
   mesh.frustumCulled = false;
