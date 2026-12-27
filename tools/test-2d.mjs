@@ -28,7 +28,7 @@ let ms = Infinity, S; for (let k = 1; k <= 12; k++) { big.version = k; const t0 
  t('8 lumières sur une carte en damier : moins de 8 ms', ms < 8, ms.toFixed(2) + ' ms, ' + S.length / 4 + ' segments');
 const { readFileSync } = await import('node:fs');
 for (const f of ['../main.js', '../export/www/site/player.js']) {
-  const src = readFileSync(new URL(f, import.meta.url), 'utf8'), fn = new Function(src.slice(src.indexOf('function withViewBox'), src.indexOf('\n}\n', src.indexOf('function withViewBox')) + 2) + '; return withViewBox;')();
+  const src = readFileSync(new URL(f, import.meta.url), 'utf8').replace(/\r\n/g, '\n'), fn = new Function(src.slice(src.indexOf('function withViewBox'), src.indexOf('\n}\n', src.indexOf('function withViewBox')) + 2) + '; return withViewBox;')();
   const nu = '<?xml version="1.0"?>\n<svg xmlns="x" width="480px" height=\'360\'><rect width="5" height="5"/></svg>', deja = '<svg width="9" height="9" viewBox="1 2 3 4"/>', pour = '<svg width="100%" height="100%"/>';
   t('SVG sans viewBox complété, les autres intacts : ' + f, fn(nu).includes('<svg viewBox="0 0 480 360" xmlns') && fn(deja) === deja && fn(pour) === pour && fn('') === '');
 }
