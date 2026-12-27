@@ -54,6 +54,15 @@ function loadScene(dir, scene) {
   return { rel, full, data: readJson(full) };
 }
 function saveScene(s) { fs.writeFileSync(s.full, JSON.stringify(s.data, null, 2)); }
+// Ne jamais tronquer un fichier en place. Le nouveau contenu doit être complet avant le remplacement.
+function replaceFile(full, data) {
+  const tmp = path.join(path.dirname(full), '.maxy-' + newId() + '.tmp');
+  const fd = fs.openSync(tmp, 'wx');
+  try {
+    try { fs.writeFileSync(fd, data); } finally { fs.closeSync(fd); }
+    fs.renameSync(tmp, full);
+  } finally { fs.rmSync(tmp, { force: true }); }
+}
 function findObject(sc, name) {
   const list = sc.data.objects || [];
   const o = list.find(x => x.name === name) || list.find(x => x.name.toLowerCase() === String(name).toLowerCase());
@@ -120,8 +129,8 @@ function compiler(ctx, k) {
   const m = require(path.join(ctx.rootDir, 'compilers', k === 'cs' ? 'csharp.js' : 'cpp.js')), o = { tools: path.join(ctx.dataDir, 'outils'), cache: path.join(ctx.dataDir, 'cache-' + k) };
   return COMPILERS[k] = Object.assign(k === 'cs' ? new m.CsharpCompiler(o) : new m.CppCompiler(o), { template: k === 'cs' ? m.csTemplate : m.cppTemplate });
 }
-async function compiledReport(ctx, dir, rel) {
-  const k = compiledLang(rel), label = k === 'cs' ? 'C#' : 'C++', r = await compiler(ctx, k).check(dir, rel);
+async function compiledReport(ctx, dir, rel, source) {
+  const k = compiledLang(rel), label = k === 'cs' ? 'C#' : 'C++', r = await compiler(ctx, k).check(dir, rel, source);
   if (!r) return `Vérification ${label} impossible : le compilateur n'est pas installé. Dans MaxyEngine, l'utilisateur doit créer un script ${label} et accepter le téléchargement de ${k === 'cs' ? 47 : 27} Mo.`;
   const show = e => `${e.file}:${e.line}:${e.col} : ${e.message}`;
   return [r.errors.length ? `${r.errors.length} erreur${r.errors.length > 1 ? 's' : ''} à corriger (le script ne se lancera pas) :\n${r.errors.map(show).join('\n')}` : `Vérification ${label} : aucune erreur.`,
@@ -185,7 +194,7 @@ const TOOLS = [
   { name: 'list_files', description: "Liste les fichiers du projet (ou d'un dossier).", schema: obj({ ...P, folder: { type: 'string', description: 'Dossier relatif, par exemple scripts' } }) },
   { name: 'read_file', description: 'Lit un fichier texte du projet : script .mc (MaxyCode), .js (JavaScript), .rt (Rattle), .cpp (C++), .cs (C#) ou .py (Python 3, paquet maxycode : from maxycode import Script, maxy), scène .scene (JSON), prefab, clip .anim.', schema: obj({ ...P, path: { type: 'string', description: 'Chemin relatif, par exemple scripts/Joueur.mc' } }, ['path']) },
   { name: 'write_file', description: 'Crée ou remplace un fichier texte du projet (MaxyEngine recharge tout seul). Les fichiers JSON (.scene, .json, .anim, .prefab) sont vérifiés avant écriture. Pour un script, préfère create_script ; pour les objets, add_object et update_object.', schema: obj({ ...P, path: { type: 'string' }, content: { type: 'string' } }, ['path', 'content']), eager: true },
-  { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) rattle (fichier .rt, proche de Rust : types et contrats vérifiés, les erreurs sont renvoyées aussitôt avec leur ligne ; recommandé pour une IA), cpp (fichier .cpp, C++20 compilé, utile pour les calculs lourds sur des nombres à virgule : #include <maxy.hpp>, classe qui hérite de maxy::Script avec start(), update(float dt), on_collision(Object autre), on_message(Text message), on_click(), puis MAXY_SCRIPT(NomDeLaClasse) à la fin ; les fautes sont renvoyées avec leur ligne), csharp (fichier .cs dans scripts/ : using Maxy; public class Joueur : Script avec public override void Start(), Update(float dt), OnCollision(GameObject autre), OnMessage(string message), OnClick() ; Me.X, Me.Move(x, y, z), Axis(\"horizontal\"), Vars[\"score\"] += 1 ; les fautes sont renvoyées avec leur ligne) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python', 'rattle', 'cpp', 'csharp'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
+  { name: 'create_script', description: "Crée un script et l'attache à un objet (ou à la Scène). Langage maxycode (fichier .mc, blocs en texte), javascript (fichier .js : export default class extends Maxy.Script { start() {} update(dt) {} }) rattle (fichier .rt, proche de Rust : types et contrats vérifiés, les erreurs sont renvoyées aussitôt avec leur ligne ; recommandé pour une IA), cpp (fichier .cpp, C++20 compilé, utile pour les calculs lourds sur des nombres à virgule : #include <maxy.hpp>, classe qui hérite de maxy::Script avec start(), update(float dt), on_collision(Object autre), on_message(Text message), on_click(), puis MAXY_SCRIPT(NomDeLaClasse) à la fin ; les fautes sont renvoyées avec leur ligne), csharp (fichier .cs dans scripts/ : using Maxy; public class Joueur : Script avec public override void Start(), Update(float dt), OnCollision(GameObject autre), OnMessage(string message), OnClick() ; Me.X, Me.Move(x, y, z), Axis(\"horizontal\"), Vars[\"score\"] += 1 ; les fautes sont renvoyées avec leur ligne) ou python (fichier .py, Python 3 : from maxycode import Script, maxy, vars ; class Joueur(Script) avec start(self), update(self, dt), on_click(self), on_message(self, msg, data) ; self.x, self.move_forward(), maxy.key('d'), maxy.axis('horizontal'), vars['score']).", schema: obj({ ...P, ...SC, replace: { type: 'boolean', default: false, description: 'Remplacer explicitement un script existant. Par défaut, la création refuse tout écrasement.' }, name: { type: 'string', description: 'Nom du script, par exemple Joueur' }, language: { type: 'string', enum: ['maxycode', 'javascript', 'python', 'rattle', 'cpp', 'csharp'] }, code: { type: 'string', description: 'Contenu du script (facultatif : un modèle est écrit sinon).' }, attach_to: { type: 'string', description: "Nom de l'objet qui exécute le script, ou \"stage\" pour la Scène. Facultatif." } }, ['name', 'language']), eager: true },
   { name: 'check_script', description: "Vérifie un script Rattle (.rt), C++ (.cpp) ou C# (.cs) sans lancer le jeu : erreurs de type et de syntaxe avec leur ligne, contrats non contrôlés. À refaire après chaque modification jusqu'à zéro erreur.", schema: obj({ ...P, path: { type: 'string', description: 'Par exemple scripts/Joueur.rt' } }, ['path']) },
   { name: 'add_object', description: `Ajoute un objet à une scène. 2D : kind "sprite" (x, y en pixels, scène de 480 x 360 centrée en 0,0), "tilemap" (carte de tuiles : sol, murs, plateformes) ou "light2d" (lumière 2D qui fait des ombres ; allume les lumières 2D de la scène). 3D : kind parmi ${KINDS_3D.join(', ')} (position [x, y, z]). Pour un modèle 3D, donne model (chemin d'un .glb du projet, voir import_library_asset). Pour des particules, preset parmi ${PARTICLES.join(', ')}. Pour un terrain, preset parmi ${TERRAINS.join(', ')} ; seed change tout le relief, height et size sont en mètres. Pour water, size en mètres fait un lac (sans size : une mer jusqu'à l'horizon) et height est la hauteur des vagues (0 : eau calme). Pour tree, preset parmi ${ARBRES.join(', ')} et height en mètres.`, schema: obj({ ...P, ...SC, kind: { type: 'string' }, name: { type: 'string' }, x: { type: 'number' }, y: { type: 'number' }, position: { type: 'array', items: { type: 'number' }, description: '3D : [x, y, z]' }, costume: { type: 'string', description: "2D : image du projet (sinon le lutin par défaut)" }, model: { type: 'string' }, preset: { type: 'string' }, seed: { type: 'number', description: 'Terrain : graine du relief' }, forest: { type: 'number', description: 'Terrain : forêts automatiques, 0 à 1 (0.6 conseillé)' }, color: { type: 'string', description: '3D : couleur #rrggbb' }, physics: { type: 'boolean', description: '3D : active la physique (gravité, collisions)' } }, ['kind', 'name']) },
   { name: 'update_object', description: "Modifie un objet d'une scène : les champs donnés sont fusionnés (par exemple {\"position\": [0, 2, 0]}, {\"mesh\": {\"color\": \"#ff0000\"}}, {\"x\": 100, \"size\": 50}, {\"rigidbody\": {\"enabled\": true}}). Lis d'abord la scène pour connaître les champs.", schema: obj({ ...P, ...SC, name: { type: 'string' }, changes: { type: 'object', description: 'Champs à modifier' } }, ['name', 'changes']) },
@@ -276,29 +285,44 @@ async function callTool(ctx, name, a = {}) {
       const dir = await ctx.project(a.project);
       const { type } = projectInfo(dir);
       const js = a.language === 'javascript', py = a.language === 'python', rt = a.language === 'rattle', cc = a.language === 'cpp' ? 'cpp' : a.language === 'csharp' ? 'cs' : null;
-      const base = String(a.name || 'Script').replace(/[<>:"/\\|?*]/g, '').replace(/\.(mc|sc|js|py|rt|cpp|cs)$/i, '').trim() || 'Script';
+      const base = typeof a.name === 'string' && a.name.trim().replace(/\.(mc|sc|js|py|rt|cpp|cs)$/i, '').trim();
+      if (!base || /[<>:"/\\|?*\x00-\x1f]|\.$/.test(base) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i.test(base)) throw new Error('Nom de script invalide. Donne un nom de fichier simple, sans dossier.');
       const rel = `scripts/${base}.${js ? 'js' : py ? 'py' : rt ? 'rt' : cc || 'mc'}`;
+      const full = safe(dir, rel), exists = fs.existsSync(full);
+      const duplicate = () => new Error(`Le script ${rel} existe déjà. Pour le remplacer, indique replace: true.`);
+      if (exists && a.replace !== true) throw duplicate();
+      const sc = a.attach_to ? loadScene(dir, a.scene) : null;
+      let attached = '';
+      if (sc) {
+        if (/^(stage|scène|scene|world|monde)$/i.test(a.attach_to)) {
+          if (type === '3d') sc.data.worldScript = rel; else { sc.data.stage = sc.data.stage || { backdrops: [], script: '' }; sc.data.stage.script = rel; }
+          attached = ' Attaché à la Scène.';
+        } else { findObject(sc, a.attach_to).script = rel; attached = ` Attaché à « ${a.attach_to} » dans ${sc.rel}.`; }
+      }
+      const previous = exists ? fs.readFileSync(full) : null, sceneBefore = sc && fs.readFileSync(sc.full);
       let code = a.code;
       if (js) { const t = await ensureJsTypes(dir, ctx.rootDir); if (!code) code = t.jsTemplate(type, base); }
       else if (py) { if (!code) code = (await ensureJsTypes(dir, ctx.rootDir)).pyTemplate(type, base); }
       else if (rt) { if (!code) code = rattle(ctx.rootDir).rtTemplate(type, base); }
       else if (cc) { if (!code) code = compiler(ctx, cc).template(type, base); }
       else if (!code) code = 'when app run\n';
-      const full = safe(dir, rel);
-      if (ctx.before) ctx.before(dir, rel);
+      const report = rt ? rattleReport(ctx.rootDir, rel, code) : cc ? await compiledReport(ctx, dir, rel, code) : '';
+      // Une autre demande a pu modifier le projet pendant la vérification.
+      if ((sc && !sceneBefore.equals(fs.readFileSync(sc.full))) || (exists && !previous.equals(fs.readFileSync(full)))) throw new Error('Le projet a changé pendant la création du script. Réessaie.');
+      if (ctx.before) { ctx.before(dir, rel); if (sc) ctx.before(dir, sc.rel); }
       fs.mkdirSync(path.dirname(full), { recursive: true });
-      fs.writeFileSync(full, code, 'utf8');
-      let attached = '';
-      if (a.attach_to) {
-        const sc = loadScene(dir, a.scene);
-        if (ctx.before) ctx.before(dir, sc.rel);
-        if (/^(stage|scène|scene|world|monde)$/i.test(a.attach_to)) {
-          if (type === '3d') sc.data.worldScript = rel; else { sc.data.stage = sc.data.stage || { backdrops: [], script: '' }; sc.data.stage.script = rel; }
-          attached = ' Attaché à la Scène.';
-        } else { findObject(sc, a.attach_to).script = rel; attached = ` Attaché à « ${a.attach_to} » dans ${sc.rel}.`; }
-        saveScene(sc);
+      if (exists) replaceFile(full, code);
+      else {
+        let fd;
+        try { fd = fs.openSync(full, 'wx'); } catch (e) { if (e.code === 'EEXIST') throw duplicate(); throw e; }
+        try { try { fs.writeFileSync(fd, code); } finally { fs.closeSync(fd); } }
+        catch (e) { fs.unlinkSync(full); throw e; }
       }
-      return J(`Script créé : ${rel}.${attached}${rt ? '\n' + rattleReport(ctx.rootDir, rel, code) : cc ? '\n' + await compiledReport(ctx, dir, rel) : ''}`);
+      if (sc) {
+        try { replaceFile(sc.full, JSON.stringify(sc.data, null, 2)); }
+        catch (e) { if (exists) replaceFile(full, previous); else fs.unlinkSync(full); throw e; }
+      }
+      return J(`Script créé : ${rel}.${attached}${report ? '\n' + report : ''}`);
     }
     case 'add_object': {
       const dir = await ctx.project(a.project);

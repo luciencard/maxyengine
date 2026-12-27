@@ -12,10 +12,14 @@ export function pathSearch(probe, from, to, { cell = 0.4, step = 0.5, drop = 1.2
   const X = i => from.x + i * cell, Z = j => from.z + j * cell, H = (x, y, z) => Math.hypot(x - to.x, (y - to.y) * 0.8, z - to.z);
   const push = n => { let i = heap.length; heap.push(n); while (i) { const p = (i - 1) >> 1; if (heap[p].f <= n.f) break; heap[i] = heap[p]; i = p; } heap[i] = n; };
   const pop = () => { const top = heap[0], n = heap.pop(); if (heap.length) { let i = 0; for (;;) { let c = i * 2 + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1].f < heap[c].f) c++; if (heap[c].f >= n.f) break; heap[i] = heap[c]; i = c; } heap[i] = n; } return top; };
+  function landing(x, y, z) {
+    const h = probe.floor(x, y, z);
+    return h != null && h <= y + step + 1e-3 && h >= y - drop && probe.free(x, h, z) ? h : null;
+  }
   /** Sol praticable de la case (i, j) quand on vient de la hauteur y. */
   function ground(i, j, y) {
     const k = `${i},${j},${Math.round(y / 0.25)}`; if (floors.has(k)) return floors.get(k);
-    const x = X(i), z = Z(j), h = probe.floor(x, y, z), r = h != null && h <= y + step + 1e-3 && h >= y - drop && probe.free(x, h, z) ? h : null; floors.set(k, r); return r;
+    const r = landing(X(i), y, Z(j)); floors.set(k, r); return r;
   }
   const add = (i, j, y, g, from) => {
     const k = `${i},${j},${Math.round(y / 0.5)}`, old = nodes.get(k); if (old && old.g <= g + 1e-6) return;
@@ -29,7 +33,15 @@ export function pathSearch(probe, from, to, { cell = 0.4, step = 0.5, drop = 1.2
       while (!done && n-- > 0) {
         if (!heap.length || count >= limit) { done = true; break; }
         const c = pop(); if (!c.open) { n++; continue; } c.open = false; count++;
-        if (Math.hypot(c.x - to.x, c.z - to.z) <= Math.max(reach, cell * 0.75) && Math.abs(c.y - to.y) <= Math.max(step, 0.6) + (reach ? 1 : 0)) { best = c; found = done = true; break; }
+        if (Math.hypot(c.x - to.x, c.z - to.z) <= Math.max(reach, cell * 0.75) && Math.abs(c.y - to.y) <= Math.max(step, 0.6) + (reach ? 1 : 0)) {
+          best = c; done = true;
+          if (reach) { found = true; break; }   // suivre un objet : rester à distance
+          // La grille s’arrête à moins d’une case du but. Vérifier aussi le milieu et le bout de ce dernier segment.
+          const mid = landing((c.x + to.x) / 2, c.y, (c.z + to.z) / 2);
+          const y = mid == null ? null : landing(to.x, mid, to.z);
+          if (y != null) { found = true; best = { x: to.x, y, z: to.z, from: c }; }
+          break;
+        }
         const side = [];
         for (let d = 0; d < 8; d++) {
           const [di, dj, len] = DIRS[d]; if (d > 3 && !(side[di > 0 ? 0 : 1] && side[dj > 0 ? 2 : 3])) continue;      // pas de raccourci dans un coin de mur
@@ -41,7 +53,7 @@ export function pathSearch(probe, from, to, { cell = 0.4, step = 0.5, drop = 1.2
     },
     /** Le chemin trouvé, ou celui qui s'approche le plus. Les zigzags de la grille sont retirés. */
     path() {
-      const p = []; for (let n = best; n; n = n.from) p.unshift({ x: n.x, y: n.y, z: n.z }); if (found && !reach) p.push({ x: to.x, y: p[p.length - 1].y, z: to.z });
+      const p = []; for (let n = best; n; n = n.from) p.unshift({ x: n.x, y: n.y, z: n.z });
       const out = [p[0]]; let a = 0; while (a < p.length - 1) { let b = Math.min(p.length - 1, a + 40); while (b > a + 1 && !straight(p[a], p[b])) b--; out.push(p[b]); a = b; } return out;
     }
   };

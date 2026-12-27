@@ -329,7 +329,7 @@ const wake = () => { if (!depth) beat = performance.now(); };
 globalThis.__maxyTick = () => { if ((++turns & 1023) === 0 && stuck()) { STUCK.at = new Error().stack; throw STUCK; } };
 
 function call(inst, fn, ...a) {
-  if (inst.__dead || typeof inst[fn] !== 'function') return;
+  if (inst.__dead || (inst.__gone && fn !== 'onDestroy') || typeof inst[fn] !== 'function') return;
   if (!inst.__on) { if (fn === 'onMessage' || fn === 'onClick') (inst.__early ||= []).push([fn, ...a]); return; }      // le jeu charge encore : rien avant start()
   if (!depth++) beat = performance.now();
   const P = window.__maxyPerf, on = P && P.on;   // Profiler : temps par langage (js, py, rt)
@@ -363,7 +363,13 @@ function life2d(dt) {
 const life3d = {
   fixed(dt) { if (state && state.on) each('fixedUpdate', dt); },
   hit(a, b) { if (state && state.on) for (const i of state.list) { const o = i.__obj; if (o && o === a) call(i, 'onCollision', new Object3D(b)); else if (o && o === b) call(i, 'onCollision', new Object3D(a)); } },
-  removed(o) { if (state) for (const i of state.list) if (i.__obj === o) bye(i); }
+  removed(o) {
+    if (!state) return;
+    // Détacher avant onDestroy : il peut envoyer lui-même un message aux autres scripts.
+    const list = state.list;
+    state.list = list.filter(i => i.__obj !== o);
+    for (const i of list) if (i.__obj === o) bye(i);
+  }
 };
 /** onDestroy : une seule fois, quand l'objet est supprimé ou quand le jeu s'arrête. */
 function bye(i) { if (i.__gone) return; i.__gone = true; call(i, 'onDestroy'); if (typeof i.__free === 'function') i.__free(); }
@@ -409,19 +415,22 @@ export async function start({ runtime, project, base, bust = '' }) {
   if (!jobs.length) return;
   if (is3d) {
     await new Promise(r => setTimeout(r, 0));
+    if (id !== session) return;
     const W = window.__sc3d;
     if (W) await W.ready;
+    if (id !== session) return;
     // La physique attend que les scripts aient démarré (Python et .NET mettent quelques secondes à se charger) :
     // sinon une lampe tombe avant que son script l'accroche. 20 s au plus, même si un chargement reste bloqué.
-    if (W && id === session) { W.hold = (W.hold || 0) + 1; let done = false; const free = () => { if (!done) { done = true; W.hold = Math.max(0, W.hold - 1); } }; holdFree = free; setTimeout(free, 20000); }
+    if (W) { W.hold = (W.hold || 0) + 1; let done = false; const free = () => { if (!done) { done = true; W.hold = Math.max(0, W.hold - 1); } }; holdFree = free; setTimeout(free, 20000); }
     try { Maxy.THREE = (await import(new URL('/studio/sc3d-core.js', location.href).href)).THREE; } catch { /* sans 3D */ }
   }
+  if (id !== session) return;
   const modules = new Map();
   for (const j of jobs) {
     if (/\.(py|rt|cpp|cs)$/i.test(j.rel)) continue;
     if (!modules.has(j.rel)) {
       const url = base + j.rel.split('/').map(encodeURIComponent).join('/') + bust;
-      modules.set(j.rel, import(url).catch(e => { print(`${j.rel} : ${e.message || e}`, 'error', j.who); return null; }));
+      modules.set(j.rel, import(url).catch(e => { if (id === session) print(`${j.rel} : ${e.message || e}`, 'error', j.who); return null; }));
     }
   }
   const pySrc = new Map(), built = new Map();
@@ -436,6 +445,7 @@ export async function start({ runtime, project, base, bust = '' }) {
   if (jobs.some(j => /\.cs$/i.test(j.rel))) {
     cs = fetch(base + 'scripts/csharp.compiled.json' + bust).then(async r => {
       if (!r.ok) throw new Error('bibliothèque C# introuvable'); const data = await r.json();
+      if (id !== session) return null;
       const game = data.dll ? await csharpGame({ data, base: new URL('/dotnet/', location.href).href, maxy: Maxy, stuck, wake }) : null; return { data, game };
     }); cs.catch(() => { /* dit plus bas */ });
   }
@@ -443,7 +453,8 @@ export async function start({ runtime, project, base, bust = '' }) {
     if (/\.cs$/i.test(j.rel)) {
       let inst, h;
       try {
-        const { data, game } = await cs; if (id !== session) return;
+        const result = await cs; if (id !== session) return;
+        const { data, game } = result;
         for (const x of data.errors) { const k = `${x.file}, ligne ${x.line} : ${x.message}`; if (!csErr.has(k)) { csErr.add(k); print(k, 'error', j.who); } }
         if (!game || data.errors.some(x => x.file === j.rel)) continue;
         h = j.handle(); if (!h) { print(`${j.rel} : objet « ${j.who} » introuvable dans le jeu.`, 'error', j.who); continue; }
@@ -478,7 +489,7 @@ export async function start({ runtime, project, base, bust = '' }) {
         const makeBase = () => { const b = new Script(); Object.defineProperty(b, '$', { value: h, enumerable: false }); return b; };
         inst = /\.rt$/i.test(j.rel) ? rattleScript({ src, rel: j.rel, maxy: Maxy, me: makeBase(), print: (t, level) => print(t, level, j.who) })
           : await pythonScript({ src, rel: j.rel, name: j.who, base, print, stuck, wake, sharedProps: PY_PROPS, makeBase });
-      } catch (e) { print(`${j.rel} : ${e.message || e}`, 'error', j.who); continue; }
+      } catch (e) { if (id !== session) return; print(`${j.rel} : ${e.message || e}`, 'error', j.who); continue; }
       if (id !== session) return;
       inst.__rel = j.rel; inst.__who = j.who; inst.__obj = h.o || null; inst.__target = typeof j.target === 'function' ? j.target() : j.target;
       state.list.push(inst);
@@ -501,13 +512,14 @@ export async function start({ runtime, project, base, bust = '' }) {
     state.list.push(inst);
   }
   if (is3d && window.__sc3d && window.__sc3d.api.listen) window.__sc3d.api.listen(life3d);
-  for (const i of state.list) begin(i);
+  for (const i of state.list) { if (id !== session) return; begin(i); }
+  if (id !== session) return;
   release();
   requestAnimationFrame(t => { if (state && state.id === id) { state.last = t; tick(t, id); } });
 }
 let holdFree = null;
 function release() { const f = holdFree; holdFree = null; if (f) f(); }
-export function stop() { release(); finish(); net.closeAll(); }
+export function stop() { session++; release(); finish(); net.closeAll(); }
 /** Clic sur un objet ou message envoyé par MaxyCode : prévient les scripts .js concernés. */
 export function hat(opcode, fields, target) {
   if (!state || !state.on) return;
