@@ -9,7 +9,10 @@ import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial, setSkyEffect } from './sc3d-nature.js';
+import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial, setSkyEffect, updateNature as natureImage, waterAt, WEATHER } from './sc3d-nature.js';
+import { majSons, fermeSons } from './sc3d-sons.js';
+/** À chaque image : la nature, puis ses sons (seulement en jeu et si la scène les demande). */
+export function updateNature(world, dt, o = {}) { natureImage(world, dt, o); majSons(world, dt, o, { waterAt, meteo: WEATHER, sol: (x, z) => { let h = null; for (const t of world.sons.terrains) { const y = terrainHeightWorld(t, x, z); if (y != null && (h == null || y > h)) h = y; } return h; } }); }
 import { buildRock, defaultRock, rockHalves, ROCK_STYLES } from './sc3d-rock.js';
 import { freeWorld as freeAll, freeObjects, markShared } from './sc3d-free.js';
 export { pickObject, prepare as preparePick } from './sc3d-pick.js';
@@ -35,7 +38,7 @@ export { PLANTES, plante, hauteurPlante };
 import { setCascades } from './sc3d-cascades.js';
 import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
-export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, SEA_STATES, SEA_NAMES, seaState, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb, frappeEclair, CLOUD_TYPES, WATER_TYPES, WATER_TYPE_NAMES, waterType, setSkyEffect } from './sc3d-nature.js';
+export { waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, SEA_STATES, SEA_NAMES, seaState, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb, frappeEclair, CLOUD_TYPES, WATER_TYPES, WATER_TYPE_NAMES, waterType, setSkyEffect } from './sc3d-nature.js';
 
 export { THREE };
 
@@ -86,6 +89,7 @@ const shared = new WeakSet();
 export const freeRemoved = (list, scene) => freeObjects(list, scene, shared);
 /** Monde fermé : ses formes répétées ne comptent plus. */
 export function freeWorld(world, keep) {
+  fermeSons(world);
   for (const o of world.byId.values()) if (o.userData.tileKey) { const t = o.geometry.userData.tile; if (t && --t.uses <= 0) tiles.delete(t.key); }
   freeAll(world, keep);
 }

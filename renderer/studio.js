@@ -786,6 +786,7 @@ function renderEnv(box) {
     ${lbl('Direction du vent (°)')}${range('nature.windDir', n.windDir, 0, 360, 1)}
     ${lbl('Sol mouillé, neige au sol')}${check('nature.sol', n.sol !== false, 'La pluie fait des flaques, la neige recouvre le sol')}
     ${lbl('Orage')}${check('nature.bolts', n.bolts !== false, 'Éclairs ramifiés')}
+    ${lbl('Sons de la nature')}${range('nature.sound', n.sound || 0, 0, 2, 0.05)}
     ${lbl('Aurore boréale')}${range('nature.aurora', n.aurora || 0, 0, 2, 0.05)}
     ${lbl('Arc-en-ciel')}${range('nature.rainbow', n.rainbow || 0, 0, 1, 0.05)}
     ${lbl('Phase de la lune')}${range('nature.moonPhase', n.moonPhase, 0, 1, 0.01)}

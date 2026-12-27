@@ -53,5 +53,5 @@ export function eauDouce(t) {
     for (let k = 0; k < S; k++) { const n = (k + 1) % S; I.push(o, o + 1 + n, o + 1 + k); for (let i = 0; i < 3; i++) { const a = o + 1 + i * S, b = a + S; I.push(a + k, a + n, b + k, a + n, b + n, b + k); } } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aEau', new THREE.Float32BufferAttribute(E, 4)); g.setIndex(I); g.computeVertexNormals();
   const n = g.attributes.normal; for (let i = 0; i < n.count; i++) if (n.getY(i) < 0) n.setXYZ(i, -n.getX(i), -n.getY(i), -n.getZ(i));
-  const m = new THREE.Mesh(g, matiere()); m.name = '__riviere'; m.receiveShadow = true; m.raycast = THREE.Object3D.prototype.raycast; m.userData.isFx = true; m.userData.box = new THREE.Box3(); m.renderOrder = 1; return m;
+  const m = new THREE.Mesh(g, matiere()); m.name = '__riviere'; m.userData.riviere = true; m.receiveShadow = true; m.raycast = THREE.Object3D.prototype.raycast; m.userData.isFx = true; m.userData.box = new THREE.Box3(); m.renderOrder = 1; return m;
 }

@@ -20,7 +20,7 @@ export { disturb };
 export * from './sc3d-flore.js';
 export const WEATHER_NAMES = { clair: 'Ciel clair', nuageux: 'Nuageux', pluie: 'Pluie', orage: 'Orage', brouillard: 'Brouillard', neige: 'Neige' };
 // Réglages de chaque météo : trouble de l'air, couverture nuageuse, lumière, force des vagues, brouillard, précipitations
-const WEATHER = {
+export const WEATHER = {
   clair: { turbidity: 3.2, rayleigh: 2.1, clouds: 0.18, light: 1, waves: 1, fogNear: 800, fogFar: 24000, rain: 0, snow: 0, wind: 1 },
   nuageux: { turbidity: 7, rayleigh: 2, clouds: 0.62, light: 0.62, waves: 1.35, fogNear: 500, fogFar: 13000, rain: 0, snow: 0, wind: 1.3 },
   pluie: { turbidity: 12, rayleigh: 2.6, clouds: 0.9, light: 0.46, waves: 1.7, fogNear: 60, fogFar: 520, rain: 1, snow: 0, wind: 1.8 },
@@ -30,7 +30,7 @@ const WEATHER = {
 };
 
 export function defaultNature() {
-  return { realistic: false, time: 17.2, daySpeed: 0, weather: 'clair', azimuth: 200, clouds: true, stars: true, moon: true, wind: 7, windDir: 220, sol: true, moonPhase: 0.42, cloudBase: 380, volumetric: true, cloudType: 'auto', cloudAmount: null, aurora: 0, rainbow: 0, bolts: true };
+  return { realistic: false, time: 17.2, daySpeed: 0, weather: 'clair', azimuth: 200, clouds: true, stars: true, moon: true, wind: 7, windDir: 220, sol: true, moonPhase: 0.42, cloudBase: 380, volumetric: true, cloudType: 'auto', cloudAmount: null, aurora: 0, rainbow: 0, bolts: true, sound: 0 };
 }
 /** États de la mer proposés dans l'Inspecteur. */
 export const SEA_STATES = {
@@ -1099,13 +1099,14 @@ export function setWeather(world, w) {
   world.nature.nat.weather = w; updateSky(world);
   return true;
 }
-/** Effets de la nature réglés par un script : 'aurore' 0 à 2, 'arc-en-ciel' 0 à 1, 'eclair' (distance en mètres), 'nuages' (0 = selon la météo, puis 1 à 6), 'couverture' 0 à 1 (-1 = selon la météo), 'maree' en mètres, 'plancton' 0 à 3. */
+/** Effets de la nature réglés par un script : 'aurore' 0 à 2, 'arc-en-ciel' 0 à 1, 'eclair' (distance en mètres), 'nuages' (0 = selon la météo, puis 1 à 6), 'couverture' 0 à 1 (-1 = selon la météo), 'maree' en mètres, 'plancton' 0 à 3, 'sons' de la nature 0 à 2. */
 export function setSkyEffect(world, name, value) {
   const N = world && world.nature, v = +value, k = String(name).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s_-]+/g, ''); if (!Number.isFinite(v)) return false;
   const borne = (a, b) => Math.min(b, Math.max(a, v));
   if (k === 'maree' || k === 'tide' || k === 'plancton' || k === 'glow') { const L = world ? waters(world) : []; for (const m of L) m.userData.water.def[k === 'maree' || k === 'tide' ? 'tide' : 'glow'] = k === 'maree' || k === 'tide' ? borne(0, 20) : borne(0, 3); return L.length > 0; }
   if (!N) return false;
   if (k === 'aurore' || k === 'aurora') N.nat.aurora = borne(0, 2);
+  else if (k === 'sons' || k === 'sounds') { N.nat.sound = borne(0, 2); return true; }
   else if (k === 'arcenciel' || k === 'rainbow') N.nat.rainbow = borne(0, 1);
   else if (k === 'nuages' || k === 'clouds') N.nat.cloudType = Object.keys(SORTES)[Math.round(borne(0, 6))];
   else if (k === 'couverture' || k === 'cloudamount') N.nat.cloudAmount = v < 0 ? null : borne(0, 1);
