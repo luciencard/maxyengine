@@ -329,7 +329,7 @@ const wake = () => { if (!depth) beat = performance.now(); };
 globalThis.__maxyTick = () => { if ((++turns & 1023) === 0 && stuck()) { STUCK.at = new Error().stack; throw STUCK; } };
 
 function call(inst, fn, ...a) {
-  if (inst.__dead || typeof inst[fn] !== 'function') return;
+  if (inst.__dead || (inst.__gone && fn !== 'onDestroy') || typeof inst[fn] !== 'function') return;
   if (!inst.__on) { if (fn === 'onMessage' || fn === 'onClick') (inst.__early ||= []).push([fn, ...a]); return; }      // le jeu charge encore : rien avant start()
   if (!depth++) beat = performance.now();
   const P = window.__maxyPerf, on = P && P.on;   // Profiler : temps par langage (js, py, rt)
@@ -363,7 +363,13 @@ function life2d(dt) {
 const life3d = {
   fixed(dt) { if (state && state.on) each('fixedUpdate', dt); },
   hit(a, b) { if (state && state.on) for (const i of state.list) { const o = i.__obj; if (o && o === a) call(i, 'onCollision', new Object3D(b)); else if (o && o === b) call(i, 'onCollision', new Object3D(a)); } },
-  removed(o) { if (state) for (const i of state.list) if (i.__obj === o) bye(i); }
+  removed(o) {
+    if (!state) return;
+    // Détacher avant onDestroy : il peut envoyer lui-même un message aux autres scripts.
+    const list = state.list;
+    state.list = list.filter(i => i.__obj !== o);
+    for (const i of list) if (i.__obj === o) bye(i);
+  }
 };
 /** onDestroy : une seule fois, quand l'objet est supprimé ou quand le jeu s'arrête. */
 function bye(i) { if (i.__gone) return; i.__gone = true; call(i, 'onDestroy'); if (typeof i.__free === 'function') i.__free(); }
