@@ -1,4 +1,5 @@
 node_modules/
-dist/
+/dist/
+/dist-essai/
 *.log
 __pycache__/
