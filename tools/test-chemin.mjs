@@ -10,6 +10,16 @@ const boxes = (list, r = 0.3, h = 1.8, step = 0.5) => ({
 });
 const sol = [-30, -1, -30, 30, 0, 30], clear = (path, list, r) => { for (let i = 1; i < path.length; i++) for (let k = 0; k <= 20; k++) { const a = path[i - 1], b = path[i], x = a.x + (b.x - a.x) * k / 20, z = a.z + (b.z - a.z) * k / 20; if (list.some(q => q[4] > 0.6 && x + r > q[0] && x - r < q[3] && z + r > q[2] && z - r < q[5] && a.y < q[4] - 0.6)) return false; } return true; };
 { const s = pathSearch(boxes([sol]), { x: 0, y: 0, z: 0 }, { x: 8, y: 0, z: 3 }); s.run(); const p = s.path(); check('terrain vide : tout droit', s.found && p.length <= 3 && Math.abs(pathLength(p) - Math.hypot(8, 3)) < 0.3, p.length + ' points, ' + pathLength(p).toFixed(2) + ' m'); }
+{ // Le but est à moins d'une case du dernier point libre, mais dans le mur.
+  const mur = [0.9, 0, -2, 1.1, 3, 2], probe = boxes([sol, mur], 0.05);
+  const s = pathSearch(probe, { x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }); s.run();
+  const p = s.path(), fin = p.at(-1);
+  check('but dans le mur : arrêt au dernier point libre', !s.found && Math.abs(fin.x - 0.8) < 1e-6 && clear(p, [mur], 0.05), `arrivée à ${fin.x} m, atteint = ${s.found}`);
+}
+{ // Même si le but est libre, le dernier petit segment ne doit pas franchir un obstacle.
+  const mur = [0.89, 0, -2, 0.91, 3, 2], s = pathSearch(boxes([sol, mur], 0.02), { x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 });
+  s.run(); check('dernier segment coupé par un mur fin', !s.found && clear(s.path(), [mur], 0.02));
+}
 { const mur = [3, 0, -6, 3.4, 3, 6], w = [sol, mur], s = pathSearch(boxes(w), { x: 0, y: 0, z: 0 }, { x: 8, y: 0, z: 0 }); s.run(); const p = s.path(); check('contourne un mur de 12 m', s.found && clear(p, [mur], 0.22) && pathLength(p) > 12.5 && pathLength(p) < 17, pathLength(p).toFixed(1) + ' m'); }
 { // labyrinthe en chicane
   const w = [sol, [-10, 0, -10, 10, 3, -9.6], [-10, 0, 9.6, 10, 3, 10], [-10, 0, -10, -9.6, 3, 10], [9.6, 0, -10, 10, 3, 10]]; for (let i = 0; i < 6; i++) { const x = -7 + i * 2.7; w.push(i % 2 ? [x, 0, -10, x + 0.3, 3, 7.5] : [x, 0, -7.5, x + 0.3, 3, 10]); }
