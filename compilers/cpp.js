@@ -8,6 +8,25 @@ const PKG = { name: '@yowasp/clang', version: '22.0.0-git20695-13', url: 'https:
 const KEEP = /^package\/(gen\/(bundle\.js|llvm-resources\.tar|llvm\.core\d?\.wasm)|package\.json)$/;
 PKG.files = untar; PKG.to = n => (KEEP.test(n) ? n.slice(8) : null);
 const isCpp = r => /\.cpp$/i.test(r || '');
+// Ne pas prendre un exemple dans un commentaire ou une chaîne pour le point d’entrée.
+const hasScript = src => /\bMAXY_SCRIPT\s*\(/.test(src.replace(/"[^"\\\n]*(?:\\.[^"\\\n]*)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, ' '));
+/** Même sélection avant compilation et avant empaquetage. Les .cpp auxiliaires restent permis. */
+function cppScripts(files) {
+  const scripts = [], helpers = new Set();
+  for (const rel of Object.keys(files)) if (isCpp(rel)) {
+    if (hasScript(files[rel].toString('utf8'))) scripts.push(rel); else helpers.add(rel);
+  }
+  if (helpers.size) for (const rel of Object.keys(files)) {
+    if (!/\.scene$/i.test(rel)) continue;
+    const scene = JSON.parse(files[rel].toString('utf8').replace(/^\uFEFF/, ''));
+    const check = script => {
+      if (helpers.has(script)) throw new Error(`Script C++ ${script} lié dans ${rel} : ${noScript(script, files[script].toString('utf8')).message}.`);
+    };
+    check(scene.worldScript); check(scene.stage && scene.stage.script);
+    for (const o of scene.objects || []) check(o.script);
+  }
+  return scripts;
+}
 const INCLUDE = path.join(__dirname, 'include');
 const HEADERS = () => Object.fromEntries(['maxy_abi.h', 'maxy.hpp'].map(f => [f, fs.readFileSync(path.join(INCLUDE, f), 'utf8')]));
 
@@ -45,23 +64,22 @@ class CppCompiler extends Tool {
   tree(files) { const t = { include: HEADERS() }; for (const [r, s] of Object.entries(files)) { const ps = ('src/' + r).split('/'); let d = t; for (const p of ps.slice(0, -1)) d = d[p] = d[p] || {}; d[ps[ps.length - 1]] = s; } return t; }
   /** Fautes d'un script pendant l'écriture. null : le C++ n'est pas installé. */
   async check(project, rel, source) {
-    if (!this.installed()) return null; rel = rel.replace(/\\/g, '/'); const files = this.gather(project, rel); if (source != null) files[rel] = source; if (files[rel] == null) throw new Error(`Fichier introuvable : ${rel}`);
-    const d = diagnostics((await this.run({ files: this.tree(files), main: '/src/' + rel, check: true })).log, rel), errors = d.filter(x => !x.warning); if (!errors.length && !/\bMAXY_SCRIPT\s*\(/.test(files[rel])) errors.push(noScript(rel, files[rel]));
+    if (!this.installed()) return null; rel = rel.replace(/\\/g, '/'); const files = this.gather(project, rel, source); if (files[rel] == null) throw new Error(`Fichier introuvable : ${rel}`);
+    const d = diagnostics((await this.run({ files: this.tree(files), main: '/src/' + rel, check: true })).log, rel), errors = d.filter(x => !x.warning); if (!errors.length && !hasScript(files[rel])) errors.push(noScript(rel, files[rel]));
     return { errors, warnings: d.filter(x => x.warning) };
   }
   /** Export : ajoute à côté de chaque script .cpp son fichier .wasm. Une faute arrête l'export avec sa ligne. */
   async addCompiled(project, files, { mobile = false } = {}) {
-    for (const rel of Object.keys(files)) {
-      if (!isCpp(rel) || !/\bMAXY_SCRIPT\s*\(/.test(files[rel].toString('utf8'))) continue;
+    for (const rel of cppScripts(files)) {
       const r = await this.compile(project, rel, null, !mobile); if (!r.ok) throw new Error(`Script C++ ${r.errors[0].file}, ligne ${r.errors[0].line} : ${r.errors[0].message}`); files[rel + '.wasm'] = r.wasm;
     }
     return files;
   }
   /** Fichiers inclus par le script (#include "outils.hpp"), cherchés dans son dossier puis dans scripts/. */
-  gather(project, rel) {
+  gather(project, rel, source) {
     const files = {}, read = r => { try { return fs.readFileSync(path.join(project, r), 'utf8').replace(/^\uFEFF/, ''); } catch { return null; } };
     const walk = r => {
-      if (files[r] != null) return; const src = read(r); if (src == null) return; files[r] = src;
+      if (files[r] != null) return; const src = r === rel && source != null ? source : read(r); if (src == null) return; files[r] = src;
       for (const m of src.matchAll(/^[ \t]*#[ \t]*include[ \t]*"([^"]+)"/gm)) { if (/^maxy(_abi)?\.h(pp)?$/.test(m[1])) continue; const near = path.posix.normalize(path.posix.join(path.posix.dirname(r), m[1])); if (!near.startsWith('..')) walk(near); }
     };
     walk(rel); return files;
@@ -75,7 +93,7 @@ class CppCompiler extends Tool {
     const p = last.catch(() => {}).then(() => this.compile1(project, rel, source, simd)); this.running.set(key, p); p.finally(() => { if (this.running.get(key) === p) this.running.delete(key); }).catch(() => {}); return p;
   }
   async compile1(project, rel, source, simd) {
-    rel = rel.replace(/\\/g, '/'); const files = this.gather(project, rel); if (source != null) files[rel] = source;
+    rel = rel.replace(/\\/g, '/'); const files = this.gather(project, rel, source);
     if (files[rel] == null) throw new Error(`Fichier introuvable : ${rel}`);
     const head = HEADERS(), hash = crypto.createHash('sha256').update(JSON.stringify([PKG.version, 7, simd, head, rel, files])).digest('hex').slice(0, 32), base = path.join(this.cache, hash);
     try { const meta = JSON.parse(fs.readFileSync(base + '.json', 'utf8')); return { ...meta, hash, cached: true, wasm: meta.ok ? fs.readFileSync(base + '.wasm') : null }; } catch { /* pas encore compilé */ }
@@ -85,7 +103,7 @@ class CppCompiler extends Tool {
     let meta = { ok: false, errors, warnings, ms: r.ms }, wasm = null;
     if (r.wasm) {
       const raw = new Uint8Array(Buffer.from(r.wasm, 'base64'));
-      if (!/\bMAXY_SCRIPT\s*\(/.test(files[rel])) meta.errors = [noScript(rel, files[rel])];
+      if (!hasScript(files[rel])) meta.errors = [noScript(rel, files[rel])];
       else {
         const g = guard(raw), map = lineMap(raw, g.moved, f => f.startsWith('/src/')); map.files = map.files.map(f => f.slice(5));
         // les noms et le débogage sont en sections séparées, après le code : les retirer ne change pas les adresses du code
@@ -133,4 +151,4 @@ function cppApi() {
     ...read(part('/// Carte de tuiles d\'un projet 2D', '/// Toute la scène 2D'), /^inline (\w+) (\w+)\(([^)]*)\)/gm)];
   return out;
 }
-module.exports = { CppCompiler, diagnostics, cppTemplate, cppApi, isCpp, PKG };
+module.exports = { CppCompiler, diagnostics, cppTemplate, cppApi, isCpp, cppScripts, PKG };
