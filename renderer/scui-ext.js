@@ -120,19 +120,21 @@
   runtime.on('PROJECT_START', () => { if (alive()) { clearAll(); buildHud(); startAnims(); startJs(); } });
 
   // ---------- Scripts JavaScript (maxyjs.js) ----------
-  let jsMod = null;
+  let jsMod = null, launch = 0;
   const hasJs = () => {
     const sc = project().scene || {};
     return [sc.worldScript, sc.stage && sc.stage.script, ...(sc.objects || []).map(o => o.script)].some(r => r && /\.(js|py|rt|cpp|cs)$/i.test(r));
   };
   function startJs() {
+    const id = ++launch;
     if (!hasJs()) { if (jsMod) jsMod.stop(); return; }
     import(new URL('/studio/maxyjs.js', location.href).href).then(m => {
+      if (!alive() || id !== launch) return;
       jsMod = m;
       return m.start({ runtime, project: project(), base: project().base, bust: window.__maxyJsBust || '' });
-    }).catch(e => runtime.emit('SC_PRINT', { text: 'Scripts JavaScript : ' + (e.message || e), level: 'error' }));
+    }).catch(e => { if (alive() && id === launch) runtime.emit('SC_PRINT', { text: 'Scripts JavaScript : ' + (e.message || e), level: 'error' }); });
   }
-  runtime.on('PROJECT_STOP_ALL', () => { if (alive() && jsMod) jsMod.stop(); });
+  runtime.on('PROJECT_STOP_ALL', () => { if (alive()) { launch++; if (jsMod) jsMod.stop(); } });
   // Clics et messages de MaxyCode : transmis aussi aux scripts .js
   const startHats = runtime.startHats;
   runtime.startHats = function (opcode, fields, target) {
