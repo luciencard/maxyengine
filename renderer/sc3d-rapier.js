@@ -69,7 +69,7 @@ export function rapierWorld(R, game) {
   /** Troncs, cactus et rochers peints : des cylindres fixes. */
   function troncs(o) {
     const P = o.userData.plantes; if (!P) return []; o.matrixWorld.decompose(_p, _q, _s); const s = _s.clone(), k = (Math.abs(s.x) + Math.abs(s.z)) / 2;
-    return P.obstacles().slice(0, 6000).map(t => ({ d: R.ColliderDesc.cylinder(Math.max(0.05, t.h * Math.abs(s.y) / 2), Math.max(0.03, t.r * k)), pos: new THREE.Vector3(t.x * s.x, (t.y + t.h / 2) * s.y, t.z * s.z), rot: new THREE.Quaternion() }));
+    return P.obstacles().slice(0, 16000).map(t => ({ d: R.ColliderDesc.cylinder(Math.max(0.05, t.h * Math.abs(s.y) / 2), Math.max(0.03, t.r * k)), pos: new THREE.Vector3(t.x * s.x, (t.y + t.h / 2) * s.y, t.z * s.z), rot: new THREE.Quaternion() }));
   }
 
   // ---------- Un corps par objet ----------

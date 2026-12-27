@@ -9,7 +9,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 // le même hasard à chaque lancement : deux photos se comparent
 let graine = 1; const alea = () => { graine = (graine * 16807) % 2147483647; return graine / 2147483647; };
 for (const p of plans) {
-  if (filtre && !p.nom.includes(filtre)) continue;
+  if (filtre && !p.nom.match(filtre)) continue;
   graine = 12345; Math.random = alea;
   renderer.toneMappingExposure = 1;
   const t0 = performance.now(), world = await core.buildWorld(p.scene, u => u), cree = performance.now() - t0;

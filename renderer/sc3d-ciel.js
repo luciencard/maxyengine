@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Carte du ciel : tout le ciel (air, astres, nuages) vu d'un point, dans un cube d'images. La mer, les lacs et le sable
 // mouillé y prennent leur reflet dans la direction exacte de chaque vague, plus ou moins flou selon les rides : ni bord
 // d'écran, ni trou, ni grain. Une seule face est refaite à chaque image, et les nuages s'y affinent peu à peu.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Mer par spectre : des dizaines de milliers de vagues tirées d'un relevé de mer (houle + mer du vent), additionnées par
 // transformée de Fourier sur la carte graphique, en trois échelles (de la houle aux rides de 7 cm). L'écume naît là où
 // les crêtes se replient, puis s'efface. Le processeur refait les grandes vagues à l'identique pour la flottaison.

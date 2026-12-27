@@ -1,9 +1,11 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Génération de terrain (version 2). Aucune dépendance : des nombres en entrée, des hauteurs en sortie.
 // La graine ne change pas que le tirage : elle change aussi l'orientation, l'échelle, le tracé et le caractère du relief.
 // Les anciennes scènes (terrain sans « gen: 2 ») gardent leur relief exact, calculé dans sc3d-core.js.
 
 export const PRESETS2 = [['hasard', 'Au hasard'], ['plat', 'Plat'], ['collines', 'Collines'], ['montagnes', 'Montagnes'], ['alpes', 'Hautes montagnes'], ['vallee', 'Vallée et rivière'], ['canyon', 'Canyon'],
-  ['mesas', 'Désert de mesas'], ['dunes', 'Dunes'], ['plage', 'Plage et mer'], ['ile', 'Île'], ['archipel', 'Archipel'], ['falaises', 'Falaises'], ['volcan', 'Volcan']];
+  ['mesas', 'Désert de mesas'], ['dunes', 'Dunes'], ['plage', 'Plage et mer'], ['ile', 'Île'], ['grandeile', 'Grande île'], ['archipel', 'Archipel'], ['falaises', 'Falaises'], ['volcan', 'Volcan']];
 const DRAW = ['collines', 'montagnes', 'alpes', 'vallee', 'canyon', 'mesas', 'dunes', 'ile', 'archipel', 'falaises', 'volcan'];
 /** Part de sol sans herbe (sable ou terre sèche) selon le relief. */
 const DRY = { dunes: 1, mesas: 0.94, canyon: 0.8, volcan: 0.35 };
@@ -106,28 +108,138 @@ export function relief(t) {
       return (cone - breach - gully * 0.13 * cone + n * 0.05 + 0.07) * H * 2.0;
     }
   };
+  // Relief 3 (terrains créés à partir de la version 3.1) : pentes de vraies montagnes, arêtes ramifiées, fonds de vallée larges
+  if (t.rel >= 3) {
+    const Hm = Math.min(H, size * 0.42);
+    F.alpes = (u, v) => { place(u, v, 1.45, 0.42 * w0); const r = N.ridge(x, y, 8, 1.25 + c1 * 0.25), n = N.worn(x * 0.9 + 20, y * 0.9, 8, 0.6), m = smooth(-0.75, 0.5, M.at(x * 0.55, y * 0.55 + 5)); return (Math.pow(r, 1.75) * 1.45 * (0.30 + 0.70 * m) + n * 0.34 * (0.35 + 0.65 * r) + 0.04) * Hm * 1.3; };
+    F.montagnes = (u, v) => { place(u, v, 1.7, 0.45 * w0); const big = smooth(-0.6, 0.55, M.at(x * 0.5 + 9, y * 0.5) + c3 * 0.3), r = N.ridge(x, y, 7, 1.15 + c1 * 0.3), n = N.worn(x * 0.8 + 50, y * 0.8, 8, 0.6); return (Math.pow(r, 1.5) * 1.15 * (0.25 + 0.75 * big) + n * 0.40 * (0.4 + 0.6 * r) + 0.04) * Hm * 1.2; };
+  }
+  if (preset === 'grandeile') { const G = grandeIle(R, N, M, H, size, seed); F.grandeile = G.h; }
   F.plage = F.ile;
   return { h: F[preset], preset, dry: DRY[preset] || 0, ochre: preset === 'mesas' ? 0.5 + c5 * 0.5 : preset === 'canyon' ? 0.35 + c2 * 0.65 : preset === 'volcan' ? -0.6 : 0, hydro: preset === 'plat' ? 0 : preset === 'dunes' ? 0 : preset === 'mesas' || preset === 'canyon' ? 0.35 : preset === 'falaises' || preset === 'archipel' ? 0.5 : 1 };
 }
 const step = b => (b ? 1 : 0);
-const DRAWABLE = new Set([...DRAW, 'plat']);
+const DRAWABLE = new Set([...DRAW, 'plat', 'grandeile']);
+
+/**
+ * Grande île : un haut sommet enneigé, des crêtes rocheuses, des lacs, une rivière avec sa cascade, des baies de sable et des îlots.
+ * Le plan est fixe ; la graine déplace un peu chaque élément et change tout le détail. Coordonnées du plan : de -1 à 1, l'avant de l'île vers +z.
+ */
+const PLAN = {
+  terre: [[0, -.30, .60, .52], [0, .18, .58, .50], [-.55, -.28, .40, .30], [.55, -.22, .42, .36], [.66, .16, .30, .27], [-.62, .16, .20, .17], [-.12, .42, .34, .28], [.06, .74, .22, .20], [.55, .36, .22, .19], [-.86, -.20, .14, .10], [.84, -.36, .20, .14], [0, -.72, .42, .20]],
+  baies: [[-.40, .30, .185, .13], [-.52, .43, .14, .10], [.36, .53, .185, .15], [.47, .66, .16, .13], [-.76, .00, .17, .10], [.93, .16, .13, .10], [.80, -.13, .22, .065], [-.18, .72, .13, .10]],
+  plages: [[-.32, .24, .20], [.24, .47, .22], [-.68, -.02, .14], [.88, .12, .12], [.25, .68, .10]],
+  monts: [[.02, -.52, .56, 1, 1], [-.10, -.40, .24, .13, 0], [-.17, -.36, .25, .50, 1], [.32, -.30, .24, .47, 1], [-.34, -.52, .26, .36, 1], [.34, -.60, .26, .34, 1], [-.37, -.12, .19, .30, 1], [-.08, .04, .19, .29, 1], [.62, .07, .23, .33, 1], [.76, .16, .16, .24, 1], [.13, .72, .13, .13, 1], [-.70, -.36, .18, .18, 1], [.76, -.40, .16, .17, 1], [-.60, .18, .13, .12, 1], [.60, .34, .13, .13, 1], [.23, .00, .12, .13, 1], [-.20, .62, .13, .07, 0]],
+  ilots: [[-.93, .22, .085, .065], [-.42, .56, .062, .055], [-.24, .74, .045, .05], [.14, 1.02, .058, .055], [.05, 1.07, .026, .03], [.24, 1.05, .020, .025], [.72, .66, .032, .035], [.97, .36, .050, .040], [1.04, .24, .028, .03], [-.82, .10, .040, .035], [-.78, .42, .020, .025], [-.70, .50, .022, .025], [-.60, .56, .018, .02], [-.50, .64, .018, .02], [.56, .76, .018, .02], [-.74, -.66, .040, .045], [-.66, -.68, .022, .03], [1.0, -.42, .038, .045], [1.04, -.18, .026, .03]],
+  lacs: [[.045, -.205, .062, .185], [-.52, -.24, .034, .10]],
+  riviere: [[.055, -.16, .184, .010], [.075, -.10, .176, .010], [.055, -.05, .168, .010], [.085, .00, .160, .011], [.110, .045, .152, .012], [.122, .062, .147, .014], [.127, .073, .092, .015], [.150, .115, .084, .013], [.195, .165, .070, .012], [.185, .225, .056, .012], [.215, .285, .042, .012], [.190, .345, .028, .013], [.150, .395, .016, .014], [.180, .440, .006, .017], [.225, .485, -.004, .022]]
+};
+const planDe = new Map();
+function bouge(seed) {
+  let p = planDe.get(seed); if (p) return p; const R = random(seed ^ 0x3c1a), g = seed === 1 ? 0 : 1, d = k => (R() - 0.5) * k * g;
+  p = {}; for (const k in PLAN) p[k] = PLAN[k].map(a => a.slice());
+  for (const k of ['terre', 'monts', 'ilots']) for (const a of p[k]) { a[0] += d(.07); a[1] += d(.07); if (k === 'monts' && a !== p.monts[0]) a[3] *= 1 + d(.5); }
+  if (planDe.size > 20) planDe.clear(); planDe.set(seed, p); return p;
+}
+const GI = 0.42;      // demi-largeur de l'île, en part du terrain
+function grandeIle(R, N, M, H, size, seed) {
+  const P = bouge(seed), q = (a, x, z) => 1 - Math.hypot((x - a[0]) / a[2], (z - a[1]) / a[3]), smax = (a, b, k) => { const h = clamp(0.5 + 0.5 * (a - b) / k); return lerp(b, a, h) + k * h * (1 - h); }, o = R() * 90;
+  const h = (u, v) => {
+    const X = (u - 0.5) / GI, Z = (v - 0.5) / GI, wx = M.fbm(X * 2.6 + o, Z * 2.6, 4), wz = M.fbm(X * 2.6, Z * 2.6 + o + 31, 4), fin = N.fbm(X * 11 + 7, Z * 11 + o, 5), x = X + wx * 0.085 + fin * 0.016 + N.ridge(X * 9 + o, Z * 9, 4, 1.5) * 0.030 - 0.012, z = Z + wz * 0.085 + fin * 0.014;
+    // distance à la côte (positive sur terre), en part de la demi-largeur
+    let d = -9; for (const a of P.terre) d = smax(d, q(a, x, z) * Math.min(a[2], a[3]), 0.07);
+    let b = 9; for (const a of P.baies) b = Math.min(b, -q(a, x * 0.75 + X * 0.25, z * 0.75 + Z * 0.25) * Math.min(a[2], a[3])); const db = b; d = -smax(-d, -b, 0.03);
+    let il = -9; for (const a of P.ilots) il = Math.max(il, q(a, X + wx * .035 + fin * .012, Z + wz * .035 + fin * .010) * Math.min(a[2], a[3]));
+    let pl = 0; for (const a of P.plages) pl = Math.max(pl, smooth(a[2] * 1.05, a[2] * 0.62, Math.hypot(X - a[0], Z - a[1]))); pl *= smooth(0.10, 0.02, db);
+    // fonds : talus doux devant les plages, plus raide sous les falaises
+    const iles = Math.max(d, il); if (iles <= 0) { const s = -iles; return -H * (pl * 0.05 * smooth(0, 0.16, s) + (1 - pl) * 0.055 * smooth(0, 0.05, s) + 0.17 * smooth(0.03, 0.34, s) + 0.10 * smooth(0.3, 0.9, s)) - 0.15; }
+    const r = N.ridge(X * 5.2 + o, Z * 5.2 + 9, 6, 1.4), bas = N.fbm(X * 4.5 + 60, Z * 4.5 + o, 5);
+    if (il > d) { const e = N.ridge(X * 24 + o, Z * 24, 4, 1.3); return H * (smooth(0, 0.011, il + (e - 0.5) * 0.008) * (0.020 + e * 0.045) + smooth(0.006, 0.030, il) * (0.022 + r * 0.05 + e * 0.02)); }
+    const cote = N.fbm(X * 2.3 + 90, Z * 2.3 + o, 4), larg = lerp(0.050, 0.014, smooth(-0.3, 0.35, cote)), falaise = smooth(0, larg, d) * (0.030 + 0.085 * smooth(-0.35, 0.5, cote) + r * 0.035) + smooth(0.015, 0.16, d) * 0.05, plage = smooth(0, 0.055, d) * 0.012 + smooth(0.045, 0.20, d) * 0.06; let y = lerp(falaise, plage, pl) + bas * 0.030 * smooth(0.02, 0.14, d);
+    let m = 0; for (const a of P.monts) { const e = Math.hypot(X + wx * .05 - a[0], Z + wz * .05 - a[1]) / a[2]; if (e < 1.5) { const c = Math.pow(clamp(1 - e / 1.5), a[3] > .9 ? 1.75 : a[3] > .4 ? 1.9 : 1.7), k = a[4] ? c * (0.50 + r * 0.72) : c * 0.8; m = smax(m, k * a[3], 0.05); } }
+    y += Math.max(0, m - 0.012) * smooth(0, 0.07, d); return H * y;
+  };
+  return { h };
+}
+/** Tracé de l'eau douce de la grande île, en mètres : { lacs: [[x, y, z, rayon]], riviere: [[x, y, z, largeur]] }. Vide pour les autres reliefs. */
+export function coursEau(t) {
+  if (t.preset !== 'grandeile') return null; const P = bouge(t.seed | 0), s = (+t.size || 60) * GI, H = +t.height || 8;
+  return { lacs: P.lacs.map(a => [a[0] * s, a[3] * H, a[1] * s, a[2] * s]), riviere: P.riviere.map(a => [a[0] * s, a[2] * H, a[1] * s, a[3] * s]) };
+}
+/** Courbe passant par les points du tracé : [x, y, z, largeur] tous les « pas » mètres. */
+export function trace(pts, pas) {
+  const o = []; for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(pts.length - 1, i + 2)], n = Math.max(1, Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1], c[2] - b[2]) / pas));
+    for (let k = 0; k < n; k++) { const t = k / n, f = q => 0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t * t * t); o.push([f(0), Math.min(b[1], Math.max(c[1], lerp(b[1], c[1], t))), f(2), lerp(b[3], c[3], t)]); }
+  }
+  o.push(pts[pts.length - 1].slice()); return o;
+}
+/** Creuse le lit de la rivière et la cuvette des lacs dans le relief fini. */
+function creuse(A, N, t) {
+  const size = +t.size || 60, c = coursEau(t), cell = size / (N - 1), M = t.height * 0.0045 + 0.4;
+  const sur = (X, Z, r, f) => { const i0 = Math.max(0, Math.floor((X - r) / cell + (N - 1) / 2)), i1 = Math.min(N - 1, Math.ceil((X + r) / cell + (N - 1) / 2)), j0 = Math.max(0, Math.floor((Z - r) / cell + (N - 1) / 2)), j1 = Math.min(N - 1, Math.ceil((Z + r) / cell + (N - 1) / 2)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) f(j * N + i, (i - (N - 1) / 2) * cell, (j - (N - 1) / 2) * cell); };
+  const NB = new Noise(random((t.seed | 0) ^ 0x71)), pts = trace(c.riviere, cell * 0.7), D = new Float32Array(A.length).fill(1e9), Y = new Float32Array(A.length);
+  for (const [x, y, z, w] of pts) sur(x, z, w * 7 + cell * 2, (k, X, Z) => { const v = Math.hypot(X - x, Z - z), d = Math.max(0, v - w); if (d < D[k] || (v < w * 1.35 + cell && y < Y[k])) { D[k] = Math.min(D[k], d); Y[k] = y; } });
+  for (let k = 0; k < A.length; k++) if (D[k] < 1e8) { const w = c.riviere[0][3] * 6, d = D[k], lit = Y[k] - M * 1.1 * smooth(cell * 1.2, 0, d), rive = lit + d * 0.62 + M * 0.5 * smooth(0, cell * 2, d); if (A[k] > rive) A[k] = lerp(rive, A[k], smooth(0, w, d) ** 1.5); else if (A[k] < lit + M * 0.6) A[k] = lerp(d < cell ? lit : Math.max(A[k], lit + M * 0.6), A[k], smooth(w * 0.35, w, d)); }
+  for (const [x, y, z, r] of c.lacs) sur(x, z, r * 2.6, (k, X, Z) => { const e = Math.hypot(X - x, Z - z) / (r * (1 + 0.30 * NB.fbm(X / r * 1.1 + 5, Z / r * 1.1, 3))); if (e < 1) A[k] = Math.min(y - M * (0.5 + 3.5 * smooth(1, 0.4, e)), Math.max(A[k], y - M * 4)); else { const b = y + M * 0.8 + (e - 1) * r * 0.55; A[k] = lerp(A[k] > b ? b : D[k] < cell * 2 ? A[k] : Math.max(A[k], y + M * 0.8), A[k], smooth(1.05, 2.4, e)); } });
+}
 
 /** Hauteurs d'un terrain « gen: 2 » : N x N points, avec l'usure de l'eau et les éboulis. */
 export function heights2(t, N) {
   const r = relief(t), A = new Float32Array(N * N), size = +t.size || 60, cell = size / (N - 1), er = t.erosion == null ? 0.5 : clamp(+t.erosion || 0);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) A[j * N + i] = r.h(i / (N - 1), j / (N - 1));
+  if (er > 0 && t.rel >= 3 && (r.preset === 'alpes' || r.preset === 'montagnes')) { rivieres(A, N, cell, er, r.preset === 'alpes' ? 1.25 : 0.95, t.seed | 0); return A; }
+  if (r.preset === 'grandeile') {
+    // L'eau creuse la terre, pas le fond de la mer
+    if (er > 0) { const B = A.slice(); const Hg = +t.height || 8; rivieres(A, N, cell, er, 0.82, t.seed | 0); for (let k = 0; k < A.length; k++) A[k] = B[k] <= 0 ? B[k] : lerp(B[k], Math.max(Math.min(A[k], B[k] * 1.15 + Hg * 0.02), Math.min(B[k], 0.6)), 0.78 * smooth(Hg * 0.10, Hg * 0.36, B[k])); crumble(A, N, cell, 1.45, 12, true); }
+    creuse(A, N, t); return A;
+  }
   if (er > 0 && r.preset !== 'plat') {
     if (r.hydro) rain(A, N, cell, er * r.hydro, t.seed | 0);
     const raide = r.preset === 'canyon' || r.preset === 'mesas' || r.preset === 'falaises';
-    crumble(A, N, cell, r.preset === 'dunes' ? 0.64 : lerp(1.9, 0.75, er) * (raide ? 3.2 : r.preset === 'alpes' ? 1.3 : 1), Math.round(raide ? 4 : 10 + er * 90));
+    crumble(A, N, cell, r.preset === 'dunes' ? 0.64 : lerp(1.9, 0.75, er) * (raide ? 3.2 : r.preset === 'alpes' ? (t.rel >= 3 ? 0.95 : 1.3) : 1), Math.round(raide ? 4 : 10 + er * 90), t.rel >= 3);
   }
   return A;
 }
+const VX = [1, 1, 0, -1, -1, -1, 0, 1], VY = [0, 1, 1, 1, 0, -1, -1, -1], VD = [1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2, 1, Math.SQRT2];
+/**
+ * Rivières : la montagne se soulève pendant que l'eau la creuse. Chaque point coule vers son voisin le plus bas ; plus il reçoit d'eau, plus il se creuse.
+ * Il en sort des vallées qui se ramifient et des arêtes entre elles, comme sur une vraie carte. pente : raideur la plus forte des versants (m par m).
+ */
+function rivieres(H, N, cell, force, pente, seed) {
+  const n = N * N, R = random(seed ^ 0x51ed), NO = new Noise(R), dur = Float32Array.from({ length: n }, (_, i) => clamp(1 + NO.fbm((i % N) * cell * 0.022, ((i / N) | 0) * cell * 0.022, 4) * 0.95, 0.5, 1.5)), alea = new Float32Array(n), base = Float32Array.from(H), rec = new Int32Array(n), dis = new Float32Array(n), eau = new Float32Array(n), nb = new Int32Array(n + 1), don = new Int32Array(n), pile = new Int32Array(n), haut = H.reduce((a, b) => Math.max(a, b), -1e9), bord = i => { const x = i % N, y = (i / N) | 0; return x < 1 || y < 1 || x > N - 2 || y > N - 2; };
+  comble(H, N, cell * 0.004);
+  const tours = 34, kd = 0.034 * (0.4 + 1.2 * force);
+  for (let t = 0; t < tours; t++) {
+    nb.fill(0); for (let i = 0; i < n; i++) alea[i] = 0.78 + R() * 0.44;
+    for (let i = 0; i < n; i++) { rec[i] = i; if (bord(i)) continue; let p = 0; for (let e = 0; e < 8; e++) { const c = i + N * VY[e] + VX[e], v = (H[i] - H[c]) / VD[e] * alea[c]; if (v > p) { p = v; rec[i] = c; dis[i] = VD[e] * cell; } } nb[rec[i] + 1] += rec[i] === i ? 0 : 1; }
+    for (let i = 0; i < n; i++) nb[i + 1] += nb[i]; const pos = nb.slice(); for (let i = 0; i < n; i++) if (rec[i] !== i) don[pos[rec[i]]++] = i;
+    let m = 0; for (let i = 0; i < n; i++) if (rec[i] === i) { pile[m++] = i; for (let q = m - 1; q < m; q++) { const a = pile[q]; for (let k = nb[a]; k < nb[a + 1]; k++) pile[m++] = don[k]; } }
+    eau.fill(cell * cell); for (let q = m - 1; q >= 0; q--) { const a = pile[q]; if (rec[a] !== a) eau[rec[a]] += eau[a]; }
+    for (let q = 0; q < m; q++) {      // de l'aval vers l'amont
+      const a = pile[q], b = rec[a]; if (a === b) { if (!bord(a)) H[a] += base[a] * 0.010; continue; }
+      const F = kd * Math.pow(eau[a], 0.45) / dis[a] * 2; let h = (H[a] + Math.max(0, base[a]) * 0.016 * dur[a] + F * H[b]) / (1 + F); const lim = H[b] + pente * dur[a] * dis[a]; if (h > lim) h = lim + (h - lim) * 0.35; H[a] = Math.max(h, H[b] + 1e-4);
+    }
+    for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const a = j * N + i; H[a] += ((H[a - 1] + H[a + 1] + H[a - N] + H[a + N]) / 4 - H[a]) * (t === tours - 1 ? 0.35 : 0.13); }
+  }
+  const h2 = H.reduce((a, b) => Math.max(a, b), -1e9), k = haut / Math.max(1e-3, h2);      // même hauteur de sommet que demandé, raccord doux avec l'horizon
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = j * N + i, d = Math.min(i, j, N - 1 - i, N - 1 - j) / N, w = smooth(0, 0.07, d); H[a] = lerp(base[a], H[a] * k, w); }
+}
+/** Bouche les trous sans sortie, pour que toute l'eau puisse couler jusqu'au bord. */
+function comble(H, N, eps) {
+  const n = N * N, vu = new Uint8Array(n), T = [], K = []; const monte = i => { while (i) { const p = (i - 1) >> 1; if (K[p] <= K[i]) break; [K[p], K[i]] = [K[i], K[p]]; [T[p], T[i]] = [T[i], T[p]]; i = p; } }, met = (i, h) => { vu[i] = 1; T.push(i); K.push(h); monte(T.length - 1); };
+  for (let i = 0; i < N; i++) for (const a of [i, (N - 1) * N + i, i * N, i * N + N - 1]) if (!vu[a]) met(a, H[a]);
+  while (T.length) {
+    const a = T[0], h = K[0], t = T.pop(), k = K.pop(); if (T.length) { T[0] = t; K[0] = k; let i = 0; for (;;) { let c = i * 2 + 1; if (c >= T.length) break; if (c + 1 < T.length && K[c + 1] < K[c]) c++; if (K[i] <= K[c]) break; [K[c], K[i]] = [K[i], K[c]]; [T[c], T[i]] = [T[i], T[c]]; i = c; } }
+    const x = a % N, y = (a / N) | 0; for (let e = 0; e < 8; e++) { const X = x + VX[e], Y = y + VY[e]; if (X < 0 || Y < 0 || X >= N || Y >= N) continue; const c = Y * N + X; if (vu[c]) continue; if (H[c] < h + eps) H[c] = h + eps; met(c, H[c]); }
+  }
+}
 /** Éboulis : ce qui est plus raide que l'angle de repos glisse vers le bas. */
-function crumble(H, N, cell, slope, turns) {
+function crumble(H, N, cell, slope, turns, rond = false) {
   const max = slope * cell;
   for (let k = 0; k < turns; k++) for (let j = 1; j < N - 1; j++) for (let q = 1; q < N - 1; q++) {
     const i = k & 1 ? N - 1 - q : q, a = j * N + i; let b = a, low = H[a];
+    if (rond) { let p = 0, L = 1; for (let e = 0; e < 8; e++) { const c = a + N * VY[e] + VX[e], v = (H[a] - H[c]) / VD[e]; if (v > p) { p = v; b = c; L = VD[e]; } } const d = (p - max) * L; if (d > 0) { H[a] -= d * 0.4; H[b] += d * 0.4; } continue; }      // huit directions : les pentes ne suivent plus la grille
     for (const c of [a - 1, a + 1, a - N, a + N]) if (H[c] < low) { low = H[c]; b = c; }
     const d = H[a] - low - max; if (d > 0) { H[a] -= d * 0.45; H[b] += d * 0.45; }
   }

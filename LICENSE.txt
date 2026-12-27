@@ -1,0 +1,38 @@
+MAXYENGINE, LICENCE D'UTILISATION
+Copyright (c) 2026 Haydar (MaxyEngine). Tous droits réservés. All rights reserved.
+S'applique à la version 3.1.0 et aux suivantes. Les versions déjà publiées gardent la licence avec laquelle elles sont sorties.
+
+1. À QUI APPARTIENT LE MOTEUR
+MaxyEngine (son code, son éditeur, son interface, ses textes, son nom, son logo) et son site https://maxyengine.web.app appartiennent à leur auteur. Télécharger MaxyEngine donne le droit de l'utiliser, pas d'en devenir propriétaire. Le code est visible sur GitHub ; le voir ne donne pas le droit de le reprendre.
+
+2. CE QUI EST AUTORISÉ
+- Installer et utiliser MaxyEngine gratuitement, sur tes appareils, pour un usage personnel ou professionnel.
+- Créer des jeux, des applications, des plugins et des projets, et les partager.
+- Partager le lien officiel : https://maxyengine.web.app
+
+3. TES CRÉATIONS SONT À TOI
+Les jeux, images, musiques, sons et vidéos que tu crées avec MaxyEngine t'appartiennent. Tu peux les publier et les vendre ; rien n'est demandé dessus. Les fichiers du moteur que l'export ajoute à ton jeu peuvent être distribués avec ce jeu, sur toutes les plateformes, sans durée limite.
+
+4. CE QUI EST INTERDIT SANS ACCORD ÉCRIT
+- Copier, cloner, republier, louer ou vendre MaxyEngine ou son site, en entier ou en partie.
+- Distribuer une version modifiée de MaxyEngine.
+- Reprendre son code, son interface ou ses éléments graphiques dans un autre produit, même sous un autre nom.
+- Utiliser le nom « MaxyEngine », le logo, ou un nom ou un logo qui prête à confusion.
+Ces interdictions ne retirent aucun droit donné par la loi ou par les conditions de GitHub.
+
+5. LA NATURE EST SOUS LICENCE MIT
+L'eau, les nuages, le ciel, la météo, les terrains, les rochers, les arbres, l'herbe, les fleurs et les rivières sont libres : voir LICENCE-NATURE-MIT.txt, qui donne la liste des fichiers. Pour ces fichiers, c'est la licence MIT qui s'applique, pas les articles 1 et 4.
+
+6. LES LOGICIELS DES AUTRES
+MaxyEngine contient ou télécharge des logiciels d'autres auteurs (three.js, Rapier, Electron, le moteur Scratch, Pyodide et d'autres). Chacun garde sa propre licence : voir README.md et les fichiers de licence livrés à côté d'eux. Cette licence-ci ne les limite pas. Kroma2D Studio a sa propre licence : kroma2d/LICENSE.txt.
+
+7. GARANTIE
+MaxyEngine est fourni tel quel, sans garantie, dans la limite de ce que la loi permet.
+
+----------------------------------------------------------------
+
+SUMMARY IN ENGLISH
+Copyright (c) 2026 Haydar (MaxyEngine). All rights reserved. Applies from version 3.1.0.
+You may install and use MaxyEngine for free, for personal or professional work. Everything you make with it is yours: you may publish and sell it, together with the engine files that the export adds to your game.
+Without written permission, you may not copy, clone, republish, rent or sell MaxyEngine or its website, distribute a modified version, or reuse its code, interface, name or logo in another product.
+The nature files (water, clouds, sky, weather, terrain, rocks, trees, grass, flowers, rivers) are under the MIT License: see LICENCE-NATURE-MIT.txt. Third-party software keeps its own licenses. Provided as is, without warranty.

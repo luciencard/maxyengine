@@ -817,15 +817,16 @@ async function appelIa(win, method, p) {
   }
   if (method === 'kroma') {
     if (p.action === 'list') return require('./kroma2d/electron/mcp-server.cjs').MCP_TOOLS.map(t => ({ name: t.name, description: t.description, inputSchema: t.inputSchema }));
-    await askRenderer(win, 'kroma', {}, 60000); if (p.tool === 'export_asset' && !(p.args && p.args.outputPath) && (!p.args || !p.args.format || p.args.format === 'png')) return `Image enregistrée dans le projet : ${await kroma.enregistre()}`;
+    await askRenderer(win, 'kroma', {}, 60000); if (p.action === 'send') return askRenderer(win, 'kromaEnvoie', { vers: p.to, nom: p.name, objet: p.object, taille: p.tile_size }, 90000);
+    if (p.tool === 'export_asset' && !(p.args && p.args.outputPath) && (!p.args || !p.args.format || p.args.format === 'png')) return `Image enregistrée dans le projet : ${await kroma.enregistre()}`;
     const r = await kroma.outil(String(p.tool), p.args || {}); if (r && r.isError) throw new Error((r.content || []).map(c => c.text || '').join('\n') || 'Kroma2D a refusé.');
     return r && Array.isArray(r.content) ? r.content.map(c => c.text || `(${c.type})`).join('\n') : r;
   }
-  return askRenderer(win, method, p, 60000);
+  return askRenderer(win, method, p, method === 'son' ? 120000 : 60000);
 }
 /** Actions dans une fenêtre de projet : lancer, arrêter, console, capture (serveur MCP). */
 async function bridgeCall(win, method, params = {}) {
-  if (/^(ia:(etat|cherche|importe|tache|genere)|kroma|peindre)$/.test(method)) return appelIa(win, method, params);
+  if (/^(ia:(etat|cherche|importe|tache|genere)|kroma|peindre|son)$/.test(method)) return appelIa(win, method, params);
   if (method === 'screenshot') {
     const r = await askRenderer(win, 'viewRect', {});
     const img = await win.webContents.capturePage(r.rect);

@@ -361,7 +361,8 @@ function applyChange(target, path, value, how) {
   else if (how === 'ui') uiEd.render();
   else if (how === 'ui+insp') { uiEd.render(); renderInsp(); }
   else if (how === 'uiName') { target.name = uniqueUiName(String(value).trim() || 'Élément', target.id); uiEd.render(); }
-  else if (how === 'terrainGen') { const t = target.terrain; if (path !== 'terrain.height' && path !== 'terrain.erosion') { t.gen = 2; t.paint = ''; const plat = t.preset === 'plat'; if (path === 'terrain.preset' && !!t.main !== plat) { t.main = plat; t.levels = plat ? { sand: -60, snow: 60 } : { sand: 0.4, snow: 24 }; } } core.generateTerrain(t); view.updateObject(target); if (path === 'terrain.preset' || path === 'terrain.seed') renderInsp(); }
+  else if (how === 'terrainGen') { const t = target.terrain; if (path !== 'terrain.height' && path !== 'terrain.erosion') { t.gen = 2; t.rel = 3; t.paint = ''; const plat = t.preset === 'plat'; if (path === 'terrain.preset' && !!t.main !== plat) { t.main = plat; t.levels = plat ? { sand: -60, snow: 60 } : { sand: 0.4, snow: 24 }; } const reg = path === 'terrain.preset' && core.REGLAGES_RELIEF[t.preset]; if (reg) { Object.assign(t, reg()); toast('Grande île : 1,2 km, avec forêts, lacs et rivière. Ajoute un océan (Objet, 3D, Océan) pour la mer.'); } else if (path === 'terrain.preset' && t.res > 384) Object.assign(t, { size: 200, res: 192, height: 18, foret: null }); } core.generateTerrain(t); view.updateObject(target); if (path === 'terrain.preset' && core.REGLAGES_RELIEF[t.preset]) view.focus(target.id); if (path === 'terrain.preset' || path === 'terrain.seed') renderInsp(); }
+  else if (how === 'foret') { const o = view.world.byId.get(target.id); if (o && o.userData.plantes) o.userData.plantes.change('arbres'); }
   else if (how === 'seaState') { delete target.water.state; Object.assign(target.water, core.SEA_STATES[value] || {}); view.updateObject(target); renderInsp(); }
   else if (how === 'particlePreset') { Object.assign(target.particles, core.particlePreset(value)); view.updateObject(target); renderInsp(); }
   if (how === 'rebuild+insp' || how === 'env+insp') renderInsp();
@@ -557,16 +558,18 @@ function renderObj3D(box, o) {
       ${l.type !== 'directional' ? lbl('Portée', 'light.range', 0.1) + num('light.range', l.range, 0.5) : ''}${lbl('Ombres')}${check('light.shadows', l.shadows)}`);
   }
   if (o.kind === 'terrain') {
-    const t = o.terrain, c = t.colors || {}, lv = t.levels || {};
+    const t = o.terrain, c = t.colors || {}, lv = t.levels || {}; if (!t.foret) t.foret = { densite: 0 };
     html += comp('terrain', 'mountain', 'Terrain', `<div class="full in-note">Peins ton terrain à la souris avec la palette de la vue Scène : relief, sable, herbe, terre, désert, canyon, arbres…</div>
       <div class="full in-sub">Relief automatique</div>
       ${lbl('Relief')}${selectF('terrain.preset', t.preset, core.TERRAIN_PRESETS)}
       ${lbl('Graine', 'terrain.seed', 0.2)}<div class="in-row2">${num('terrain.seed', t.seed, 1)}<button class="un-btn sm" data-act="terrainSeed" title="${t.preset === 'hasard' ? 'Un tout autre paysage' : 'Un autre relief du même type'}">${icon('refresh', 12)}Autre</button></div>${t.preset === 'hasard' ? `<div class="full in-note">Paysage tiré : ${esc((core.TERRAIN_PRESETS.find(p => p[0] === core.terrainKind(t)) || [0, ''])[1])}. Clique sur « Autre » pour en changer.</div>` : ''}
       ${lbl('Hauteur', 'terrain.height', 0.05)}${num('terrain.height', t.height, 0.5)}
       ${lbl('Taille', 'terrain.size', 0.2)}${num('terrain.size', t.size, 1)}
-      ${lbl('Détail')}${selectF('terrain.res', t.res, [[48, 'Bas'], [96, 'Moyen'], [144, 'Élevé'], [192, 'Très élevé'], [288, 'Extrême']])}
+      ${lbl('Détail')}${selectF('terrain.res', t.res, [[48, 'Bas'], [96, 'Moyen'], [144, 'Élevé'], [192, 'Très élevé'], [288, 'Extrême'], [512, 'Grande carte']])}
       ${lbl('Érosion', 'terrain.erosion', 0.01)}${num('terrain.erosion', t.erosion ?? (t.gen === 2 ? 0.5 : 0), 0.1)}
       ${t.gen === 2 ? lbl('Horizon') + check('terrain.horizon', t.horizon !== false, 'Le paysage continue au loin (décor)') : ''}
+      ${lbl('Forêts')}${range('terrain.foret.densite', (t.foret || {}).densite || 0, 0, 1, 0.05)}<div class="full in-note">Arbres et buissons poussent tout seuls selon la pente, l'altitude et l'eau. Zéro : aucun.</div>
+      ${t.preset === 'grandeile' ? lbl('Eau douce') + check('terrain.eau', t.eau !== false, 'Rivière, cascade et lacs') : ''}
       ${lbl('Sol déformable')}${check('terrain.deformable', !!t.deformable, 'Le sable se creuse (traces, empreintes)')}
       <div class="full in-note">Changer le relief ou la graine recrée le terrain et efface la peinture (Ctrl+Z pour revenir en arrière).</div>
       <div class="full in-sub">Couleur</div>
@@ -654,7 +657,7 @@ function renderObj3D(box, o) {
   html += `<div class="in-add"><button class="un-btn" data-act="addComp">${icon('plus', 13)}Ajouter un composant</button></div>`;
   box.innerHTML = html;
   bindInsp(box, o, k => /^(position|rotation|scale)\./.test(k) ? 'transform' : k === 'name' ? 'name' : (k === 'kind' || k === 'light.type' || k === 'model' || k === 'mesh.normalMap') ? 'rebuild+insp'
-    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'particles.preset' ? 'particlePreset' : k === 'water.state' ? 'seaState' : 'rebuild');
+    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'terrain.foret.densite' ? 'foret' : k === 'particles.preset' ? 'particlePreset' : k === 'water.state' ? 'seaState' : 'rebuild');
 }
 function renderSprite(box, o) {
   const thumbs = (list, kind) => `<div class="full in-list">${list.map((rel, i) => `<div class="in-item">${kind === 'image' ? `<img src="${esc(resolveUrl(rel))}" alt="">` : `<span style="flex:none;color:#ff9f6b">${icon('volume', 18)}</span>`}<span title="${esc(rel)}">${esc(base(rel))}</span>
@@ -664,7 +667,7 @@ function renderSprite(box, o) {
   html += comp('transform', 'move', 'Transformation 2D', `${lbl('X', 'x', 1)}${num('x', o.x, 1)}${lbl('Y', 'y', 1)}${num('y', o.y, 1)}${lbl('Taille %', 'size', 1)}${num('size', o.size, 1)}
     ${lbl('Direction', 'direction', 1)}${num('direction', o.direction, 1)}${lbl('Rotation')}${selectF('rotationStyle', o.rotationStyle, [['all around', 'Dans tous les sens'], ['left-right', 'Gauche-droite'], ["don't rotate", 'Ne pas tourner']])}
     ${lbl('Déplaçable')}${check('draggable', o.draggable, 'Pendant le jeu')}${S.scene.stage.lighting && S.scene.stage.lighting.enabled ? lbl('Ombre') + check('shadow', !!o.shadow, 'Arrête les lumières 2D') : ''}`);
-  html += comp('costumes', 'image', 'Costumes', thumbs(o.costumes, 'image'));
+  html += comp('costumes', 'image', 'Costumes', thumbs(o.costumes, 'image') + (studio.kroma && (o.kroma || (o.costumes || []).length) ? `<div class="full"><button class="un-btn sm" data-kroma="${esc(o.kroma && allFiles().includes(o.kroma) ? o.kroma : o.costumes[0])}">${icon('palette', 12)}Modifier dans Kroma2D</button></div>` : ''));
   html += comp('sounds', 'volume', 'Sons', thumbs(o.sounds, 'sound'));
   if (o.prefab) html += prefabComp(o);
   if (o.animator) html += animComp(o);
@@ -672,6 +675,7 @@ function renderSprite(box, o) {
   html += `<div class="in-add"><button class="un-btn" data-act="addAnim"${o.animator ? ' disabled' : ''}>${icon('clock', 13)}Ajouter une animation</button></div>`;
   box.innerHTML = html;
   box.querySelectorAll('[data-up] .ic').forEach(i => { i.style.transform = 'rotate(180deg)'; });
+  box.querySelectorAll('[data-kroma]').forEach(b => b.onclick = () => editInKroma(b.dataset.kroma));
   bindInsp(box, o, k => k === 'name' ? 'name' : 'draw');
   bindLists(box, o);
 }
@@ -870,7 +874,7 @@ function bindInsp(root, target, howOf, scope) {
   act('prefabApply', () => applyPrefab(target.id));
   act('openAnim', () => openAnim(target.animator && target.animator.clip));
   act('addAnim', () => addAnimTo(target));
-  act('terrainSeed', () => { snapshot(); target.terrain.seed = core.newSeed(); target.terrain.gen = 2; core.generateTerrain(target.terrain); view.updateObject(target); saveScene(); renderInsp(); });
+  act('terrainSeed', () => { snapshot(); target.terrain.seed = core.newSeed(); target.terrain.gen = 2; target.terrain.rel = 3; core.generateTerrain(target.terrain); view.updateObject(target); saveScene(); renderInsp(); });
   act('prefabUpdate', () => updateInstances(target.prefab));
   act('prefabDetach', () => detachPrefab(target.id));
   act('addComp', e => menuAt(e.currentTarget, [
@@ -1005,7 +1009,7 @@ function renderFolders() {
     };
   });
 }
-const KROMA_IMG = /\.(png|jpe?g|webp|gif|bmp|svg)$/i;
+const KROMA_IMG = /\.(png|jpe?g|webp|gif|bmp|svg|k2d)$/i;
 function renderAssets() {
   const box = $('#assets');
   const q = $('#assetSearch').value.trim().toLowerCase();
@@ -1765,6 +1769,10 @@ if (studio.ai) studio.ai.onRequest(async (id, method, params) => {
       out = await peintTerrain(params);
     } else if (method === 'kroma') {
       if (S.active !== 'kroma') activateTab('kroma'); await openKroma(); out = true;
+    } else if (method === 'son') {
+      out = await creeSon(params);
+    } else if (method === 'kromaEnvoie') {
+      out = await envoieKroma({ ...params, vers: { sprite: 'lutin', costume: 'costume', tileset: 'tuiles', texture: 'texture' }[params.vers] || params.vers });
     } else if (method === 'console') {
       out = S.logs.slice(-(params.limit || 50)).map(fmtLog);
     } else throw new Error('Méthode inconnue.');
@@ -1789,13 +1797,32 @@ async function poseModele(t, placer) {
   await saveScene.flush();
   toast(`« ${def.name} » ajouté à la scène.`); return def.name;
 }
+/** Bruitages et musiques demandés par un assistant : les mêmes moteurs que le Studio son. */
+async function creeSon({ musique, id, nom, prises = 1, reglages = {}, objet } = {}) {
+  const [F, M] = await Promise.all([import("./sound-fx.js"), import("./sound-studio.js")]), propre = n => String(n).replace(/[<>:"/\\|?*]/g, '').trim().slice(0, 60);
+  const pose = async (rel, b) => { markOwnWrite(rel); await studio.mkdir(DIR, 'assets/sons').catch(() => {}); await studio.writeBinary(DIR, rel, M.enBase64(b)); return rel; }, faits = [], fin = n => { let rel = `assets/sons/${n}.wav`, i = 2; while (allFiles().includes(rel) || faits.includes(rel)) rel = `assets/sons/${n} ${i++}.wav`; return rel; };
+  let dit = '';
+  if (musique) {
+    const st = id || 'aventure'; if (!M.STYLES[st]) throw new Error(`Style inconnu : ${st}. Styles : ${Object.keys(M.STYLES).join(', ')}.`);
+    const song = M.compose({ style: st, graine: Math.floor(Math.random() * 1e6), ...reglages }), n = propre(nom || M.STYLES[st].nom || st) || 'Musique', r = await M.renderSong(song, { boucle: true });
+    faits.push(await pose(fin(n), F.wav(r.canaux, r.sr, 16, true))); await writeText(faits[0].replace(/\.wav$/, '.maxysong'), JSON.stringify(song)); dit = `${r.duree.toFixed(1)} s, boucle parfaite, ${song.tracks.length} pistes ; à retoucher dans le Studio son (${faits[0].replace(/\.wav$/, '.maxysong')})`;
+  } else {
+    if (!F.SONS[id]) throw new Error(`Son inconnu : ${id}. Sons : ${Object.keys(F.SONS).join(', ')}.`);
+    const nb = Math.max(1, Math.min(8, Math.round(+prises || 1))), n = propre(nom || F.SONS[id].nom.replace(/ \(.*\)$/, '')) || id; let d = 0;
+    for (let i = 0; i < nb; i++) { const s = F.fabrique(id, { ...reglages, graine: (+reglages.graine || Math.floor(Math.random() * 1e6)) + i }); d = s.duree; faits.push(await pose(fin(nb > 1 ? `${n} ${i + 1}` : n), F.wav([s.g, s.d], s.sr, 16, s.boucle))); }
+    dit = `${d.toFixed(2)} s${F.SONS[id].boucle ? ', boucle parfaite' : ''}`;
+  }
+  await refreshTree();
+  if (objet && S.type !== '3d') { const o = S.scene.objects.find(x => x.name.toLowerCase() === String(objet).toLowerCase()); if (!o) throw new Error(`Objet introuvable : ${objet}`); snapshot(); o.sounds = [...new Set([...(o.sounds || []), ...faits])]; saveScene(); await saveScene.flush(); if (S.sel === o.id) renderInsp(); }
+  toast(`Ajouté au projet : ${faits.join(', ')}`); return `${faits.join(', ')} (${dit}).`;
+}
 const mcp = mcpPanel({ hote: $('#mcpBox'), api: studio.ia3d, ai: studio.ai, icon, esc, toast, cleanErr, images: () => filesBy(['png', 'jpg', 'jpeg', 'webp']).filter(f => f.startsWith('assets/')), trois: () => S.type === '3d', assistants: () => aiDialog(), pose: poseModele });
 function showInsp(tab) {
   document.querySelectorAll('[data-itab]').forEach(b => b.classList.toggle('active', b.dataset.itab === tab));
   $('#insp').hidden = tab !== 'insp'; mcp.montre(tab === 'mcp');
 }
 document.querySelectorAll('[data-itab]').forEach(b => b.onclick = () => showInsp(b.dataset.itab));
-const RELIEFS = ['raise', 'lower', 'smooth', 'flatten', 'montagne', 'canyon', 'dune'], ARBRES = ['chene', 'bouleau', 'pin', 'sapin', 'palmier', 'buisson', 'cactus', 'rocher'];
+const RELIEFS = ['raise', 'lower', 'smooth', 'flatten', 'montagne', 'canyon', 'dune'], ARBRES = core.PLANTES.map(p => p[0]);
 /** Peinture du terrain demandée par un assistant : les mêmes pinceaux qu'à la souris, dans le même ordre. */
 async function peintTerrain({ terrain, fill, strokes = [] }) {
   if (S.type !== '3d') throw new Error('Le terrain se peint dans un projet 3D.'); if (S.mode !== 'edit') stop(); await aJour();
@@ -1809,7 +1836,7 @@ async function peintTerrain({ terrain, fill, strokes = [] }) {
     const plat = c.height !== undefined ? +c.height : core.terrainHeightLocal(t, chemin[0][0], chemin[0][1]) || 0;
     for (const [x, z] of chemin) {
       if (c.soil !== true && RELIEFS.includes(c.brush)) { relief = true; for (let i = 0; i < 6; i++) core.sculptTerrain(t, c.brush, +x, +z, r, (chemin.length > 1 && !['smooth', 'flatten', 'canyon'].includes(c.brush) ? f / 3 : f) / 6, plat); if (c.brush === 'canyon' || c.brush === 'dune') core.paintTerrain(obj, c.brush === 'canyon' ? 'canyon' : 'desert', +x, +z, r * 1.25, 0.8); }
-      else if (ARBRES.includes(c.brush) || c.brush === 'gomme') core.plante(t, c.brush, +x, +z, r, Math.max(0.6, +c.spacing || 5), +c.size || 1, Math.min(400, Math.ceil(8 * r * r / Math.max(1, (+c.spacing || 5) ** 2)) + 4));
+      else if (ARBRES.includes(c.brush) || c.brush === 'gomme') { const e = Math.max(0.3, +c.spacing || (['buisson', 'rocher', 'cactus'].includes(c.brush) ? 4 : core.hauteurPlante(c.brush) < 2.2 ? 0.7 : 5)); core.plante(t, c.brush, +x, +z, r, e, +c.size || 1, Math.min(600, Math.ceil(8 * r * r / (e * e)) + 4)); }
       else core.paintTerrain(obj, c.brush, +x, +z, r, Math.min(1, f));
     }
   }
@@ -2089,7 +2116,7 @@ async function addAnimTo(o) {
 // ---------------- Sculpture du terrain ----------------
 let palette = null;
 /** Ce que la palette demande à la vue : l'herbe haute et les fleurs sont des couches du sol, le reste des plantes est posé une par une. */
-function brushFor() { const b = S.sculpt; return b.tool ? { ...b, mode: ['hautes', 'fleurs'].includes(b.tool) ? 'sol' : b.mode } : null; }
+function brushFor() { const b = S.sculpt; return b.tool ? { ...b, mode: ['hautes', 'fleurs'].includes(b.tool) ? 'sol' : b.mode === 'fleur' ? 'plante' : b.mode } : null; }
 function setSculpt(tool) {
   S.sculpt.tool = tool || null;
   if (view && view.setSculpt) view.setSculpt(brushFor());
@@ -2115,9 +2142,58 @@ function openKroma() {
 /** Ouvre une image du projet dans Kroma2D ; l'enregistrer la remet dans les assets. */
 async function editInKroma(rel) {
   activateTab('kroma');
-  try { await openKroma(); await studio.kroma.edit(rel); status(`« ${base(rel)} » ouvert dans Kroma2D`); } catch (e) { toast(cleanErr(e), true); }
+  try { await openKroma(); const r = await studio.kroma.edit(rel); status(r && r.source ? `« ${base(rel)} » ouvert dans Kroma2D avec ses calques` : `« ${base(rel)} » ouvert dans Kroma2D`); } catch (e) { toast(cleanErr(e), true); }
+}
+/** Le dessin ouvert dans Kroma2D arrive dans la scène. vers : 'lutin' (toutes ses images, animées), 'costume', 'tuiles', 'texture' (avec son relief). */
+async function envoieKroma({ vers, nom, objet, taille } = {}) {
+  await openKroma(); if (S.mode !== 'edit') stop();
+  const trois = S.type === '3d', sel = objet ? S.scene.objects.find(o => o.name.toLowerCase() === String(objet).toLowerCase()) : findObj(S.sel);
+  if (objet && !sel) throw new Error(`Objet introuvable : ${objet}`);
+  vers = vers || (trois ? 'texture' : 'lutin');
+  if (trois && vers !== 'texture') throw new Error('Les lutins et les tuiles vont dans un projet 2D. Dans un projet 3D, le dessin devient une texture.');
+  if (!trois && vers === 'texture') throw new Error('Une texture va dans un projet 3D.');
+  if (vers === 'texture' && !(sel && sel.mesh)) throw new Error('Sélectionne d\'abord l\'objet 3D qui recevra la texture (cube, plan, sphère…).');
+  if (vers === 'costume' && !(sel && sel.kind === 'sprite')) throw new Error('Sélectionne d\'abord le lutin qui recevra le costume.');
+  const p = await studio.kroma.sheet({ name: nom, relief: vers === 'texture' }), img = new Image(); img.src = 'data:image/png;base64,' + p.image; await img.decode();
+  const ecrit = async (rel, w, h, dessin) => { const c = document.createElement('canvas'); c.width = w; c.height = h; dessin(c.getContext('2d')); markOwnWrite(rel); await studio.mkdir(DIR, rel.split('/').slice(0, -1).join('/')).catch(() => {}); await studio.writeBinary(DIR, rel, c.toDataURL('image/png').split(',')[1]); return rel; };
+  const une = (rel, f, i = img) => ecrit(rel, f.w, f.h, g => g.drawImage(i, f.x, f.y, f.w, f.h, 0, 0, f.w, f.h)), f0 = p.images[0], n = p.images.length;
+  let dit = '';
+  if (vers === 'texture') {
+    const rel = await une(`assets/${p.nom}.png`, f0); let relief = '';
+    if (p.relief) { const r = new Image(); r.src = 'data:image/png;base64,' + p.relief; await r.decode(); relief = await une(`assets/${p.nom}_normal.png`, f0, r); }
+    await refreshTree(); snapshot(); Object.assign(sel.mesh, { texture: rel, color: '#ffffff', ...(relief ? { normalMap: relief } : {}) }); await view.updateObject(sel); dit = `« ${p.nom} » posé sur « ${sel.name} »${relief ? ', avec son relief' : ''}`;
+  } else if (vers === 'costume') {
+    const rel = await une(`assets/${p.nom}.png`, f0); await refreshTree(); snapshot(); if (!sel.costumes.includes(rel)) sel.costumes.push(rel); await view.updateObject(sel); dit = `Costume « ${p.nom} » ajouté à « ${sel.name} »`;
+  } else if (vers === 'tuiles') {
+    // Plusieurs images : une tuile chacune. Une seule : la planche est découpée en carrés.
+    const t = n > 1 ? Math.max(f0.w, f0.h) : Math.max(4, Math.round(+taille || (f0.w % 32 === 0 && f0.w > 32 ? 32 : f0.w % 16 === 0 && f0.w > 16 ? 16 : Math.min(f0.w, f0.h)))), col = Math.min(n, 8);
+    const rel = n > 1 ? await ecrit(`assets/${p.nom}.png`, col * t, Math.ceil(n / col) * t, g => p.images.forEach((f, i) => g.drawImage(img, f.x, f.y, f.w, f.h, (i % col) * t, Math.floor(i / col) * t, f.w, f.h))) : await une(`assets/${p.nom}.png`, f0);
+    await refreshTree(); const d = sel && sel.kind === 'tilemap' ? sel : S.scene.objects.find(o => o.kind === 'tilemap' && o.tileset === rel) || await createObject('tilemap', { name: p.nom, tileset: rel });
+    snapshot(); d.tileset = rel; d.tile = t; await view.updateObject(d); select(d.id); dit = n > 1 ? `${n} tuiles dans « ${d.name} »` : `Tuiles de ${t} pixels dans « ${d.name} »`;
+  } else {
+    const noms = p.images.map((_, i) => { const e = p.etiquettes.find(x => i >= x.de && i <= x.a); return `assets/${p.nom}/${e ? e.nom.replace(/[<>:"/\\|?*]/g, '_') + '-' + (i - e.de + 1) : p.nom + '-' + String(i + 1).padStart(2, '0')}.png`; });
+    const costumes = n > 1 ? noms : [`assets/${p.nom}.png`]; for (let i = 0; i < n; i++) await une(costumes[i], p.images[i]); await refreshTree();
+    const anime = async d => {
+      const e = p.etiquettes[0], de = e ? e.de : 0, a = e ? Math.min(e.a, n - 1) : n - 1, s = (p.images.slice(de, a + 1).reduce((x, f) => x + f.ms, 0) / (a - de + 1) / 1000).toFixed(3), cos = i => stem(costumes[i]);
+      const code = de === 0 && a === n - 1 ? `when app run\nforever\n  next costume\n  wait (${s}) seconds\nend\n` : `when app run\nforever\n  switch costume to [${cos(de)} v]\n  wait (${s}) seconds\n  repeat (${a - de})\n    next costume\n    wait (${s}) seconds\n  end\nend\n`;
+      let rel = `scripts/${p.nom}.mc`, k = 2; while (allFiles().includes(rel)) rel = `scripts/${p.nom} ${k++}.mc`; await writeText(rel, code); d.script = rel; await refreshTree();
+    };
+    const ancien = S.scene.objects.find(o => o.kind === 'sprite' && o.kroma === p.source);
+    if (ancien) { snapshot(); ancien.costumes = costumes; if (n > 1 && !ancien.script) await anime(ancien); await view.updateObject(ancien); select(ancien.id); dit = `« ${ancien.name} » mis à jour : ${n} image${n > 1 ? 's' : ''}`; }
+    else {
+      const d = await createObject('sprite', { name: p.nom, costume: costumes[0] }); d.costumes = costumes; d.kroma = p.source; if (n > 1) await anime(d);
+      await view.updateObject(d); select(d.id); dit = n > 1 ? `Lutin animé « ${d.name} » : ${n} images` : `Lutin « ${d.name} » créé`;
+    }
+  }
+  if (view.reloadImages) view.reloadImages(); saveScene(); await saveScene.flush(); renderHier(); renderInsp(); activateTab('scene'); toast(dit); return dit;
+}
+function menuKroma(b) {
+  const r = b.getBoundingClientRect(), sel = findObj(S.sel), go = vers => async () => { b.disabled = true; try { await envoieKroma({ vers }); } catch (e) { toast(cleanErr(e), true); } finally { b.disabled = false; } };
+  showMenu(r.left, r.bottom + 4, S.type === '3d' ? [sel && sel.mesh ? { label: `Texture de « ${sel.name} », avec son relief`, ic: 'palette', fn: go('texture') } : 'Sélectionne un objet 3D dans la hiérarchie : le dessin deviendra sa texture'] : [
+    { label: 'Lutin, avec toute son animation', ic: 'sprite', fn: go('lutin') }, sel && sel.kind === 'sprite' && { label: `Costume de plus pour « ${sel.name} »`, ic: 'image', fn: go('costume') }, { label: sel && sel.kind === 'tilemap' ? `Tuiles de « ${sel.name} »` : 'Carte de tuiles', ic: 'grid', fn: go('tuiles') }]);
 }
 if (studio.kroma) {
+  $('#kromaSend').onclick = e => { e.stopPropagation(); menuKroma($('#kromaSend')); };
   studio.kroma.onSaved(rel => { toast(`Ajouté au projet : ${rel}`); refreshTree(); });
   $('#kromaSave').onclick = async () => { const b = $('#kromaSave'); b.disabled = true; try { await openKroma(); await studio.kroma.save(); } catch (e) { toast(cleanErr(e), true); } finally { b.disabled = false; } };
   $('#kromaReload').onclick = () => { $('#kromaBox').innerHTML = ''; kromaPret = null; setTimeout(() => openKroma().catch(() => {}), 300); };
@@ -2539,7 +2615,7 @@ const MENUS = {
     { label: 'Raccourcis clavier', ic: 'list', fn: shortcutsHelp },
     { label: 'Site de MaxyEngine', ic: 'external', fn: () => window.open('https://maxyengine.web.app') },
     '-',
-    { label: 'À propos de MaxyEngine', ic: 'info', fn: async () => modal('MaxyEngine', `<p class="in-note" style="font-size:13px">Version ${esc(await studio.version())}<br>Moteur 2D : Scratch 3 (machine virtuelle TurboWarp, licence MPL-2.0). Moteur 3D : three.js.<br>Projets au format .maxycode.</p>`, { cancel: '' }) }
+    { label: 'À propos de MaxyEngine', ic: 'info', fn: async () => modal('MaxyEngine', `<p class="in-note" style="font-size:13px">Version ${esc(await studio.version())}<br>Moteur 2D : Scratch 3 (machine virtuelle TurboWarp, licence MPL-2.0). Moteur 3D : three.js.<br>Projets au format .maxycode.</p><p class="in-note" style="font-size:13px">© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.<br>Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.</p>`, { cancel: '' }) }
   ]
 };
 document.querySelectorAll('.un-menu').forEach(b => {

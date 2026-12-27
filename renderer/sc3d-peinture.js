@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Peinture du terrain : chaque point du sol garde ce que la personne a peint à la main (herbe, sable, terre, désert, canyon…).
 // Là où rien n'est peint, la matière reste automatique (selon la hauteur et la pente).
 // Enregistré dans terrain.paint : un texte court, une couche par matière utilisée.

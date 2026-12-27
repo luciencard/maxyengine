@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // L'air : la vraie couleur du ciel, du soleil et de la brume, calculée à partir de ce que l'atmosphère fait à la lumière
 // (molécules, poussières, ozone, rebonds). Midi bleu, horizon pâle, coucher orangé et crépuscule mauve viennent du calcul,
 // pas de couleurs choisies à la main. Le processeur remplit deux petites tables quand le soleil bouge ; le dôme les lit.
@@ -47,7 +49,7 @@ function lit(T, nh, nm, y, x) {
 const G = 0.8, poussiere = m => 3 / (8 * Math.PI) * (1 - G * G) * (1 + m * m) / ((2 + G * G) * Math.pow(1 + G * G - 2 * G * m, 1.5));
 
 // Des trois longueurs d'onde calculées aux couleurs de l'écran : un peu moins de vert, un peu plus de bleu, rouges moins criards
-const ECRAN = [1.0, 0.95, 1.12], teinte = (v, c, bas) => { const g = v[0] * 0.45 + v[1] * 0.4 + v[2] * 0.15, k = 0.05 + 0.18 * bas; return (v[c] * (1 - k) + g * k) * ECRAN[c] * E0; };
+const ECRAN = [0.96, 0.97, 1.16], teinte = (v, c, bas) => { const g = v[0] * 0.45 + v[1] * 0.4 + v[2] * 0.15, k = -0.10 + 0.33 * bas; return Math.max(0, v[c] * (1 - k) + g * k) * ECRAN[c] * E0; };
 /** Le ciel d'une scène. regle(soleil.y, poussière) refait les tables ; ciel(direction) : couleur dans une direction ; soleil : couleur directe. */
 export class Air {
   constructor() {

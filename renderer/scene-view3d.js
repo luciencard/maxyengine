@@ -113,6 +113,16 @@ export class SceneView3D {
     world.scene.add(this.gizmo.getHelper ? this.gizmo.getHelper() : this.gizmo);
     for (const obj of world.byId.values()) this.decorate(obj);
     if (this.selected) this.select(this.selected.userData.id);
+    if (!this.placee) { this.placee = true; this.placeVue(sceneDef); }
+  }
+
+  /** Première ouverture : devant un grand terrain, la vue part de la caméra du jeu au lieu du centre, qui serait sous la montagne. */
+  placeVue(sceneDef) {
+    const grand = (sceneDef.objects || []).find(o => o.kind === 'terrain' && o.active !== false && o.terrain && o.terrain.size >= 400); if (!grand) return;
+    const def = sceneDef.objects.find(o => o.kind === 'camera' && !o.parent && o.camera && o.camera.main) || sceneDef.objects.find(o => o.kind === 'camera' && !o.parent), cam = def && this.objById(def.id), T = grand.terrain.size;
+    const p = new THREE.Vector3(0, T * 0.5, T * 0.8), d = new THREE.Vector3(0, -0.5, -0.8);
+    if (cam) { cam.getWorldPosition(p); d.set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion())); }
+    this.camera.position.copy(p).addScaledVector(d, 6); this.orbit.target.copy(p).addScaledVector(d, d.y < -0.05 ? Math.min(T, p.y / -d.y) : T * 0.3);
   }
 
   /** Objet remplacé ou supprimé : sa mémoire graphique est rendue un peu plus tard, en une fois. */
@@ -200,7 +210,7 @@ export class SceneView3D {
     for (let i = 1; i <= n; i++) {
       const x = deb.x + (fin.x - deb.x) * i / n, z = deb.z + (fin.z - deb.z) * i / n;
       if (S.mode === 'sol') core.paintTerrain(obj, S.tool, x, z, r, Math.min(1, 9 * k / Math.sqrt(n) + (n > 1 ? 0.12 : 0)));
-      else if (S.mode === 'plante') { if (S.tool === 'gomme' || this.stroke.moved || (this.stroke.t = (this.stroke.t || 0) + dt) > 0.08 || !this.stroke.last) { if (core.plante(t, S.tool, x, z, r, Math.max(0.6, S.spacing || 5), S.size || 1, S.tool === 'gomme' ? 1 : 5)) this.stroke.plantes = true; if (i === n) this.stroke.t = 0; } }
+      else if (S.mode === 'plante') { if (S.tool === 'gomme' || this.stroke.moved || (this.stroke.t = (this.stroke.t || 0) + dt) > 0.08 || !this.stroke.last) { if (core.plante(t, S.tool, x, z, r, Math.max(0.3, S.spacing || 5), S.size || 1, S.tool === 'gomme' ? 1 : 5)) this.stroke.plantes = true; if (i === n) this.stroke.t = 0; } }
       else core.sculptTerrain(t, S.tool, x, z, r, k / Math.sqrt(n), this.stroke.flat);
       // relief et matière ensemble : un canyon peint sa roche, une dune son sable
       if (S.mode !== 'sol' && S.mode !== 'plante' && (S.tool === 'canyon' || S.tool === 'dune')) this.stroke.peint = [S.tool === 'canyon' ? 'canyon' : 'desert', x, z, r * (S.tool === 'canyon' ? 1.25 : 1), Math.min(1, 6 * k)];

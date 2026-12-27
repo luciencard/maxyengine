@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Pluie et neige. Les gouttes et les flocons sont calculés par la carte graphique (rien dans la boucle du processeur).
 // Une carte des hauteurs vue du ciel, refaite de temps en temps, dit ce qui est à l'abri : il ne pleut pas sous un toit.
 // Le sol, les murs et les objets deviennent mouillés (flaques, ronds dans l'eau) ou se couvrent de neige.

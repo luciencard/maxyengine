@@ -310,6 +310,24 @@ public class CSharp : Script
       })
     };
   },
+  // Grande île : montagne enneigée, forêts, rivière et cascade, baies et îlots, à survoler librement
+  ile: () => {
+    const nuage = (n, p, k) => obj('particles', n, { position: p, particles: { preset: 'fumee', rate: 2.4, life: 16, speed: 0.5, spread: 60, size: 18 * k, sizeEnd: 36 * k, color: '#ffffff', colorEnd: '#ffffff', opacity: 0.30, gravity: 0, drag: 0.1, shape: 'disc', radius: 22 * k } });
+    return {
+      'scripts/Survol.mc': 'when app run\nfirst person camera on [myself] eye height (1.6)\nshow message [Clique sur la scène pour regarder à la souris. ZQSD ou flèches pour voler, espace pour monter, C pour descendre.]\nforever\n    move forward ((axis [vertical v]) * (0.7))\n    move sideways ((axis [horizontal v]) * (0.6))\n    if <key (space v) pressed?> then\n        change position by x: (0) y: (0.5) z: (0)\n    end\n    if <key (c v) pressed?> then\n        change position by x: (0) y: (-0.5) z: (0)\n    end\nend\n',
+      'scripts/Monde.mc': 'when stage clicked\nlock mouse pointer\n',
+      'scenes/Main.scene': scene('3d', {
+        environment: natureEnv(10.5, { nature: { azimuth: 125 } }), worldScript: 'scripts/Monde.mc',
+        objects: [
+          obj('terrain', 'Grande île', { collider: true, terrain: { gen: 2, rel: 3, preset: 'grandeile', seed: 1, size: 1200, res: 512, height: 235, erosion: 0.5, main: false, horizon: true, colors: { sand: '#e3cda0', grass: '#5c8038', rock: '#a09789', snow: '#f4f6f9' }, levels: { sand: 1.6, snow: 101 }, foret: { densite: 0.45 }, data: '' } }),
+          obj('water', 'Océan', { position: [0, 0, 0], water: { horizon: true, height: 0.3 } }),
+          nuage('Nuage 1', [-165, 82, -40], 1), nuage('Nuage 2', [-125, 95, -52], 0.8), nuage('Nuage 3', [165, 108, -95], 0.9),
+          obj('capsule', 'Survol', { position: [150, 72, 500], rotation: [0, 197, 0], script: 'scripts/Survol.mc', collider: false, mesh: { color: '#4c97ff' } }),
+          camera([-20, 620, 960], [-33, 0, 0])
+        ]
+      })
+    };
+  },
   // Monde ouvert : vallée érodée, forêt, première personne
   monde: () => {
     const trees = [];

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Océan côtier de MaxyEngine : houle qui se réfracte et déferle sur la plage, nappe d'eau qui monte sur le sable,
 // absorption de la lumière dans l'eau, écume, caustiques, sable mouillé. Les mêmes calculs sont faits par la carte
 // graphique (relief, reflets) et par le processeur (flottaison), pour que les objets suivent exactement les vagues.

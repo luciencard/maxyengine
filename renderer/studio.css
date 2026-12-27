@@ -419,8 +419,8 @@ body.un textarea.f:focus { border-color: var(--accent); }
 .tp-h { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 6px 0 9px; border-bottom: 1px solid var(--line); background: var(--panel-2); position: sticky; top: 0; z-index: 1; }
 .tp-h b { flex: 1; font-weight: 600; } .tp-h span { display: inline-flex; color: var(--muted); }
 .tp-h button { width: 22px; height: 22px; border: 0; border-radius: 4px; background: none; color: var(--text-2); cursor: pointer; display: grid; place-items: center; } .tp-h button:hover { background: var(--hover); }
-.tp-o { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 8px 8px 6px; padding: 2px; border-radius: 6px; background: #1c1d20; }
-.tp-o button { height: 22px; border: 0; border-radius: 4px; background: none; color: var(--text-2); font: inherit; cursor: pointer; } .tp-o button.on { background: var(--accent); color: #fff; }
+.tp-o { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin: 8px 8px 6px; padding: 2px; border-radius: 6px; background: #1c1d20; }
+.tp-o button { height: 22px; padding: 0 2px; border: 0; border-radius: 4px; background: none; color: var(--text-2); font: inherit; cursor: pointer; } .tp-o button.on { background: var(--accent); color: #fff; }
 .tp-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 0 8px; }
 .tp-g button { padding: 0; border: 2px solid transparent; border-radius: 6px; background: #1c1d20; color: var(--text-2); cursor: pointer; overflow: hidden; font: inherit; font-size: 10.5px; }
 .tp-g button:hover { border-color: var(--line-2); color: var(--text); } .tp-g button.on { border-color: var(--accent); color: #fff; }

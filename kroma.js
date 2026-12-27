@@ -1,7 +1,7 @@
 // Kroma2D Studio dans MaxyEngine : l'application de dessin, d'animation et d'effets s'ouvre dans un onglet de l'éditeur.
 // Ses fonctions système (kroma2d/electron) tournent telles quelles, avec une copie isolée du module « electron » :
 // ses messages restent sur l'onglet, sa fenêtre est l'onglet, et ses fichiers arrivent dans les assets du projet.
-const Module = require('module'), path = require('path'), fs = require('fs'), { EventEmitter } = require('events');
+const Module = require('module'), path = require('path'), fs = require('fs'), os = require('os'), { EventEmitter } = require('events');
 const electron = require('electron'), { app, dialog, BrowserWindow, ipcMain, shell } = electron;
 const K = path.join(__dirname, 'kroma2d'), PRELOAD = path.join(K, 'electron', 'preload.cjs'), PORT = 43310;
 
@@ -111,19 +111,41 @@ function accueille(win, dir) {
 }
 function demarre2(contents) { demarre(); relie(contents); }
 
+const texte = r => ((r && r.content) || []).map(c => c.text || '').join('');
+/** Outil de Kroma2D qui doit réussir : son message d'erreur remonte tel quel. */
+async function exige(name, args, fichier) { const r = await outil(name, args); if ((r && r.isError) || (fichier && !fs.existsSync(fichier))) throw new Error(texte(r) || `Kroma2D ne répond pas (${name})`); return r; }
+/** Le projet Kroma2D d'une image : calques et animation restent modifiables. assets/perso/Heros.png a sa source dans assets/kroma2d/perso/Heros.k2d. */
+const source = p => path.join(assets(), 'kroma2d', path.relative(assets(), p).replace(/\.[^.\\/]+$/, '') + '.k2d');
+async function gardeSource(p) {
+  const s = source(p); fs.mkdirSync(path.dirname(s), { recursive: true });
+  try { await exige('exchange_file', { action: 'export', format: 'k2d', filePath: s }, s); } catch { return ''; }
+  return path.relative(dossier, s).split(path.sep).join('/');
+}
+const infos = async () => { try { return JSON.parse(texte(await outil('get_project_info', {}))); } catch { return {}; } };
+/** Le dessin ouvert, prêt pour le jeu : toutes ses images en planche, leurs durées, leurs étiquettes et leur relief. */
+async function planche(o = {}) {
+  const i = await infos(), nom = String(o.name || i.projectName || 'Dessin').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').trim().slice(0, 60) || 'Dessin', d = fs.mkdtempSync(path.join(os.tmpdir(), 'maxy-kroma-')), f = n => path.join(d, n);
+  await exige('export_atlas', { engine: 'generic', layout: 'grid', scale: Math.max(1, Math.min(8, Math.round(+o.scale || 1))), outputPngPath: f('p.png'), outputMetaPath: f('p.json'), ...(o.relief ? { outputNormalPath: f('n.png') } : {}) }, f('p.png'));
+  const lis = n => (fs.existsSync(f(n)) ? fs.readFileSync(f(n)).toString('base64') : ''), meta = JSON.parse(fs.readFileSync(f('p.json'), 'utf8'));
+  fs.mkdirSync(assets(), { recursive: true }); const src = await gardeSource(path.join(assets(), nom + '.png'));
+  return { nom, source: src, image: lis('p.png'), relief: lis('n.png'), images: meta.frames.map(x => ({ ...x.frame, ms: x.duration || 125 })), etiquettes: (meta.tags || []).map(t => ({ nom: t.name, de: t.from, a: t.to })) };
+}
 ipcMain.handle('kroma:etat', e => ({ occupe: !!(invite && !invite.isDestroyed() && hote && hote.webContents !== e.sender), version: VERSION(), ressources: !!installee() }));
 /** Le dessin ouvert devient une image dans les assets ; l'enregistrer de nouveau remplace la même image. */
 async function enregistre() {
-  const texte = r => ((r && r.content) || []).map(c => c.text || '').join(''); let nom = 'Dessin'; try { nom = JSON.parse(texte(await outil('get_project_info', {}))).projectName || nom; } catch { /* sans nom */ }
+  const nom = (await infos()).projectName || 'Dessin';
   fs.mkdirSync(assets(), { recursive: true }); const p = libre(nom + '.png'), r = await outil('export_asset', { format: 'png', outputPath: p });
   if ((r && r.isError) || !fs.existsSync(p)) throw new Error(texte(r) || 'Kroma2D ne répond pas (export_asset)');
-  modifiees.add(p); const rel = path.relative(dossier, p).split(path.sep).join('/'); dis('kroma:ecrit', rel); return rel;
+  await gardeSource(p); modifiees.add(p); const rel = path.relative(dossier, p).split(path.sep).join('/'); dis('kroma:ecrit', rel); return rel;
 }
 ipcMain.handle('kroma:enregistre', e => { if (!dossier || !hote || hote.webContents !== e.sender) throw new Error("Ouvre d'abord l'onglet Kroma2D."); return enregistre(); });
 ipcMain.handle('kroma:modifie', async (e, rel) => {
-  const p = path.resolve(dossier || '', String(rel || '')); if (!dossier || !hote || hote.webContents !== e.sender || !p.startsWith(dossier + path.sep) || !IMAGES.test(p)) throw new Error('Image introuvable');
-  const r = await outil('exchange_file', { action: 'import', filePath: p }); modifiees.add(p); return r;
+  const p = path.resolve(dossier || '', String(rel || '')); if (!dossier || !hote || hote.webContents !== e.sender || !p.startsWith(dossier + path.sep) || !(IMAGES.test(p) || /\.k2d$/i.test(p))) throw new Error('Image introuvable');
+  // La source avec ses calques, sauf si l'image a été changée depuis par un autre logiciel
+  const s = IMAGES.test(p) && p.startsWith(assets() + path.sep) ? source(p) : '', recent = s && fs.existsSync(s) && fs.statSync(p).mtimeMs < fs.statSync(s).mtimeMs + 15000;
+  const r = await exige('exchange_file', { action: 'import', filePath: recent ? s : p }); if (IMAGES.test(p)) modifiees.add(p); return { source: !!recent, r };
 });
+ipcMain.handle('kroma:planche', (e, o) => { if (!dossier || !hote || hote.webContents !== e.sender) throw new Error("Ouvre d'abord l'onglet Kroma2D."); return planche(o); });
 ipcMain.handle('kroma:site', () => shell.openExternal('https://kroma2d.web.app'));
 
 module.exports = { accueille, outil, enregistre, installee, get ouvert() { return !!invite && !invite.isDestroyed(); } };

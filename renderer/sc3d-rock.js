@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Rochers procéduraux (objet « rock ») : galets ronds usés par la mer, rochers cassés à faces nettes,
 // et éclats quand un rocher se brise en deux (la cassure montre l'intérieur, plus clair et plus vif).
 // Tout est calculé (aucune texture) : forme par bruit 3D, couleur par sommet, micro-relief dans le shader.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Haydar (MaxyEngine). Licence MIT : voir LICENCE-NATURE-MIT.txt
 // Nuages en volume, qu'on peut traverser en avion : cumulus à fond plat et sommet bourgeonnant, ciel couvert, cirrus en altitude.
 // Une carte du ciel dit où sont les nuages, un bruit en 3D sculpte les bosses, et la lumière du soleil est suivie dans le nuage
 // (plusieurs rebonds : cœur blanc, dessous gris, liseré brillant à contre-jour). L'image est affinée d'une image à l'autre.
@@ -101,14 +103,19 @@ float dens(vec3 q, float lod, bool fin, out float hf) {
   // Présence : large et nette en bas, resserrée en dôme vers le haut ; le grand bruit y taille des tours
   float n = textureLod(uNoise, q / 2700.0 + gAl * 1.7, max(0.0, lod + 0.4)).r, dome = 1.0 - pow(hf, 2.2), pied = smoothstep(0.0, 75.0 / uEp, h);
   float p = mix(sqrt(cv) * (0.35 + 0.65 * dome), smoothstep(0.0, 0.3, cv) * (0.55 + 0.45 * dome), couv) * pied;
-  float x = p * 1.30 - (1.0 - n) * mix(0.95, 0.72, couv); if (x <= 0.0) return 0.0;
+  float x = p * mix(1.46, 1.30, couv) - (1.0 - n) * mix(0.95, 0.72, couv); if (x <= 0.0) return 0.0;
   // Bourgeons : bosses rondes de trois tailles qui rongent le bord, dessous plus effiloché
   float haut = smoothstep(0.0, 0.16, hf), k = mix(1.0, 0.55, couv), bord = 1.0 - smoothstep(0.10, 0.75, x);
-  float g = textureLod(uNoise, q / 1250.0 + gAl * 2.0 + vec3(0.0, -uTemps * 0.0005, 0.0), max(0.0, lod + 1.4)).g; x -= mix(g * 0.75, 1.0 - g, haut) * 0.46 * k * (0.35 + 0.65 * bord);
+  float g = textureLod(uNoise, q / 1250.0 + gAl * 2.0 + vec3(0.0, -uTemps * 0.0005, 0.0), max(0.0, lod + 1.4)).g; x -= mix(g * 0.75, 1.0 - g, haut) * mix(0.66, 0.46, couv) * k * (0.40 + 0.60 * bord);
   if (x <= 0.0) return 0.0;
-  if (fin) { float g2 = textureLod(uNoise, q.zxy / 430.0 + gAl * 3.0 + vec3(0.0, -uTemps * 0.0016, 0.0), max(0.0, lod + 3.0)).g; x -= mix(g2, 1.0 - g2, haut) * 0.30 * k * (1.0 - smoothstep(0.0, 0.45, x)); }
-  else x -= 0.05;
-  return clamp(x * mix(4.2, 3.0, couv), 0.0, 1.0) * mix(0.5, 1.0, smoothstep(0.0, 0.45, hf)) * uDens;
+  float ef = smoothstep(0.35, 0.70, w.g + (0.35 - hf) * 0.35);      // où le nuage s'évapore, ses bords s'effilochent ; ailleurs ils bourgeonnent, nets
+  if (fin) {
+    float bd = 1.0 - smoothstep(0.05, 0.62, x); vec3 e2 = textureLod(uNoise, q.zxy / 430.0 + gAl * 3.0 + vec3(0.0, -uTemps * 0.0016, 0.0), max(0.0, lod + 3.0)).rgb; x -= mix(mix(e2.g, 1.0 - e2.g, haut), 1.15 * e2.b - 0.15, ef * 0.6) * 0.46 * k * bd;
+    if (x <= 0.0) return 0.0; float l3 = lod + 4.6;      // dentelle la plus fine, seulement assez près pour la voir
+    if (l3 < 3.5) { vec3 e3 = textureLod(uNoise, q.yzx / 132.0 + gAl * 5.0 + (e2 - 0.5) * 0.10 + vec3(0.0, uTemps * 0.004, 0.0), max(0.0, l3)).rgb; x -= mix(1.0 - e3.g, e3.b, 0.35 + 0.4 * ef) * 0.24 * k * (1.0 - smoothstep(0.0, 0.36, x)) * (1.0 - smoothstep(2.0, 3.5, l3)); }
+  }
+  else x -= 0.09;
+  return clamp(x * mix(mix(4.8, 1.9, ef * (1.0 - smoothstep(0.1, 0.5, x))), 3.0, couv), 0.0, 1.0) * mix(0.5, 1.0, smoothstep(0.0, 0.45, hf)) * uDens;
 }
 void main() {
   vec2 px = gl_FragCoord.xy; vec3 rd = rayon((px + uDecal) / uTaille), ro = vec3(uOeil.x + uShift.x, uOeil.y, uOeil.z + uShift.z) * uK;
@@ -130,9 +137,10 @@ void main() {
         float od = 0.0, l = 16.0, s = 0.0, hh, base2 = hf, ep = gTop;
         for (int k = 0; k < 5; k++) { od += dens(p + uSun * (s + l * (0.3 + 0.5 * j)), max(lod, -2.0) + float(k) * 0.7, k < 2, hh) * l; s += l; l *= 2.1; }
         od *= 0.075;
-        vec3 at = exp(-od * vec3(1.0, 0.32, 0.085)); float so = dot(at * ph, vec3(0.42, 0.32, 0.27));
-        float ciel = mix(0.55, 1.0, base2) * mix(1.0, uCover > 0.8 ? 0.8 : 0.42, dens(p + vec3(0.0, 85.0, 0.0), max(lod, 0.0), false, hh)) * mix(1.0, 2.1 - 1.7 * ep, uCover > 0.8 ? 1.0 : 0.3);      // les creux et le dessous des nuages épais voient moins de ciel
-        vec3 S = uLight * so + mix(uAmbBot, uAmbTop, smoothstep(0.0, 0.9, base2)) * ciel;
+        vec3 at = exp(-od * vec3(1.15, 0.36, 0.080)); float so = dot(at * ph, vec3(0.46, 0.34, 0.27)) * mix(1.0, 0.62 + 0.38 * smoothstep(0.0, 1.1, od + d * 0.5), 0.75 * smoothstep(0.7, -0.4, mu));      // les bords tournés vers le soleil renvoient moins de lumière que le cœur : c'est ce qui dessine les bosses
+        float ciel = mix(0.42, 1.0, base2) * mix(1.0, uCover > 0.8 ? 0.8 : 0.42, dens(p + vec3(0.0, 85.0, 0.0), max(lod, 0.0), false, hh)) * mix(1.0, 2.1 - 1.7 * ep, uCover > 0.8 ? 1.0 : 0.3);      // les creux et le dessous des nuages épais voient moins de ciel
+        vec3 mt = textureLod(uNoise, p / 1700.0 + gAl, max(0.0, lod + 0.6)).rgb; ciel *= mix(0.62, 1.30, clamp(mt.g * 0.65 + mt.r * 0.45, 0.0, 1.0));      // le dessous n'est pas uni : bosses et creux voient plus ou moins de ciel
+        vec3 S = uLight * so * 1.12 + mix(uAmbBot, uAmbTop, smoothstep(0.0, 0.9, base2)) * ciel;
         float tr = exp(-0.050 * d * pas), w = T * (1.0 - tr);
         L += S * w; sD += t * w; sW += w; T *= tr; fin = 5.0;
       }
@@ -192,7 +200,7 @@ export function makeVolClouds() {
     vertexShader: 'varying vec2 vUv2; varying vec3 vR; void main(){ vUv2 = position.xy * 0.5 + 0.5; vR = vec3((position.x + projectionMatrix[2][0]) / projectionMatrix[0][0], (position.y + projectionMatrix[2][1]) / projectionMatrix[1][1], -1.0); gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `${GLSL_BRUME} uniform float uProche; uniform sampler2D uCol, uDst; uniform mat4 projectionMatrix; varying vec2 vUv2; varying vec3 vR;
       void main(){
-        vec2 e = 1.2 / vec2(textureSize(uCol, 0)); vec4 c = texture2D(uCol, vUv2) * 0.36 + (texture2D(uCol, vUv2 + e) + texture2D(uCol, vUv2 - e) + texture2D(uCol, vUv2 + vec2(e.x, -e.y)) + texture2D(uCol, vUv2 + vec2(-e.x, e.y))) * 0.16; if (c.a < 0.003) discard;      // adoucit le grain du calcul
+        vec2 e = 1.05 / vec2(textureSize(uCol, 0)); vec4 c = texture2D(uCol, vUv2) * 0.40 + (texture2D(uCol, vUv2 + e) + texture2D(uCol, vUv2 - e) + texture2D(uCol, vUv2 + vec2(e.x, -e.y)) + texture2D(uCol, vUv2 + vec2(-e.x, e.y))) * 0.15; if (c.a < 0.003) discard;      // adoucit le grain du calcul
         if (uBrA.w > 0.0 && uProche > 0.0) c *= 1.0 - uProche * mxBrF(normalize(vR) * mat3(viewMatrix) * max(texture2D(uDst, vUv2).r, 0.5), cameraPosition.y);      // brouillard et pluie passent devant les nuages
         vec4 cp = projectionMatrix * vec4(normalize(vR) * max(texture2D(uDst, vUv2).r, 0.5), 1.0);   // devant ou derrière les objets
         gl_FragDepth = clamp(cp.z / cp.w * 0.5 + 0.5, 0.0, 0.9999999);

@@ -28,6 +28,7 @@ import { pickObject, lastHit } from './sc3d-pick.js';
 import { PRESETS2, heights2, relief, hollows } from './sc3d-terrain.js';
 import { applique, couches, enregistre, peint, remplit } from './sc3d-peinture.js';
 import { Plantes, PLANTES, plante, hauteurPlante } from './sc3d-plantes.js';
+import { eauDouce } from './sc3d-rivieres.js';
 export { PLANTES, plante, hauteurPlante };
 import { setCascades } from './sc3d-cascades.js';
 import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
@@ -306,6 +307,7 @@ export async function buildObject(def, resolveUrl, opts = {}) {
     obj = new THREE.Mesh(buildTerrainGeometry(def.terrain), terrainMaterial(def.terrain, def.terrain.gen === 2 && def.terrain.preset !== 'plage' ? relief(def.terrain).ochre : 0));
     obj.castShadow = true; obj.receiveShadow = true;
     { const t = def.terrain, res = terrainRes(t); obj.userData.plantes = new Plantes(obj, { H: () => terrainHeights(t), N: res + 1, size: +t.size || 60, terrain: t }); }
+    { const eau = def.terrain.gen === 2 ? eauDouce(def.terrain) : null; if (eau) obj.add(eau); }
     if (def.terrain.gen === 2 && def.terrain.horizon !== false && (def.terrain.main || !['plat', 'plage'].includes(def.terrain.preset))) obj.add(buildHorizon(obj.geometry, def.terrain, obj.material));
   } else if (def.kind === 'tree') {
     obj = buildTree(def.tree || (def.tree = defaultTree())); markShared(obj, shared);
@@ -435,10 +437,12 @@ export function worldBox(obj, out = new THREE.Box3()) {
 // ---------------- Terrain ----------------
 // Hauteurs d'une grille (res + 1) x (res + 1), enregistrées en base64 (entiers 16 bits, au centimètre).
 export const TERRAIN_PRESETS = PRESETS2;
+/** Réglages d'un relief qui a sa propre échelle : la grande île fait 1,2 km, avec ses forêts et sa rivière. */
+export const REGLAGES_RELIEF = { grandeile: () => ({ size: 1200, res: 512, height: 235, erosion: 0.5, main: false, horizon: true, colors: { sand: '#e3cda0', grass: '#5c8038', rock: '#a09789', snow: '#f4f6f9' }, levels: { sand: 1.6, snow: 101 }, foret: { densite: 0.45 } }) };
 export const newSeed = () => 1 + Math.floor(Math.random() * 99998);
 export function defaultTerrain() {
   return {
-    gen: 2, preset: 'plat', main: true, seed: newSeed(), size: 200, res: 192, height: 18, erosion: 0.5, horizon: true,
+    gen: 2, rel: 3, preset: 'plat', main: true, seed: newSeed(), size: 200, res: 192, height: 18, erosion: 0.5, horizon: true,
     colors: { sand: '#d9b98a', grass: '#5f7f3c', rock: '#857c70', snow: '#f2f4f7' },
     levels: { sand: -60, snow: 60 }, data: ''
   };
@@ -602,7 +606,7 @@ export function deformTerrain(t, x, z, radius, depth, mode = 'creux') {
   return changed;
 }
 const terrainCache = new WeakMap();
-const terrainRes = t => Math.max(8, Math.min(384, Math.round(+t.res || 96)));
+const terrainRes = t => Math.max(8, Math.min(512, Math.round(+t.res || 96)));
 /** Hauteurs du terrain (tableau partagé : le modifier puis appeler setTerrainHeights pour l'enregistrer). */
 export function terrainHeights(t) {
   const N = terrainRes(t) + 1;
@@ -632,10 +636,10 @@ export function buildTerrainGeometry(t) {
 const _ca = new THREE.Color(), _cs = new THREE.Color(), _cg = new THREE.Color(), _cr = new THREE.Color(), _cn = new THREE.Color();
 const dryness = t => (t.gen === 2 && t.preset !== 'plage' ? (t.kind2 && t.kind2.key === t.preset + t.seed ? t.kind2 : Object.defineProperty(t, 'kind2', { value: { key: t.preset + t.seed, dry: relief(t).dry }, configurable: true, writable: true }).kind2).dry : 0);
 /** Matière du sol en un point : sable (bas ou désert), roche (pentes et crêtes), neige (haut et creux). Les limites suivent un bruit, jamais une ligne droite. */
-function groundAt(k, h, ny, hol, x, z, sandL, snowL, span, dry, mat, col) {
+function groundAt(k, h, ny, hol, x, z, sandL, snowL, span, dry, mat, col, neigeux = false) {
   const j = vnoise(x * 0.11 + 40, z * 0.11 + 40, 5) - 0.5, j2 = vnoise(x * 0.43 + 9, z * 0.43 + 9, 6) - 0.5;
   const ks = Math.max(1 - smooth(sandL - 0.2, sandL + 0.7, h - (j + j2) * 0.5), dry >= 0.9 ? 1 : dry * smooth(0.1, 0.5, dry + j * 0.5 + (1 - ny) * 0.4)), kr = dry >= 1 ? 0 : smooth(0.84, 0.66, ny + hol * 0.07 + (j + j2) * 0.07);
-  const kn = dry > 0.7 ? 0 : smooth(-span, span, h - snowL + j * span * 2.2 + hol * span * 0.9) * smooth(0.52, 0.74, ny + hol * 0.08 + j2 * 0.08);
+  const kn = dry > 0.7 ? 0 : smooth(-span, span, h - snowL + j * span * 2.2 + hol * span * 0.9) * smooth(neigeux ? 0.40 : 0.52, neigeux ? 0.62 : 0.74, ny + hol * (neigeux ? 0.16 : 0.08) + j2 * 0.08);
   _ca.copy(_cg).lerp(_cs, ks); _ca.lerp(_cr, kr); _ca.lerp(_cn, kn);
   if (mat) mat.setXYZW(k, ks * (1 - kr) * (1 - kn), kr * (1 - kn), kn, hol);
   col.setXYZ(k, _ca.r, _ca.g, _ca.b);
@@ -683,7 +687,7 @@ export function refreshTerrainGeometry(g, t) {
   _cs.set(c.sand || '#d9c58f'); _cg.set(c.grass || '#5b9a3e'); _cr.set(c.rock || '#857e72'); _cn.set(c.snow || '#f2f4f7');
   const sandL = lv.sand == null ? 0.4 : +lv.sand, snowL = lv.snow == null ? 12 : +lv.snow;
   const mat = g.attributes.aMat, N = terrainRes(t) + 1, hol = hollows(H, N, (+t.size || 60) / (N - 1)), dry = dryness(t), span = Math.max(1.5, snowL * 0.16);
-  for (let k = 0; k < pos.count; k++) groundAt(k, H[k], nrm.getY(k), hol[k], pos.getX(k), pos.getZ(k), sandL, snowL, span, dry, mat, col);
+  for (let k = 0; k < pos.count; k++) groundAt(k, H[k], nrm.getY(k), hol[k], pos.getX(k), pos.getZ(k), sandL, snowL, span, dry, mat, col, t.preset === 'grandeile');
   g.userData.auto = mat.array.slice(); applique(t, N, g.userData.auto, mat, g.attributes.aMat2);
   const far = g.userData.far; if (far) { far(H); g.userData.farPaint(); }
   col.needsUpdate = true;
