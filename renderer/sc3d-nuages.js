@@ -79,7 +79,7 @@ vec3 rayon(vec2 uv) { vec2 n = uv * 2.0 - 1.0; return normalize(mat3(uVue) * vec
 const MARCHE = TETE + `
 layout(location = 0) out vec4 oCol; layout(location = 1) out vec4 oDst;
 uniform sampler3D uNoise; uniform sampler2D uMap; ${RAYON}
-uniform float uK, uCover, uBase, uEp, uDens, uSteps, uTemps, uCirrus; uniform int uImage;
+uniform float uK, uCover, uBase, uEp, uDens, uSteps, uTemps, uCirrus; uniform int uImage; uniform vec2 uForme; uniform float uAir; uniform vec4 uEcl;      // forme : dessus aplati, enclume ; éclair : place et force
 uniform vec3 uSun, uLight, uAmbTop, uAmbBot, uHaze, uShift; uniform vec2 uTaille, uDecal;
 float hg(float mu, float g) { float a = 1.0 - g * g, b = 1.0 + g * g - 2.0 * g * mu; return a / (b * sqrt(b)); }
 // Densité au point q (en mètres, base à ${BASE}). lod : finesse ; fin : petites bosses comprises ; hf : hauteur dans le nuage
@@ -97,11 +97,12 @@ float dens(vec3 q, float lod, bool fin, out float hf) {
   vec3 w = textureLod(uNoise, q / 5200.0 + gAl, max(0.0, lod)).rgb; vec2 xz = q.xz + (w.rb - 0.45) * (300.0 + 1500.0 * h);
   vec2 uv = xz / ${TUILE}.0; vec4 m = carte(uv, lod);
   float couv = smoothstep(0.62, 0.95, uCover), zone = textureLod(uMap, uv * 0.23 + 0.37, 0.0).b - 0.5, cv = (m.r - 1.0 + uCover * (1.0 + zone * 0.8)) / 0.42;
+  float encl = uForme.y * smoothstep(0.60, 0.80, h) * smoothstep(-0.62, 0.10, cv); cv += encl * 0.55;      // enclume : arrivé très haut, le nuage d'orage s'étale
   if (cv <= -0.05) return 0.0; cv = clamp(cv + 0.03, 0.0, 1.0);
-  float top = mix((0.22 + 0.78 * m.g * m.g) * (0.22 + 0.78 * smoothstep(0.0, 0.75, cv)), 0.55 + 0.4 * m.g, couv); gTop = top;
+  float top = mix((0.22 + 0.78 * m.g * m.g) * (0.22 + 0.78 * smoothstep(0.0, 0.75, cv)), 0.55 + 0.4 * m.g, max(couv, uForme.x)); top = mix(top, 1.0, encl); gTop = top;
   float bas = (w.g - 0.5) * 90.0 / uEp; h -= bas; if (h <= 0.0) return 0.0; hf = h / top; if (hf >= 1.0) return 0.0;
   // Présence : large et nette en bas, resserrée en dôme vers le haut ; le grand bruit y taille des tours
-  float n = textureLod(uNoise, q / 2700.0 + gAl * 1.7, max(0.0, lod + 0.4)).r, dome = 1.0 - pow(hf, 2.2), pied = smoothstep(0.0, 75.0 / uEp, h);
+  float n = textureLod(uNoise, q / 2700.0 + gAl * 1.7, max(0.0, lod + 0.4)).r, dome = mix(1.0 - pow(hf, 2.2), 1.0 - pow(hf, 9.0), encl), pied = smoothstep(0.0, 75.0 / uEp, h);
   float p = mix(sqrt(cv) * (0.35 + 0.65 * dome), smoothstep(0.0, 0.3, cv) * (0.55 + 0.45 * dome), couv) * pied;
   float x = p * mix(1.46, 1.30, couv) - (1.0 - n) * mix(0.95, 0.72, couv); if (x <= 0.0) return 0.0;
   // Bourgeons : bosses rondes de trois tailles qui rongent le bord, dessous plus effiloché
@@ -120,7 +121,7 @@ float dens(vec3 q, float lod, bool fin, out float hf) {
 void main() {
   vec2 px = gl_FragCoord.xy; vec3 rd = rayon((px + uDecal) / uTaille), ro = vec3(uOeil.x + uShift.x, uOeil.y, uOeil.z + uShift.z) * uK;
   oCol = vec4(0.0); oDst = vec4(0.0);
-  float t0, t1, haut = uBase + uEp, MAXD = 46000.0, mu = dot(rd, uSun), hf;
+  float t0, t1, haut = uBase + uEp, MAXD = 46000.0 * uAir, mu = dot(rd, uSun), hf;
   if (abs(rd.y) < 1e-4) { t0 = 0.0; t1 = ro.y > uBase && ro.y < haut ? MAXD : -1.0; } else { float a = (uBase - ro.y) / rd.y, b = (haut - ro.y) / rd.y; t0 = max(min(a, b), 0.0); t1 = min(max(a, b), MAXD); }
   vec3 L = vec3(0.0); float T = 1.0, sD = 0.0, sW = 0.0;
   if (t1 > t0) {
@@ -141,6 +142,7 @@ void main() {
         float ciel = mix(0.42, 1.0, base2) * mix(1.0, uCover > 0.8 ? 0.8 : 0.42, dens(p + vec3(0.0, 85.0, 0.0), max(lod, 0.0), false, hh)) * mix(1.0, 2.1 - 1.7 * ep, uCover > 0.8 ? 1.0 : 0.3);      // les creux et le dessous des nuages épais voient moins de ciel
         vec3 mt = textureLod(uNoise, p / 1700.0 + gAl, max(0.0, lod + 0.6)).rgb; ciel *= mix(0.62, 1.30, clamp(mt.g * 0.65 + mt.r * 0.45, 0.0, 1.0));      // le dessous n'est pas uni : bosses et creux voient plus ou moins de ciel
         vec3 S = uLight * so * 1.12 + mix(uAmbBot, uAmbTop, smoothstep(0.0, 0.9, base2)) * ciel;
+        if (uEcl.w > 0.0) { vec3 e = p - uEcl.xyz; e.y *= 0.8; float le = length(e); S += vec3(0.66, 0.74, 1.0) * uEcl.w * (exp(-le / 520.0) * 9.0 + exp(-le / 2600.0) * 0.8); }      // l'éclair allume le nuage de l'intérieur
         float tr = exp(-0.050 * d * pas), w = T * (1.0 - tr);
         L += S * w; sD += t * w; sW += w; T *= tr; fin = 5.0;
       }
@@ -148,10 +150,11 @@ void main() {
     }
   }
   float tm = sW > 0.0 ? sD / sW : 0.0, A = 1.0 - T;
-  if (uCover > 0.8 && ro.y < uBase && rd.y > -0.02) { float b = smoothstep(0.8, 1.0, uCover) * smoothstep(20000.0, 44000.0, rd.y < 1e-4 ? MAXD : t0); L = mix(L, uHaze, b); A = mix(A, 1.0, b); T = 1.0 - A; if (tm == 0.0) tm = MAXD * 0.6; }   // couvert jusqu'à l'horizon
+  if (uCover > 0.8 && ro.y < uBase && rd.y > -0.02) { float b = smoothstep(0.8, 1.0, uCover) * smoothstep(20000.0, 44000.0, (rd.y < 1e-4 ? MAXD : t0) / uAir); L = mix(L, uHaze, b); A = mix(A, 1.0, b); T = 1.0 - A; if (tm == 0.0) tm = MAXD * 0.6; }   // couvert jusqu'à l'horizon
   if (A > 0.0) {
     // Air entre l'œil et le nuage : au loin il se fond dans la couleur du ciel derrière lui (ou dans la brume si tout est couvert)
-    float f = exp(-pow(tm / 24000.0, 1.35)), couv = smoothstep(0.8, 1.0, uCover); vec3 c = L / A;
+    float f = exp(-pow(tm / (24000.0 * uAir), 1.35)), couv = max(smoothstep(0.8, 1.0, uCover), smoothstep(0.0, -0.03, rd.y));      // vus d'en haut, ils se fondent dans la brume, pas dans la mer
+    vec3 c = L / A;
     A *= mix(f, 1.0, couv); L = mix(uHaze, c, mix(0.35 + 0.65 * f, f, couv)) * A; T = 1.0 - A;
   }
   // Cirrus : voiles de glace étirés par le vent, très haut
@@ -190,7 +193,7 @@ export function makeVolClouds() {
   const cadre = { uVue: { value: new THREE.Matrix4() }, uPj: { value: new THREE.Vector4() }, uOeil: v3(), uTaille: v2(), uDecal: v2() };
   const uniforms = {
     uNoise: { value: null }, uMap: { value: null }, uTemps: { value: 0 }, uImage: { value: 0 }, uK: { value: 1 }, uCover: { value: 0.3 }, uBase: { value: BASE }, uEp: { value: 1500 }, uDens: { value: 1 }, uCirrus: { value: 0.5 },
-    uSteps: { value: MOBILE ? 64 : 128 }, uSun: v3(0, 1, 0), uLight: { value: new THREE.Color(1, 1, 1) }, uAmbTop: { value: new THREE.Color(0.4, 0.5, 0.7) }, uAmbBot: { value: new THREE.Color(0.2, 0.22, 0.27) }, uHaze: { value: new THREE.Color(0.7, 0.78, 0.86) }, uShift: v3(), ...cadre
+    uSteps: { value: MOBILE ? 64 : 128 }, uSun: v3(0, 1, 0), uLight: { value: new THREE.Color(1, 1, 1) }, uAmbTop: { value: new THREE.Color(0.4, 0.5, 0.7) }, uAmbBot: { value: new THREE.Color(0.2, 0.22, 0.27) }, uHaze: { value: new THREE.Color(0.7, 0.78, 0.86) }, uShift: v3(), uForme: v2(), uAir: { value: 1 }, uEcl: { value: new THREE.Vector4(0, 0, 0, 0) }, ...cadre
   };
   const brut = (u, fragmentShader) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: u, vertexShader: PLEIN, fragmentShader });
   const marche = brut(uniforms, MARCHE), marcheCube = brut(uniforms, MARCHE), affine = brut({ ...cadre, uCur: { value: null }, uCurD: { value: null }, uHist: { value: null }, uHistD: { value: null }, uAvant: { value: new THREE.Matrix4() }, uGlisse: v3(), uGrand: v2(), uPart: { value: 1 }, uLoin: { value: 30000 } }, AFFINE);
@@ -238,7 +241,7 @@ export function makeVolClouds() {
       for (let i = v.n ? 1 : 12; i > 0; i--) {
         const [x, y] = HALTON[v.f % 16]; uniforms.uDecal.value.set(x, y); uniforms.uImage.value = v.f++;
         quad.material = marche; renderer.setRenderTarget(v.cur); renderer.render(sc, cam0);
-        A.uCur.value = v.cur.textures[0]; A.uCurD.value = v.cur.textures[1]; A.uHist.value = v.a.textures[0]; A.uHistD.value = v.a.textures[1]; A.uPart.value = Math.max(1 / (v.n + 1), 0.09);
+        A.uCur.value = v.cur.textures[0]; A.uCurD.value = v.cur.textures[1]; A.uHist.value = v.a.textures[0]; A.uHistD.value = v.a.textures[1]; A.uPart.value = Math.max(1 / (v.n + 1), m.userData.vif > 0 ? 0.5 : 0.09);
         quad.material = affine; renderer.setRenderTarget(v.b); renderer.render(sc, cam0);
         const t = v.a; v.a = v.b; v.b = t; v.n++; A.uAvant.value.copy(pv); A.uGlisse.value.set(0, 0, 0);
       }
@@ -262,12 +265,28 @@ export function makeVolClouds() {
   return m;
 }
 
+/** Sortes de nuages. k : taille ; h : altitude ; ep : épaisseur ; couv : part du ciel ; plat : dessus aplati ; encl : enclume d'orage ; cirrus : voiles très hauts. */
+export const SORTES = {
+  auto: null,
+  beautemps: { k: 0.62, h: 1, ep: 950, couv: 0.30, plat: 0, encl: 0, cirrus: 0.45 },
+  bourgeons: { k: 1.25, h: 1, ep: 3300, couv: 0.38, plat: 0, encl: 0, cirrus: 0.35 },
+  orageux: { k: 1.75, h: 1.05, ep: 4700, couv: 0.30, plat: 0, encl: 1, cirrus: 0.25 },
+  moutons: { k: 0.55, h: 4.4, ep: 520, couv: 0.60, plat: 0.75, encl: 0, cirrus: 0 },
+  nappe: { k: 1, h: 1, ep: 640, couv: 0.79, plat: 0.8, encl: 0, cirrus: 0.3 },
+  voiles: { k: 1, h: 1, ep: 900, couv: 0, plat: 0, encl: 0, cirrus: 1.5 }
+};
+export const SORTES_NOMS = { auto: 'Selon la météo', beautemps: 'Petits nuages de beau temps', bourgeons: 'Grands nuages bourgeonnants', orageux: "Nuages d'orage à enclume", moutons: 'Ciel moutonné', nappe: 'Nappe (mer de nuages)', voiles: "Voiles d'altitude" };
+
 /** Règle les nuages selon la météo. base : hauteur du dessous (m) ; clouds : 0 (clair) à 1 (couvert) ; lumiere, ambiance : couleurs. */
-export function reglerNuages(m, { base, clouds, soleil, lumiere, ambiance, brume, origine, jour, proche = 0 }) {
-  m.material.uniforms.uProche.value = proche; const u = m.userData.reglages, S = Math.min(4, Math.max(0.25, base / BASE)), g = m.userData.glisse;
+export function reglerNuages(m, { base, clouds, soleil, lumiere, ambiance, brume, origine, jour, proche = 0, sorte = 'auto', part = null, eclair = null }) {
+  m.material.uniforms.uProche.value = proche; const F = SORTES[sorte] || null; if (F) base *= F.h;
+  const u = m.userData.reglages, S = Math.min(4, Math.max(0.25, base / (F ? F.h : 1) / BASE)) * (F ? F.k : 1), g = m.userData.glisse;
   u.uK.value = 1 / S; u.uBase.value = base / S; u.uEp.value = 1500 + 1100 * clouds * clouds; u.uCover.value = clouds < 0.6 ? 0.20 + clouds * 0.78 : 0.67 + (clouds - 0.6) * 1.25;
-  u.uDens.value = 0.85 + 0.35 * clouds; u.uCirrus.value = 0.62 * (1 - clouds) * (0.3 + 0.7 * jour);
+  u.uDens.value = 0.85 + 0.35 * clouds; u.uCirrus.value = 0.62 * (1 - clouds) * (0.3 + 0.7 * jour); u.uForme.value.set(0, 0); u.uAir.value = F ? Math.min(3, Math.max(1, 1.6 / F.k)) : 1;
+  if (F) { u.uEp.value = F.ep; u.uCover.value = F.couv; u.uCirrus.value = F.cirrus * (0.3 + 0.7 * jour); u.uForme.value.set(F.plat, F.encl); }
+  if (part != null && part !== '' && Number.isFinite(+part)) u.uCover.value = Math.max(0, Math.min(1, +part));
   u.uSun.value.copy(soleil); u.uLight.value.copy(lumiere); u.uAmbTop.value.copy(ambiance); u.uAmbBot.value.copy(ambiance).multiplyScalar(0.72); u.uHaze.value.copy(brume);
   u.uShift.value.set(origine.x + g.x, 0, origine.z + g.z);
+  m.userData.vif = eclair ? eclair.w : 0; if (eclair) u.uEcl.value.set((eclair.x + u.uShift.value.x) / S, eclair.y / S, (eclair.z + u.uShift.value.z) / S, eclair.w); else u.uEcl.value.w = 0;
   CSH.uCsMap.value = carteCiel(); CSH.uCsCover.value = u.uCover.value; CSH.uCsBase.value = base + u.uEp.value * S * 0.2; CSH.uCsK.value = 1 / (S * TUILE); CSH.uCsShift.value.copy(u.uShift.value);
 }

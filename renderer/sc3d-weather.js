@@ -11,7 +11,7 @@ const roof = new THREE.WebGLRenderTarget(SIZE, SIZE, { type: THREE.HalfFloatType
 const METEO = { x: 0, y: 0, z: 0, w: 0 };      // mouillé, enneigé, temps, pluie en cours
 const ROOF = { x: 0, y: 0, z: 0, w: 0 };       // centre (x, z), hauteur de référence, carte prête
 const EAUX = new Float32Array(16);                  // jusqu'à 4 plans d'eau : centre (x, z), demi-côté, hauteur. Ni neige ni flaque sous l'eau.
-const ROOF_GLSL = /* glsl */`
+export const ROOF_GLSL = /* glsl */`
 uniform sampler2D uMxRoof[1]; uniform vec4 uMxRoofP; uniform vec4 uMeteo; uniform vec4 uMxEaux[4];
 float mxHorsEau(vec3 p) { float o = 1.0; for (int k = 0; k < 4; k++) { vec4 e = uMxEaux[k]; if (max(abs(p.x - e.x), abs(p.z - e.y)) < e.z) o *= 1.0 - smoothstep(0.0, 0.22, e.w - p.y); } return o; }
 // 1 à l'air libre, 0 à l'abri
@@ -19,16 +19,21 @@ float mxOpen(vec3 p, float soft) {
   if (uMxRoofP.w < 0.5) return 1.0; vec2 q = (p.xz - uMxRoofP.xy) / ${SPAN.toFixed(1)}; if (max(abs(q.x), abs(q.y)) > 0.495) return 1.0;
   float h = texture2D(uMxRoof[0], vec2(q.x, -q.y) + 0.5).r + uMxRoofP.z; return 1.0 - smoothstep(0.12, 0.12 + soft, h - p.y);
 }`;
-const uniforms = () => ({ uMeteo: { value: METEO }, uMxRoofP: { value: ROOF }, uMxRoof: { value: [roof.texture] }, uMxEaux: { value: EAUX } });
+/** La météo de la dernière scène dessinée, gardée pour les effets d'image. */
+export const METEO_IMAGE = new THREE.Vector4();
+export const meteoUniforms = () => ({ uMeteo: { value: METEO }, uMxRoofP: { value: ROOF }, uMxRoof: { value: [roof.texture] }, uMxEaux: { value: EAUX } });
 
 // ---------------------------------------------------------------- Surfaces mouillées ou enneigées
 // Ajouté aux matériaux réalistes de three.js la première fois qu'il pleut ou qu'il neige (MAXY_METEO) : sans météo, aucun coût.
+/** Le bruit qui dit où sont les flaques : partagé avec les reflets de l'image (sc3d-post.js). */
+export const FLAQUE_GLSL = /* glsl */`float mxH2(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float mxV2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mxH2(i), mxH2(i + vec2(1.0, 0.0)), f.x), mix(mxH2(i + vec2(0.0, 1.0)), mxH2(i + 1.0), f.x), f.y); }
+float mxF2(vec2 p) { return mxV2(p) * 0.55 + mxV2(p * 2.17 + 5.3) * 0.29 + mxV2(p * 4.9 + 1.7) * 0.16; }`;
+const uniforms = meteoUniforms;
 const SURFACE_PARS = /* glsl */`
 #if defined(MAXY_METEO) && !defined(MAXY_SEC)
 ${ROOF_GLSL}
-float mxH2(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
-float mxV2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mxH2(i), mxH2(i + vec2(1.0, 0.0)), f.x), mix(mxH2(i + vec2(0.0, 1.0)), mxH2(i + 1.0), f.x), f.y); }
-float mxF2(vec2 p) { return mxV2(p) * 0.55 + mxV2(p * 2.17 + 5.3) * 0.29 + mxV2(p * 4.9 + 1.7) * 0.16; }
+${FLAQUE_GLSL}
 // Ronds des gouttes dans une flaque : un impact par case, qui s'élargit et s'éteint
 vec2 mxRonds(vec2 p, float t) {
   vec2 s = vec2(0.0);
@@ -174,7 +179,7 @@ export function buildPrecip(world) {
   // Les réglages ne valent que pendant le dessin de cette scène (les vignettes des objets restent sèches)
   const s = world.scene, b = s.onBeforeRender, a = s.onAfterRender;
   s.onBeforeRender = function (...x) { const m = world.meteo, on = world.nature && world.nature.nat.sol !== false ? 1 : 0; METEO.x = Math.max(0, m.wet) * on; METEO.y = Math.max(0, m.snow) * on; METEO.z = m.t; METEO.w = m.rain || 0; ROOF.x = m.rx; ROOF.y = m.rz; ROOF.z = m.ry; ROOF.w = m.ready; EAUX.set(m.eaux); b.apply(this, x); };
-  s.onAfterRender = function (...x) { a.apply(this, x); METEO.x = METEO.y = 0; };
+  s.onAfterRender = function (...x) { a.apply(this, x); METEO_IMAGE.copy(METEO); METEO.x = METEO.y = 0; };
 }
 const wrap = (v, n) => ((v % n) + n) % n;
 /** À chaque image : chute, vent, sol qui se mouille ou se couvre de neige. */

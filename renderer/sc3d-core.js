@@ -9,7 +9,7 @@ import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { ColladaLoader } from 'three/addons/loaders/ColladaLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial } from './sc3d-nature.js';
+import { applyNature, buildWater, defaultNature, defaultWater, buildTree, defaultTree, terrainMaterial, setSkyEffect } from './sc3d-nature.js';
 import { buildRock, defaultRock, rockHalves, ROCK_STYLES } from './sc3d-rock.js';
 import { freeWorld as freeAll, freeObjects, markShared } from './sc3d-free.js';
 export { pickObject, prepare as preparePick } from './sc3d-pick.js';
@@ -18,8 +18,10 @@ export { batchScene } from './sc3d-batch.js';
 export { lodScene, lodReady } from './sc3d-lod.js';
 export { collisionGrid } from './sc3d-grid.js';
 export { pathSearch, pathLength, walkers } from './sc3d-nav.js';
-import { defaultPost, drawWorld, setImageEffect, POST_NAMES } from './sc3d-post.js';
-export { defaultPost, drawWorld, setImageEffect, POST_NAMES };
+import { defaultPost, drawWorld, setImageEffect as effetImage, POST_NAMES } from './sc3d-post.js';
+export { defaultPost, drawWorld, POST_NAMES };
+/** Règle pendant le jeu un effet d'image (halo, air, flaques…) ou un effet de la nature (aurore, arc-en-ciel, éclair, nuages, marée, plancton). */
+export function setImageEffect(world, name, value) { return setSkyEffect(world, name, value) || effetImage(world, name, value); }
 export { loadRapier, rapierWorld } from './sc3d-rapier.js';
 import { Particles, PARTICLE_PRESETS, PARTICLE_NAMES, particlePreset, updateEffects } from './sc3d-fx.js';
 export { PARTICLE_PRESETS, PARTICLE_NAMES, particlePreset, Particles, updateEffects };
@@ -33,7 +35,7 @@ export { PLANTES, plante, hauteurPlante };
 import { setCascades } from './sc3d-cascades.js';
 import { loadKtx2, ktx2ForModels } from './sc3d-ktx2.js';
 export { buildRock, defaultRock, rockHalves, ROCK_STYLES };
-export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, SEA_STATES, SEA_NAMES, seaState, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb } from './sc3d-nature.js';
+export { updateNature, waterAt, splash, trail, spray, setWeather, setTime, timeOfDay, setWaveHeight, setWavesOn, WEATHER_NAMES, defaultNature, defaultWater, SEA_STATES, SEA_NAMES, seaState, setWind, windAt, defaultTree, TREE_SPECIES, setOrigin, buildTree, isUnderwater, disturb, frappeEclair, CLOUD_TYPES, WATER_TYPES, WATER_TYPE_NAMES, waterType, setSkyEffect } from './sc3d-nature.js';
 
 export { THREE };
 

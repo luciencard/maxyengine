@@ -7,6 +7,7 @@ Fichiers concernés, dans le dossier renderer/ :
   sc3d-rivieres.js                 rivières, cascades, lacs
   sc3d-nuages.js                   nuages en volume
   sc3d-air.js, sc3d-ciel.js        air, lumière et reflets du ciel
+  sc3d-phenomenes.js               aurores, arcs-en-ciel, éclairs, lumière sous l'eau
   sc3d-nature.js, sc3d-weather.js  soleil, lune, météo, pluie, neige
   sc3d-terrain.js, sc3d-peinture.js, sc3d-rock.js   terrains, sols peints, rochers
   sc3d-flore.js, sc3d-plantes.js, sc3d-fleurs.js    arbres, feuilles, herbe, forêts, fleurs

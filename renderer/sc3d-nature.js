@@ -8,12 +8,14 @@ import * as THREE from 'three';
 import { Air, makeAirDome, heureDoree, BRUME, SOLEIL } from './sc3d-air.js';
 import { oceanUniforms, oceanSetup, oceanHeight, shoreField, disturb, updateSim, SIMU, GLSL_OCEAN, GLSL_SIM } from './sc3d-ocean.js';
 import { fftImage, fftLibere, GLSL_FFT } from './sc3d-fft.js';
-import { makeVolClouds, reglerNuages, CSH, GLSL_OMBRE } from './sc3d-nuages.js';
+import { makeVolClouds, reglerNuages, SORTES, CSH, GLSL_OMBRE } from './sc3d-nuages.js';
 import { cielUniforms, majCiel, GLSL_CIEL, COUCHE } from './sc3d-ciel.js';
 
 import { FLORA, FLORA_SUN } from './sc3d-flore.js';
 import { GLSL_VERT } from './sc3d-fleurs.js';
 
+import { makeAurora, makeArc, makeEclair, makePlongee, rythmeEclair } from './sc3d-phenomenes.js';
+export { SORTES_NOMS as CLOUD_TYPES } from './sc3d-nuages.js';
 export { disturb };
 export * from './sc3d-flore.js';
 export const WEATHER_NAMES = { clair: 'Ciel clair', nuageux: 'Nuageux', pluie: 'Pluie', orage: 'Orage', brouillard: 'Brouillard', neige: 'Neige' };
@@ -28,7 +30,7 @@ const WEATHER = {
 };
 
 export function defaultNature() {
-  return { realistic: false, time: 17.2, daySpeed: 0, weather: 'clair', azimuth: 200, clouds: true, stars: true, moon: true, wind: 7, windDir: 220, sol: true, moonPhase: 0.42, cloudBase: 380, volumetric: true };
+  return { realistic: false, time: 17.2, daySpeed: 0, weather: 'clair', azimuth: 200, clouds: true, stars: true, moon: true, wind: 7, windDir: 220, sol: true, moonPhase: 0.42, cloudBase: 380, volumetric: true, cloudType: 'auto', cloudAmount: null, aurora: 0, rainbow: 0, bolts: true };
 }
 /** États de la mer proposés dans l'Inspecteur. */
 export const SEA_STATES = {
@@ -37,12 +39,19 @@ export const SEA_STATES = {
   tempete: { waves: true, height: 3.2, length: 62, choppiness: 0.75, ripples: 1 }
 };
 export const SEA_NAMES = { miroir: 'Miroir', calme: 'Calme', petites: 'Petites vagues', agitee: 'Agitée', tempete: 'Tempête' };
+/** Sortes d'eau : couleur du large, couleur près du bord, transparence. */
+export const WATER_TYPES = {
+  ocean: { deep: '#06324f', shallow: '#1b8a8f', opacity: 0.95 }, lagon: { deep: '#0a5f86', shallow: '#35c9bd', opacity: 0.62 }, mediterranee: { deep: '#05356f', shallow: '#1f8fae', opacity: 0.8 },
+  lac: { deep: '#14404a', shallow: '#3a7d6c', opacity: 0.96 }, froide: { deep: '#0a2a35', shallow: '#3d7f88', opacity: 0.97 }, boueuse: { deep: '#3a3a1e', shallow: '#7d7440', opacity: 1 }
+};
+export const WATER_TYPE_NAMES = { ocean: 'Océan', lagon: 'Lagon tropical', mediterranee: 'Mer du Sud', lac: 'Lac de montagne', froide: 'Mer froide', boueuse: 'Fleuve boueux' };
+export function waterType(w) { const d = defaultWater(); return Object.keys(WATER_TYPES).find(k => Object.entries(WATER_TYPES[k]).every(([a, v]) => (w[a] ?? d[a]) === v)) || ''; }
 /** L'état qui correspond aux réglages de cette eau, ou '' si elle a été réglée à la main. */
 export function seaState(w) { return Object.keys(SEA_STATES).find(k => Object.entries(SEA_STATES[k]).every(([a, v]) => (w[a] ?? SEA_STATES.calme[a]) === v)) || ''; }
 export function defaultWater() {
   return {
     size: 300, detail: 'ultra', waves: true, height: 0.15, length: 16, speed: 1, direction: 0, choppiness: 0.3, ripples: 1,
-    deep: '#06324f', shallow: '#1b8a8f', foam: true, opacity: 0.95, floating: true, splashes: true, startSplash: true, reactive: true, horizon: true, reflections: true
+    deep: '#06324f', shallow: '#1b8a8f', foam: true, opacity: 0.95, floating: true, splashes: true, startSplash: true, reactive: true, horizon: true, reflections: true, tide: 0, glow: 0
   };
 }
 
@@ -106,7 +115,7 @@ export function buildWater(def) {
     uRefl: { value: null }, uReflD: { value: null }, uReflInv: { value: new THREE.Matrix4() }, uReflMat: { value: new THREE.Matrix4() }, uReflOn: { value: 0 },
     uRefr: { value: null }, uRefrD: { value: null }, uRefrOn: { value: 0 }, uPV: { value: new THREE.Matrix4() }, uPVi: { value: new THREE.Matrix4() },
     uTintD: { value: tint(w.deep, _defDeep) }, uTintS: { value: tint(w.shallow, _defShal) },
-    uFoam: { value: w.foam === false ? 0 : 1 }, ocGris: { value: 0 }
+    uFoam: { value: w.foam === false ? 0 : 1 }, uBio: { value: 0 }, ocGris: { value: 0 }
   };
   uniforms.ocSig.value.multiplyScalar(op > 0.95 ? 1 + (op - 0.95) * 6 : Math.pow(op / 0.95, 2.5));
   const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, metalness: 0, ior: 1.333, envMapIntensity: 1, transparent: true, side: THREE.DoubleSide });
@@ -128,7 +137,7 @@ uniform vec2 uGridOff; varying vec3 vWorldWater; varying vec2 vLocalW, vPlat;
   vPlat = wp0.xz; vec3 transformed = gp; transformed += vec3(dec.x, hw - wp0.y, dec.y); vWorldWater = vec3(wp0.x + dec.x, hw, wp0.z + dec.y);`);
     sh.fragmentShader = GLSL_OCEAN + GLSL_FFT + GLSL_SIM + `
 varying vec3 vWorldWater; varying vec2 vLocalW, vPlat;
-uniform vec4 uTrail[24]; uniform float ocGris, ocCalme, uHalf, uFoam, uReflOn, uRefrOn; uniform vec3 uTintD, uTintS;
+uniform vec4 uTrail[24]; uniform float ocGris, ocCalme, uHalf, uFoam, uBio, uReflOn, uRefrOn; uniform vec3 uTintD, uTintS;
 uniform sampler2D uRefl, uRefr; uniform highp sampler2D uRefrD, uReflD; uniform mat4 uReflInv, uReflMat, uPV, uPVi;
 uniform float uPix, uCote;
 // Caméra au-dessus ou au-dessous de l'eau : une vague lointaine vue par la tranche ne se croit plus sous l'eau (points blancs)
@@ -324,6 +333,12 @@ void mxSurface() {
           col = mix(col, fc * (amb * (0.68 + 0.32 * fn.y) + rad * (0.24 + 0.54 * max(0.0, dot(fn, L)))), tf);
         }
       }
+      // Plancton lumineux : la nuit, l'eau remuée s'allume en bleu
+      if (uBio > 0.001) {
+        vec2 bp = P.xz + ocOrig; float rem = clamp(ocBore * 1.1 + ocLace * 0.8 + wake * 1.2 + mxMousse * 0.9 + obj * 0.35 + rim * 0.5, 0.0, 1.6), eti = mix(0.4, smoothstep(0.55, 0.95, ocN(bp * 23.0 + ocT * 0.7) * 0.6 + ocN(bp * 57.0 - ocT) * 0.4), smoothstep(0.12, 0.02, mxPx));
+        float volute = mix(0.35, smoothstep(0.34, 0.72, ocFbm(bp * 1.9 + ocT * 0.12) * 0.6 + ocFbm(bp * 6.3 - ocT * 0.2) * 0.45), smoothstep(1.4, 0.2, mxPx));
+        col += mix(vec3(0.004, 0.10, 0.42), vec3(0.05, 0.55, 0.75), volute * min(1.0, rem)) * uBio * (rem * (0.06 + 0.95 * volute * volute) * (0.55 + 0.9 * eti) + max(0.0, mxCrete) * 0.05 + 0.003);
+      }
       // Tempête : embruns arrachés aux crêtes
       if (ocWind.z > 16.0 && ocBore > 0.02) col = mix(col, amb * 1.15 + rad * 0.28, clamp(smoothstep(16.0, 30.0, ocWind.z) * ocBore * ocFbm(P.xz * 0.6 - ocWind.xy * ocT * 4.0) * 0.42, 0.0, 0.5));
       outgoingLight = col;
@@ -357,7 +372,7 @@ void mxSurface() {
   };
   mat.forceSinglePass = true;   // sinon three dessine les deux côtés en deux fois et la vue de dessous se croit au-dessus
   mat.defines = { ...mat.defines, MAXY_SEC: '' };
-  mat.customProgramCacheKey = () => 'maxy-ocean-7';
+  mat.customProgramCacheKey = () => 'maxy-ocean-8';
   const mesh = new THREE.Mesh(geo, mat);
   mesh.receiveShadow = false;
   mesh.frustumCulled = false;
@@ -386,7 +401,7 @@ void mxSurface() {
     else if (refl.rf.width !== rw || refl.rf.height !== rh) refl.rf.setSize(rw, rh);
     const hide = [], hid = o => { if (o && o.visible) { o.visible = false; hide.push(o); } };
     scene.traverse(o => { if (o.userData.water && o.visible) hide.push(o); }); for (const o of hide) o.visible = false;
-    for (const n of ['__volClouds', '__flare', '__rain', '__snow', '__drops']) hid(scene.getObjectByName(n));
+    for (const n of ['__volClouds', '__flare', '__rain', '__snow', '__drops', '__plongee', '__eclair', '__arc']) hid(scene.getObjectByName(n));
     const sky = scene.getObjectByName('__skyRoot'), skyVis = sky && sky.visible, bg = scene.background, f = scene.fog, f0 = f && f.near, f1 = f && f.far;
     if (sky) sky.visible = under;                       // vue de dessous : le ciel se voit à travers la surface
     scene.background = null; if (f && f.isFog) { f.near = 1e8; f.far = 1e9; }
@@ -766,7 +781,7 @@ export function applyNature(world, env) {
   const on = !!nat.realistic;
   if (world.sky) world.sky.visible = !on;
   if (!on) {
-    for (const k of ['physSky', 'night', 'stars', 'moon', 'moonGlow', 'sunGlow', 'sunDisc', 'clouds', 'vol', 'rain', 'snow']) if (world[k]) world[k].visible = false;
+    for (const k of ['physSky', 'night', 'stars', 'moon', 'moonGlow', 'sunGlow', 'sunDisc', 'clouds', 'vol', 'rain', 'snow', 'aurore', 'arc', 'eclair', 'plongee']) if (world[k]) world[k].visible = false;
     world.nature = null;
     return;
   }
@@ -783,6 +798,7 @@ export function applyNature(world, env) {
     world.vol = makeVolClouds();
     world.night = makeNightDome();
     buildPrecip(world);
+    world.aurore = makeAurora(); world.arc = makeArc(); world.eclair = makeEclair(); world.plongee = makePlongee(); world.scene.add(world.eclair, world.plongee);
     {   // la brume de cette scène ne vaut que pendant son dessin
       const sc = world.scene, av = sc.onBeforeRender, ap = sc.onAfterRender, pile = [];      // une pile : l'eau redessine la scène pendant qu'on la dessine
       sc.onBeforeRender = function (...x) { const b = world.nature && world.nature.brume; pile.push(BRUME.a.w); if (b && sc.fog && sc.fog !== world.uwFog && sc.fog.near < 1e7) for (const k in BRUME) Object.assign(BRUME[k], b[k]); else BRUME.a.w = 0; av.apply(this, x); };
@@ -790,7 +806,7 @@ export function applyNature(world, env) {
     }
     // Ciel, astres et nuages : un groupe qui suit la caméra (on peut voler des kilomètres sans sortir du ciel)
     world.skyRoot = new THREE.Group(); world.skyRoot.name = '__skyRoot';
-    world.skyRoot.add(world.physSky, world.night, world.stars, world.moonGlow, world.moon, world.sunGlow, world.sunDisc, world.clouds, world.vol);
+    world.skyRoot.add(world.physSky, world.night, world.stars, world.moonGlow, world.moon, world.sunGlow, world.sunDisc, world.clouds, world.vol, world.aurore, world.arc);
     world.scene.add(world.skyRoot, world.rain, world.snow); world.cielVu = false;
   }
   world.physSky.visible = true;
@@ -808,7 +824,7 @@ function sunVector(timeH, azimuthDeg) {
   return new THREE.Vector3(Math.cos(elev) * Math.sin(az), Math.sin(elev), Math.cos(elev) * Math.cos(az)).normalize();
 }
 
-const _nl = new THREE.Color(), _na = new THREE.Color(), _nb = new THREE.Color();
+const _ne = new THREE.Color(), _nl = new THREE.Color(), _na = new THREE.Color(), _nb = new THREE.Color();
 function updateSky(world) {
   const N = world.nature; if (!N) return;
   const nat = N.nat, W = WEATHER[nat.weather] || WEATHER.clair;
@@ -874,6 +890,9 @@ function updateSky(world) {
   const volOn = nat.clouds !== false && nat.volumetric !== false;
   world.vol.visible = volOn; cu.uVol.value = 0; if (volOn) world.clouds.visible = false;
   CSH.uCsOn.value = volOn && dayK > 0.05 ? 1 : 0; CSH.uCsSun.value.copy(sun);
+  // Aurore : seulement la nuit, cachée par les nuages. Arc-en-ciel : dos au soleil, quand il est assez bas
+  { const k = Math.max(0, +nat.aurora || 0) * nuit * (1 - 0.92 * ss(W.clouds, 0.3, 0.9)) * voile, u = world.aurore.material.uniforms; world.aurore.visible = k > 0.002; u.uK.value = k * 0.55; u.uT.value = world.waterTime || 0; N.aurore = k; if (k > 0) world.hemi.color.lerp(_ne.setRGB(0.45, 1, 0.7), Math.min(0.5, 0.3 * k)); }
+  { const k = Math.max(0, +nat.rainbow || 0) * ss(sun.y, 0.01, 0.10) * (1 - ss(sun.y, 0.60, 0.72)), u = world.arc.material.uniforms; world.arc.visible = k > 0.002; u.uK.value = k * 0.34; u.uSol.value.copy(sun); u.uCol.value.setRGB(T[0], T[1], T[2]).multiplyScalar(Math.min(1, 0.25 + Eh * 0.3)); u.uT.value = world.waterTime || 0; }
   // Brouillard de la météo (sauf si la scène a son propre brouillard)
   const envFog = world.env && world.env.fog && world.env.fog.enabled;
   // Couleur de la brume : celle de l'horizon, plus grise quand il y a des nuages, éclairée vers le soleil
@@ -882,7 +901,7 @@ function updateSky(world) {
   if (N.flash > 0) fc.addScalar(N.flash * 0.5);
   N.brumeC = fc;
   if (volOn) reglerNuages(world.vol, {
-    base: (+nat.cloudBase || 380) * (1 - 0.3 * Math.max(0, W.clouds - 0.6) / 0.4), clouds: W.clouds, proche: W.fogFar < 1000 ? (nat.weather === 'brouillard' ? 1 : 0.55) : 0, soleil: dir, origine: ORIGIN, jour: dayK, brume: fc,
+    base: (+nat.cloudBase || 380) * (1 - 0.3 * Math.max(0, W.clouds - 0.6) / 0.4), clouds: W.clouds, proche: W.fogFar < 1000 ? (nat.weather === 'brouillard' ? 1 : 0.55) : 0, soleil: dir, origine: ORIGIN, jour: dayK, brume: fc, sorte: nat.cloudType || 'auto', part: nat.cloudAmount, eclair: N.trait && N.flash > 0.02 ? { x: N.trait.x, y: N.trait.haut * 1.25, z: N.trait.z, w: N.flash } : null,
     lumiere: parSoleil ? _nl.setRGB(T[0], T[1], T[2]).multiplyScalar(SOLEIL * 0.78 * (0.35 + 0.65 * W.light)) : _nl.setRGB(0.62, 0.72, 1).multiplyScalar(0.10),
     ambiance: _na.setRGB(A.irr[0] * 0.62 + recu(0) * 0.035, A.irr[1] * 0.62 + recu(1) * 0.035, A.irr[2] * 0.62 + recu(2) * 0.035).lerp(_nb.setScalar((A.irr[1] * 0.62 + recu(1) * 0.035) * 0.9), ss(W.clouds, 0.4, 0.9)).multiplyScalar(1 - nuit).add(_nb.setRGB(0.012, 0.017, 0.030).multiplyScalar(0.35 + 0.65 * nuit)).addScalar(N.flash * 0.6)
   });
@@ -926,7 +945,9 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
     FLORA.uShoreLevel.value = _lvl.y;
   }
   for (const m of list) {
-    const u = m.userData.water.uniforms;
+    const u = m.userData.water.uniforms, D = m.userData.water.def;
+    u.uBio.value = +D.glow ? Math.max(0, +D.glow) * (world.nature ? 1 - (world.nature.dayK ?? 1) * 0.97 : 0.25) : 0;
+    if (playing && +D.tide > 0 && world.nature) { const h = Math.sin((world.nature.clock / 12.42) * Math.PI * 2) * D.tide / 2; m.position.y += h - (m.userData.water.maree || 0); m.userData.water.maree = h; m.updateMatrixWorld(); }      // marée : deux hautes et deux basses mers par jour
     u.ocT.value += dt * (m.userData.water.oc ? m.userData.water.oc.speed : 1); u.ocTide.value = m.getWorldPosition(_lv2).y; u.ocRain.value = world.nature ? world.nature.rainK || 0 : 0; u.ocGris.value = world.nature ? world.nature.gris || 0 : 0;
   }
   for (const k in SEA) SEA[k].value = sea ? sea.userData.water.uniforms[k].value : SEA[k].value;
@@ -934,7 +955,7 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   if (renderer) updateSim(world, renderer, camera, sea ? dt : 0);
   if (renderer && camera && sea) {
     const N = world.nature, S = world.sky && world.sky.material.uniforms, bg = world.scene.background;
-    if (!world.cielVu) { world.cielVu = true; for (const o of [world.sky, world.physSky, world.night, world.stars, world.moon, world.clouds]) if (o) o.traverse(c => c.layers.enable(COUCHE)); }
+    if (!world.cielVu) { world.cielVu = true; for (const o of [world.sky, world.physSky, world.night, world.stars, world.moon, world.clouds, world.aurore, world.arc]) if (o) o.traverse(c => c.layers.enable(COUCHE)); }
     const t = majCiel(world, renderer, camera, N ? `${N.nat.weather}|${N.nat.clouds}|${N.nat.volumetric}|${(N.clock * 2) | 0}|${N.nat.azimuth}|${N.nat.cloudBase}` : `${S ? S.top.value.getHex() + '|' + S.bottom.value.getHex() + '|' + S.uHdr.value : ''}|${bg ? bg.uuid || bg.getHex() : ''}|${world.sky && world.sky.visible}|${world.scene.backgroundIntensity}`);
     for (const m of list) { const u = m.userData.water.uniforms; u.uCiel.value = t; u.uCielOn.value = 1; } MIRROR.uCiel.value = t; MIRROR.uCielOn.value = 1;
   }
@@ -953,14 +974,17 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   }
   const N = world.nature;
   if (!N) { if (camera && world.sun && world.sun.castShadow && world.env && world.env.sun.cascades) { world.sun.position.copy(world.sunBase); followSun(world, camera); world.sun.updateMatrixWorld(); } seaLight(world, list); return; }
-  const nat = N.nat, W = WEATHER[nat.weather] || WEATHER.clair;
+  const nat = N.nat, W = WEATHER[nat.weather] || WEATHER.clair; N.vue = camera;
   if (playing && +nat.daySpeed) N.clock = (N.clock + dt * (+nat.daySpeed) / 60) % 24; // daySpeed = heures par minute de jeu
   // Éclairs pendant l'orage
   if (nat.weather === 'orage' && playing) {
     N.nextFlash -= dt;
-    if (N.nextFlash <= 0) { N.flash = 1; N.nextFlash = 3 + Math.random() * 9; }
+    if (N.nextFlash <= 0) { N.nextFlash = 3 + Math.random() * 9; if (nat.bolts === false || !camera) N.flash = 1; else eclairAuHasard(world, camera); }
   }
-  N.flash = Math.max(0, N.flash - dt * 6);
+  if (N.trait) {
+    const s = (N.trait.t += dt), k = N.trait.rythme(s), u = world.eclair.material.uniforms; N.flash = k * N.trait.pres; world.eclair.visible = k > 0.01; u.uK.value = k; u.uTete.value = s / 0.05; u.uVoile.value = 1.6 / Math.max(400, W.fogFar * 6);
+    if (s > 1.1) { N.trait = null; N.flash = 0; world.eclair.visible = false; }
+  } else N.flash = Math.max(0, N.flash - dt * 6);
   world.clouds.material.uniforms.uTime.value = world.waterTime;
   world.vol.userData.temps = world.waterTime; if (N.wind) { const g = world.vol.userData.glisse, k = 1.6 * dt; g.x += N.wind.x * k; g.z += N.wind.z * k; }
   if (camera && world.skyRoot) { camera.getWorldPosition(world.skyRoot.position); world.skyRoot.updateMatrixWorld(true); }
@@ -1009,6 +1033,22 @@ export function updateNature(world, dt, { camera = null, renderer = null, playin
   }
 }
 
+/** Fait tomber la foudre au point (x, z). Renvoie la distance de la caméra, en mètres (le tonnerre arrive 3 secondes par kilomètre plus tard). */
+export function frappeEclair(world, x, z, camera = null) {
+  const N = world && world.nature; if (!N || !world.eclair) return 0;
+  const W = WEATHER[N.nat.weather] || WEATHER.clair, haut = (+N.nat.cloudBase || 380) * (1 - 0.3 * Math.max(0, W.clouds - 0.6) / 0.4) * 1.15; let y = 0;
+  const eau = waterAt(world, x, z); if (eau) y = eau.height;
+  world.eclair.userData.frappe(x, y, z, Math.max(60, haut - y)); const c = camera ? camera.getWorldPosition(new THREE.Vector3()) : _o.set(x, y, z), d = Math.hypot(c.x - x, c.z - z);
+  N.trait = { x, z, haut, t: 0, rythme: rythmeEclair(), pres: Math.min(1, 0.35 + 500 / Math.max(500, d)) };
+  if (world.onEclair) world.onEclair(d, d / 340);
+  return d;
+}
+/** Un éclair dans l'orage : le plus souvent devant la caméra, entre 350 m et 2 km. */
+function eclairAuHasard(world, camera) {
+  const c = camera.getWorldPosition(new THREE.Vector3()), f = camera.getWorldDirection(new THREE.Vector3()), a = Math.atan2(f.x, f.z) + (Math.random() < 0.7 ? (Math.random() - 0.5) * 1.3 : Math.random() * Math.PI * 2);
+  const d = Math.min(350 + Math.random() ** 1.6 * 1650, (world.camFar || 2500) * 0.7); return frappeEclair(world, c.x + Math.sin(a) * d, c.z + Math.cos(a) * d, camera);
+}
+
 /** La zone d'ombre du soleil suit ce que regarde la caméra. */
 function followSun(world, camera) {
   const c = camera.getWorldPosition(_shC), fw = camera.getWorldDirection(_shF);
@@ -1041,11 +1081,13 @@ function sousLEau(world, camera, N) {
     const depth = hit.height - camera.position.y, k = (0.12 + 0.88 * (N.dayK ?? 1)) * Math.exp(-depth / 45);
     world.uwFog.color.setRGB(0.03 * k, 0.24 * k, 0.28 * k); world.uwFog.near = 0.3; world.uwFog.far = Math.max(16, 48 - depth * 0.4);   // (la météo réécrit la brume à chaque image)
     world.rain.visible = world.snow.visible = false;
+    if (world.plongee) { const u = world.plongee.userData.u, L = hit.water.userData.water.uniforms.ocLight.value; world.plongee.visible = true; u.uT.value = world.waterTime || 0; u.uNiv.value = hit.height; u.uL.value.copy(hit.water.userData.water.uniforms.ocLDir.value); u.uCol.value.setRGB(L.x, L.y, L.z); u.uK.value = 0.30; u.uOrig.value.set(ORIGIN.x, ORIGIN.z); }
     // sous l'eau on ne voit pas le ciel au loin : fond de la couleur de l'eau
     if (world.skyRoot) world.skyRoot.visible = false;
     if (!world.uwBg) world.uwBg = new THREE.Color();
     world.uwBg.copy(world.uwFog.color); world.scene.background = world.uwBg;
   } else if (world.uwFog && world.scene.fog === world.uwFog) {
+    if (world.plongee) world.plongee.visible = false;
     world.scene.fog = world.uwSaved || null;
     if (world.skyRoot) world.skyRoot.visible = true;
     if (world.scene.background === world.uwBg) world.scene.background = null;
@@ -1056,6 +1098,20 @@ export function setWeather(world, w) {
   if (!world.nature || !WEATHER[w]) return false;
   world.nature.nat.weather = w; updateSky(world);
   return true;
+}
+/** Effets de la nature réglés par un script : 'aurore' 0 à 2, 'arc-en-ciel' 0 à 1, 'eclair' (distance en mètres), 'nuages' (0 = selon la météo, puis 1 à 6), 'couverture' 0 à 1 (-1 = selon la météo), 'maree' en mètres, 'plancton' 0 à 3. */
+export function setSkyEffect(world, name, value) {
+  const N = world && world.nature, v = +value, k = String(name).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s_-]+/g, ''); if (!Number.isFinite(v)) return false;
+  const borne = (a, b) => Math.min(b, Math.max(a, v));
+  if (k === 'maree' || k === 'tide' || k === 'plancton' || k === 'glow') { const L = world ? waters(world) : []; for (const m of L) m.userData.water.def[k === 'maree' || k === 'tide' ? 'tide' : 'glow'] = k === 'maree' || k === 'tide' ? borne(0, 20) : borne(0, 3); return L.length > 0; }
+  if (!N) return false;
+  if (k === 'aurore' || k === 'aurora') N.nat.aurora = borne(0, 2);
+  else if (k === 'arcenciel' || k === 'rainbow') N.nat.rainbow = borne(0, 1);
+  else if (k === 'nuages' || k === 'clouds') N.nat.cloudType = Object.keys(SORTES)[Math.round(borne(0, 6))];
+  else if (k === 'couverture' || k === 'cloudamount') N.nat.cloudAmount = v < 0 ? null : borne(0, 1);
+  else if (k === 'eclair' || k === 'lightning') { if (!N.vue) return false; const c = N.vue, f = c.getWorldDirection(new THREE.Vector3()), p = c.getWorldPosition(new THREE.Vector3()), l = Math.hypot(f.x, f.z) || 1, d = Math.max(20, v || 600); frappeEclair(world, p.x + f.x / l * d, p.z + f.z / l * d, c); return true; }
+  else return false;
+  updateSky(world); return true;
 }
 export function setTime(world, h) {
   if (!world.nature) return false;
@@ -1104,7 +1160,7 @@ const MIRROR = { ...cielUniforms(), uMir: { value: null }, uMirMat: { value: new
 function updateSeabed(world, sea, list) {
   let ter = null;
   world.scene.traverse(o => { if (!ter && o.isMesh && o.visible && o.userData.def && o.userData.def.kind === 'terrain' && o.userData.def.terrain) ter = o; });
-  const level = sea.getWorldPosition(_o).y;
+  let level = sea.getWorldPosition(_o).y; if (+sea.userData.water.def.tide > 0) level = Math.round(level / 0.08) * 0.08;      // marée : le rivage n'est recalculé que tous les 8 cm
   let F = null;
   if (ter) {
     const t = ter.userData.def.terrain, pos = ter.geometry.attributes.position, n = Math.round(Math.sqrt(pos.count)), size = +t.size || 60;
