@@ -30,19 +30,78 @@ export function resize(m, cols, rows) {
 export function cellAt(m, x, y) { const s = +m.size || 24; return { c: Math.floor((x - m.x + (m.sx || 0)) / s), r: Math.floor((m.y - y + (m.sy || 0)) / s) }; }
 export const isSolid = (m, v) => v >= 0 && (m.solid || BASE_SOLID).includes(v);
 
+/** Plage de tuiles visibles dans un rectangle clip [x0, y0, x1, y1] (repère écran de scène, y vers le bas). */
+export function visibleRange(m, clip = [-240, -180, 240, 180]) {
+  const s = +m.size || 24, left = m.x - (m.sx || 0), top = -m.y - (m.sy || 0);
+  return { s, left, top, c0: Math.max(0, Math.floor((clip[0] - left) / s)), c1: Math.min(m.cols - 1, Math.floor((clip[2] - left) / s)), r0: Math.max(0, Math.floor((clip[1] - top) / s)), r1: Math.min(m.rows - 1, Math.floor((clip[3] - top) / s)) };
+}
+/** Remplit toutes les cases voisines ayant la même tuile que (c, r). Renvoie vrai si la carte a changé. */
+export function floodFill(m, c, r, v) {
+  const cols = m.cols, rows = m.rows;
+  if (c < 0 || r < 0 || c >= cols || r >= rows) return false;
+  const n = Math.round(+v), w = Number.isFinite(n) && n >= 0 ? n : -1;
+  const start = r * cols + c, from = m.cells[start] ?? -1;
+  if (from === w) return false;
+  const stack = [start]; m.cells[start] = w;
+  while (stack.length) {
+    const i = stack.pop(), x = i % cols, y = (i - x) / cols;
+    if (x > 0 && (m.cells[i - 1] ?? -1) === from) { m.cells[i - 1] = w; stack.push(i - 1); }
+    if (x + 1 < cols && (m.cells[i + 1] ?? -1) === from) { m.cells[i + 1] = w; stack.push(i + 1); }
+    if (y > 0 && (m.cells[i - cols] ?? -1) === from) { m.cells[i - cols] = w; stack.push(i - cols); }
+    if (y + 1 < rows && (m.cells[i + cols] ?? -1) === from) { m.cells[i + cols] = w; stack.push(i + cols); }
+  }
+  m.version = (m.version || 0) + 1;
+  return true;
+}
+
 /** Dessine la carte dans ctx (repère écran de scène). img : le jeu de tuiles chargé. clip : [x0, y0, x1, y1] à couvrir. */
 export function drawTiles(ctx, m, img, clip = [-240, -180, 240, 180]) {
   if (!img || !img.width) return;
-  const s = +m.size || 24, t = +m.tile || 32, per = Math.max(1, Math.floor(img.width / t)), left = m.x - (m.sx || 0), top = -m.y - (m.sy || 0);
-  const c0 = Math.max(0, Math.floor((clip[0] - left) / s)), c1 = Math.min(m.cols - 1, Math.floor((clip[2] - left) / s));
-  const r0 = Math.max(0, Math.floor((clip[1] - top) / s)), r1 = Math.min(m.rows - 1, Math.floor((clip[3] - top) / s));
+  const { s, left, top, c0, c1, r0, r1 } = visibleRange(m, clip);
+  if (c0 > c1 || r0 > r1) return;
+  const t = +m.tile || 32, per = Math.max(1, Math.floor(img.width / t)), cols = m.cols, cells = m.cells;
   const smooth = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false;
-  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
-    const v = m.cells[r * m.cols + c]; if (!(v >= 0)) continue;
-    // un rien plus grand : pas de fente claire entre deux tuiles quand la scène est agrandie
-    ctx.drawImage(img, (v % per) * t, Math.floor(v / per) * t, t, t, left + c * s, top + r * s, s + 0.04, s + 0.04);
+  for (let r = r0; r <= r1; r++) {
+    const row = r * cols;
+    for (let c = c0; c <= c1; c++) {
+      const v = cells[row + c]; if (!(v >= 0)) continue;
+      // un rien plus grand : pas de fente claire entre deux tuiles quand la scène est agrandie
+      ctx.drawImage(img, (v % per) * t, Math.floor(v / per) * t, t, t, left + c * s, top + r * s, s + 0.04, s + 0.04);
+    }
   }
   ctx.imageSmoothingEnabled = smooth;
+}
+
+// ------------------------------------------------------------------ Vue Scène 2D (zoom, déplacement, pose)
+export const ZOOM_MIN = 0.1, ZOOM_MAX = 16;
+const clampZoom = z => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Number.isFinite(+z) ? +z : 1));
+/** Échelle, origine (ox, oy) et zone visible [x0, y0, x1, y1] (repère écran de scène) de la vue Scène 2D. */
+export function viewLayout(w, h, cam = null) {
+  const baseK = Math.max(0.2, Math.min((w - 40) / 480, (h - 40) / 360));
+  const zoom = clampZoom(cam ? cam.zoom : 1), x = cam && Number.isFinite(+cam.x) ? +cam.x : 0, y = cam && Number.isFinite(+cam.y) ? +cam.y : 0;
+  const k = baseK * zoom, ox = w / 2 - x * k, oy = h / 2 + y * k;
+  return { w, h, baseK, zoom, k, ox, oy, clip: [-ox / k, -oy / k, (w - ox) / k, (h - oy) / k] };
+}
+/** Convertit un point écran (px, py dans le canvas) en coordonnées de scène Scratch (y vers le haut). */
+export const screenToStage = (L, px, py) => ({ x: (px - L.ox) / L.k, y: -(py - L.oy) / L.k });
+/** Zoome sous le curseur (px, py) : le point de scène visé reste sous la souris. */
+export function zoomView(cam, w, h, px, py, factor) {
+  const L = viewLayout(w, h, cam);
+  if (!Number.isFinite(factor) || factor <= 0) return { zoom: L.zoom, x: cam ? +cam.x || 0 : 0, y: cam ? +cam.y || 0 : 0 };
+  const zoom = clampZoom(L.zoom * factor), k1 = L.baseK * zoom, p = screenToStage(L, px, py);
+  return { zoom, x: p.x - (px - w / 2) / k1, y: p.y + (py - h / 2) / k1 };
+}
+/** Déplace la caméra de (dx, dy) pixels écran. */
+export function panView(cam, w, h, dx, dy) {
+  const L = viewLayout(w, h, cam);
+  return { zoom: L.zoom, x: (cam ? +cam.x || 0 : 0) - dx / L.k, y: (cam ? +cam.y || 0 : 0) + dy / L.k };
+}
+/** Rotation ou retournement horizontal d'un lutin 2D : la direction 0 pointe bien vers le haut. */
+export function spritePose(direction, rotationStyle) {
+  if (rotationStyle === "don't rotate") return { angle: 0, flipX: false };
+  const dir = direction === '' || direction == null || !Number.isFinite(+direction) ? 90 : +direction;
+  if (rotationStyle === 'left-right') return { angle: 0, flipX: ((dir % 360) + 360) % 360 > 180 };
+  return { angle: (dir - 90) * Math.PI / 180, flipX: false };
 }
 
 /** Bords des tuiles pleines (repère de la carte, en tuiles), fusionnés : peu de segments, gardés tant que la carte ne change pas.

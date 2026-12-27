@@ -34,4 +34,48 @@ for (const f of ['../main.js', '../export/www/site/player.js']) {
 }
 const c1 = d.defaultTilemap('u', 'U'); c1.cells.fill(-1); c1.cells[25] = 2; const n1 = d.occluders([c1]).length, c2 = JSON.parse(JSON.stringify(c1)); c2.cells[25] = -1;
 t('une carte copiée a ses propres ombres, rien de calculé dans la carte', n1 > 0 && d.occluders([c2]).length === 0 && !Object.keys(c1).some(k => k.startsWith('_')));
+
+// Zoom sous la souris, déplacement et cadrage de départ
+const L0 = d.viewLayout(800, 600, { zoom: 1, x: 0, y: 0 });
+t('vue 2D au départ : centrée sur 480 × 360', L0.ox === 400 && L0.oy === 300 && Math.abs(L0.k - (600 - 40) / 360) < 1e-9);
+let cam = { zoom: 1, x: 0, y: 0 };
+const px = 610, py = 190, before = d.screenToStage(L0, px, py);
+cam = d.zoomView(cam, 800, 600, px, py, 2.5);
+const after = d.screenToStage(d.viewLayout(800, 600, cam), px, py);
+t('zoom sous la souris : le point visé ne bouge pas', Math.abs(after.x - before.x) < 1e-9 && Math.abs(after.y - before.y) < 1e-9 && Math.abs(cam.zoom - 2.5) < 1e-9);
+const clamped = d.zoomView({ zoom: d.ZOOM_MAX, x: 120, y: -40 }, 800, 600, px, py, 4);
+t('zoom borné sans dérive', clamped.zoom === d.ZOOM_MAX && Math.abs(clamped.x - 120) < 1e-9 && Math.abs(clamped.y + 40) < 1e-9);
+const panned = d.panView({ zoom: 2, x: 0, y: 0 }, 800, 600, 100, -50);
+const Lpan = d.viewLayout(800, 600, panned);
+t('déplacement : la scène suit la souris', Math.abs(Lpan.ox - 500) < 1e-9 && Math.abs(Lpan.oy - 250) < 1e-9);
+
+// Peinture hors du cadre 480 × 360 et fluidité sur une carte de 1000 × 1000 cases
+const huge = d.defaultTilemap('h', 'Grande'); d.resize(huge, 1000, 1000);
+const farCam = { zoom: 1, x: 15000, y: -10000 }, Lfar = d.viewLayout(800, 600, farCam);
+const farPt = d.screenToStage(Lfar, 400, 300), farCell = d.cellAt(huge, farPt.x, farPt.y);
+t('peindre hors du cadre 480 × 360', farPt.x > 240 && farPt.y < -180 && d.setCell(huge, farCell.c, farCell.r, 5) && d.cellOf(huge, farCell.c, farCell.r) === 5);
+let draws = 0, drewFar = false;
+const fakeCtx = { imageSmoothingEnabled: true, drawImage(_im, _sx, _sy, _sw, _sh, dx, dy) { draws++; if (Math.abs(dx - (huge.x + farCell.c * huge.size)) < 0.1 && Math.abs(dy - (-huge.y + farCell.r * huge.size)) < 0.1) drewFar = true; } };
+const fakeImg = { width: 128, height: 128 };
+const tDraw0 = performance.now();
+d.drawTiles(fakeCtx, huge, fakeImg, Lfar.clip);
+const dtDraw = performance.now() - tDraw0;
+t('carte 1000 × 1000 : dessine la tuile hors cadre sans parcourir le million', drewFar && draws === 1 && dtDraw < 10, `${draws} dessin en ${dtDraw.toFixed(2)} ms`);
+huge.cells.fill(2); draws = 0;
+const tFull0 = performance.now();
+d.drawTiles(fakeCtx, huge, fakeImg, Lfar.clip);
+const dtFull = performance.now() - tFull0;
+t('carte 1000 × 1000 pleine : ne dessine que les tuiles visibles', draws > 100 && draws < 1000 && dtFull < 20, `${draws} tuiles en ${dtFull.toFixed(2)} ms`);
+
+// Remplissage hors cadre et pas de version incrémentée si rien ne change
+const fm = d.defaultTilemap('f', 'Fill'); d.resize(fm, 40, 30); fm.cells.fill(-1);
+for (let r = 0; r < 30; r++) d.setCell(fm, 25, r, 2);
+const v0 = fm.version;
+t('remplissage sans changement ne touche pas la version', !d.floodFill(fm, 25, 10, 2) && fm.version === v0);
+t('remplissage hors cadre 480 × 360', d.floodFill(fm, 30, 10, 4) && d.cellOf(fm, 39, 29) === 4 && d.cellOf(fm, 20, 10) === -1 && fm.version === v0 + 1);
+
+// Direction 0 : pointe bien vers le haut (et pas comme 90)
+const p0 = d.spritePose(0, 'all around'), p90 = d.spritePose(90, 'all around'), pLeft = d.spritePose(-90, 'left-right'), p270 = d.spritePose(270, 'left-right'), p0lr = d.spritePose(0, 'left-right');
+t('direction 0 dessinée vers le haut, 90 à droite, -90 et 270 retournés', Math.abs(p0.angle + Math.PI / 2) < 1e-9 && p90.angle === 0 && pLeft.flipX && p270.flipX && !p0lr.flipX);
+
 console.log(`${ok} réussis, ${bad} ratés`); process.exit(bad ? 1 : 0);
