@@ -101,9 +101,9 @@ export function imagePass(renderer) {
       float d = rawDepth(vUv), z = d >= 0.99999 ? 1e4 : viewZ(d); vec3 v = viewPos(vUv, min(d, 0.99999)); float L = d >= 0.99999 ? 5000.0 : min(length(v), 5000.0); vec3 r = normalize(mat3(uMonde) * v);
       float j = ign(gl_FragCoord.xy), s = 0.0, tot = 1e-4, a = min(L, 70.0);
       for (int i = 0; i < 28; i++) { float k = (float(i) + j) / 28.0, t = a * pow(k, 1.35), dt = a * 1.35 * pow(k, 0.35) / 28.0; vec3 w = uOeil + r * t; float q = exp(-t / 34.0) * dt / 34.0; tot += q; s += ombre(w) * q * mix(1.0, ombreNuage(w), 0.8); }
-      s *= 1.7 * mix(1.0, 0.16, smoothstep(0.35, 1.0, s / tot)) * (d >= 0.99999 ? 0.4 : 1.0);      // en plein air le ciel contient déjà cette lumière : on garde surtout les rayons découpés par l'ombre
+      s *= 2.6 * mix(1.0, 0.07, smoothstep(0.35, 1.0, s / tot)) * (d >= 0.99999 ? 0.4 : 1.0);      // en plein air le ciel contient déjà cette lumière : on garde surtout les rayons découpés par l'ombre
       if (L > 70.0) for (int i = 0; i < 14; i++) { float k = (float(i) + j) / 14.0, t = 70.0 + (L - 70.0) * k * k; vec3 w = uOeil + r * t; float o = ombreNuage(w); s += (o * o - 0.14) * exp(-t / 2600.0) * (L - 70.0) * 2.0 * k / 14.0 / 2600.0 * 0.36 * smoothstep(uCsBase, uCsBase * 0.7, w.y); }
-      float m = dot(r, uS); gl_FragColor = vec4(max(0.0, s) * (0.022 + 0.24 * 0.51 / pow(1.49 - 1.4 * m, 1.5)), z, 0.0, 1.0);
+      float m = dot(r, uS); gl_FragColor = vec4(max(0.0, s) * (0.020 + 0.075 * 0.64 / pow(1.36 - 1.2 * m, 1.5)), z, 0.0, 1.0);
     }`, { ...D(), ...CSH, uMonde: u(new THREE.Matrix4()), uShM: u(new THREE.Matrix4()), uSh: u(null), uShOn: u(0), uCasc: u(0), uS: u(new THREE.Vector3()), uOeil: u(new THREE.Vector3()) });
 
   // ---------- Reflets dans les flaques : ce que la caméra voit au-dessus du sol mouillé s'y retrouve à l'envers ----------

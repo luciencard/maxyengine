@@ -204,7 +204,7 @@ export function makeVolClouds() {
     fragmentShader: `${GLSL_BRUME} uniform float uProche; uniform sampler2D uCol, uDst; uniform mat4 projectionMatrix; varying vec2 vUv2; varying vec3 vR;
       void main(){
         vec2 e = 1.05 / vec2(textureSize(uCol, 0)); vec4 c = texture2D(uCol, vUv2) * 0.40 + (texture2D(uCol, vUv2 + e) + texture2D(uCol, vUv2 - e) + texture2D(uCol, vUv2 + vec2(e.x, -e.y)) + texture2D(uCol, vUv2 + vec2(-e.x, e.y))) * 0.15; if (c.a < 0.003) discard;      // adoucit le grain du calcul
-        if (uBrA.w > 0.0 && uProche > 0.0) c *= 1.0 - uProche * mxBrF(normalize(vR) * mat3(viewMatrix) * max(texture2D(uDst, vUv2).r, 0.5), cameraPosition.y);      // brouillard et pluie passent devant les nuages
+        vec3 rm = normalize(vR) * mat3(viewMatrix); if (uBrA.w > 0.0 && uProche > 0.0) c *= 1.0 - mix(1.0, uProche, smoothstep(0.0, 0.22, abs(rm.y))) * mxBrF(rm * max(texture2D(uDst, vUv2).r, 0.5), cameraPosition.y);      // brouillard et pluie passent devant les nuages, et les cachent tout à fait à l'horizon
         vec4 cp = projectionMatrix * vec4(normalize(vR) * max(texture2D(uDst, vUv2).r, 0.5), 1.0);   // devant ou derrière les objets
         gl_FragDepth = clamp(cp.z / cp.w * 0.5 + 0.5, 0.0, 0.9999999);
         gl_FragColor = vec4(c.rgb / c.a, 1.0);

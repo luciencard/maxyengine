@@ -62,8 +62,13 @@ if (uMeteo.x + uMeteo.y > 0.002) {
   }
   if (uMeteo.y > 0.002 && mxO > 0.0) {
     float n = mxF2(mxW.xz * 1.3 + mxW.y * 0.4), th = mix(1.12, 0.42, uMeteo.y), sn = smoothstep(th - 0.10, th + 0.14, mxWn.y + (n - 0.5) * 0.55) * mxO;
+    float mxLu = 1.0;
+    #if defined(USE_ALPHATEST) || defined(USE_ALPHAHASH)
+      // feuillage : la neige se pose par paquets, le vert et l'ombre du relief restent visibles entre eux
+      float mxG = dot(diffuseColor.rgb, vec3(0.30, 0.59, 0.11)), mxP = mxF2(mxW.xz * 1.5) * 0.7 + mxF2(mxW.xz * 0.35 + 3.1) * 0.3; sn = smoothstep(0.35, 0.85, mxWn.y + (mxP - 0.5) * 1.5) * mxO * uMeteo.y * mix(0.45, 0.95, smoothstep(0.01, 0.10, mxG)); mxLu = mix(0.55, 1.05, smoothstep(0.005, 0.14, mxG));
+    #endif
     float e = 0.07; vec2 q = mxW.xz * 5.0, g = vec2(mxF2(q + vec2(e, 0.0)) - mxF2(q - vec2(e, 0.0)), mxF2(q + vec2(0.0, e)) - mxF2(q - vec2(0.0, e))) * 1.1 * (1.0 - smoothstep(6.0, 30.0, mxD));
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.84, 0.90) * (0.93 + 0.10 * n), sn); metalnessFactor *= 1.0 - sn;
+    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.80, 0.84, 0.90) * (0.93 + 0.10 * n) * mxLu, sn); metalnessFactor *= 1.0 - sn;
     float gl = mxD < 14.0 ? step(0.988, mxH2(floor(mxW.xz * 170.0) + floor(mxW.y * 90.0))) * (1.0 - mxD / 14.0) : 0.0; roughnessFactor = mix(roughnessFactor, 0.78 - 0.55 * gl, sn);
     normal = normalize(mix(normal, normalize((viewMatrix * vec4(normalize(mix(mxWn, vec3(0.0, 1.0, 0.0), 0.35) - vec3(g.x, 0.0, g.y)), 0.0)).xyz), sn));
   }
