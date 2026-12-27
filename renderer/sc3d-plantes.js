@@ -9,6 +9,7 @@ import { FLEURS, fleur, fleurLoin, matiereFleur, buisson, fougere, touffeHerbe, 
 import { buildRock } from './sc3d-rock.js';
 import { couches } from './sc3d-peinture.js';
 import { coursEau, trace } from './sc3d-terrain.js';
+import { brumeUniforms } from './sc3d-air.js';
 
 const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
 export const PLANTES = [['chene', 'Chêne', 9], ['erable', 'Érable', 10], ['bouleau', 'Bouleau', 10], ['cerisier', 'Cerisier', 6], ['saule', 'Saule pleureur', 9], ['pin', 'Pin', 12], ['sapin', 'Sapin', 12], ['palmier', 'Palmier', 8], ['buisson', 'Buisson', 1.3], ['fougere', 'Fougère', 0.7], ['cactus', 'Cactus', 3.2], ['rocher', 'Rocher', 1.1], ...FLEURS];
@@ -58,14 +59,15 @@ function cactus(seed) {
   }
   return b.geo();
 }
-// Au-delà de la portée des ombres, un arbre garde une tache d'ombre douce à son pied : il ne flotte pas sur la colline
+// Au-delà de la portée des ombres, un arbre garde une tache d'ombre douce à son pied : il ne flotte pas sur la colline.
+// Elle s'efface dans la brume comme l'arbre et le sol : sinon elle resterait seule, noire, au milieu du brouillard
 let gTache = null, matTache = null;
 const _n = new THREE.Vector3(), _q2 = new THREE.Quaternion();
 function tache() {
   if (gTache) return; gTache = new THREE.CircleGeometry(1, 14).rotateX(-Math.PI / 2);
-  matTache = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
-    vertexShader: 'varying vec2 vU; varying float vF; void main() { vU = position.xz; vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0); vF = smoothstep(55.0, 100.0, distance(w.xyz, cameraPosition)) * (1.0 - smoothstep(450.0, 800.0, distance(w.xyz, cameraPosition))); gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: 'varying vec2 vU; varying float vF; void main() { float r = length(vU); gl_FragColor = vec4(0.02, 0.03, 0.015, 0.52 * vF * (1.0 - smoothstep(0.25, 1.0, r))); }' });
+  matTache = new THREE.ShaderMaterial({ fog: true, uniforms: { fogColor: { value: new THREE.Color() }, fogNear: { value: 1 }, fogFar: { value: 1000 }, fogDensity: { value: 0 }, ...brumeUniforms() }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8,
+    vertexShader: '#include <fog_pars_vertex>\nvarying vec2 vU; varying float vF; void main() { vU = position.xz; vec4 w = modelMatrix * instanceMatrix * vec4(position, 1.0); vF = smoothstep(55.0, 100.0, distance(w.xyz, cameraPosition)) * (1.0 - smoothstep(450.0, 800.0, distance(w.xyz, cameraPosition))); vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}',
+    fragmentShader: '#include <fog_pars_fragment>\nvarying vec2 vU; varying float vF; void main() { float r = length(vU), a = 0.52 * vF * (1.0 - smoothstep(0.25, 1.0, r)); gl_FragColor = vec4(0.0);\n#include <fog_fragment>\n#ifdef USE_FOG\na *= 1.0 - fogFactor;\n#endif\ngl_FragColor = vec4(0.02, 0.03, 0.015, a);\n}' });
 }
 let matBuisson = null, matFougere = null, matCactus = null; const FORMES = new Map();
 /** Une plante : pour chaque distance (près, moyen, loin), la liste des morceaux à dessiner. */
