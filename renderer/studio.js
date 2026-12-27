@@ -364,6 +364,7 @@ function applyChange(target, path, value, how) {
   else if (how === 'terrainGen') { const t = target.terrain; if (path !== 'terrain.height' && path !== 'terrain.erosion') { t.gen = 2; t.rel = 3; t.paint = ''; const plat = t.preset === 'plat'; if (path === 'terrain.preset' && !!t.main !== plat) { t.main = plat; t.levels = plat ? { sand: -60, snow: 60 } : { sand: 0.4, snow: 24 }; } const reg = path === 'terrain.preset' && core.REGLAGES_RELIEF[t.preset]; if (reg) { Object.assign(t, reg()); toast('Grande île : 1,2 km, avec forêts, lacs et rivière. Ajoute un océan (Objet, 3D, Océan) pour la mer.'); } else if (path === 'terrain.preset' && t.res > 384) Object.assign(t, { size: 200, res: 192, height: 18, foret: null }); } core.generateTerrain(t); view.updateObject(target); if (path === 'terrain.preset' && core.REGLAGES_RELIEF[t.preset]) view.focus(target.id); if (path === 'terrain.preset' || path === 'terrain.seed') renderInsp(); }
   else if (how === 'foret') { const o = view.world.byId.get(target.id); if (o && o.userData.plantes) o.userData.plantes.change('arbres'); }
   else if (how === 'seaState') { delete target.water.state; Object.assign(target.water, core.SEA_STATES[value] || {}); view.updateObject(target); renderInsp(); }
+  else if (how === 'waterType') { delete target.water.sorte; Object.assign(target.water, core.WATER_TYPES[value] || {}); view.updateObject(target); renderInsp(); }
   else if (how === 'particlePreset') { Object.assign(target.particles, core.particlePreset(value)); view.updateObject(target); renderInsp(); }
   if (how === 'rebuild+insp' || how === 'env+insp') renderInsp();
   if (path === 'active' || path === 'visible') renderHier();
@@ -609,17 +610,20 @@ function renderObj3D(box, o) {
       ${lbl('Crêtes pointues')}${range('water.choppiness', w.choppiness, 0, 1, 0.01)}
       ${lbl('Rides du vent')}${range('water.ripples', w.ripples ?? 1, 0, 1, 0.01)}
       <div class="full in-sub">Aspect</div>
+      ${lbl('Sorte d\'eau')}${selectF('water.sorte', core.waterType(w), [['', '(personnalisé)'], ...Object.entries(core.WATER_TYPE_NAMES)])}
       ${lbl('Eau profonde')}${color('water.deep', w.deep)}${lbl('Crêtes')}${color('water.shallow', w.shallow)}
       ${lbl('Opacité')}${range('water.opacity', w.opacity, 0.3, 1, 0.01)}
       ${lbl('Écume')}${check('water.foam', w.foam !== false, 'Sur les crêtes')}
       ${lbl('Reflets')}${check('water.reflections', w.reflections !== false, 'Nuages et objets dans l\'eau')}
+      ${lbl('Plancton lumineux')}${range('water.glow', w.glow || 0, 0, 3, 0.05)}
+      ${lbl('Marée (m)', 'water.tide', 0.05)}${num('water.tide', w.tide || 0, 0.5)}
       ${lbl('Horizon')}${check('water.horizon', w.horizon !== false, 'Mer jusqu\'au bout du monde')}
       <div class="full in-sub">Physique</div>
       ${lbl('Flottaison')}${check('water.floating', w.floating !== false, 'Les objets avec physique flottent')}
       ${lbl('Éclaboussures')}${check('water.splashes', w.splashes !== false, 'Gouttes quand on tire ou qu\'on tombe')}
       ${lbl('Au lancement')}${check('water.startSplash', w.startSplash !== false, 'Éclaboussure des objets qui tombent dans l\'eau au démarrage')}
       ${lbl('Surface réactive')}${check('water.reactive', w.reactive !== false, 'Ronds dans l\'eau aux impacts')}
-      <div class="full in-note">La météo (Environnement > Nature) grossit ou calme les vagues. Blocs : <code>(water height at x: (0) z: (0))</code>, <code>splash at x: (0) y: (0) z: (0) strength (1)</code>, <code>set wave height to (2)</code>, <code>turn waves [off v]</code>.</div>`);
+      <div class="full in-note">La météo (Environnement > Nature) grossit ou calme les vagues. Le plancton brille la nuit, là où l'eau est remuée. La marée suit l'heure du ciel réaliste. Blocs : <code>(water height at x: (0) z: (0))</code>, <code>splash at x: (0) y: (0) z: (0) strength (1)</code>, <code>set wave height to (2)</code>, <code>turn waves [off v]</code>.</div>`);
   }
   if (o.kind === 'particles') {
     const p = o.particles;
@@ -657,7 +661,7 @@ function renderObj3D(box, o) {
   html += `<div class="in-add"><button class="un-btn" data-act="addComp">${icon('plus', 13)}Ajouter un composant</button></div>`;
   box.innerHTML = html;
   bindInsp(box, o, k => /^(position|rotation|scale)\./.test(k) ? 'transform' : k === 'name' ? 'name' : (k === 'kind' || k === 'light.type' || k === 'model' || k === 'mesh.normalMap') ? 'rebuild+insp'
-    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'terrain.foret.densite' ? 'foret' : k === 'particles.preset' ? 'particlePreset' : k === 'water.state' ? 'seaState' : 'rebuild');
+    : (k === 'terrain.preset' || k === 'terrain.seed' || k === 'terrain.height' || k === 'terrain.erosion') ? 'terrainGen' : k === 'terrain.foret.densite' ? 'foret' : k === 'particles.preset' ? 'particlePreset' : k === 'water.state' ? 'seaState' : k === 'water.sorte' ? 'waterType' : 'rebuild');
 }
 function renderSprite(box, o) {
   const thumbs = (list, kind) => `<div class="full in-list">${list.map((rel, i) => `<div class="in-item">${kind === 'image' ? `<img src="${esc(resolveUrl(rel))}" alt="">` : `<span style="flex:none;color:#ff9f6b">${icon('volume', 18)}</span>`}<span title="${esc(rel)}">${esc(base(rel))}</span>
@@ -775,20 +779,30 @@ function renderEnv(box) {
     ${lbl('Orientation du soleil (°)')}${range('nature.azimuth', n.azimuth, 0, 360, 1)}
     ${lbl('Afficher')}<div class="in-row2">${check('nature.clouds', n.clouds !== false, 'Nuages')}${check('nature.stars', n.stars !== false, 'Étoiles')}${check('nature.moon', n.moon !== false, 'Lune')}</div>
     ${lbl('Nuages en volume')}${check('nature.volumetric', n.volumetric !== false, 'Vrais nuages, traversables en avion')}
+    ${lbl('Sorte de nuages')}${selectF('nature.cloudType', n.cloudType || 'auto', Object.entries(core.CLOUD_TYPES))}
+    ${lbl('Ciel couvert')}${selectF('nature.cloudAmount', n.cloudAmount == null ? '' : String(n.cloudAmount), [['', 'Selon la météo'], ['0.15', 'Presque dégagé'], ['0.35', 'Quelques nuages'], ['0.55', 'La moitié du ciel'], ['0.75', 'Très nuageux'], ['1', 'Couvert']])}
     ${lbl('Base des nuages (m)', 'nature.cloudBase', 2)}${num('nature.cloudBase', n.cloudBase, 10)}
     ${lbl('Vent (m/s)', 'nature.wind', 0.05)}${num('nature.wind', n.wind, 0.5)}
     ${lbl('Direction du vent (°)')}${range('nature.windDir', n.windDir, 0, 360, 1)}
     ${lbl('Sol mouillé, neige au sol')}${check('nature.sol', n.sol !== false, 'La pluie fait des flaques, la neige recouvre le sol')}
+    ${lbl('Orage')}${check('nature.bolts', n.bolts !== false, 'Éclairs ramifiés')}
+    ${lbl('Aurore boréale')}${range('nature.aurora', n.aurora || 0, 0, 2, 0.05)}
+    ${lbl('Arc-en-ciel')}${range('nature.rainbow', n.rainbow || 0, 0, 1, 0.05)}
     ${lbl('Phase de la lune')}${range('nature.moonPhase', n.moonPhase, 0, 1, 0.01)}
-    <div class="full in-note">Jour/nuit qui avance : heures par minute de jeu (0 = l'heure reste fixe). L'orage fait des éclairs et de grosses vagues, la pluie et la neige tombent autour de la caméra. Blocs : <code>set time of day to (21) h</code>, <code>set weather to [orage v]</code>, <code>(time of day)</code>. Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.</div>`);
+    <div class="full in-note">Jour/nuit qui avance : heures par minute de jeu (0 = l'heure reste fixe). L'orage fait des éclairs et de grosses vagues, la pluie et la neige tombent autour de la caméra. Blocs : <code>set time of day to (21) h</code>, <code>set weather to [orage v]</code>, <code>(time of day)</code>. Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine. L'aurore se voit la nuit, l'arc-en-ciel dos au soleil quand il est assez bas.</div>`);
   const im = e.post = Object.assign(core.defaultPost(), e.post || {});
   html += comp('post', 'image', 'Effets d\u2019image', `${lbl('Effets')}${check('post.enabled', !!im.enabled, 'Activés')}
     ${im.enabled ? `${lbl('Halo lumineux')}${range('post.bloom', im.bloom, 0, 2, 0.01)}${lbl('Seuil du halo')}${range('post.bloomLimit', im.bloomLimit, 0.1, 5, 0.05)}
     ${lbl('Ombres de contact')}${range('post.ao', im.ao, 0, 2, 0.01)}${lbl('Taille des ombres (m)')}${range('post.aoRadius', im.aoRadius, 0.1, 3, 0.05)}
     ${lbl('Rayons du soleil')}${range('post.shafts', im.shafts, 0, 2, 0.01)}
+    ${lbl('Lumière dans l\'air')}${range('post.air', im.air || 0, 0, 3, 0.01)}
+    ${lbl('Reflets dans les flaques')}${range('post.puddles', im.puddles || 0, 0, 1, 0.01)}
+    ${lbl('Flou de mouvement')}${range('post.motion', im.motion || 0, 0, 2, 0.01)}
+    ${lbl('Adaptation de l\'œil')}${range('post.adapt', im.adapt || 0, 0, 1, 0.01)}
     ${lbl('Flou de profondeur')}${range('post.dof', im.dof, 0, 2, 0.01)}${lbl('Distance nette (m)', 'post.dofDistance', 0.1)}${num('post.dofDistance', im.dofDistance, 0.5)}
     ${lbl('Exposition')}${range('post.exposure', im.exposure, 0, 3, 0.01)}${lbl('Contraste')}${range('post.contrast', im.contrast, 0.5, 1.5, 0.01)}${lbl('Couleurs')}${range('post.saturation', im.saturation, 0, 2, 0.01)}${lbl('Température')}${range('post.temperature', im.temperature, -1, 1, 0.01)}
     ${lbl('Coins sombres')}${range('post.vignette', im.vignette, 0, 1, 0.01)}${lbl('Grain')}${range('post.grain', im.grain, 0, 1, 0.01)}
+    ${lbl('Netteté')}${range('post.sharp', im.sharp || 0, 0, 2, 0.01)}${lbl('Frange de l\'objectif')}${range('post.fringe', im.fringe || 0, 0, 2, 0.01)}${lbl('Bords lissés')}${range('post.smooth', im.smooth || 0, 0, 1, 0.01)}
     <div class="full in-note">Visibles ici et dans le jeu. Ils demandent plus de travail à la carte graphique : laisse à 0 ceux qui ne servent pas. Bloc : <code>set image effect [halo v] to (0.5)</code>.</div>` : ''}`);
   html += comp('worldScript', 'fileCode', 'Script du monde', `${lbl('Fichier')}${selectF('worldScript', S.scene.worldScript || '', scriptOptions())}
     <div class="full in-row2"><button class="un-btn sm" data-act="openWorld"${S.scene.worldScript ? '' : ' disabled'}>${icon('edit', 12)}Ouvrir</button><button class="un-btn sm" data-act="newWorld">${icon('plus', 12)}Nouveau script</button></div>
