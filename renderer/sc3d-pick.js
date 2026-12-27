@@ -105,7 +105,7 @@ export function pickObject(raycaster, roots, owner) {
     if (seen.has(o)) return; seen.add(o);
     if (o.layers.test(raycaster.layers)) {
       if (o.isMesh && o.raycast === meshRaycast && !o.isSkinnedMesh && o.material && o.geometry.attributes.position) { const t = reach(o, raycaster.ray); if (t < far) _found.push({ o, t, n: _found.length }); }
-      else if (o.raycast !== nothing) _found.push({ o, t: 0, n: _found.length });      // lignes, points, eau, personnages animés : leur propre calcul
+      else if (o.raycast !== nothing && !(o.isSprite && !raycaster.camera)) _found.push({ o, t: 0, n: _found.length });      // lignes, points, eau, personnages animés : leur propre calcul. Une image toujours tournée vers la caméra (icônes de la vue Scène) ne se touche pas sans caméra
     }
     for (const c of o.children) visit(c);
   };
