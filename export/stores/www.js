@@ -1,9 +1,16 @@
 // Les fichiers web d'un jeu exporté : moteur, lecteur et jeu. Les mêmes pour toutes les plateformes.
 'use strict';
 const fs = require('fs'), path = require('path');
-// Tous les modules du moteur (sc3d-core importe sc3d-nature, maxyjs importe maxynet) : un oubli empêche le jeu de démarrer
-const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-terrain.js', 'sc3d-fx.js', 'sc3d-marks.js', 'sc3d-weather.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-fft.js', 'sc3d-nuages.js', 'sc3d-ciel.js', 'sc3d-air.js', 'sc3d-peinture.js', 'sc3d-flore.js', 'sc3d-fleurs.js', 'sc3d-plantes.js', 'sc3d-pick.js', 'sc3d-bvh-worker.js', 'sc3d-shadows.js', 'sc3d-free.js', 'sc3d-batch.js', 'sc3d-lod.js', 'sc3d-lod-worker.js', 'meshopt-simplifier.js', 'sc3d-cascades.js', 'sc3d-ktx2.js', 'sc3d-grid.js', 'sc3d-rapier.js', 'sc3d-nav.js', 'sc3d-post.js', 'sc3d-ext.js', 'sc2d.js', 'sc2d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxywasm.js', 'maxycs.js', 'maxynet.js'];
+// Les modules du moteur. Ceux qu'ils importent sont ajoutés tout seuls (modules) : un oubli empêcherait le jeu de démarrer
+const MODULES = ['sc3d-core.js', 'sc3d-nature.js', 'sc3d-terrain.js', 'sc3d-fx.js', 'sc3d-marks.js', 'sc3d-weather.js', 'sc3d-rock.js', 'sc3d-ocean.js', 'sc3d-fft.js', 'sc3d-nuages.js', 'sc3d-ciel.js', 'sc3d-air.js', 'sc3d-peinture.js', 'sc3d-flore.js', 'sc3d-fleurs.js', 'sc3d-plantes.js', 'sc3d-rivieres.js', 'sc3d-pick.js', 'sc3d-bvh-worker.js', 'sc3d-shadows.js', 'sc3d-free.js', 'sc3d-batch.js', 'sc3d-lod.js', 'sc3d-lod-worker.js', 'meshopt-simplifier.js', 'sc3d-cascades.js', 'sc3d-ktx2.js', 'sc3d-grid.js', 'sc3d-rapier.js', 'sc3d-nav.js', 'sc3d-post.js', 'sc3d-ext.js', 'sc2d.js', 'sc2d-ext.js', 'scui-ext.js', 'maxy-ext.js', 'maxycode.js', 'maxyjs.js', 'maxypy.js', 'rattle.js', 'maxywasm.js', 'maxycs.js', 'maxynet.js'];
 const IGNORE = r => /\.(sb3|cpp|hpp|h|cs)$/i.test(r) || /^(types\/|jsconfig\.json$|exports?\/)/.test(r) || /(^|\/)(\.|Thumbs\.db$)/.test(r);
+
+/** La liste, plus tout fichier voisin importé par l'un d'eux. */
+function modules(ui) {
+  const list = [...MODULES];
+  for (const f of list) for (const m of fs.readFileSync(path.join(ui, f), 'utf8').matchAll(/\b(?:from|import)\s*\(?\s*['"]\.\/([\w-]+\.js)['"]/g)) if (!list.includes(m[1])) list.push(m[1]);
+  return list;
+}
 
 /**
  * ctx : dossiers de MaxyEngine { root, ui, three, pyodide }, et dotnet(nom) → fichier du moteur .NET ; files : { chemin: Buffer } du projet ; game : { name, type, ... }.
@@ -14,7 +21,7 @@ function buildWww(ctx, files, game) {
   const tree = (from, to) => { for (const e of fs.readdirSync(from, { withFileTypes: true })) e.isDirectory() ? tree(path.join(from, e.name), `${to}${e.name}/`) : (out[to + e.name] = read(from, e.name)); };
   for (const d of ['assets', 'lib', 'icons']) tree(path.join(ctx.root, 'engine', d), d + '/');
   out['moteur.html'] = read(ctx.root, 'engine', 'index.html'); out['favicon.svg'] = read(ctx.root, 'engine', 'favicon.svg');
-  for (const f of MODULES) out['studio/' + f] = read(ctx.ui, f);
+  for (const f of modules(ctx.ui)) out['studio/' + f] = read(ctx.ui, f);
   out['three/build/three.module.min.js'] = read(ctx.three, 'build', 'three.module.min.js');
   tree(path.join(ctx.root, 'vendor', 'three-addons'), 'three/examples/jsm/');
   const proj = Object.fromEntries(Object.entries(files).filter(([r]) => !IGNORE(r)));
