@@ -693,7 +693,10 @@
         removeObject(o);
       }
     }
+    const cine = window.__maxyCine;                       // cinématique : elle se pose par-dessus la caméra du jeu
+    if (cine) cine.before(W);
     updateCamera(dt);
+    if (cine) { cine.after(W, core, dt); if (cine.playing) crosshair(false); }
     if (P) P.end();
   }
   const roots = () => W.objects.values();

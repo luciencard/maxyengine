@@ -303,6 +303,9 @@ export class SceneView3D {
     this.camera.updateProjectionMatrix();
   }
 
+  /** Les dessins d'aide de la scène : cônes des caméras et des lumières. */
+  helpers() { const l = []; this.world.scene.traverse(o => { if (/Helper$/.test(o.type) || o.isLineSegments && o.userData.isHelper) l.push(o); }); return l; }
+
   frame() {
     if (!this.world || !this.el.offsetParent) return;
     const dt = Math.min(0.05, this.clock.getDelta());
@@ -334,7 +337,12 @@ export class SceneView3D {
     const icons = [];
     this.world.scene.traverse(o => { if (o.userData.isIcon) icons.push(o); });
     icons.forEach(o => { o.visible = true; });
+    // Aperçu d'une cinématique : l'image du jeu, sans grille, icônes ni repères
+    const hidden = this.clean ? [this.grid, this.box, this.gizmo.getHelper ? this.gizmo.getHelper() : this.gizmo, ...this.extraBoxes, ...icons, ...this.helpers()].filter(o => o.visible) : [];
+    hidden.forEach(o => { o.visible = false; });
     core.drawWorld(r, this.world, this.camera);
+    hidden.forEach(o => { o.visible = true; });
+    if (this.clean) { this.freeMemory(); return; }
     this.viewHelper.render(r);
     // Aperçu de la caméra sélectionnée, comme dans Unity
     const cam = this.selected && this.selected.isCamera ? this.selected : null;

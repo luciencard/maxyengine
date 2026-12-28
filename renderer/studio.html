@@ -5,6 +5,7 @@
   <title>MaxyEngine</title>
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="cine-editor.css">
   <script type="importmap">{ "imports": { "three": "/three/build/three.module.min.js", "three/addons/": "/three/examples/jsm/" } }</script>
   <script src="icons.js"></script>
   <script src="i18n.js"></script>
@@ -135,6 +136,7 @@
           <button class="un-tab" data-btab="console"><span data-ic="terminal" data-size="13"></span>Console <span class="un-count" id="logCount"></span></button>
           <button class="un-tab" data-btab="debug"><span data-ic="bug" data-size="13"></span>Débogueur</button>
           <button class="un-tab" data-btab="anim"><span data-ic="clock" data-size="13"></span>Animation</button>
+          <button class="un-tab" data-btab="cine"><span data-ic="scene" data-size="13"></span>Cinématique</button>
           <button class="un-tab" data-btab="library"><span data-ic="box" data-size="13"></span>Bibliothèque</button>
           <span class="grow"></span>
           <div class="un-btools" id="projTools">
@@ -144,6 +146,7 @@
             <div class="un-search sm"><span data-ic="search" data-size="12"></span><input id="assetSearch" placeholder="Rechercher" spellcheck="false"></div>
           </div>
           <div class="un-btools" id="animTools" hidden></div>
+          <div class="un-btools" id="cineTools" hidden></div>
           <div class="un-btools" id="libTools" hidden>
             <div class="lib-types" id="libTypes"></div>
             <select class="un-select sm" id="libPack"></select>
@@ -175,6 +178,7 @@
           <div class="un-console" id="consoleView" hidden></div>
           <div class="un-debug" id="debugView" hidden></div>
           <div class="un-anim" id="animView" hidden></div>
+          <div id="cineView" hidden></div>
           <div class="un-library" id="libraryView" hidden>
             <div class="lib-bar" id="libBar"><span id="libInfo">Chargement de la bibliothèque…</span><span class="grow"></span><span id="libActions"></span><button class="un-btn sm" id="libStore" title="Télécharger des packs : matières, ciels, modèles, projets"><span data-ic="download" data-size="13"></span>Plus de packs…</button></div>
             <div class="lib-grid" id="libGrid"></div>

@@ -1,3 +1,7 @@
+// Cinématiques et dialogues : chargés avec les scripts, dans l'éditeur comme dans un jeu exporté
+import './maxy-cine.js';
+import './maxy-dialogue.js';
+
 // Deux copies indépendantes par emplacement. Une écriture interrompue laisse la dernière copie lisible.
 // Le préfixe vient du dossier du projet dans l'éditeur et de l'adresse du jeu dans le lecteur.
 function checksum(text) {

@@ -9,6 +9,8 @@ import { initPublish } from './publish.js';
 import { initExport } from './export.js';
 import { UiEditor, UI_TYPES, UI_ICON, defaultUiElement } from './ui-editor.js';
 import { AnimEditor, newClip } from './anim-editor.js';
+import { CineEditor } from './cine-editor.js';
+import { newCine } from './maxy-cine.js';
 import { compileRattle, rattleApi, rtTemplate } from './rattle.js';
 import { MAXY_DTS, JSCONFIG, jsTemplate, pyTemplate } from './maxyjs-types.js';
 import { openSoundStudio } from './sound-studio.js';
@@ -110,11 +112,13 @@ function kindOf(rel) {
   if (e === 'hdr') return 'sky';
   if (e === 'prefab') return 'prefab';
   if (e === 'anim') return 'anim';
+  if (e === 'cine') return 'cine';
+  if (e === 'dialogue') return 'dialogue';
   if (e === 'md') return 'md';
   if (e === 'json' || e === 'maxycode' || e === 'scratchcode') return 'json';
   return 'file';
 }
-const KIND_ICON = { sky: 'sun', model: 'box', image: 'image', texture: 'image', sound: 'volume', sc: 'fileCode', scene: 'scene', prefab: 'copy', anim: 'clock', md: 'book', json: 'braces', file: 'file', dir: 'folder' };
+const KIND_ICON = { sky: 'sun', model: 'box', image: 'image', texture: 'image', sound: 'volume', sc: 'fileCode', scene: 'scene', prefab: 'copy', anim: 'clock', cine: 'scene', dialogue: 'list', md: 'book', json: 'braces', file: 'file', dir: 'folder' };
 async function refreshTree() {
   const p = await studio.readProject(DIR);
   S.config = p.config; S.tree = p.tree; S.base = p.assetBase;
@@ -1090,6 +1094,8 @@ function renderAssets() {
       else if (k === 'scene') openScene(p);
       else if (k === 'prefab') placePrefab(p);
       else if (k === 'anim') openAnim(p);
+      else if (k === 'cine') openCine(p);
+      else if (k === 'dialogue') openDialogue(p);
       else if (k === 'model' && S.type === '3d') createObject('model', { name: stem(p), model: p });
       else if (k === 'image' && S.type !== '3d') createObject('sprite', { costume: p });
       else if (studio.kroma && KROMA_IMG.test(p)) editInKroma(p);
@@ -1136,6 +1142,8 @@ async function makeKtx2(rel) {
 function assetMenu(p, isDir) {
   const k = isDir ? 'dir' : kindOf(p);
   return [
+    k === 'cine' && { label: 'Ouvrir', ic: 'edit', fn: () => openCine(p) },
+    k === 'dialogue' && { label: 'Ouvrir', ic: 'edit', fn: () => openDialogue(p) },
     !isDir && (k === 'sc' || k === 'md' || k === 'json') && { label: 'Ouvrir', ic: 'edit', fn: () => openScript(p) },
     k === 'model' && S.type === '3d' && { label: 'Ajouter à la scène', ic: 'plus', fn: () => createObject('model', { name: stem(p), model: p }) },
     k === 'image' && S.type !== '3d' && { label: 'Nouveau lutin avec cette image', ic: 'sprite', fn: () => createObject('sprite', { costume: p }) },
@@ -1208,6 +1216,8 @@ $('#importBtn').onclick = importAssets;
 if (studio.kroma) $('#kromaBtn').onclick = () => activateTab('kroma'); else $('#kromaBtn').remove();
 $('#createBtn').onclick = e => menuAt(e.currentTarget, ['Créer',
   { label: 'Script MaxyCode', ic: 'fileCode', fn: () => newScript('Script', 'when app run\n') },
+  { label: 'Cinématique', ic: 'scene', fn: () => newCineFile() },
+  { label: 'Dialogue', ic: 'list', fn: () => newDialogue() },
   { label: 'Musique ou effet sonore', ic: 'music', fn: soundStudio },
   ...(studio.kroma ? [{ label: 'Kroma2D (dessin, animation, effets)', ic: 'palette', fn: () => activateTab('kroma') }] : []),
   { label: 'Dossier', ic: 'folderPlus', fn: async () => { const n = await ask('Nom du dossier', 'Nouveau dossier'); if (n) { await studio.mkdir(DIR, (S.folder ? S.folder + '/' : '') + n.replace(/[<>:"/\\|?*]/g, '')); await refreshTree(); } } }
@@ -1449,6 +1459,9 @@ function showBottom(tab) {
   $('#libTools').hidden = tab !== 'library';
   $('#animView').hidden = tab !== 'anim';
   $('#animTools').hidden = tab !== 'anim';
+  $('#cineView').hidden = tab !== 'cine';
+  $('#cineTools').hidden = tab !== 'cine';
+  if (cine) cine.show(tab === 'cine');
   if (anim) { if (tab === 'anim') { anim.render(); anim.apply(); } else { anim.stop(); anim.restore(); } }
   if (tab === 'console') renderConsole();
   if (tab === 'library') openLibrary();
@@ -2166,6 +2179,82 @@ async function addAnimTo(o) {
   openAnim(clips[0]);
 }
 
+// ---------------- Cinématiques et dialogues ----------------
+let cine = null;
+const cineFiles = () => allFiles().filter(f => f.endsWith('.cine')).sort();
+const cineWrites = new Map();
+function initCineEditor() {
+  let kept = null;               // la vue de l'éditeur, rendue quand on quitte l'aperçu
+  const shown = new Set(), d3 = S.type === '3d', r4 = v => Math.round(v * 1e4) / 1e4;
+  cine = new CineEditor($('#cineTools'), $('#cineView'), {
+    type: S.type, files: cineFiles, icon, esc, toast, url: resolveUrl,
+    read: rel => studio.readFile(DIR, rel),
+    write: (rel, def) => { clearTimeout(cineWrites.get(rel)); const text = JSON.stringify(def, null, 1); cineWrites.set(rel, setTimeout(() => { writeText(rel, text); savedNote('Cinématique enregistrée'); }, 300)); },
+    create: () => newCineFile(), choose: rel => openCine(rel, false),
+    menu: (x, y, items) => showMenu(x, y, items),
+    box: () => $('#sceneView'),
+    object: name => { const o = name == null ? findObj(S.sel) : S.scene.objects.find(x => x.name === name); return o && o.id && o.id[0] !== '_' ? o : null; },
+    objects: () => S.scene.objects.map(o => o.name),
+    sounds: () => allFiles().filter(f => kindOf(f) === 'sound').sort(),
+    clips: name => { const o = view.world && [...view.world.byId.values()].find(x => x.name === name); return [...clipFiles(), ...((o && o.userData.animations) || []).map(a => a.name)]; },
+    camera: () => {
+      if (!d3) return { x: r4(view.cam.x), y: r4(view.cam.y), zoom: Math.max(1, r4(view.cam.zoom)) };
+      const c = view.camera; return { p: c.position.toArray().map(r4), q: c.quaternion.toArray().map(r4), fov: r4(c.fov) };
+    },
+    setCamera: c => {
+      if (!d3) { kept ||= { ...view.cam }; view.cam = { x: c.x, y: c.y, zoom: c.zoom }; view.draw(); return; }
+      if (!c.p) return;
+      view.clean = true; const cam = view.camera; kept ||= { p: cam.position.clone(), t: view.orbit.target.clone(), fov: cam.fov };
+      cam.position.fromArray(c.p); cam.quaternion.fromArray(c.q);
+      const o = c.look && [...view.world.byId.values()].find(x => x.name === c.look), far = cam.position.distanceTo(kept.t);
+      if (o) { o.getWorldPosition(view.orbit.target); view.orbit.target.y += c.lookUp; } else { cam.getWorldDirection(view.orbit.target); view.orbit.target.multiplyScalar(Math.max(2, Math.min(30, far))).add(cam.position); }
+      if (cam.fov !== c.fov) { cam.fov = c.fov; cam.updateProjectionMatrix(); }
+    },
+    restoreCamera: () => {
+      view.clean = false; if (!kept) return;
+      if (d3) { view.camera.position.copy(kept.p); view.orbit.target.copy(kept.t); view.camera.fov = kept.fov; view.camera.updateProjectionMatrix(); } else { view.cam = kept; view.draw(); }
+      kept = null;
+    },
+    preview: objects => {
+      if (!d3) { view.clearOverrides(); }
+      for (const [name, v] of Object.entries(objects)) {
+        const def = S.scene.objects.find(o => o.name === name); if (!def) continue;
+        shown.add(def.id);
+        if (d3) { view.setTransform({ ...def, position: v.position || def.position, rotation: v.rotation || def.rotation, scale: v.scale || def.scale }); const o = view.objById(def.id); if (o && v.visible != null) o.visible = v.visible; }
+        else view.setOverride(def.id, v);
+      }
+    },
+    restoreObjects: () => {
+      if (!d3) view.clearOverrides();
+      else for (const id of shown) { const def = findObj(id), o = view.objById(id); if (def) view.setTransform(def); if (o && def) o.visible = def.active !== false; }
+      shown.clear();
+    }
+  });
+}
+async function openCine(rel, show = true) { if (show) showBottom('cine'); await cine.open(rel || null); }
+async function newFileIn(folder, title, start, extn, text) {
+  const name = await ask(title, start);
+  if (!name) return null;
+  const safe = name.trim().replace(/[\\/:*?"<>|\[\]]+/g, '-') || start;
+  let rel = `${folder}/${safe}.${extn}`;
+  for (let i = 2; allFiles().includes(rel); i++) rel = `${folder}/${safe} ${i}.${extn}`;
+  await writeText(rel, text); await refreshTree();
+  return rel;
+}
+async function newCineFile() {
+  const rel = await newFileIn('assets/cinematiques', 'Nom de la cinématique', 'Intro', 'cine', JSON.stringify(newCine(S.type), null, 1));
+  if (rel) { await openCine(rel); status(`Cinématique créée : ${rel}. Place la vue Scène, puis « Poser la caméra ici » (C).`); }
+}
+async function openDialogue(rel) {
+  const { openDialogueEditor } = await import('./dialogue-editor.js');
+  openDialogueEditor({ fichier: rel, resoudreUrl: resolveUrl, variables: [], lire: () => studio.readFile(DIR, rel), ecrire: async text => { await writeText(rel, text); savedNote('Dialogue enregistré'); }, fermer: () => refreshTree() });
+}
+async function newDialogue() {
+  const { createDefaultDialogue } = await import('./maxy-dialogue.js');
+  const rel = await newFileIn('assets/dialogues', 'Nom du dialogue', 'Dialogue', 'dialogue', JSON.stringify(createDefaultDialogue(), null, 2));
+  if (rel) openDialogue(rel);
+}
+
 // ---------------- Sculpture du terrain ----------------
 let palette = null;
 /** Ce que la palette demande à la vue : l'herbe haute et les fleurs sont des couches du sol, le reste des plantes est posé une par une. */
@@ -2470,6 +2559,7 @@ function playSpec(scene = S.scene) {
 async function play(debug = false) {
   if (S.mode !== 'edit') return stop();
   if (anim) { anim.stop(); anim.restore(); }
+  if (cine) { cine.stop(); cine.release(); }
   DBG.on = !!debug; DBG.hits.clear(); DBG.stepping = false;
   if (debug) { syncBreakpoints(); startDebugTimer(); }
   try {
@@ -2958,6 +3048,7 @@ function setupMonaco() {
     renderFolders(); renderAssets(); showBottom('project');
     initUiEditor();
     initAnimEditor();
+    initCineEditor();
     await loadScene();
     log('log', `Projet ouvert : ${DIR}`);
     setupMonaco();

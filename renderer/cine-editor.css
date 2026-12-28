@@ -1,0 +1,53 @@
+/* Éditeur de cinématiques (panneau du bas) */
+#cineView { height: 100%; font-size: 12.5px; }
+#cineView[hidden] { display: none; }
+#cineView .an-empty { padding: 18px; }
+#cineTools { min-width: 0; }
+#cineTools select.f { width: 120px; height: 24px; }
+#cineTools .un-btn { white-space: nowrap; }
+#cineTools .un-chip { display: inline-flex; align-items: center; gap: 5px; }
+#cineTools input[type=range] { accent-color: var(--accent); }
+.ci-body { display: flex; height: 100%; }
+.ci-scroll { flex: 1; min-width: 0; overflow: auto; }
+.ci-in { position: relative; min-height: 100%; }
+.ci-row { display: flex; height: 26px; border-bottom: 1px solid var(--line); }
+.ci-row.on .ci-lane { background: rgba(255,255,255,.035); }
+.ci-row.on .ci-lbl { background: var(--sel); color: #fff; }
+.ci-row.off .ci-lane { opacity: .3; }
+.ci-lbl { position: sticky; left: 0; z-index: 3; flex: none; width: 168px; display: flex; align-items: center; gap: 7px; padding: 0 4px 0 10px; background: var(--panel-2); border-right: 1px solid var(--line); color: var(--text-2); }
+.ci-lbl > .ic { color: var(--c); }
+.ci-lbl span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ci-lbl button { flex: none; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; opacity: 0; }
+.ci-row:hover .ci-lbl button, .ci-row.off [data-off] { opacity: 1; }
+.ci-lbl button:hover { background: var(--hover); color: #fff; }
+.ci-top { position: sticky; top: 0; z-index: 5; height: 24px; background: var(--head); }
+.ci-top .ci-lbl { background: var(--head); }
+.ci-time { font: 600 13px "JetBrains Mono", Consolas, monospace; color: #ffcf3a; font-variant-numeric: tabular-nums; }
+.ci-ruler { position: relative; flex: none; cursor: col-resize; }
+.ci-ruler span { position: absolute; bottom: 2px; padding-left: 4px; border-left: 1px solid var(--line-2); height: 14px; font-size: 10.5px; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.ci-lane { position: relative; flex: none; cursor: col-resize; }
+.ci-lane u { position: absolute; top: 12px; height: 2px; background: var(--c); opacity: .45; pointer-events: none; }
+.ci-key { position: absolute; top: 50%; width: 11px; height: 11px; margin: -6px 0 0 -6px; background: var(--c); border: 1px solid #111; rotate: 45deg; cursor: ew-resize; }
+.ci-key.cut { rotate: 0deg; }
+.ci-key.sel { background: #ffcf3a; box-shadow: 0 0 0 2px rgba(255,207,58,.3); }
+.ci-item { position: absolute; top: 3px; height: 20px; display: flex; align-items: center; overflow: hidden; border-radius: 4px; background: color-mix(in srgb, var(--c) 42%, #1b1c1f); border: 1px solid color-mix(in srgb, var(--c) 75%, #1b1c1f); color: #fff; font-size: 11px; cursor: grab; }
+.ci-item span { position: relative; padding: 0 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px #000; }
+.ci-item canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ci-item.dot { max-width: 130px; border-left: 3px solid var(--c); border-radius: 0 4px 4px 0; }
+.ci-item.sel { border-color: #ffcf3a; }
+.ci-item b { position: absolute; right: 0; top: 0; bottom: 0; width: 7px; cursor: ew-resize; }
+.ci-item b:hover { background: rgba(255,255,255,.35); }
+.ci-cursor { position: absolute; top: 0; bottom: 0; width: 0; z-index: 2; border-left: 1px solid #ffcf3a; pointer-events: none; }
+.ci-cursor s { position: sticky; top: 12px; display: block; width: 9px; height: 9px; margin-left: -5px; background: #ffcf3a; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.ci-side { flex: none; width: 250px; overflow: auto; padding: 8px 12px 12px; border-left: 1px solid var(--line); background: var(--panel); }
+.ci-side h4 { margin: 0 0 8px; font-size: 12.5px; }
+.ci-form { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; color: var(--text-2); }
+.ci-form .full { grid-column: 1 / -1; }
+.ci-form .f { width: 100%; min-width: 0; height: 23px; }
+.ci-form textarea.f { height: auto; }
+.ci-form p { margin: 4px 0 0; color: var(--muted); line-height: 1.45; }
+.ci-form code { font: 11.5px "JetBrains Mono", Consolas, monospace; color: var(--text); user-select: text; }
+.ci-form label { white-space: nowrap; }
+.ci-v3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.ci-v3 .f { padding: 0 3px; }
+.ci-form input[type=number]::-webkit-inner-spin-button { display: none; }
