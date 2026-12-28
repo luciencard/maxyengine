@@ -434,6 +434,6 @@ export class Particles {
 /** Fait avancer tous les effets d'une scène, et les marques qu'ils laissent. */
 export function updateEffects(root, dt, preview = false, world = null) {
   rays = 14;
-  root.traverse(o => { if (o.userData.fx) o.userData.fx.update(dt, o, preview, world); });
+  root.traverse(o => { if (o.userData.fx?.update) o.userData.fx.update(dt, o, preview, world); });
   if (world && world.marks) world.marks.update(dt);
 }
