@@ -1687,3 +1687,40 @@
 1686|Bergelora
 1687|Badai
 1688|Riak angin
+1689|Sinematik
+1690|Jenis air
+1691|Plankton bercahaya
+1692|Pasang surut (m)
+1693|Jenis awan
+1694|Tutupan awan
+1695|Sesuai cuaca
+1696|Hampir cerah
+1697|Beberapa awan
+1698|Setengah langit
+1699|Sangat berawan
+1700|Mendung
+1701|Petir bercabang
+1702|Suara alam
+1703|Aurora
+1704|Cahaya di udara
+1705|Pantulan di genangan
+1706|Blur gerakan
+1707|Adaptasi mata
+1708|Ketajaman
+1709|Tepi halus
+1710|Laguna tropis
+1711|Laut Selatan
+1712|Danau gunung
+1713|Laut dingin
+1714|Sungai berlumpur
+1715|{0}Baru
+1716|{0}Letakkan kamera di sini
+1717|{0}Trek
+1718|Trek baru
+1719|Memudar
+1720|Bilah hitam
+1721|Kamera genggam
+1722|Hapus (Del)
+1723|Lewati (Esc)
+1724|Tambahkan ke pilihan
+1725|Dialog

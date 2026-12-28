@@ -1687,3 +1687,40 @@
 1686|Động
 1687|Bão
 1688|Gợn sóng do gió
+1689|Đoạn phim
+1690|Loại nước
+1691|Sinh vật phù du phát sáng
+1692|Thủy triều (m)
+1693|Loại mây
+1694|Độ che phủ mây
+1695|Theo thời tiết
+1696|Gần như quang đãng
+1697|Vài đám mây
+1698|Nửa bầu trời
+1699|Rất nhiều mây
+1700|U ám
+1701|Sét phân nhánh
+1702|Âm thanh thiên nhiên
+1703|Cực quang
+1704|Ánh sáng trong không khí
+1705|Phản chiếu trên vũng nước
+1706|Nhòe chuyển động
+1707|Thích ứng của mắt
+1708|Độ sắc nét
+1709|Cạnh mượt
+1710|Đầm phá nhiệt đới
+1711|Biển Nam
+1712|Hồ trên núi
+1713|Biển lạnh
+1714|Sông bùn
+1715|{0}Mới
+1716|{0}Đặt camera ở đây
+1717|{0}Rãnh
+1718|Rãnh mới
+1719|Mờ dần
+1720|Dải đen
+1721|Camera cầm tay
+1722|Xóa (Del)
+1723|Bỏ qua (Esc)
+1724|Thêm vào lựa chọn
+1725|Hội thoại

@@ -1687,3 +1687,40 @@
 1686|Imechafuka
 1687|Dhoruba
 1688|Viwimbi vya upepo
+1689|Sinema
+1690|Aina ya maji
+1691|Planktoni inayong'aa
+1692|Mawimbi ya pwani (m)
+1693|Aina ya mawingu
+1694|Kiasi cha mawingu
+1695|Kulingana na hali ya hewa
+1696|Karibu wazi
+1697|Mawingu machache
+1698|Nusu ya anga
+1699|Mawingu mengi
+1700|Anga imefunikwa
+1701|Radi yenye matawi
+1702|Sauti za asili
+1703|Mwanga wa kaskazini
+1704|Mwanga hewani
+1705|Uakisi kwenye madimbwi
+1706|Ukungu wa mwendo
+1707|Macho kuzoea mwanga
+1708|Ukali wa picha
+1709|Kingo laini
+1710|Wangwa wa kitropiki
+1711|Bahari ya Kusini
+1712|Ziwa la mlimani
+1713|Bahari baridi
+1714|Mto wenye matope
+1715|{0}Mpya
+1716|{0}Weka kamera hapa
+1717|{0}Mstari
+1718|Mstari mpya
+1719|Kufifia
+1720|Mistari myeusi
+1721|Kamera ya mkononi
+1722|Futa (Del)
+1723|Ruka (Esc)
+1724|Ongeza kwenye uteuzi
+1725|Mazungumzo

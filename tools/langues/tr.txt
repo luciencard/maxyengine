@@ -1687,3 +1687,40 @@
 1686|Dalgalı
 1687|Fırtına
 1688|Rüzgâr kırışıkları
+1689|Ara sahne
+1690|Su türü
+1691|Parlayan plankton
+1692|Gelgit (m)
+1693|Bulut türü
+1694|Bulutluluk
+1695|Havaya göre
+1696|Neredeyse açık
+1697|Birkaç bulut
+1698|Göğün yarısı
+1699|Çok bulutlu
+1700|Kapalı
+1701|Dallanan şimşekler
+1702|Doğa sesleri
+1703|Kuzey ışıkları
+1704|Havadaki ışık
+1705|Su birikintisi yansımaları
+1706|Hareket bulanıklığı
+1707|Göz uyumu
+1708|Keskinlik
+1709|Yumuşak kenarlar
+1710|Tropikal lagün
+1711|Güney denizi
+1712|Dağ gölü
+1713|Soğuk deniz
+1714|Çamurlu nehir
+1715|{0}Yeni
+1716|{0}Kamerayı buraya koy
+1717|{0}İz
+1718|Yeni iz
+1719|Geçiş
+1720|Siyah bantlar
+1721|El kamerası
+1722|Sil (Del)
+1723|Geç (Esc)
+1724|Seçime ekle
+1725|Diyalog

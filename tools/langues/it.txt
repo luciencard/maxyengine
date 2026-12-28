@@ -1687,3 +1687,40 @@
 1686|Agitato
 1687|Tempesta
 1688|Increspature del vento
+1689|Filmato
+1690|Tipo d'acqua
+1691|Plancton luminoso
+1692|Marea (m)
+1693|Tipo di nuvole
+1694|Copertura nuvolosa
+1695|Secondo il meteo
+1696|Quasi sereno
+1697|Qualche nuvola
+1698|Metà del cielo
+1699|Molto nuvoloso
+1700|Coperto
+1701|Fulmini ramificati
+1702|Suoni della natura
+1703|Aurora boreale
+1704|Luce nell'aria
+1705|Riflessi nelle pozzanghere
+1706|Sfocatura di movimento
+1707|Adattamento dell'occhio
+1708|Nitidezza
+1709|Bordi levigati
+1710|Laguna tropicale
+1711|Mare del Sud
+1712|Lago di montagna
+1713|Mare freddo
+1714|Fiume fangoso
+1715|{0}Nuovo
+1716|{0}Posiziona la camera qui
+1717|{0}Traccia
+1718|Nuova traccia
+1719|Dissolvenza
+1720|Bande nere
+1721|Camera a mano
+1722|Elimina (Canc)
+1723|Salta (Esc)
+1724|Aggiungi alla selezione
+1725|Dialogo

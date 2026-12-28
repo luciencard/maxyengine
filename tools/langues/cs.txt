@@ -1687,3 +1687,40 @@
 1686|Rozbouřené
 1687|Bouře
 1688|Vlnky od větru
+1689|Filmová scéna
+1690|Druh vody
+1691|Svítící plankton
+1692|Příliv (m)
+1693|Druh oblaků
+1694|Oblačnost
+1695|Podle počasí
+1696|Téměř jasno
+1697|Několik oblaků
+1698|Polovina oblohy
+1699|Velmi oblačno
+1700|Zataženo
+1701|Rozvětvené blesky
+1702|Zvuky přírody
+1703|Polární záře
+1704|Světlo ve vzduchu
+1705|Odrazy v kalužích
+1706|Rozmazání pohybem
+1707|Přizpůsobení oka
+1708|Ostrost
+1709|Vyhlazené hrany
+1710|Tropická laguna
+1711|Jižní moře
+1712|Horské jezero
+1713|Studené moře
+1714|Bahnitá řeka
+1715|{0}Nová
+1716|{0}Umístit kameru sem
+1717|{0}Stopa
+1718|Nová stopa
+1719|Prolnutí
+1720|Černé pruhy
+1721|Ruční kamera
+1722|Smazat (Del)
+1723|Přeskočit (Esc)
+1724|Přidat k výběru
+1725|Dialog

@@ -1687,3 +1687,40 @@
 1686|Rau
 1687|Sturm
 1688|Windkräuselung
+1689|Filmsequenz
+1690|Wasserart
+1691|Leuchtendes Plankton
+1692|Gezeiten (m)
+1693|Wolkenart
+1694|Bewölkung
+1695|Je nach Wetter
+1696|Fast klar
+1697|Einige Wolken
+1698|Halber Himmel
+1699|Stark bewölkt
+1700|Bedeckt
+1701|Verzweigte Blitze
+1702|Naturgeräusche
+1703|Polarlicht
+1704|Licht in der Luft
+1705|Spiegelungen in Pfützen
+1706|Bewegungsunschärfe
+1707|Augenanpassung
+1708|Schärfe
+1709|Geglättete Kanten
+1710|Tropische Lagune
+1711|Südsee
+1712|Bergsee
+1713|Kaltes Meer
+1714|Schlammiger Fluss
+1715|{0}Neu
+1716|{0}Kamera hier setzen
+1717|{0}Spur
+1718|Neue Spur
+1719|Blende
+1720|Schwarze Balken
+1721|Handkamera
+1722|Löschen (Entf)
+1723|Überspringen (Esc)
+1724|Zur Auswahl hinzufügen
+1725|Dialog

@@ -1687,3 +1687,40 @@
 1686|Ruw
 1687|Storm
 1688|Windrimpels
+1689|Filmscène
+1690|Soort water
+1691|Lichtgevend plankton
+1692|Getij (m)
+1693|Soort wolken
+1694|Bewolking
+1695|Volgens het weer
+1696|Bijna helder
+1697|Enkele wolken
+1698|Halve hemel
+1699|Zwaar bewolkt
+1700|Geheel bewolkt
+1701|Vertakte bliksem
+1702|Natuurgeluiden
+1703|Noorderlicht
+1704|Licht in de lucht
+1705|Weerspiegeling in plassen
+1706|Bewegingsonscherpte
+1707|Oogaanpassing
+1708|Scherpte
+1709|Vloeiende randen
+1710|Tropische lagune
+1711|Zuidzee
+1712|Bergmeer
+1713|Koude zee
+1714|Modderige rivier
+1715|{0}Nieuw
+1716|{0}Camera hier plaatsen
+1717|{0}Spoor
+1718|Nieuw spoor
+1719|Overvloeien
+1720|Zwarte balken
+1721|Handcamera
+1722|Verwijderen (Del)
+1723|Overslaan (Esc)
+1724|Toevoegen aan selectie
+1725|Dialoog

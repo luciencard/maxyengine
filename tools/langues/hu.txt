@@ -1687,3 +1687,40 @@
 1686|Zajló
 1687|Vihar
 1688|Szélfodrok
+1689|Átvezető jelenet
+1690|Víz fajtája
+1691|Világító plankton
+1692|Árapály (m)
+1693|Felhők fajtája
+1694|Felhőzet
+1695|Az időjárás szerint
+1696|Majdnem derült
+1697|Néhány felhő
+1698|Félig felhős ég
+1699|Erősen felhős
+1700|Borult
+1701|Elágazó villámok
+1702|A természet hangjai
+1703|Sarki fény
+1704|Fény a levegőben
+1705|Tükröződés a pocsolyákban
+1706|Mozgási elmosódás
+1707|Szem alkalmazkodása
+1708|Élesség
+1709|Simított élek
+1710|Trópusi lagúna
+1711|Déli-tenger
+1712|Hegyi tó
+1713|Hideg tenger
+1714|Iszapos folyó
+1715|{0}Új
+1716|{0}Kamera elhelyezése itt
+1717|{0}Sáv
+1718|Új sáv
+1719|Áttűnés
+1720|Fekete sávok
+1721|Kézi kamera
+1722|Törlés (Del)
+1723|Kihagyás (Esc)
+1724|Hozzáadás a kijelöléshez
+1725|Párbeszéd

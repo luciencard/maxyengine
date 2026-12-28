@@ -1687,3 +1687,40 @@
 1686|Grov
 1687|Storm
 1688|Vindkrusningar
+1689|Filmsekvens
+1690|Typ av vatten
+1691|Lysande plankton
+1692|Tidvatten (m)
+1693|Typ av moln
+1694|Molnighet
+1695|Efter vädret
+1696|Nästan klart
+1697|Några moln
+1698|Halva himlen
+1699|Mycket molnigt
+1700|Mulet
+1701|Förgrenade blixtar
+1702|Naturljud
+1703|Norrsken
+1704|Ljus i luften
+1705|Speglingar i pölar
+1706|Rörelseoskärpa
+1707|Ögonanpassning
+1708|Skärpa
+1709|Mjuka kanter
+1710|Tropisk lagun
+1711|Söderhavet
+1712|Fjällsjö
+1713|Kallt hav
+1714|Lerig flod
+1715|{0}Ny
+1716|{0}Placera kameran här
+1717|{0}Spår
+1718|Nytt spår
+1719|Toning
+1720|Svarta band
+1721|Handhållen kamera
+1722|Ta bort (Del)
+1723|Hoppa över (Esc)
+1724|Lägg till i markeringen
+1725|Dialog

@@ -1687,3 +1687,40 @@
 1686|Agitată
 1687|Furtună
 1688|Încrețituri de vânt
+1689|Cinematică
+1690|Tip de apă
+1691|Plancton luminos
+1692|Maree (m)
+1693|Tip de nori
+1694|Nebulozitate
+1695|După vreme
+1696|Aproape senin
+1697|Câțiva nori
+1698|Jumătate de cer
+1699|Foarte noros
+1700|Acoperit
+1701|Fulgere ramificate
+1702|Sunetele naturii
+1703|Aurora boreală
+1704|Lumină în aer
+1705|Reflexii în bălți
+1706|Estompare de mișcare
+1707|Adaptarea ochiului
+1708|Claritate
+1709|Margini netezite
+1710|Lagună tropicală
+1711|Marea Sudului
+1712|Lac de munte
+1713|Mare rece
+1714|Râu mâlos
+1715|{0}Nouă
+1716|{0}Pune camera aici
+1717|{0}Pistă
+1718|Pistă nouă
+1719|Estompare
+1720|Benzi negre
+1721|Cameră din mână
+1722|Șterge (Del)
+1723|Sari peste (Esc)
+1724|Adaugă la selecție
+1725|Dialog

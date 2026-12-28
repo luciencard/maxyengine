@@ -1687,3 +1687,40 @@
 1686|Wzburzone
 1687|Sztorm
 1688|Zmarszczki od wiatru
+1689|Przerywnik filmowy
+1690|Rodzaj wody
+1691|Świecący plankton
+1692|Pływy (m)
+1693|Rodzaj chmur
+1694|Zachmurzenie
+1695|Zależnie od pogody
+1696|Prawie bezchmurnie
+1697|Kilka chmur
+1698|Połowa nieba
+1699|Duże zachmurzenie
+1700|Całkowite zachmurzenie
+1701|Rozgałęzione błyskawice
+1702|Dźwięki natury
+1703|Zorza polarna
+1704|Światło w powietrzu
+1705|Odbicia w kałużach
+1706|Rozmycie ruchu
+1707|Adaptacja oka
+1708|Ostrość
+1709|Wygładzone krawędzie
+1710|Tropikalna laguna
+1711|Morze Południowe
+1712|Górskie jezioro
+1713|Zimne morze
+1714|Mętna rzeka
+1715|{0}Nowy
+1716|{0}Ustaw kamerę tutaj
+1717|{0}Ścieżka
+1718|Nowa ścieżka
+1719|Przenikanie
+1720|Czarne pasy
+1721|Kamera z ręki
+1722|Usuń (Del)
+1723|Pomiń (Esc)
+1724|Dodaj do zaznaczenia
+1725|Dialog

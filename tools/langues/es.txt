@@ -1687,3 +1687,40 @@
 1686|Agitado
 1687|Tormenta
 1688|Rizos del viento
+1689|Cinemática
+1690|Tipo de agua
+1691|Plancton luminoso
+1692|Marea (m)
+1693|Tipo de nubes
+1694|Nubosidad
+1695|Según el tiempo
+1696|Casi despejado
+1697|Algunas nubes
+1698|Medio cielo
+1699|Muy nuboso
+1700|Cubierto
+1701|Rayos ramificados
+1702|Sonidos de la naturaleza
+1703|Aurora boreal
+1704|Luz en el aire
+1705|Reflejos en los charcos
+1706|Desenfoque de movimiento
+1707|Adaptación del ojo
+1708|Nitidez
+1709|Bordes suavizados
+1710|Laguna tropical
+1711|Mar del Sur
+1712|Lago de montaña
+1713|Mar frío
+1714|Río fangoso
+1715|{0}Nueva
+1716|{0}Colocar la cámara aquí
+1717|{0}Pista
+1718|Nueva pista
+1719|Fundido
+1720|Bandas negras
+1721|Cámara en mano
+1722|Eliminar (Supr)
+1723|Saltar (Esc)
+1724|Añadir a la selección
+1725|Diálogo
