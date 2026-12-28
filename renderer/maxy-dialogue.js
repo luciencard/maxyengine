@@ -25,6 +25,18 @@ export function coerceValue(v) {
   return s;
 }
 
+// Textes montrés au joueur, dans la langue de son appareil (anglais sinon). Ordre : continuer, quêtes, journal, mise à jour, terminée, échouée, nouvelle, aucune.
+const TEXTES = {
+  en: ['Continue', 'Quests', 'Quest log', 'Quest updated', 'Quest complete', 'Quest failed', 'New quest', 'No active quest.'],
+  fr: ['Continuer', 'Quêtes', 'Journal de quêtes', 'Quête mise à jour', 'Quête terminée', 'Quête échouée', 'Nouvelle quête', 'Aucune quête active.'],
+  es: ['Continuar', 'Misiones', 'Registro de misiones', 'Misión actualizada', 'Misión completada', 'Misión fallida', 'Nueva misión', 'Ninguna misión activa.'],
+  pt: ['Continuar', 'Missões', 'Registro de missões', 'Missão atualizada', 'Missão concluída', 'Missão falhou', 'Nova missão', 'Nenhuma missão ativa.'],
+  de: ['Weiter', 'Quests', 'Questlog', 'Quest aktualisiert', 'Quest abgeschlossen', 'Quest fehlgeschlagen', 'Neue Quest', 'Keine aktive Quest.'],
+  it: ['Continua', 'Missioni', 'Diario delle missioni', 'Missione aggiornata', 'Missione completata', 'Missione fallita', 'Nuova missione', 'Nessuna missione attiva.'],
+  ar: ['متابعة', 'المهام', 'سجل المهام', 'تم تحديث المهمة', 'اكتملت المهمة', 'فشلت المهمة', 'مهمة جديدة', 'لا توجد مهمة نشطة.']
+};
+const dit = i => (TEXTES[String((typeof navigator !== 'undefined' && navigator.language) || 'en').slice(0, 2).toLowerCase()] || TEXTES.en)[i];
+
 /** Classe visuelle d'un état de quête : 'done', 'failed', 'active' ou 'none'. */
 export function questStatusKind(state) {
   const s = str(state).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -805,7 +817,7 @@ export function createDialoguePlayer(opts = {}) {
     rootEl.innerHTML = `
       <div class="mdlg-toast" aria-live="polite"></div>
       <div class="mdlg-qwrap" hidden>
-        <button type="button" class="mdlg-qbtn" title="Journal de quêtes (J)"><span class="mdlg-qdot"></span><span class="mdlg-qbtn-txt">Quêtes</span></button>
+        <button type="button" class="mdlg-qbtn" title="${dit(2)} (J)"><span class="mdlg-qdot"></span><span class="mdlg-qbtn-txt">${dit(1)}</span></button>
         <div class="mdlg-qpanel" hidden></div>
       </div>
       <div class="mdlg-box-wrap">
@@ -816,7 +828,7 @@ export function createDialoguePlayer(opts = {}) {
             <div class="mdlg-main">
               <div class="mdlg-text" data-brut></div>
               <div class="mdlg-choices" hidden></div>
-              <div class="mdlg-foot" hidden><span class="mdlg-next-ind">Continuer ▸</span></div>
+              <div class="mdlg-foot" hidden><span class="mdlg-next-ind">${dit(0)} ▸</span></div>
             </div>
           </div>
         </div>
@@ -876,10 +888,10 @@ export function createDialoguePlayer(opts = {}) {
   function showQuestToast(q, prevState) {
     if (!ensureMount() || !toastEl) return;
     const kind = questStatusKind(q.state);
-    let prefix = 'Quête mise à jour';
-    if (kind === 'done' && questStatusKind(prevState) !== 'done') prefix = 'Quête terminée';
-    else if (kind === 'failed' && questStatusKind(prevState) !== 'failed') prefix = 'Quête échouée';
-    else if (!prevState) prefix = 'Nouvelle quête';
+    let prefix = dit(3);
+    if (kind === 'done' && questStatusKind(prevState) !== 'done') prefix = dit(4);
+    else if (kind === 'failed' && questStatusKind(prevState) !== 'failed') prefix = dit(5);
+    else if (!prevState) prefix = dit(6);
     toastEl.innerHTML = '';
     const pSpan = document.createElement('span');
     pSpan.textContent = prefix;
@@ -903,16 +915,16 @@ export function createDialoguePlayer(opts = {}) {
     qWrapEl.hidden = !list.length && !opts.alwaysShowJournal;
     const activeCount = list.filter(q => q.kind === 'active').length;
     const lbl = qBtnEl.querySelector('.mdlg-qbtn-txt');
-    if (lbl) lbl.textContent = activeCount ? `Quêtes (${activeCount})` : `Quêtes (${list.length})`;
+    if (lbl) lbl.textContent = activeCount ? `${dit(1)} (${activeCount})` : `${dit(1)} (${list.length})`;
     qPanelEl.hidden = !journalOpen;
     if (!journalOpen) return;
     if (!list.length) {
-      qPanelEl.innerHTML = `<div class="mdlg-qhead"><span>Journal de quêtes</span></div><div class="mdlg-qempty">Aucune quête active.</div>`;
+      qPanelEl.innerHTML = `<div class="mdlg-qhead"><span>${dit(2)}</span></div><div class="mdlg-qempty">${dit(7)}</div>`;
       return;
     }
     const esc = s => str(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const sym = k => k === 'done' ? '✓' : k === 'failed' ? '✕' : '◆';
-    qPanelEl.innerHTML = `<div class="mdlg-qhead"><span>Journal de quêtes</span><span>${activeCount}/${list.length}</span></div>` +
+    qPanelEl.innerHTML = `<div class="mdlg-qhead"><span>${dit(2)}</span><span>${activeCount}/${list.length}</span></div>` +
       list.map(q => `<div class="mdlg-qitem k-${q.kind}">
         <div class="mdlg-qrow"><span class="mdlg-qtag">${sym(q.kind)}</span><span class="mdlg-qtitle" data-brut>${esc(q.title || q.id)}</span><span class="mdlg-qstate" data-brut>${esc(q.state)}</span></div>
         ${q.step ? `<div class="mdlg-qstep" data-brut>${esc(q.step)}</div>` : ''}
