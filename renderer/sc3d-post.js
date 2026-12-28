@@ -260,6 +260,7 @@ const passes = new WeakMap(), dir = new THREE.Vector3(), pa = new THREE.Vector3(
 /** Dessine le monde : avec les effets d'image si la scène les demande, sinon directement. */
 export function drawWorld(renderer, world, camera) {
   const post = world.env && world.env.post; let p = passes.get(renderer);
+  if (world.skyRoot) { camera.getWorldPosition(world.skyRoot.position); world.skyRoot.updateMatrixWorld(true); }   // le ciel suit la caméra même au chargement, en pause et quand la caméra saute
   const on = !!(post && post.enabled && !renderer.xr.isPresenting); if (world.sky && world.sky.material.uniforms.uHdr) world.sky.material.uniforms.uHdr.value = on && renderer.toneMapping === THREE.ACESFilmicToneMapping ? renderer.toneMappingExposure : 0;
   if (!on) { if (p) { p.dispose(); passes.delete(renderer); } renderer.render(world.scene, camera); return; }
   if (!p) passes.set(renderer, p = imagePass(renderer));
