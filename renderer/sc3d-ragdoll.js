@@ -4,6 +4,23 @@ import * as THREE from 'three';
 
 const V = THREE.Vector3, Q = THREE.Quaternion, up = new V(0, 1, 0);
 const duration = t => Number.isFinite(+t) ? Math.max(0, +t) : 0.25;
+// Les coques touchent le décor (et tout le reste), mais jamais une autre partie de poupée : une grosse tête n'écarte pas les bras
+const SHELL = (0x8000 << 16 | 0x7fff) >>> 0;
+/** Points de la peau portés surtout par chaque os, dans le monde : la vraie grosseur du corps, même celle d'un personnage à grosse tête. */
+function skin(obj) {
+  const out = new Map(), p = new V();
+  obj.traverse(m => {
+    if (!m.isSkinnedMesh || !m.visible) return;
+    const g = m.geometry.attributes, n = g.position.count, step = Math.max(1, Math.floor(n / 3000));
+    if (!g.skinIndex || !g.skinWeight) return;
+    for (let i = 0; i < n; i += step) {
+      let k = 0; for (let j = 1; j < 4; j++) if (g.skinWeight.getComponent(i, j) > g.skinWeight.getComponent(i, k)) k = j;
+      const b = m.skeleton.bones[g.skinIndex.getComponent(i, k)]; if (!b) continue;
+      m.getVertexPosition(i, p).applyMatrix4(m.matrixWorld); if (!out.has(b)) out.set(b, []); out.get(b).push(p.clone());
+    }
+  });
+  return out;
+}
 export function ragdoll(R, world, obj, root, velocity, push) {
   obj.updateWorldMatrix(true, true);
   const parts = new Map(), bones = [];
@@ -11,6 +28,7 @@ export function ragdoll(R, world, obj, root, velocity, push) {
   const position = o => o.getWorldPosition(new V());
   const local = (b, p) => p.clone().sub(b.translation()).applyQuaternion(new Q().copy(b.rotation()).invert());
   const initial = position(obj), feet = new THREE.Box3().setFromObject(obj);
+  const points = skin(obj);
   const base = initial.y - (feet.isEmpty() ? initial.y : feet.min.y);
   for (const bone of bones) {
     if (parts.size >= 48 || /finger|thumb|index|pinky|ring|middle|twist|toe|eye|jaw/i.test(bone.name)) continue;
@@ -28,6 +46,13 @@ export function ragdoll(R, world, obj, root, velocity, push) {
     const body = world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(center.x, center.y, center.z).setRotation(rot)
       .setAngularDamping(3).setLinearDamping(1.5).setCcdEnabled(true).setAdditionalSolverIterations(4));
     world.createCollider(R.ColliderDesc.capsule(length / 2 - radius, radius).setFriction(0.85).setRestitution(0).setMass(Math.max(0.15, length * radius * 80)), body);
+    // Coque mesurée sur la peau de cet os et des petits os qui en dépendent (cheveux, yeux, doigts)
+    const own = [...(points.get(bone) || [])]; bone.traverse(c => { if (c !== bone && points.has(c) && /finger|thumb|index|pinky|ring|middle|twist|toe|eye|jaw|hair/i.test(c.name)) own.push(...points.get(c)); });
+    if (own.length > 7) {
+      const inv = rot.clone().invert(), box = new THREE.Box3().setFromPoints(own.map(q => q.sub(center).applyQuaternion(inv))), s = box.getSize(new V()), c = box.getCenter(new V());
+      const r = Math.min(Math.max(s.x, s.z), Math.sqrt(s.x * s.z) * 1.25) * 0.46;
+      if (r > radius * 1.15 && r < 1.5) world.createCollider(R.ColliderDesc.capsule(Math.max(0.001, s.y / 2 - r), r).setTranslation(c.x, c.y, c.z).setFriction(0.9).setRestitution(0).setMass(0.01).setCollisionGroups(SHELL), body);
+    }
     const parent = parts.get(ancestor);
     if (parent) {
       const j = world.createImpulseJoint(R.JointData.spherical(local(parent.body, start), local(body, start)), parent.body, body, true);
