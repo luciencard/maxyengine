@@ -1724,3 +1724,490 @@
 1723|Geç (Esc)
 1724|Seçime ekle
 1725|Diyalog
+1726|Çizim doğrudan sahneye gelir: hareketli kukla, kostüm, karolar veya kabartmalı doku
+1727|Büyük ada: 1,2 km; ormanlar, göller ve bir nehir. Deniz için okyanus ekle (Nesne, 3D, Okyanus).
+1728|Ağaçlar ve çalılar eğime, yüksekliğe ve suya göre kendiliğinden büyür. Sıfır: yok.
+1729|Büyük harita
+1730|{0}Kroma2D'de düzenle
+1731|Bilinmeyen tarz: {0}. Tarzlar: {1}.
+1732|Bilinmeyen ses: {0}. Sesler: {1}.
+1733|, kusursuz döngü
+1734|Nesne bulunamadı: {0}
+1735|“{0}” katmanlarıyla Kroma2D'de açıldı
+1736|Kuklalar ve karolar 2D projeye gider. 3D projede çizim bir doku olur.
+1737|Doku 3D projeye gider.
+1738|Önce dokuyu alacak 3D nesneyi seç (küp, düzlem, küre…).
+1739|Önce kostümü alacak kuklayı seç.
+1740|“{0}”, “{1}” üzerine uygulandı{2}
+1741|, kabartmasıyla
+1742|“{0}” kostümü “{1}” kuklasına eklendi
+1743|“{1}” içinde {0} karo
+1744|“{1}” içinde {0} piksellik karolar
+1745|“{0}” güncellendi: {1} kare
+1746|Hareketli kukla “{0}”: {1} kare
+1747|“{0}” kuklası oluşturuldu
+1748|“{0}” için doku, kabartmasıyla
+1749|Hiyerarşide bir 3D nesne seç: çizim onun dokusu olacak
+1750|Kukla, tüm animasyonuyla
+1751|“{0}” için bir kostüm daha
+1752|“{0}” için karolar
+1753|© 2026 Haydar, tüm hakları saklıdır. Motor ücretsizdir ve oyunların sana aittir: onları yayınlayabilir ve satabilirsin.
+1754|Su, bulutlar, gökyüzü, araziler, ağaçlar, çimen ve çiçekler: MIT lisansı.
+1755|Müzik kutusu
+1756|Lavta
+1757|Orkestra vurmalıları
+1758|Ses efektleri ({0})
+1759|Retro efektler
+1760|Boşluk
+1761|Bu parçayı sustur
+1762|Yalnız bu parçayı duy
+1763|Sol, sağ
+1764|Akorlar, tema, karşı ezgi, bas ve davul
+1765|Yalnız seçili parçayı yeniden besteler
+1766|Dosya biçimi
+1767|Uzunluk
+1768|Parçayı yeniden yap
+1769|Parçalar
+1770|Eser
+1771|Yer
+1772|Ölçü
+1773|Swing
+1774|Tık: nota ekle, uzatmak veya taşımak için sürükle. Sağ tık: sil. Ctrl + tekerlek: yakınlaştır. Boşluk: çal. Ctrl + Z: geri al.
+1775|4 ölçü
+1776|8 ölçü
+1777|16 ölçü
+1778|32 ölçü
+1779|48 ölçü
+1780|Yankılanım
+1781|Yankı
+1782|Baslar
+1783|Tizler
+1784|4 vuruş
+1785|3 vuruş
+1786|WAV, kusursuz döngü
+1787|Doğal bitişli WAV
+1788|24 bit WAV
+1789|Parça başına bir dosya
+1790|MIDI partisyonu
+1791|Bu parça elle eklendi: “Bestele” ile oluşturulan bir parça seç.
+1792|Partisyon kaydedildi: assets/sons/{0}.mid
+1793|Parça {0} / {1}…
+1794|{0} parça assets/sons/{1} içine kaydedildi. Aynı süre: oyun, olaya göre bunları ekleyebilir veya susturabilir.
+1795|Müzik kaydedildi: assets/sons/{0}.wav ({1} sn)
+1796|Bir müzik seç
+1797|Küçük veya büyük nesne
+1798|Sertlik
+1799|Yumuşak veya kuru darbe
+1800|Parlaklık
+1801|Boğuk veya net ses
+1802|Güç
+1803|Motor devri
+1804|Mesafe
+1805|Çok yakın veya uzakta
+1806|Daha pes veya daha tiz
+1807|Süre
+1808|Daha kısa veya daha uzun
+1809|Yerin yankısı
+1810|Oyun rastgele birini seçer: ses tekrarlanmaz
+1811|Bu ses için doğal
+1812|Beş başka kayıt
+1813|Doğal ayarlar
+1814|Bu kayıt
+1815|Beşi birden
+1816|Her sesin, gerçek bir stüdyodaki gibi beş farklı kaydı vardır. Bu sesler bilgisayarında hesaplanır: onlar senin.
+1817|Kayıt {0}
+1818|Ses kaydedildi: assets/sons/{0}.wav
+1819|Ses kaydedilemedi:
+1820|Beş kayıt assets/sons içine kaydedildi: {0} 1 – {1} 5
+1821|Kare
+1822|Testere dişi
+1823|Yuvarlak
+1824|Efekt kaydedildi: assets/sons/{0}.wav
+1825|Yok (kuru ses)
+1826|Küçük oda
+1827|Büyük salon
+1828|Mağara
+1829|Katedral
+1830|Açık hava
+1831|Sokak, binalar
+1832|Silahlar ve patlamalar
+1833|Uzak patlama
+1834|Tabanca atışı
+1835|Tüfek atışı
+1836|Otomatik tarama
+1837|Şarjör değiştirme
+1838|Kınından çıkan kılıç
+1839|Kılıç çarpışması
+1840|Atılan ok
+1841|Hızlı hareket (vuuş)
+1842|Yumruk
+1843|Darbeler
+1844|Ahşaba darbe
+1845|Metale darbe
+1846|Taşa darbe
+1847|Kırılan cam
+1848|Kırılan sandık
+1849|Suya dalış
+1850|Kaya düşmesi
+1851|çimende
+1852|çakılda
+1853|kumda
+1854|karda
+1855|çamurda
+1856|suda
+1857|ahşapta
+1858|taşta
+1859|metalde
+1860|Toprakta koşu (döngü)
+1861|Yağmur (döngü)
+1862|Doğa ve hava
+1863|Gök gürültüsü
+1864|Rüzgâr (döngü)
+1865|Deniz dalgaları (döngü)
+1866|Nehir (döngü)
+1867|Kamp ateşi (döngü)
+1868|Kuşlar (döngü)
+1869|Gece, cırcır böcekleri (döngü)
+1870|Araba motoru (döngü)
+1871|Makineler
+1872|Çalışan motor
+1873|Pervaneli uçak (döngü)
+1874|Jet motoru (döngü)
+1875|Helikopter (döngü)
+1876|Gıcırdayan kapı
+1877|Çarpan kapı
+1878|Düğme
+1879|Alarm (döngü)
+1880|Yumuşak tık
+1881|Onayla
+1882|Bildirim
+1883|Toplanan para
+1884|Başarı
+1885|Büyü
+1886|Büyü ve bilim kurgu
+1887|Işınlanma
+1888|Lazer atışı
+1889|Enerji kalkanı (döngü)
+1890|Bonus
+1891|Kükreme
+1892|Yaratıklar
+1893|Kalp atışı (döngü)
+1894|Hayalet nefesi
+1895|Bilinmeyen ses:
+1896|Destansı
+1897|Aksiyon, kovalamaca
+1898|Boss savaşı
+1899|armonik minör
+1900|Gizem
+1901|Sakin, keşif
+1902|Ortaçağ köyü
+1903|Duygu, hüzün
+1904|Oyun menüsü
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|minör pentatonik
+1909|Caz
+1910|Çöl, doğu
+1911|hicaz (doğu)
+1912|Savan, vurmalılar
+1913|Eski Japonya
+1914|Japon (in)
+1915|Retro 8 bit
+1916|Tema
+1917|Akorlar
+1918|Arpejler
+1919|Timpani
+1920|Ziller
+1921|Gong
+1922|Stüdyo
+1923|Konser salonu
+1924|Plaka (modern)
+1925|Diyaloglar
+1926|+ Replik
+1927|+ Koşul
+1928|+ Eylem / Görev
+1929|Replik kartı ekle
+1930|Koşul kartı ekle
+1931|Eylem veya görev kartı ekle
+1932|Geri al (Ctrl+Z)
+1933|Yinele (Ctrl+Y)
+1934|Uzaklaştır
+1935|Yakınlaştır
+1936|Yakınlaştırmayı %100'e döndür
+1937|Ortala
+1938|Tüm kartları ortala
+1939|Kartları otomatik düzenle
+1940|Dene
+1941|Oyunu başlatmadan diyaloğu dene
+1942|Kaydet (Ctrl+S)
+1943|Varsayılan bir diyalog oluştur
+1944|Arka planı sürükle: kaydır · Tekerlek: yakınlaştır · Noktayı sürükle: bağla · Çift tık: yeni replik
+1945|Düğüm
+1946|Görevler
+1947|Görevler ({0})
+1948|Görev günlüğü
+1949|Görev günlüğü (J)
+1950|Etkin görev yok.
+1951|Yeni görev
+1952|Görev güncellendi
+1953|Görev tamamlandı
+1954|Görev başarısız
+1955|Devam ▸
+1956|Replik
+1957|Koşul
+1958|Eylem / Görev
+1959|BAŞLANGIÇ
+1960|O zaman
+1961|Değilse
+1962|Sonraki
+1963|Anlatım
+1964|Boş metin…
+1965|Ayarlanmış etki yok
+1966|Boş koşul
+1967|Portre ayarlı
+1968|Ses ayarlı
+1969|Değişkenleri değiştirir
+1970|Bir görevi günceller
+1971|Koşullu seçenek
+1972|Düğüm girişi
+1973|Bu düğümü sil
+1974|Doğru dalını bağlamak için sürükle
+1975|Yanlış dalını bağlamak için sürükle
+1976|Sonraki düğüme bağlamak için sürükle
+1977|Bu seçeneği bağlamak için sürükle
+1978|Düzenlemek için bir karta tıkla veya üst çubuktan yeni bir kart ekle.
+1979|Bu kartı çoğalt
+1980|Bu kartı sil
+1981|Etkin başlangıç düğümü
+1982|Başlangıç yap
+1983|Karakter
+1984|Örn. Demirci (boş = anlatım)
+1985|Portre (isteğe bağlı)
+1986|Ses (isteğe bağlı)
+1987|Hız (krk./sn)
+1988|Saniyede karakter (0 = anında)
+1989|Sonraki (seçeneksiz)
+1990|— Diyaloğun sonu —
+1991|Oyuncunun seçenekleri ({0})
+1992|+ Ekle
+1993|Seçenek {0}
+1994|Aşağı taşı
+1995|Seçenek metni
+1996|Hedef düğüm
+1997|Gösterme koşulu
+1998|Kaynak
+1999|Değişken
+2000|Görev
+2001|İşleç
+2002|Değer
+2003|eşittir (==)
+2004|eşit değildir (!=)
+2005|büyüktür (>)
+2006|büyük veya eşit (>=)
+2007|küçüktür (<)
+2008|küçük veya eşit (<=)
+2009|var / doğru
+2010|boş / yanlış
+2011|Ayarla (=)
+2012|Ekle (+)
+2013|Çıkar (-)
+2014|Çarp (×)
+2015|Tersine çevir (!)
+2016|Sonuna ekle (.=)
+2017|+ Değişken etkisi
+2018|Bu etkiyi sil
+2019|Bu seçenekteki görev
+2020|Durum
+2021|Gösterilen başlık
+2022|İsteğe bağlı
+2023|Aşama / Hedef
+2024|Seçenek yok: replik “Sonraki” ile devam eder.
+2025|Düğüme girişteki etkiler
+2026|Görev güncellemesi (isteğe bağlı)
+2027|Doğruysa (O zaman)
+2028|Yanlışsa (Değilse)
+2029|Değişkenlere etkiler
+2030|Görev aşaması
+2031|Diyaloğun görevleri ({0})
+2032|Başlık
+2033|Kısa açıklama
+2034|Oyuncunun günlüğündeki başlıklarını yazmak için buraya görev ekle.
+2035|Bulunan değişkenler ({0})
+2036|Bu diyalogda değişken yok.
+2037|Denetim ({0})
+2038|Grafikte sorun bulunmadı.
+2039|Diyalog denemesi
+2040|Yeniden başlat
+2041|Denemeyi kapat
+2042|Diyalog bitti.
+2043|Yeniden oyna
+2044|Deneme değişkenleri
+2045|+ Değişken
+2046|Değişken yok.
+2047|Akış
+2048|Kaydedildi
+2049|Belleğe kaydedildi.
+2050|Kaydedilemedi.
+2051|Bu kimlik zaten var.
+2052|Diyalog dosyası okunamıyor.
+2053|Boş diyalog dosyası.
+2054|Okunamayan diyalog dosyası (geçersiz JSON).
+2055|Geçersiz diyalog yapısı.
+2056|Düğüm listesi yok veya geçersiz.
+2057|Diyalogda geçerli düğüm yok.
+2058|Yüklü diyalog yok.
+2059|Diyalogda sonsuz döngü bulundu.
+2060|Diyalogda hiç düğüm yok.
+2061|Başlangıç düğümü eksik.
+2062|Değişkeni ve görevi olmayan koşul.
+2063|Düğüm başlangıca bağlı değil.
+2064|(Rust'a yakın, yapay zekâ ile üretmek için önerilir),
+2065|{0} nesne silindi
+2066|{0} nesne seçildi
+2067|Hava durumu (Ortam > Doğa) dalgaları büyütür veya sakinleştirir. Plankton gece, suyun hareketlendiği yerde parlar. Gelgit, gerçekçi gökyüzünün saatini izler. Bloklar:
+2068|Mercek renk saçağı
+2069|Arazi 3D projede boyanır.
+2070|Açık sahnede arazi yok: add_object (kind terrain) ile oluştur.
+2071|Bilinmeyen fırça: {0}
+2072|“{0}” arazisi boyandı: {1} fırça darbesi, toplam {3} bitki.
+2073|Ara sahne kaydedildi
+2074|Ara sahnenin adı
+2075|Ara sahne oluşturuldu: {0}. Sahne görünümünü ayarla, sonra “Kamerayı buraya koy” (C).
+2076|Diyalog kaydedildi
+2077|Diyaloğun adı
+2078|Kroma2D, bilgisayar için MaxyEngine uygulamasında bulunur.
+2079|“{0}” Kroma2D'de açıldı
+2080|Ctrl + tık
+2081|2D blok
+2082|Sahne bloğu
+2083|Ağ bloğu
+2084|MaxyCode+ bloğu
+2085|Tık: seç · Ctrl + tık: ekle · Sağ tık: döndür · Sağ tık + WASD: hareket et · Tekerlek: yakınlaştır · W E R: araçlar
+2086|{0}Anahtar al
+2087|{0}Yapay zekâ yardımcısı bağla
+2088|MCP sunucusu durduruldu
+2089|{0}Oluştur ({1} kredini kullanır)
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|“{0}” oyununu güncelle ({1} oynanma)
+2097|Oyunumu güncelle
+2098|Çimende adımlar
+2099|Çakılda adımlar
+2100|Kumda adımlar
+2101|Karda adımlar
+2102|Çamurda adımlar
+2103|Suda adımlar
+2104|Ahşapta adımlar
+2105|Taşta adımlar
+2106|Metalde adımlar
+2107|Görev {0}
+2108|{0} var
+2109|{0} boş
+2110|{0} uyarı
+2111|{0} not
+2112|Görev {0}{1}
+2113|{0} (bulunamadı)
+2114|sürüyor
+2115|Demir bul
+2116|Kırık kılıç
+2117|Replik: {0}
+2118|Seçenek: {0}
+2119|Görev {0}: {1}{2}
+2120|Diyaloğun sonu.
+2121|Açılışta {0} düzeltme.
+2122|{0} Dosyanın üzerine yazılmadı.
+2123|{0} numaralı düğüm atlandı (geçersiz biçim).
+2124|{0} numaralı düğüm atlandı (kimlik yok).
+2125|Yinelenen kimlik atlandı: {0}
+2126|Başlangıç düğümü bulunamadı: {0}
+2127|{0} var olmayan bir düğümü gösteriyor ({1}).
+2128|“O zaman” dalı
+2129|“Değilse” dalı
+2130|Demircinin cevheri
+2131|Mağarada demir cevheri bul.
+2132|Demirci
+2133|Sana seve seve yardım ederim.
+2134|Mağarada demir ara
+2135|Bir kılıç al (10 para)
+2136|Daha sonra.
+2137|Harika! Cevheri bulur bulmaz bana gel.
+2138|İşte yeni kılıcın. Ona iyi bak!
+2139|Bu kılıç için 10 altın gerekiyor.
+2140|Demirhanede görüşmek üzere.
+2141|Akıcı
+2142|Doğrusal
+2143|Yavaş başlangıç
+2144|Yavaş bitiş
+2145|Kesme
+2146|Büyük başlık
+2147|Alt başlık
+2148|“{0}” bu sahnede yok.
+2149|Metnin
+2150|Projede ses yok. Bir dosya içe aktar veya Ses stüdyosunu aç.
+2151|Projede animasyon yok.
+2152|Açık ara sahne
+2153|(ara sahne yok)
+2154|Oynat veya durdur (Boşluk)
+2155|Sahne görünümünün konumunu imleç zamanına kaydeder (C)
+2156|Ara sahnenin kamerasından bak
+2157|Anahtarları birbirine ve ızgaraya yapıştır
+2158|Zaman çizelgesi yakınlaştırması
+2159|Dosya değiştirilmedi.
+2160|Açık ara sahne yok.
+2161|“Yeni”ye tıkla. Sonra Sahne görünümünü istediğin yere getir ve “Kamerayı buraya koy”a tıkla: her tık, imleç zamanına bir plan ekler.
+2162|Parçayı sustur veya aç
+2163|İmleç zamanına ekle (K)
+2164|Anahtar
+2165|Zaman (sn)
+2166|Değişmedi
+2167|Yalnız bir kez
+2168|Oyuncu sahneyi atlasa bile tüm betiklere gönderilir.
+2169|Sonrakine kadar
+2170|Parça
+2171|Baktığı yer
+2172|Yerleştirildiği gibi
+2173|Nişan yüksekliği
+2174|Oyuncu atlayabilir (Esc)
+2175|Oyun kontrollerini kilitle
+2176|Baştaki geçiş (sn)
+2177|Sondaki geçiş (sn)
+2178|Bir betikte:
+2179|Okunamayan ara sahne: dosya bozuk.
+2180|Okunamayan ara sahne: bu dosya bir ara sahne değil.
+2181|Bu ara sahne MaxyEngine'in daha yeni bir sürümünden geliyor.
+2182|Ara sahne bulunamadı: “{0}”.
+2183|“{0}” ara sahnesi: ses bulunamadı ({1}).
+2184|480 × 360 çerçevesine dön (0 veya F)
+2185|480 × 360 çerçevesi
+2186|{0} sütun {1} satır {2}
+2187|Tablet
+2188|Küçük güzel hava bulutları
+2189|Büyük kabarık bulutlar
+2190|Örslü fırtına bulutları
+2191|Koyun sürüsü gibi gökyüzü
+2192|Örtü (bulut denizi)
+2193|Yüksek ince tüller
+2194|Çakıl taşı (yuvarlak, denizin aşındırdığı)
+2195|Kırık kaya (keskin yüzler)
+2196|Uçurum bloğu (katmanlar)
+2197|Kıymık (yarım kaya)
+2198|Aksiyon-macera
+2199|Düzenle
+2200|Karşı ezgi
+2201|; kırık, daha açık renkli içini gösterir.
+2202|Kutup ışıkları gece, gökkuşağı ise güneş arkandayken ve yeterince alçaktayken görünür.
+2203|. Üstteki Oynat düğmesi oyunu başlatır.
+2204|. Öğenin adı, bloklarda onun kimliğidir.
+2205|. MaxyCode'da ilk blok çoğu zaman
+2206|Bir oyun değişkenini göstermek için {variable} yaz.
+2207|Araba
+2208|Çakıl taşı
+2209|. Onu değiştir, sonra değişiklikleri prefab'a uygula veya sahnedeki tüm kopyalarını güncelle.
+2210|kullanılamıyor
+2211|MB
+2212|Merhaba yolcu. {0} altının kaldı ve bir yardıma ihtiyacım var.

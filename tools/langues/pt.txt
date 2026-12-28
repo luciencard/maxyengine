@@ -1724,3 +1724,490 @@
 1723|Pular (Esc)
 1724|Adicionar à seleção
 1725|Diálogo
+1726|O desenho vai direto para a cena: ator animado, traje, blocos de mapa ou textura com relevo
+1727|Ilha grande: 1,2 km, com florestas, lagos e rio. Adicione um oceano (Objeto, 3D, Oceano) para o mar.
+1728|Árvores e arbustos crescem sozinhos conforme a inclinação, a altitude e a água. Zero: nenhum.
+1729|Mapa grande
+1730|{0}Editar no Kroma2D
+1731|Estilo desconhecido: {0}. Estilos: {1}.
+1732|Som desconhecido: {0}. Sons: {1}.
+1733|, loop perfeito
+1734|Objeto não encontrado: {0}
+1735|“{0}” aberto no Kroma2D com suas camadas
+1736|Atores e blocos de mapa vão em um projeto 2D. Em um projeto 3D, o desenho vira uma textura.
+1737|Uma textura vai em um projeto 3D.
+1738|Selecione primeiro o objeto 3D que receberá a textura (cubo, plano, esfera…).
+1739|Selecione primeiro o ator que receberá o traje.
+1740|“{0}” aplicado em “{1}”{2}
+1741|, com seu relevo
+1742|Traje “{0}” adicionado a “{1}”
+1743|{0} blocos em “{1}”
+1744|Blocos de {0} pixels em “{1}”
+1745|“{0}” atualizado: {1} imagem{2}
+1746|Ator animado “{0}”: {1} imagens
+1747|Ator “{0}” criado
+1748|Textura de “{0}”, com seu relevo
+1749|Selecione um objeto 3D na hierarquia: o desenho será a textura dele
+1750|Ator, com toda a sua animação
+1751|Mais um traje para “{0}”
+1752|Blocos de “{0}”
+1753|© 2026 Haydar, todos os direitos reservados. O motor é gratuito e seus jogos são seus: você pode publicá-los e vendê-los.
+1754|Água, nuvens, céu, terrenos, árvores, grama e flores: licença MIT.
+1755|Caixa de música
+1756|Alaúde
+1757|Percussão de orquestra
+1758|Efeitos sonoros ({0})
+1759|Efeitos retrô
+1760|Espaço
+1761|Silenciar esta faixa
+1762|Ouvir só esta faixa
+1763|Esquerda, direita
+1764|Acordes, tema, contracanto, baixo e bateria
+1765|Recompõe só a faixa escolhida
+1766|Formato do arquivo
+1767|Duração
+1768|Refazer a faixa
+1769|Faixas
+1770|Música
+1771|Lugar
+1772|Compasso
+1773|Swing
+1774|Clique: adicionar uma nota, arrastar para alongar ou mover. Clique direito: apagar. Ctrl + roda: zoom. Espaço: tocar. Ctrl + Z: desfazer.
+1775|4 compassos
+1776|8 compassos
+1777|16 compassos
+1778|32 compassos
+1779|48 compassos
+1780|Reverberação
+1781|Eco
+1782|Graves
+1783|Agudos
+1784|4 tempos
+1785|3 tempos
+1786|WAV, loop perfeito
+1787|WAV com final natural
+1788|WAV 24 bits
+1789|Um arquivo por faixa
+1790|Partitura MIDI
+1791|Esta faixa foi adicionada à mão: escolha uma faixa criada por “Compor”.
+1792|Partitura salva: assets/sons/{0}.mid
+1793|Faixa {0} de {1}…
+1794|{0} faixas salvas em assets/sons/{1}. Mesma duração: o jogo pode adicioná-las ou silenciá-las conforme a ação.
+1795|Música salva: assets/sons/{0}.wav ({1} s)
+1796|Escolha uma música
+1797|Objeto pequeno ou grande
+1798|Dureza
+1799|Choque macio ou seco
+1800|Brilho
+1801|Som abafado ou claro
+1802|Potência
+1803|Rotação de um motor
+1804|Distância
+1805|Bem perto ou ao longe
+1806|Mais grave ou mais agudo
+1807|Duração
+1808|Mais curto ou mais longo
+1809|Eco do lugar
+1810|O jogo escolhe uma ao acaso: o som não se repete
+1811|Natural para este som
+1812|Outras cinco versões
+1813|Ajustes naturais
+1814|Esta versão
+1815|As cinco
+1816|Cada som existe em cinco versões diferentes, como em um estúdio de verdade. Esses sons são calculados no seu computador: são seus.
+1817|Versão {0}
+1818|Som salvo: assets/sons/{0}.wav
+1819|Não foi possível salvar o som:
+1820|Cinco versões salvas em assets/sons: {0} 1 a {1} 5
+1821|Quadrada
+1822|Dente de serra
+1823|Redonda
+1824|Efeito salvo: assets/sons/{0}.wav
+1825|Nenhum (som seco)
+1826|Sala pequena
+1827|Salão grande
+1828|Caverna
+1829|Catedral
+1830|Ar livre
+1831|Rua, prédios
+1832|Armas e explosões
+1833|Explosão distante
+1834|Tiro de pistola
+1835|Tiro de fuzil
+1836|Rajada automática
+1837|Recarga
+1838|Espada desembainhada
+1839|Choque de lâminas
+1840|Flecha disparada
+1841|Movimento rápido (whoosh)
+1842|Soco
+1843|Impactos
+1844|Impacto na madeira
+1845|Impacto no metal
+1846|Impacto na pedra
+1847|Vidro quebrado
+1848|Caixa quebrando
+1849|Mergulho na água
+1850|Desmoronamento
+1851|na grama
+1852|no cascalho
+1853|na areia
+1854|na neve
+1855|na lama
+1856|na água
+1857|na madeira
+1858|na pedra
+1859|no metal
+1860|Corrida na terra (loop)
+1861|Chuva (loop)
+1862|Natureza e clima
+1863|Trovão
+1864|Vento (loop)
+1865|Ondas do mar (loop)
+1866|Rio (loop)
+1867|Fogueira (loop)
+1868|Pássaros (loop)
+1869|Noite, grilos (loop)
+1870|Motor de carro (loop)
+1871|Máquinas
+1872|Motor dando partida
+1873|Avião a hélice (loop)
+1874|Reator de avião (loop)
+1875|Helicóptero (loop)
+1876|Porta rangendo
+1877|Porta batendo
+1878|Interruptor
+1879|Alarme (loop)
+1880|Clique suave
+1881|Confirmar
+1882|Notificação
+1883|Moeda coletada
+1884|Sucesso
+1885|Feitiço
+1886|Magia e ficção científica
+1887|Teletransporte
+1888|Tiro de laser
+1889|Escudo de energia (loop)
+1890|Bônus
+1891|Rugido
+1892|Criaturas
+1893|Batimento cardíaco (loop)
+1894|Sopro de fantasma
+1895|Som desconhecido:
+1896|Épico
+1897|Ação, perseguição
+1898|Luta contra o chefe
+1899|menor harmônica
+1900|Mistério
+1901|Calma, exploração
+1902|Vila medieval
+1903|Emoção, tristeza
+1904|Menu do jogo
+1905|Electro
+1906|Synthwave
+1907|Rock
+1908|pentatônica menor
+1909|Jazz
+1910|Deserto, oriental
+1911|hijaz (oriental)
+1912|Savana, percussão
+1913|Japão antigo
+1914|japonesa (in)
+1915|Retrô 8 bits
+1916|Tema
+1917|Acordes
+1918|Arpejos
+1919|Tímpano
+1920|Pratos
+1921|Gongo
+1922|Estúdio
+1923|Sala de concerto
+1924|Placa (moderna)
+1925|Diálogos
+1926|+ Fala
+1927|+ Condição
+1928|+ Ação / Missão
+1929|Adicionar um cartão de fala
+1930|Adicionar um cartão de condição
+1931|Adicionar um cartão de ação ou de missão
+1932|Desfazer (Ctrl+Z)
+1933|Refazer (Ctrl+Y)
+1934|Diminuir zoom
+1935|Aumentar zoom
+1936|Redefinir o zoom para 100 %
+1937|Centralizar
+1938|Centralizar todos os cartões
+1939|Organizar os cartões automaticamente
+1940|Testar
+1941|Testar o diálogo sem iniciar o jogo
+1942|Salvar (Ctrl+S)
+1943|Criar um diálogo padrão
+1944|Arrastar o fundo: mover · Roda: zoom · Arrastar um ponto: ligar · Clique duplo: nova fala
+1945|Nó
+1946|Missões
+1947|Missões ({0})
+1948|Diário de missões
+1949|Diário de missões (J)
+1950|Nenhuma missão ativa.
+1951|Nova missão
+1952|Missão atualizada
+1953|Missão concluída
+1954|Missão fracassada
+1955|Continuar ▸
+1956|Fala
+1957|Condição
+1958|Ação / Missão
+1959|INÍCIO
+1960|Então
+1961|Senão
+1962|Seguinte
+1963|Narração
+1964|Texto vazio…
+1965|Nenhum efeito configurado
+1966|Condição vazia
+1967|Retrato definido
+1968|Som definido
+1969|Altera variáveis
+1970|Atualiza uma missão
+1971|Escolha condicional
+1972|Entrada do nó
+1973|Excluir este nó
+1974|Arraste para ligar o ramo verdadeiro
+1975|Arraste para ligar o ramo falso
+1976|Arraste para ligar ao próximo nó
+1977|Arraste para ligar esta escolha
+1978|Clique em um cartão para editá-lo ou adicione um novo pela barra superior.
+1979|Duplicar este cartão
+1980|Excluir este cartão
+1981|Nó inicial ativo
+1982|Definir como início
+1983|Personagem
+1984|Ex.: Ferreiro (vazio = narração)
+1985|Retrato (opcional)
+1986|Som (opcional)
+1987|Velocidade (car./s)
+1988|Caracteres por segundo (0 = instantâneo)
+1989|Seguinte (sem escolhas)
+1990|— Fim do diálogo —
+1991|Escolhas do jogador ({0})
+1992|+ Adicionar
+1993|Escolha {0}
+1994|Descer
+1995|Texto da escolha
+1996|Para o nó
+1997|Condição de exibição
+1998|Origem
+1999|Variável
+2000|Missão
+2001|Operador
+2002|Valor
+2003|é igual a (==)
+2004|é diferente de (!=)
+2005|maior que (>)
+2006|maior ou igual (>=)
+2007|menor que (<)
+2008|menor ou igual (<=)
+2009|existe / verdadeiro
+2010|vazio / falso
+2011|Definir (=)
+2012|Somar (+)
+2013|Subtrair (-)
+2014|Multiplicar (×)
+2015|Inverter (!)
+2016|Juntar (.=)
+2017|+ Efeito em variável
+2018|Excluir este efeito
+2019|Missão nesta escolha
+2020|Estado
+2021|Título exibido
+2022|Opcional
+2023|Etapa / Objetivo
+2024|Sem escolhas: a fala continua para “Seguinte”.
+2025|Efeitos ao entrar no nó
+2026|Atualização de missão (opcional)
+2027|Se verdadeiro (Então)
+2028|Se falso (Senão)
+2029|Efeitos nas variáveis
+2030|Etapa da missão
+2031|Missões do diálogo ({0})
+2032|Título
+2033|Descrição curta
+2034|Adicione missões aqui para definir o título delas no diário do jogador.
+2035|Variáveis detectadas ({0})
+2036|Nenhuma variável usada neste diálogo.
+2037|Verificação ({0})
+2038|Nenhum problema detectado no grafo.
+2039|Teste do diálogo
+2040|Reiniciar
+2041|Fechar o teste
+2042|Diálogo concluído.
+2043|Repetir
+2044|Variáveis de teste
+2045|+ Variável
+2046|Nenhuma variável.
+2047|Andamento
+2048|Salvo
+2049|Salvo na memória.
+2050|Falha ao salvar.
+2051|Este identificador já existe.
+2052|Não foi possível ler o arquivo de diálogo.
+2053|Arquivo de diálogo vazio.
+2054|Arquivo de diálogo ilegível (JSON inválido).
+2055|Estrutura de diálogo inválida.
+2056|Lista de nós ausente ou inválida.
+2057|Nenhum nó válido no diálogo.
+2058|Nenhum diálogo carregado.
+2059|Loop infinito detectado no diálogo.
+2060|O diálogo não contém nenhum nó.
+2061|Falta o nó inicial.
+2062|Condição sem variável nem missão.
+2063|Nó não ligado a partir do início.
+2064|(parecido com Rust, recomendado para criar com uma IA),
+2065|{0} objetos excluídos
+2066|{0} objetos selecionados
+2067|O clima (Ambiente > Natureza) aumenta ou acalma as ondas. O plâncton brilha à noite onde a água é agitada. A maré segue a hora do céu realista. Blocos:
+2068|Franja da lente
+2069|O terreno é pintado em um projeto 3D.
+2070|Não há terreno na cena aberta: crie um com add_object (kind terrain).
+2071|Pincel desconhecido: {0}
+2072|Terreno “{0}” pintado: {1} traço{2}, {3} plantas no total.
+2073|Cinemática salva
+2074|Nome da cinemática
+2075|Cinemática criada: {0}. Posicione a visão Cena e depois “Colocar a câmera aqui” (C).
+2076|Diálogo salvo
+2077|Nome do diálogo
+2078|O Kroma2D está disponível no aplicativo MaxyEngine para computador.
+2079|“{0}” aberto no Kroma2D
+2080|Ctrl + clique
+2081|Bloco 2D
+2082|Bloco de cena
+2083|Bloco de rede
+2084|Bloco MaxyCode+
+2085|Clique: selecionar · Ctrl + clique: adicionar · Clique direito: girar · Clique direito + WASD: mover · Roda: zoom · W E R: ferramentas
+2086|{0}Obter uma chave
+2087|{0}Conectar um assistente de IA
+2088|Servidor MCP parado
+2089|{0}Criar (usa seus créditos {1})
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|Atualizar “{0}” ({1} partidas)
+2097|Atualizar meu jogo
+2098|Passos na grama
+2099|Passos no cascalho
+2100|Passos na areia
+2101|Passos na neve
+2102|Passos na lama
+2103|Passos na água
+2104|Passos na madeira
+2105|Passos na pedra
+2106|Passos no metal
+2107|Missão {0}
+2108|{0} existe
+2109|{0} está vazio
+2110|{0} aviso{1}
+2111|{0} nota{1}
+2112|Missão {0}{1}
+2113|{0} (não encontrado)
+2114|em andamento
+2115|Encontrar ferro
+2116|A espada quebrada
+2117|Fala: {0}
+2118|Escolha: {0}
+2119|Missão {0}: {1}{2}
+2120|Fim do diálogo.
+2121|{0} ajuste(s) ao abrir.
+2122|{0} O arquivo não foi sobrescrito.
+2123|Nó nº {0} ignorado (formato inválido).
+2124|Nó nº {0} ignorado (sem identificador).
+2125|Identificador duplicado ignorado: {0}
+2126|Nó inicial não encontrado: {0}
+2127|{0} aponta para um nó inexistente ({1}).
+2128|Ramo “Então”
+2129|Ramo “Senão”
+2130|O minério do ferreiro
+2131|Encontrar minério de ferro na caverna.
+2132|Ferreiro
+2133|Será um prazer ajudar você.
+2134|Procurar ferro na caverna
+2135|Comprar uma lâmina (10 moedas)
+2136|Mais tarde.
+2137|Perfeito! Volte assim que encontrar o minério.
+2138|Aqui está sua nova lâmina. Cuide bem dela!
+2139|Você precisa de 10 moedas de ouro para esta lâmina.
+2140|Até breve na forja.
+2141|Suave
+2142|Linear
+2143|Início lento
+2144|Chegada lenta
+2145|Corte
+2146|Título grande
+2147|Subtítulo
+2148|“{0}” não está nesta cena.
+2149|Seu texto
+2150|Nenhum som no projeto. Importe um arquivo ou abra o Estúdio de som.
+2151|Nenhuma animação no projeto.
+2152|Cinemática aberta
+2153|(nenhuma cinemática)
+2154|Tocar ou parar (Espaço)
+2155|Grava a posição da visão Cena no tempo do cursor (C)
+2156|Olhar pela câmera da cinemática
+2157|Encaixar as chaves entre si e na grade
+2158|Zoom da linha do tempo
+2159|O arquivo não foi modificado.
+2160|Nenhuma cinemática aberta.
+2161|Clique em “Nova”. Depois posicione a visão Cena onde quiser e clique em “Colocar a câmera aqui”: cada clique adiciona um plano no tempo do cursor.
+2162|Silenciar ou reativar a faixa
+2163|Adicionar no tempo do cursor (K)
+2164|Chave
+2165|Tempo (s)
+2166|Sem alteração
+2167|Uma só vez
+2168|Enviado a todos os scripts, mesmo se o jogador pular a cena.
+2169|Até a próxima
+2170|Faixa
+2171|Olha para
+2172|Como posicionada
+2173|Altura da mira
+2174|O jogador pode pular (Esc)
+2175|Bloquear os controles do jogo
+2176|Transição no início (s)
+2177|Transição no fim (s)
+2178|Em um script:
+2179|Cinemática ilegível: o arquivo está danificado.
+2180|Cinemática ilegível: este arquivo não é uma cinemática.
+2181|Esta cinemática vem de uma versão mais recente do MaxyEngine.
+2182|Cinemática não encontrada: “{0}”.
+2183|Cinemática “{0}”: som não encontrado ({1}).
+2184|Voltar ao quadro 480 × 360 (0 ou F)
+2185|Quadro 480 × 360
+2186|{0} col {1} linha {2}
+2187|Tablet
+2188|Pequenas nuvens de tempo bom
+2189|Grandes nuvens volumosas
+2190|Nuvens de tempestade com bigorna
+2191|Céu encarneirado
+2192|Camada (mar de nuvens)
+2193|Véus de altitude
+2194|Seixo (redondo, gasto pelo mar)
+2195|Rocha quebrada (faces nítidas)
+2196|Bloco de penhasco (camadas)
+2197|Lasca (metade de uma rocha)
+2198|Ação e aventura
+2199|Organizar
+2200|Contracanto
+2201|; a quebra mostra o interior, mais claro.
+2202|A aurora aparece à noite; o arco-íris, de costas para o sol quando ele está baixo o bastante.
+2203|. O botão Reproduzir no alto inicia o jogo.
+2204|. O nome do elemento serve de identificador nos blocos.
+2205|. Em MaxyCode, o primeiro bloco costuma ser
+2206|Escreva {variable} para mostrar uma variável do jogo.
+2207|Carro
+2208|Seixo
+2209|. Edite-a e depois aplique as alterações ao prefab, ou atualize todas as suas instâncias na cena.
+2210|indisponível
+2211|MB
+2212|Olá, viajante. Restam-te {0} moedas e preciso de uma ajuda.

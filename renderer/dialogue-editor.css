@@ -297,3 +297,6 @@
 .dlg-try-log div { padding: 3px 5px; border-radius: 3px; background: #18191d; color: var(--text-2); word-break: break-word; }
 .dlg-try-log div.err { background: #2c1b1c; color: #f4aca9; }
 .dlg-try-log div.ok { color: #a7dca9; }
+
+/* Arabe, hébreu… : chaque texte suit le sens de sa langue */
+.dlg-ntext, .dlg-nspeaker-name, .dlg-textarea, .dlg-input, .dlg-olbl { unicode-bidi: plaintext; text-align: start; }

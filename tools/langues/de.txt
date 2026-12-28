@@ -1724,3 +1724,490 @@
 1723|Überspringen (Esc)
 1724|Zur Auswahl hinzufügen
 1725|Dialog
+1726|Die Zeichnung landet direkt in der Szene: animierte Figur, Kostüm, Kacheln oder Textur mit Relief
+1727|Große Insel: 1,2 km, mit Wäldern, Seen und einem Fluss. Füge für das Meer einen Ozean hinzu (Objekt, 3D, Ozean).
+1728|Bäume und Büsche wachsen je nach Neigung, Höhe und Wasser von selbst. Null: keine.
+1729|Große Karte
+1730|{0}In Kroma2D bearbeiten
+1731|Unbekannter Stil: {0}. Stile: {1}.
+1732|Unbekannter Klang: {0}. Klänge: {1}.
+1733|, perfekte Schleife
+1734|Objekt nicht gefunden: {0}
+1735|„{0}“ mit seinen Ebenen in Kroma2D geöffnet
+1736|Figuren und Kacheln gehören in ein 2D-Projekt. In einem 3D-Projekt wird die Zeichnung zur Textur.
+1737|Eine Textur gehört in ein 3D-Projekt.
+1738|Wähle zuerst das 3D-Objekt, das die Textur bekommt (Würfel, Ebene, Kugel…).
+1739|Wähle zuerst die Figur, die das Kostüm bekommt.
+1740|„{0}“ auf „{1}“ angewendet{2}
+1741|, mit seinem Relief
+1742|Kostüm „{0}“ zu „{1}“ hinzugefügt
+1743|{0} Kacheln in „{1}“
+1744|Kacheln mit {0} Pixeln in „{1}“
+1745|„{0}“ aktualisiert: {1} Bild(er)
+1746|Animierte Figur „{0}“: {1} Bilder
+1747|Figur „{0}“ erstellt
+1748|Textur für „{0}“, mit ihrem Relief
+1749|Wähle ein 3D-Objekt in der Hierarchie: Die Zeichnung wird seine Textur
+1750|Figur mit ihrer ganzen Animation
+1751|Ein weiteres Kostüm für „{0}“
+1752|Kacheln für „{0}“
+1753|© 2026 Haydar, alle Rechte vorbehalten. Die Engine ist kostenlos und deine Spiele gehören dir: Du darfst sie veröffentlichen und verkaufen.
+1754|Wasser, Wolken, Himmel, Gelände, Bäume, Gras und Blumen: MIT-Lizenz.
+1755|Spieluhr
+1756|Laute
+1757|Orchesterschlagwerk
+1758|Soundeffekte ({0})
+1759|Retro-Effekte
+1760|Leertaste
+1761|Diese Spur stummschalten
+1762|Nur diese Spur hören
+1763|Links, rechts
+1764|Akkorde, Thema, Gegenmelodie, Bass und Schlagzeug
+1765|Komponiert nur die gewählte Spur neu
+1766|Dateiformat
+1767|Länge
+1768|Spur neu machen
+1769|Spuren
+1770|Stück
+1771|Ort
+1772|Taktart
+1773|Swing
+1774|Klick: Note hinzufügen, ziehen zum Verlängern oder Verschieben. Rechtsklick: löschen. Strg + Rad: Zoom. Leertaste: Wiedergabe. Strg + Z: rückgängig.
+1775|4 Takte
+1776|8 Takte
+1777|16 Takte
+1778|32 Takte
+1779|48 Takte
+1780|Hall
+1781|Echo
+1782|Bässe
+1783|Höhen
+1784|4 Schläge
+1785|3 Schläge
+1786|WAV, perfekte Schleife
+1787|WAV mit natürlichem Ende
+1788|WAV mit 24 Bit
+1789|Eine Datei pro Spur
+1790|MIDI-Partitur
+1791|Diese Spur wurde von Hand hinzugefügt: Wähle eine mit „Komponieren“ erstellte Spur.
+1792|Partitur gespeichert: assets/sons/{0}.mid
+1793|Spur {0} von {1}…
+1794|{0} Spuren in assets/sons/{1} gespeichert. Gleiche Dauer: Das Spiel kann sie je nach Handlung zuschalten oder stummschalten.
+1795|Musik gespeichert: assets/sons/{0}.wav ({1} s)
+1796|Wähle eine Musik
+1797|Kleines oder großes Objekt
+1798|Härte
+1799|Weicher oder harter Aufprall
+1800|Helligkeit
+1801|Dumpfer oder heller Klang
+1802|Kraft
+1803|Drehzahl eines Motors
+1804|Entfernung
+1805|Ganz nah oder in der Ferne
+1806|Tiefer oder höher
+1807|Dauer
+1808|Kürzer oder länger
+1809|Echo des Ortes
+1810|Das Spiel wählt zufällig eine aus: Der Klang wiederholt sich nicht
+1811|Natürlich für diesen Klang
+1812|Fünf andere Aufnahmen
+1813|Natürliche Einstellungen
+1814|Diese Aufnahme
+1815|Alle fünf
+1816|Jeder Klang hat fünf verschiedene Aufnahmen, wie in einem echten Studio. Diese Klänge werden auf deinem Computer berechnet: Sie gehören dir.
+1817|Aufnahme {0}
+1818|Klang gespeichert: assets/sons/{0}.wav
+1819|Der Klang konnte nicht gespeichert werden:
+1820|Fünf Aufnahmen in assets/sons gespeichert: {0} 1 bis {1} 5
+1821|Rechteck
+1822|Sägezahn
+1823|Rund
+1824|Effekt gespeichert: assets/sons/{0}.wav
+1825|Keiner (trockener Klang)
+1826|Kleiner Raum
+1827|Großer Saal
+1828|Höhle
+1829|Kathedrale
+1830|Im Freien
+1831|Straße, Gebäude
+1832|Waffen und Explosionen
+1833|Ferne Explosion
+1834|Pistolenschuss
+1835|Gewehrschuss
+1836|Automatischer Feuerstoß
+1837|Nachladen
+1838|Gezogenes Schwert
+1839|Klingenschlag
+1840|Abgeschossener Pfeil
+1841|Schnelle Bewegung (Whoosh)
+1842|Faustschlag
+1843|Aufprälle
+1844|Aufprall auf Holz
+1845|Aufprall auf Metall
+1846|Aufprall auf Stein
+1847|Zerbrochenes Glas
+1848|Zerbrechende Kiste
+1849|Sprung ins Wasser
+1850|Steinschlag
+1851|im Gras
+1852|auf Kies
+1853|auf Sand
+1854|im Schnee
+1855|im Schlamm
+1856|im Wasser
+1857|auf Holz
+1858|auf Stein
+1859|auf Metall
+1860|Laufen auf Erde (Schleife)
+1861|Regen (Schleife)
+1862|Natur und Wetter
+1863|Donnerschlag
+1864|Wind (Schleife)
+1865|Meereswellen (Schleife)
+1866|Fluss (Schleife)
+1867|Lagerfeuer (Schleife)
+1868|Vögel (Schleife)
+1869|Nacht, Grillen (Schleife)
+1870|Automotor (Schleife)
+1871|Maschinen
+1872|Startender Motor
+1873|Propellerflugzeug (Schleife)
+1874|Düsentriebwerk (Schleife)
+1875|Hubschrauber (Schleife)
+1876|Knarrende Tür
+1877|Zuschlagende Tür
+1878|Schalter
+1879|Alarm (Schleife)
+1880|Sanfter Klick
+1881|Bestätigen
+1882|Benachrichtigung
+1883|Eingesammelte Münze
+1884|Erfolg
+1885|Zauberspruch
+1886|Magie und Science-Fiction
+1887|Teleportation
+1888|Laserschuss
+1889|Energieschild (Schleife)
+1890|Bonus
+1891|Gebrüll
+1892|Kreaturen
+1893|Herzschlag (Schleife)
+1894|Geisterhauch
+1895|Unbekannter Klang:
+1896|Episch
+1897|Action, Verfolgung
+1898|Bosskampf
+1899|harmonisch Moll
+1900|Rätselhaft
+1901|Ruhe, Erkundung
+1902|Mittelalterliches Dorf
+1903|Gefühl, Trauer
+1904|Spielmenü
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|Moll-Pentatonik
+1909|Jazz
+1910|Wüste, orientalisch
+1911|Hijaz (orientalisch)
+1912|Savanne, Trommeln
+1913|Altes Japan
+1914|japanisch (In)
+1915|Retro 8 Bit
+1916|Thema
+1917|Akkorde
+1918|Arpeggien
+1919|Pauke
+1920|Becken
+1921|Gong
+1922|Studio
+1923|Konzertsaal
+1924|Platte (modern)
+1925|Dialoge
+1926|+ Dialogzeile
+1927|+ Bedingung
+1928|+ Aktion / Quest
+1929|Eine Dialogkarte hinzufügen
+1930|Eine Bedingungskarte hinzufügen
+1931|Eine Aktions- oder Questkarte hinzufügen
+1932|Rückgängig (Strg+Z)
+1933|Wiederholen (Strg+Y)
+1934|Verkleinern
+1935|Vergrößern
+1936|Zoom auf 100 % zurücksetzen
+1937|Zentrieren
+1938|Alle Karten zentrieren
+1939|Karten automatisch anordnen
+1940|Testen
+1941|Den Dialog testen, ohne das Spiel zu starten
+1942|Speichern (Strg+S)
+1943|Einen Standarddialog erstellen
+1944|Hintergrund ziehen: verschieben · Rad: Zoom · Punkt ziehen: verbinden · Doppelklick: neue Dialogzeile
+1945|Knoten
+1946|Quests
+1947|Quests ({0})
+1948|Questtagebuch
+1949|Questtagebuch (J)
+1950|Keine aktive Quest.
+1951|Neue Quest
+1952|Quest aktualisiert
+1953|Quest abgeschlossen
+1954|Quest gescheitert
+1955|Weiter ▸
+1956|Dialogzeile
+1957|Bedingung
+1958|Aktion / Quest
+1959|START
+1960|Dann
+1961|Sonst
+1962|Weiter
+1963|Erzähler
+1964|Leerer Text…
+1965|Kein Effekt eingestellt
+1966|Leere Bedingung
+1967|Porträt festgelegt
+1968|Klang festgelegt
+1969|Ändert Variablen
+1970|Aktualisiert eine Quest
+1971|Bedingte Auswahl
+1972|Knoteneingang
+1973|Diesen Knoten löschen
+1974|Ziehen, um den Wahr-Zweig zu verbinden
+1975|Ziehen, um den Falsch-Zweig zu verbinden
+1976|Ziehen, um mit dem nächsten Knoten zu verbinden
+1977|Ziehen, um diese Auswahl zu verbinden
+1978|Klicke auf eine Karte, um sie zu bearbeiten, oder füge oben in der Leiste eine neue hinzu.
+1979|Diese Karte duplizieren
+1980|Diese Karte löschen
+1981|Aktiver Startknoten
+1982|Als Start festlegen
+1983|Charakter
+1984|Z. B. Schmied (leer = Erzähler)
+1985|Porträt (optional)
+1986|Klang (optional)
+1987|Tempo (Zeichen/s)
+1988|Zeichen pro Sekunde (0 = sofort)
+1989|Weiter (ohne Auswahl)
+1990|— Ende des Dialogs —
+1991|Auswahl des Spielers ({0})
+1992|+ Hinzufügen
+1993|Auswahl {0}
+1994|Nach unten
+1995|Text der Auswahl
+1996|Zum Knoten
+1997|Anzeigebedingung
+1998|Quelle
+1999|Variable
+2000|Quest
+2001|Operator
+2002|Wert
+2003|ist gleich (==)
+2004|ist ungleich (!=)
+2005|größer als (>)
+2006|größer oder gleich (>=)
+2007|kleiner als (<)
+2008|kleiner oder gleich (<=)
+2009|existiert / wahr
+2010|leer / falsch
+2011|Setzen (=)
+2012|Addieren (+)
+2013|Abziehen (-)
+2014|Multiplizieren (×)
+2015|Umkehren (!)
+2016|Anhängen (.=)
+2017|+ Variableneffekt
+2018|Diesen Effekt löschen
+2019|Quest bei dieser Auswahl
+2020|Zustand
+2021|Angezeigter Titel
+2022|Optional
+2023|Etappe / Ziel
+2024|Keine Auswahl: Die Dialogzeile geht zu „Weiter“.
+2025|Effekte beim Betreten des Knotens
+2026|Quest-Aktualisierung (optional)
+2027|Wenn wahr (Dann)
+2028|Wenn falsch (Sonst)
+2029|Effekte auf Variablen
+2030|Questetappe
+2031|Quests des Dialogs ({0})
+2032|Titel
+2033|Kurze Beschreibung
+2034|Füge hier Quests hinzu, um ihren Titel im Tagebuch des Spielers festzulegen.
+2035|Erkannte Variablen ({0})
+2036|Keine Variable in diesem Dialog.
+2037|Prüfung ({0})
+2038|Keine Probleme im Graphen gefunden.
+2039|Dialogtest
+2040|Neu starten
+2041|Test schließen
+2042|Dialog beendet.
+2043|Nochmal
+2044|Testvariablen
+2045|+ Variable
+2046|Keine Variablen.
+2047|Ablauf
+2048|Gespeichert
+2049|Im Speicher abgelegt.
+2050|Speichern fehlgeschlagen.
+2051|Diese Kennung existiert bereits.
+2052|Die Dialogdatei kann nicht gelesen werden.
+2053|Leere Dialogdatei.
+2054|Unlesbare Dialogdatei (ungültiges JSON).
+2055|Ungültige Dialogstruktur.
+2056|Knotenliste fehlt oder ist ungültig.
+2057|Kein gültiger Knoten im Dialog.
+2058|Kein Dialog geladen.
+2059|Endlosschleife im Dialog gefunden.
+2060|Der Dialog enthält keinen Knoten.
+2061|Der Startknoten fehlt.
+2062|Bedingung ohne Variable und ohne Quest.
+2063|Knoten vom Start aus nicht erreichbar.
+2064|(ähnlich wie Rust, empfohlen zum Erstellen mit einer KI),
+2065|{0} Objekte gelöscht
+2066|{0} Objekte ausgewählt
+2067|Das Wetter (Umgebung > Natur) vergrößert oder beruhigt die Wellen. Plankton leuchtet nachts, wo das Wasser bewegt wird. Die Gezeiten folgen der Uhrzeit des realistischen Himmels. Blöcke:
+2068|Farbsaum des Objektivs
+2069|Gelände wird in einem 3D-Projekt gemalt.
+2070|Kein Gelände in der geöffneten Szene: Erstelle es mit add_object (kind terrain).
+2071|Unbekannter Pinsel: {0}
+2072|Gelände „{0}“ bemalt: {1} Strich(e), {3} Pflanzen insgesamt.
+2073|Filmsequenz gespeichert
+2074|Name der Filmsequenz
+2075|Filmsequenz erstellt: {0}. Richte die Szenenansicht aus, dann „Kamera hier setzen“ (C).
+2076|Dialog gespeichert
+2077|Name des Dialogs
+2078|Kroma2D ist in der MaxyEngine-App für Computer verfügbar.
+2079|„{0}“ in Kroma2D geöffnet
+2080|Strg + Klick
+2081|2D-Block
+2082|Szenenblock
+2083|Netzwerkblock
+2084|MaxyCode+-Block
+2085|Klick: auswählen · Strg + Klick: hinzufügen · Rechtsklick: drehen · Rechtsklick + WASD: bewegen · Rad: Zoom · W E R: Werkzeuge
+2086|{0}Schlüssel holen
+2087|{0}KI-Assistenten verbinden
+2088|MCP-Server gestoppt
+2089|{0}Erstellen (verbraucht dein {1}-Guthaben)
+2090|Alt+Einfg
+2091|Umschalt+F6
+2092|Strg+Umschalt+N
+2093|Strg+Umschalt+S
+2094|Umschalt Umschalt
+2095|Umschalt+F10
+2096|„{0}“ aktualisieren ({1} Spiele)
+2097|Mein Spiel aktualisieren
+2098|Schritte im Gras
+2099|Schritte auf Kies
+2100|Schritte auf Sand
+2101|Schritte im Schnee
+2102|Schritte im Schlamm
+2103|Schritte im Wasser
+2104|Schritte auf Holz
+2105|Schritte auf Stein
+2106|Schritte auf Metall
+2107|Quest {0}
+2108|{0} existiert
+2109|{0} ist leer
+2110|{0} Warnung(en)
+2111|{0} Hinweis(e)
+2112|Quest {0}{1}
+2113|{0} (nicht gefunden)
+2114|läuft
+2115|Eisen finden
+2116|Das zerbrochene Schwert
+2117|Dialogzeile: {0}
+2118|Auswahl: {0}
+2119|Quest {0}: {1}{2}
+2120|Ende des Dialogs.
+2121|{0} Anpassung(en) beim Öffnen.
+2122|{0} Die Datei wurde nicht überschrieben.
+2123|Knoten Nr. {0} übersprungen (ungültiges Format).
+2124|Knoten Nr. {0} übersprungen (Kennung fehlt).
+2125|Doppelte Kennung übersprungen: {0}
+2126|Startknoten nicht gefunden: {0}
+2127|{0} zeigt auf einen fehlenden Knoten ({1}).
+2128|Zweig „Dann“
+2129|Zweig „Sonst“
+2130|Das Erz des Schmieds
+2131|Eisenerz in der Höhle finden.
+2132|Schmied
+2133|Ich helfe dir gern.
+2134|Eisen in der Höhle suchen
+2135|Eine Klinge kaufen (10 Münzen)
+2136|Später.
+2137|Perfekt! Komm wieder, sobald du das Erz gefunden hast.
+2138|Hier ist deine neue Klinge. Pass gut auf sie auf!
+2139|Du brauchst 10 Goldmünzen für diese Klinge.
+2140|Bis bald an der Schmiede.
+2141|Fließend
+2142|Linear
+2143|Langsamer Start
+2144|Langsames Ende
+2145|Schnitt
+2146|Großer Titel
+2147|Untertitel
+2148|„{0}“ ist nicht in dieser Szene.
+2149|Dein Text
+2150|Kein Klang im Projekt. Importiere eine Datei oder öffne das Klangstudio.
+2151|Keine Animation im Projekt.
+2152|Geöffnete Filmsequenz
+2153|(keine Filmsequenz)
+2154|Abspielen oder anhalten (Leertaste)
+2155|Speichert die Position der Szenenansicht am Zeitcursor (C)
+2156|Durch die Kamera der Filmsequenz sehen
+2157|Schlüssel aneinander und am Raster einrasten
+2158|Zoom der Zeitleiste
+2159|Die Datei wurde nicht geändert.
+2160|Keine Filmsequenz geöffnet.
+2161|Klicke auf „Neu“. Richte dann die Szenenansicht aus und klicke auf „Kamera hier setzen“: Jeder Klick fügt am Zeitcursor eine Einstellung hinzu.
+2162|Spur stummschalten oder wieder einschalten
+2163|Am Zeitcursor hinzufügen (K)
+2164|Schlüssel
+2165|Zeit (s)
+2166|Unverändert
+2167|Nur einmal
+2168|Wird an alle Skripte gesendet, auch wenn der Spieler die Szene überspringt.
+2169|Bis zur nächsten
+2170|Spur
+2171|Blickt auf
+2172|Wie gesetzt
+2173|Zielhöhe
+2174|Der Spieler darf überspringen (Esc)
+2175|Spielsteuerung sperren
+2176|Übergang am Anfang (s)
+2177|Übergang am Ende (s)
+2178|In einem Skript:
+2179|Filmsequenz unlesbar: Die Datei ist beschädigt.
+2180|Filmsequenz unlesbar: Diese Datei ist keine.
+2181|Diese Filmsequenz stammt aus einer neueren Version von MaxyEngine.
+2182|Filmsequenz nicht gefunden: „{0}“.
+2183|Filmsequenz „{0}“: Klang nicht gefunden ({1}).
+2184|Zurück zum Rahmen 480 × 360 (0 oder F)
+2185|Rahmen 480 × 360
+2186|{0} Sp. {1} Zeile {2}
+2187|Tablet
+2188|Kleine Schönwetterwolken
+2189|Große Quellwolken
+2190|Gewitterwolken mit Amboss
+2191|Schäfchenhimmel
+2192|Wolkendecke (Wolkenmeer)
+2193|Hohe Schleierwolken
+2194|Kiesel (rund, vom Meer geschliffen)
+2195|Gebrochener Fels (scharfe Kanten)
+2196|Klippenblock (Schichten)
+2197|Bruchstück (halber Fels)
+2198|Action-Adventure
+2199|Anordnen
+2200|Gegenmelodie
+2201|; der Bruch zeigt das hellere Innere.
+2202|Polarlichter sieht man nachts, den Regenbogen mit der tief stehenden Sonne im Rücken.
+2203|. Die Wiedergabetaste oben startet das Spiel.
+2204|. Der Name des Elements dient in den Blöcken als Kennung.
+2205|. In MaxyCode ist der erste Block oft
+2206|Schreibe {variable}, um eine Spielvariable anzuzeigen.
+2207|Auto
+2208|Kiesel
+2209|. Bearbeite es und wende die Änderungen auf das Prefab an, oder aktualisiere alle seine Instanzen in der Szene.
+2210|nicht verfügbar
+2211|MB
+2212|Hallo, Reisender. Du hast noch {0} Münzen und ich könnte Hilfe gebrauchen.

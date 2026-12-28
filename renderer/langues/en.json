@@ -2234,4 +2234,6 @@
 "Écris {variable} pour afficher une variable du jeu.":"Write {variable} to show a game variable.",
 "Voiture":"Car",
 "Galet":"Pebble",
-". Modifie-la, puis applique les changements au prefab, ou mets à jour toutes ses instances de la scène.":". Edit it, then apply the changes to the prefab, or update all its instances in the scene."}}
+". Modifie-la, puis applique les changements au prefab, ou mets à jour toutes ses instances de la scène.":". Edit it, then apply the changes to the prefab, or update all its instances in the scene.",
+"indisponible":"unavailable",
+"Bonjour voyageur. Il te reste {0} pièces et j'ai besoin d'un coup de main.":"Hello traveller. You have {0} coins left and I could use a hand."}}

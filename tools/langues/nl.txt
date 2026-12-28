@@ -1724,3 +1724,490 @@
 1723|Overslaan (Esc)
 1724|Toevoegen aan selectie
 1725|Dialoog
+1726|Je tekening komt direct in de scène: geanimeerde sprite, uiterlijk, tegels of textuur met reliëf
+1727|Groot eiland: 1,2 km, met bossen, meren en een rivier. Voeg een oceaan toe (Object, 3D, Oceaan) voor de zee.
+1728|Bomen en struiken groeien vanzelf, afhankelijk van helling, hoogte en water. Nul: geen.
+1729|Grote kaart
+1730|{0}Bewerken in Kroma2D
+1731|Onbekende stijl: {0}. Stijlen: {1}.
+1732|Onbekend geluid: {0}. Geluiden: {1}.
+1733|, perfecte lus
+1734|Object niet gevonden: {0}
+1735|“{0}” geopend in Kroma2D met zijn lagen
+1736|Sprites en tegels horen in een 2D-project. In een 3D-project wordt de tekening een textuur.
+1737|Een textuur hoort in een 3D-project.
+1738|Selecteer eerst het 3D-object dat de textuur krijgt (kubus, vlak, bol…).
+1739|Selecteer eerst de sprite die het uiterlijk krijgt.
+1740|“{0}” toegepast op “{1}”{2}
+1741|, met zijn reliëf
+1742|Uiterlijk “{0}” toegevoegd aan “{1}”
+1743|{0} tegels in “{1}”
+1744|Tegels van {0} pixels in “{1}”
+1745|“{0}” bijgewerkt: {1} beeld(en)
+1746|Geanimeerde sprite “{0}”: {1} beelden
+1747|Sprite “{0}” gemaakt
+1748|Textuur voor “{0}”, met zijn reliëf
+1749|Selecteer een 3D-object in de hiërarchie: de tekening wordt zijn textuur
+1750|Sprite, met zijn hele animatie
+1751|Een extra uiterlijk voor “{0}”
+1752|Tegels voor “{0}”
+1753|© 2026 Haydar, alle rechten voorbehouden. De engine is gratis en je games zijn van jou: je mag ze publiceren en verkopen.
+1754|Water, wolken, lucht, terreinen, bomen, gras en bloemen: MIT-licentie.
+1755|Muziekdoos
+1756|Luit
+1757|Orkestslagwerk
+1758|Geluidseffecten ({0})
+1759|Retro-effecten
+1760|Spatie
+1761|Deze track dempen
+1762|Alleen deze track horen
+1763|Links, rechts
+1764|Akkoorden, thema, tegenmelodie, bas en drums
+1765|Componeert alleen de gekozen track opnieuw
+1766|Bestandsformaat
+1767|Lengte
+1768|Track opnieuw maken
+1769|Tracks
+1770|Stuk
+1771|Plek
+1772|Maatsoort
+1773|Swing
+1774|Klik: noot toevoegen, slepen om te verlengen of te verplaatsen. Rechtsklik: wissen. Ctrl + wiel: zoom. Spatie: afspelen. Ctrl + Z: ongedaan maken.
+1775|4 maten
+1776|8 maten
+1777|16 maten
+1778|32 maten
+1779|48 maten
+1780|Galm
+1781|Echo
+1782|Lage tonen
+1783|Hoge tonen
+1784|4 tellen
+1785|3 tellen
+1786|WAV, perfecte lus
+1787|WAV met natuurlijk einde
+1788|24-bits WAV
+1789|Eén bestand per track
+1790|MIDI-partituur
+1791|Deze track is met de hand toegevoegd: kies een track die met “Componeren” is gemaakt.
+1792|Partituur opgeslagen: assets/sons/{0}.mid
+1793|Track {0} van {1}…
+1794|{0} tracks opgeslagen in assets/sons/{1}. Zelfde duur: het spel kan ze toevoegen of dempen naargelang de actie.
+1795|Muziek opgeslagen: assets/sons/{0}.wav ({1} s)
+1796|Kies muziek
+1797|Klein of groot object
+1798|Hardheid
+1799|Zachte of droge klap
+1800|Helderheid
+1801|Dof of helder geluid
+1802|Kracht
+1803|Toerental van een motor
+1804|Afstand
+1805|Heel dichtbij of ver weg
+1806|Lager of hoger
+1807|Duur
+1808|Korter of langer
+1809|Echo van de plek
+1810|Het spel kiest er willekeurig één: het geluid herhaalt zich niet
+1811|Natuurlijk voor dit geluid
+1812|Vijf andere opnamen
+1813|Natuurlijke instellingen
+1814|Deze opname
+1815|Alle vijf
+1816|Elk geluid bestaat in vijf verschillende opnamen, zoals in een echte studio. Deze geluiden worden op je computer berekend: ze zijn van jou.
+1817|Opname {0}
+1818|Geluid opgeslagen: assets/sons/{0}.wav
+1819|Het geluid kon niet worden opgeslagen:
+1820|Vijf opnamen opgeslagen in assets/sons: {0} 1 tot {1} 5
+1821|Blokgolf
+1822|Zaagtand
+1823|Rond
+1824|Effect opgeslagen: assets/sons/{0}.wav
+1825|Geen (droog geluid)
+1826|Kleine kamer
+1827|Grote zaal
+1828|Grot
+1829|Kathedraal
+1830|Buitenlucht
+1831|Straat, gebouwen
+1832|Wapens en explosies
+1833|Verre explosie
+1834|Pistoolschot
+1835|Geweerschot
+1836|Automatisch salvo
+1837|Herladen
+1838|Getrokken zwaard
+1839|Botsende klingen
+1840|Afgeschoten pijl
+1841|Snelle beweging (whoosh)
+1842|Vuistslag
+1843|Klappen
+1844|Klap op hout
+1845|Klap op metaal
+1846|Klap op steen
+1847|Brekend glas
+1848|Brekende kist
+1849|Duik in het water
+1850|Steenlawine
+1851|in het gras
+1852|op grind
+1853|op zand
+1854|in de sneeuw
+1855|in de modder
+1856|in het water
+1857|op hout
+1858|op steen
+1859|op metaal
+1860|Rennen op aarde (lus)
+1861|Regen (lus)
+1862|Natuur en weer
+1863|Donderslag
+1864|Wind (lus)
+1865|Zeegolven (lus)
+1866|Rivier (lus)
+1867|Kampvuur (lus)
+1868|Vogels (lus)
+1869|Nacht, krekels (lus)
+1870|Automotor (lus)
+1871|Machines
+1872|Startende motor
+1873|Propellervliegtuig (lus)
+1874|Straalmotor (lus)
+1875|Helikopter (lus)
+1876|Krakende deur
+1877|Dichtslaande deur
+1878|Schakelaar
+1879|Alarm (lus)
+1880|Zachte klik
+1881|Bevestigen
+1882|Melding
+1883|Munt gepakt
+1884|Succes
+1885|Toverspreuk
+1886|Magie en sciencefiction
+1887|Teleportatie
+1888|Laserschot
+1889|Energieschild (lus)
+1890|Bonus
+1891|Gebrul
+1892|Wezens
+1893|Hartslag (lus)
+1894|Spookadem
+1895|Onbekend geluid:
+1896|Episch
+1897|Actie, achtervolging
+1898|Baasgevecht
+1899|harmonisch mineur
+1900|Mysterie
+1901|Rust, verkenning
+1902|Middeleeuws dorp
+1903|Emotie, verdriet
+1904|Spelmenu
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|mineur pentatonisch
+1909|Jazz
+1910|Woestijn, oosters
+1911|hijaz (oosters)
+1912|Savanne, percussie
+1913|Oud Japan
+1914|Japans (in)
+1915|Retro 8-bit
+1916|Thema
+1917|Akkoorden
+1918|Arpeggio's
+1919|Pauk
+1920|Bekkens
+1921|Gong
+1922|Studio
+1923|Concertzaal
+1924|Plaat (modern)
+1925|Dialogen
+1926|+ Regel
+1927|+ Voorwaarde
+1928|+ Actie / Quest
+1929|Een dialoogregelkaart toevoegen
+1930|Een voorwaardekaart toevoegen
+1931|Een actie- of questkaart toevoegen
+1932|Ongedaan maken (Ctrl+Z)
+1933|Opnieuw (Ctrl+Y)
+1934|Uitzoomen
+1935|Inzoomen
+1936|Zoom terugzetten naar 100 %
+1937|Centreren
+1938|Alle kaarten centreren
+1939|Kaarten automatisch ordenen
+1940|Proberen
+1941|De dialoog testen zonder het spel te starten
+1942|Opslaan (Ctrl+S)
+1943|Een standaarddialoog maken
+1944|Achtergrond slepen: verplaatsen · Wiel: zoom · Punt slepen: verbinden · Dubbelklik: nieuwe regel
+1945|Knooppunt
+1946|Quests
+1947|Quests ({0})
+1948|Questlogboek
+1949|Questlogboek (J)
+1950|Geen actieve quest.
+1951|Nieuwe quest
+1952|Quest bijgewerkt
+1953|Quest voltooid
+1954|Quest mislukt
+1955|Doorgaan ▸
+1956|Regel
+1957|Voorwaarde
+1958|Actie / Quest
+1959|START
+1960|Dan
+1961|Anders
+1962|Volgende
+1963|Verteller
+1964|Lege tekst…
+1965|Geen effect ingesteld
+1966|Lege voorwaarde
+1967|Portret ingesteld
+1968|Geluid ingesteld
+1969|Wijzigt variabelen
+1970|Werkt een quest bij
+1971|Voorwaardelijke keuze
+1972|Ingang van het knooppunt
+1973|Dit knooppunt verwijderen
+1974|Sleep om de waar-tak te verbinden
+1975|Sleep om de onwaar-tak te verbinden
+1976|Sleep om met het volgende knooppunt te verbinden
+1977|Sleep om deze keuze te verbinden
+1978|Klik op een kaart om die te bewerken, of voeg een nieuwe toe via de balk bovenaan.
+1979|Deze kaart dupliceren
+1980|Deze kaart verwijderen
+1981|Actief startknooppunt
+1982|Als start instellen
+1983|Personage
+1984|Bijv. Smid (leeg = verteller)
+1985|Portret (optioneel)
+1986|Geluid (optioneel)
+1987|Snelheid (tekens/s)
+1988|Tekens per seconde (0 = direct)
+1989|Volgende (zonder keuzes)
+1990|— Einde van de dialoog —
+1991|Keuzes van de speler ({0})
+1992|+ Toevoegen
+1993|Keuze {0}
+1994|Omlaag
+1995|Tekst van de keuze
+1996|Naar knooppunt
+1997|Weergavevoorwaarde
+1998|Bron
+1999|Variabele
+2000|Quest
+2001|Operator
+2002|Waarde
+2003|is gelijk aan (==)
+2004|is niet gelijk aan (!=)
+2005|groter dan (>)
+2006|groter of gelijk (>=)
+2007|kleiner dan (<)
+2008|kleiner of gelijk (<=)
+2009|bestaat / waar
+2010|leeg / onwaar
+2011|Instellen (=)
+2012|Optellen (+)
+2013|Aftrekken (-)
+2014|Vermenigvuldigen (×)
+2015|Omkeren (!)
+2016|Plakken (.=)
+2017|+ Effect op variabele
+2018|Dit effect verwijderen
+2019|Quest bij deze keuze
+2020|Status
+2021|Getoonde titel
+2022|Optioneel
+2023|Stap / Doel
+2024|Geen keuzes: de regel gaat door naar “Volgende”.
+2025|Effecten bij het binnengaan van het knooppunt
+2026|Questupdate (optioneel)
+2027|Als waar (Dan)
+2028|Als onwaar (Anders)
+2029|Effecten op variabelen
+2030|Queststap
+2031|Quests van de dialoog ({0})
+2032|Titel
+2033|Korte beschrijving
+2034|Voeg hier quests toe om hun titel in het logboek van de speler te zetten.
+2035|Gevonden variabelen ({0})
+2036|Geen variabele gebruikt in deze dialoog.
+2037|Controle ({0})
+2038|Geen problemen gevonden in de graaf.
+2039|Dialoogtest
+2040|Opnieuw beginnen
+2041|Test sluiten
+2042|Dialoog afgelopen.
+2043|Opnieuw spelen
+2044|Testvariabelen
+2045|+ Variabele
+2046|Geen variabelen.
+2047|Verloop
+2048|Opgeslagen
+2049|Opgeslagen in het geheugen.
+2050|Opslaan mislukt.
+2051|Deze identificatie bestaat al.
+2052|Kan het dialoogbestand niet lezen.
+2053|Leeg dialoogbestand.
+2054|Onleesbaar dialoogbestand (ongeldige JSON).
+2055|Ongeldige dialoogstructuur.
+2056|Lijst met knooppunten ontbreekt of is ongeldig.
+2057|Geen geldig knooppunt in de dialoog.
+2058|Geen dialoog geladen.
+2059|Oneindige lus gevonden in de dialoog.
+2060|De dialoog bevat geen knooppunten.
+2061|Het startknooppunt ontbreekt.
+2062|Voorwaarde zonder variabele of quest.
+2063|Knooppunt niet bereikbaar vanaf de start.
+2064|(lijkt op Rust, aanbevolen om met een AI te maken),
+2065|{0} objecten verwijderd
+2066|{0} objecten geselecteerd
+2067|Het weer (Omgeving > Natuur) maakt de golven hoger of rustiger. Plankton licht 's nachts op waar het water beweegt. Het getij volgt het uur van de realistische lucht. Blokken:
+2068|Kleurrand van de lens
+2069|Terrein schilder je in een 3D-project.
+2070|Geen terrein in de geopende scène: maak het met add_object (kind terrain).
+2071|Onbekend penseel: {0}
+2072|Terrein “{0}” geschilderd: {1} streek/streken, {3} planten in totaal.
+2073|Filmscène opgeslagen
+2074|Naam van de filmscène
+2075|Filmscène gemaakt: {0}. Zet de Scèneweergave goed en klik op “Camera hier plaatsen” (C).
+2076|Dialoog opgeslagen
+2077|Naam van de dialoog
+2078|Kroma2D is beschikbaar in de MaxyEngine-app voor computers.
+2079|“{0}” geopend in Kroma2D
+2080|Ctrl + klik
+2081|2D-blok
+2082|Scèneblok
+2083|Netwerkblok
+2084|MaxyCode+-blok
+2085|Klik: selecteren · Ctrl + klik: toevoegen · Rechtsklik: draaien · Rechtsklik + WASD: bewegen · Wiel: zoom · W E R: gereedschap
+2086|{0}Sleutel ophalen
+2087|{0}AI-assistent verbinden
+2088|MCP-server gestopt
+2089|{0}Maken (gebruikt je {1}-tegoed)
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|“{0}” bijwerken ({1} keer gespeeld)
+2097|Mijn spel bijwerken
+2098|Voetstappen in het gras
+2099|Voetstappen op grind
+2100|Voetstappen op zand
+2101|Voetstappen in de sneeuw
+2102|Voetstappen in de modder
+2103|Voetstappen in het water
+2104|Voetstappen op hout
+2105|Voetstappen op steen
+2106|Voetstappen op metaal
+2107|Quest {0}
+2108|{0} bestaat
+2109|{0} is leeg
+2110|{0} waarschuwing(en)
+2111|{0} opmerking(en)
+2112|Quest {0}{1}
+2113|{0} (niet gevonden)
+2114|bezig
+2115|IJzer vinden
+2116|Het gebroken zwaard
+2117|Regel: {0}
+2118|Keuze: {0}
+2119|Quest {0}: {1}{2}
+2120|Einde van de dialoog.
+2121|{0} aanpassing(en) bij het openen.
+2122|{0} Het bestand is niet overschreven.
+2123|Knooppunt nr. {0} overgeslagen (ongeldig formaat).
+2124|Knooppunt nr. {0} overgeslagen (identificatie ontbreekt).
+2125|Dubbele identificatie overgeslagen: {0}
+2126|Startknooppunt niet gevonden: {0}
+2127|{0} verwijst naar een ontbrekend knooppunt ({1}).
+2128|Tak “Dan”
+2129|Tak “Anders”
+2130|Het erts van de smid
+2131|Vind ijzererts in de grot.
+2132|Smid
+2133|Ik help je graag.
+2134|IJzer zoeken in de grot
+2135|Een kling kopen (10 munten)
+2136|Later.
+2137|Perfect! Kom terug zodra je het erts hebt gevonden.
+2138|Hier is je nieuwe kling. Wees er zuinig op!
+2139|Je hebt 10 gouden munten nodig voor deze kling.
+2140|Tot ziens bij de smederij.
+2141|Vloeiend
+2142|Lineair
+2143|Langzame start
+2144|Langzaam einde
+2145|Knip
+2146|Grote titel
+2147|Ondertitel
+2148|“{0}” staat niet in deze scène.
+2149|Jouw tekst
+2150|Geen geluid in het project. Importeer een bestand of open de Geluidsstudio.
+2151|Geen animatie in het project.
+2152|Geopende filmscène
+2153|(geen filmscène)
+2154|Afspelen of stoppen (Spatie)
+2155|Legt de positie van de Scèneweergave vast op de cursortijd (C)
+2156|Kijk door de camera van de filmscène
+2157|Sleutels aan elkaar en aan het raster vastklikken
+2158|Zoom van de tijdlijn
+2159|Het bestand is niet gewijzigd.
+2160|Geen filmscène geopend.
+2161|Klik op “Nieuw”. Zet de Scèneweergave waar je wilt en klik op “Camera hier plaatsen”: elke klik voegt een shot toe op de cursortijd.
+2162|Track dempen of weer aanzetten
+2163|Toevoegen op de cursortijd (K)
+2164|Sleutel
+2165|Tijd (s)
+2166|Ongewijzigd
+2167|Slechts één keer
+2168|Verstuurd naar alle scripts, ook als de speler de scène overslaat.
+2169|Tot de volgende
+2170|Track
+2171|Kijkt naar
+2172|Zoals geplaatst
+2173|Richthoogte
+2174|De speler mag overslaan (Esc)
+2175|Spelbesturing blokkeren
+2176|Overgang aan het begin (s)
+2177|Overgang aan het einde (s)
+2178|In een script:
+2179|Onleesbare filmscène: het bestand is beschadigd.
+2180|Onleesbare filmscène: dit bestand is er geen.
+2181|Deze filmscène komt uit een nieuwere versie van MaxyEngine.
+2182|Filmscène niet gevonden: “{0}”.
+2183|Filmscène “{0}”: geluid niet gevonden ({1}).
+2184|Terug naar het kader 480 × 360 (0 of F)
+2185|Kader 480 × 360
+2186|{0} kol {1} rij {2}
+2187|Tablet
+2188|Kleine mooiweerwolken
+2189|Grote stapelwolken
+2190|Onweerswolken met aambeeld
+2191|Schapenwolkjes
+2192|Wolkendek (zee van wolken)
+2193|Hoge sluierwolken
+2194|Kiezel (rond, gesleten door de zee)
+2195|Gebroken rots (scherpe vlakken)
+2196|Klifblok (lagen)
+2197|Brokstuk (halve rots)
+2198|Actie-avontuur
+2199|Ordenen
+2200|Tegenmelodie
+2201|; de breuk toont de lichtere binnenkant.
+2202|Het poollicht zie je 's nachts, de regenboog met de zon in je rug als die laag genoeg staat.
+2203|. De afspeelknop bovenaan start het spel.
+2204|. De naam van het element is zijn identificatie in de blokken.
+2205|. In MaxyCode is het eerste blok vaak
+2206|Schrijf {variable} om een spelvariabele te tonen.
+2207|Auto
+2208|Kiezel
+2209|. Bewerk het en pas de wijzigingen toe op de prefab, of werk alle exemplaren in de scène bij.
+2210|niet beschikbaar
+2211|MB
+2212|Hallo reiziger. Je hebt nog {0} munten en ik kan wel wat hulp gebruiken.

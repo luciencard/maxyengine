@@ -1724,3 +1724,490 @@
 1723|Bỏ qua (Esc)
 1724|Thêm vào lựa chọn
 1725|Hội thoại
+1726|Bức vẽ vào thẳng cảnh: nhân vật động, trang phục, ô gạch hoặc họa tiết có độ nổi
+1727|Đảo lớn: 1,2 km, có rừng, hồ và sông. Thêm đại dương (Đối tượng, 3D, Đại dương) để có biển.
+1728|Cây và bụi tự mọc theo độ dốc, độ cao và nước. Không: không có.
+1729|Bản đồ lớn
+1730|{0}Sửa trong Kroma2D
+1731|Phong cách lạ: {0}. Phong cách: {1}.
+1732|Âm thanh lạ: {0}. Âm thanh: {1}.
+1733|, vòng lặp hoàn hảo
+1734|Không tìm thấy đối tượng: {0}
+1735|Đã mở “{0}” trong Kroma2D cùng các lớp
+1736|Nhân vật và ô gạch dùng cho dự án 2D. Trong dự án 3D, bức vẽ trở thành họa tiết.
+1737|Họa tiết dùng cho dự án 3D.
+1738|Hãy chọn trước đối tượng 3D sẽ nhận họa tiết (khối lập phương, mặt phẳng, hình cầu…).
+1739|Hãy chọn trước nhân vật sẽ nhận trang phục.
+1740|Đã đặt “{0}” lên “{1}”{2}
+1741|, cùng độ nổi
+1742|Đã thêm trang phục “{0}” vào “{1}”
+1743|{0} ô gạch trong “{1}”
+1744|Ô gạch {0} pixel trong “{1}”
+1745|Đã cập nhật “{0}”: {1} hình
+1746|Nhân vật động “{0}”: {1} hình
+1747|Đã tạo nhân vật “{0}”
+1748|Họa tiết cho “{0}”, cùng độ nổi
+1749|Chọn một đối tượng 3D trong cây phân cấp: bức vẽ sẽ thành họa tiết của nó
+1750|Nhân vật, cùng toàn bộ chuyển động
+1751|Thêm một trang phục cho “{0}”
+1752|Ô gạch cho “{0}”
+1753|© 2026 Haydar, mọi quyền được bảo lưu. Công cụ này miễn phí và trò chơi của bạn thuộc về bạn: bạn có thể phát hành và bán.
+1754|Nước, mây, trời, địa hình, cây, cỏ và hoa: giấy phép MIT.
+1755|Hộp nhạc
+1756|Đàn luýt
+1757|Bộ gõ dàn nhạc
+1758|Hiệu ứng âm thanh ({0})
+1759|Hiệu ứng cổ điển
+1760|Phím cách
+1761|Tắt tiếng track này
+1762|Chỉ nghe track này
+1763|Trái, phải
+1764|Hợp âm, chủ đề, giai điệu đối, bass và trống
+1765|Chỉ soạn lại track đã chọn
+1766|Định dạng tệp
+1767|Độ dài
+1768|Làm lại track
+1769|Các track
+1770|Bản nhạc
+1771|Nơi chốn
+1772|Nhịp
+1773|Swing
+1774|Nhấp: thêm nốt, kéo để dài ra hoặc di chuyển. Nhấp phải: xóa. Ctrl + con lăn: thu phóng. Phím cách: phát. Ctrl + Z: hoàn tác.
+1775|4 ô nhịp
+1776|8 ô nhịp
+1777|16 ô nhịp
+1778|32 ô nhịp
+1779|48 ô nhịp
+1780|Vang
+1781|Tiếng vọng
+1782|Âm trầm
+1783|Âm cao
+1784|4 phách
+1785|3 phách
+1786|WAV, vòng lặp hoàn hảo
+1787|WAV kết thúc tự nhiên
+1788|WAV 24 bit
+1789|Mỗi track một tệp
+1790|Bản nhạc MIDI
+1791|Track này được thêm bằng tay: hãy chọn track do “Soạn nhạc” tạo ra.
+1792|Đã lưu bản nhạc: assets/sons/{0}.mid
+1793|Track {0} trên {1}…
+1794|Đã lưu {0} track vào assets/sons/{1}. Cùng độ dài: trò chơi có thể thêm hoặc tắt chúng theo diễn biến.
+1795|Đã lưu nhạc: assets/sons/{0}.wav ({1} giây)
+1796|Chọn một bản nhạc
+1797|Vật nhỏ hay vật lớn
+1798|Độ cứng
+1799|Va chạm mềm hay khô
+1800|Độ sáng
+1801|Tiếng đục hay trong
+1802|Sức mạnh
+1803|Vòng quay động cơ
+1804|Khoảng cách
+1805|Rất gần hay ở xa
+1806|Trầm hơn hay cao hơn
+1807|Thời lượng
+1808|Ngắn hơn hay dài hơn
+1809|Tiếng vọng của nơi chốn
+1810|Trò chơi chọn ngẫu nhiên một bản: âm thanh không lặp lại
+1811|Tự nhiên cho âm này
+1812|Năm bản thu khác
+1813|Thiết lập tự nhiên
+1814|Bản thu này
+1815|Cả năm
+1816|Mỗi âm thanh có năm bản thu khác nhau, như trong phòng thu thật. Âm thanh được tính trên máy của bạn: chúng là của bạn.
+1817|Bản thu {0}
+1818|Đã lưu âm thanh: assets/sons/{0}.wav
+1819|Không lưu được âm thanh:
+1820|Đã lưu năm bản thu vào assets/sons: {0} 1 đến {1} 5
+1821|Vuông
+1822|Răng cưa
+1823|Tròn
+1824|Đã lưu hiệu ứng: assets/sons/{0}.wav
+1825|Không (tiếng khô)
+1826|Phòng nhỏ
+1827|Hội trường lớn
+1828|Hang động
+1829|Nhà thờ lớn
+1830|Ngoài trời
+1831|Đường phố, tòa nhà
+1832|Vũ khí và vụ nổ
+1833|Vụ nổ ở xa
+1834|Phát súng lục
+1835|Phát súng trường
+1836|Loạt đạn tự động
+1837|Nạp đạn
+1838|Rút kiếm
+1839|Kiếm va nhau
+1840|Bắn tên
+1841|Chuyển động nhanh (vút)
+1842|Cú đấm
+1843|Va chạm
+1844|Va vào gỗ
+1845|Va vào kim loại
+1846|Va vào đá
+1847|Kính vỡ
+1848|Thùng vỡ
+1849|Nhảy xuống nước
+1850|Đá lở
+1851|trên cỏ
+1852|trên sỏi
+1853|trên cát
+1854|trong tuyết
+1855|trong bùn
+1856|trong nước
+1857|trên gỗ
+1858|trên đá
+1859|trên kim loại
+1860|Chạy trên đất (lặp)
+1861|Mưa (lặp)
+1862|Thiên nhiên và thời tiết
+1863|Tiếng sấm
+1864|Gió (lặp)
+1865|Sóng biển (lặp)
+1866|Sông (lặp)
+1867|Lửa trại (lặp)
+1868|Chim (lặp)
+1869|Đêm, tiếng dế (lặp)
+1870|Động cơ ô tô (lặp)
+1871|Máy móc
+1872|Động cơ khởi động
+1873|Máy bay cánh quạt (lặp)
+1874|Động cơ phản lực (lặp)
+1875|Trực thăng (lặp)
+1876|Cửa kêu cót két
+1877|Cửa đóng sầm
+1878|Công tắc
+1879|Báo động (lặp)
+1880|Nhấp nhẹ
+1881|Xác nhận
+1882|Thông báo
+1883|Nhặt đồng xu
+1884|Thành công
+1885|Bùa phép
+1886|Phép thuật và viễn tưởng
+1887|Dịch chuyển tức thời
+1888|Bắn laser
+1889|Khiên năng lượng (lặp)
+1890|Điểm thưởng
+1891|Tiếng gầm
+1892|Sinh vật
+1893|Nhịp tim (lặp)
+1894|Hơi thở của ma
+1895|Âm thanh lạ:
+1896|Hùng tráng
+1897|Hành động, rượt đuổi
+1898|Đấu trùm
+1899|thứ hòa âm
+1900|Bí ẩn
+1901|Yên bình, khám phá
+1902|Làng trung cổ
+1903|Cảm xúc, nỗi buồn
+1904|Menu trò chơi
+1905|Điện tử
+1906|Synthwave
+1907|Rock
+1908|ngũ cung thứ
+1909|Jazz
+1910|Sa mạc, Trung Đông
+1911|hijaz (Trung Đông)
+1912|Thảo nguyên, bộ gõ
+1913|Nhật Bản xưa
+1914|Nhật (in)
+1915|Cổ điển 8 bit
+1916|Chủ đề
+1917|Hợp âm
+1918|Hợp âm rải
+1919|Trống định âm
+1920|Chũm chọe
+1921|Cồng
+1922|Phòng thu
+1923|Phòng hòa nhạc
+1924|Tấm (hiện đại)
+1925|Hội thoại
+1926|+ Lời thoại
+1927|+ Điều kiện
+1928|+ Hành động / Nhiệm vụ
+1929|Thêm thẻ lời thoại
+1930|Thêm thẻ điều kiện
+1931|Thêm thẻ hành động hoặc nhiệm vụ
+1932|Hoàn tác (Ctrl+Z)
+1933|Làm lại (Ctrl+Y)
+1934|Thu nhỏ
+1935|Phóng to
+1936|Đưa thu phóng về 100 %
+1937|Căn giữa
+1938|Căn giữa mọi thẻ
+1939|Tự sắp xếp các thẻ
+1940|Thử
+1941|Thử hội thoại mà không chạy trò chơi
+1942|Lưu (Ctrl+S)
+1943|Tạo hội thoại mặc định
+1944|Kéo nền: di chuyển · Con lăn: thu phóng · Kéo điểm: nối · Nhấp đúp: lời thoại mới
+1945|Nút
+1946|Nhiệm vụ
+1947|Nhiệm vụ ({0})
+1948|Nhật ký nhiệm vụ
+1949|Nhật ký nhiệm vụ (J)
+1950|Không có nhiệm vụ nào đang làm.
+1951|Nhiệm vụ mới
+1952|Nhiệm vụ được cập nhật
+1953|Hoàn thành nhiệm vụ
+1954|Nhiệm vụ thất bại
+1955|Tiếp tục ▸
+1956|Lời thoại
+1957|Điều kiện
+1958|Hành động / Nhiệm vụ
+1959|BẮT ĐẦU
+1960|Thì
+1961|Nếu không
+1962|Tiếp theo
+1963|Lời dẫn
+1964|Văn bản trống…
+1965|Chưa đặt hiệu ứng
+1966|Điều kiện trống
+1967|Đã đặt chân dung
+1968|Đã đặt âm thanh
+1969|Thay đổi biến
+1970|Cập nhật nhiệm vụ
+1971|Lựa chọn có điều kiện
+1972|Lối vào nút
+1973|Xóa nút này
+1974|Kéo để nối nhánh đúng
+1975|Kéo để nối nhánh sai
+1976|Kéo để nối tới nút tiếp theo
+1977|Kéo để nối lựa chọn này
+1978|Nhấp vào một thẻ để sửa, hoặc thêm thẻ mới từ thanh trên cùng.
+1979|Nhân đôi thẻ này
+1980|Xóa thẻ này
+1981|Nút bắt đầu hiện tại
+1982|Đặt làm điểm bắt đầu
+1983|Người nói
+1984|Vd. Thợ rèn (trống = lời dẫn)
+1985|Chân dung (tùy chọn)
+1986|Âm thanh (tùy chọn)
+1987|Tốc độ (ký tự/giây)
+1988|Ký tự mỗi giây (0 = ngay lập tức)
+1989|Tiếp theo (không có lựa chọn)
+1990|— Hết hội thoại —
+1991|Lựa chọn của người chơi ({0})
+1992|+ Thêm
+1993|Lựa chọn {0}
+1994|Xuống dưới
+1995|Văn bản lựa chọn
+1996|Tới nút
+1997|Điều kiện hiển thị
+1998|Nguồn
+1999|Biến
+2000|Nhiệm vụ
+2001|Toán tử
+2002|Giá trị
+2003|bằng (==)
+2004|khác (!=)
+2005|lớn hơn (>)
+2006|lớn hơn hoặc bằng (>=)
+2007|nhỏ hơn (<)
+2008|nhỏ hơn hoặc bằng (<=)
+2009|tồn tại / đúng
+2010|trống / sai
+2011|Đặt (=)
+2012|Cộng (+)
+2013|Trừ (-)
+2014|Nhân (×)
+2015|Đảo ngược (!)
+2016|Nối thêm (.=)
+2017|+ Hiệu ứng lên biến
+2018|Xóa hiệu ứng này
+2019|Nhiệm vụ ở lựa chọn này
+2020|Trạng thái
+2021|Tiêu đề hiển thị
+2022|Tùy chọn
+2023|Bước / Mục tiêu
+2024|Không có lựa chọn: lời thoại đi tiếp tới “Tiếp theo”.
+2025|Hiệu ứng khi vào nút
+2026|Cập nhật nhiệm vụ (tùy chọn)
+2027|Nếu đúng (Thì)
+2028|Nếu sai (Nếu không)
+2029|Hiệu ứng lên các biến
+2030|Bước nhiệm vụ
+2031|Nhiệm vụ của hội thoại ({0})
+2032|Tiêu đề
+2033|Mô tả ngắn
+2034|Thêm nhiệm vụ ở đây để ghi tiêu đề của chúng trong nhật ký người chơi.
+2035|Biến tìm thấy ({0})
+2036|Hội thoại này không dùng biến nào.
+2037|Kiểm tra ({0})
+2038|Không thấy vấn đề nào trong sơ đồ.
+2039|Thử hội thoại
+2040|Bắt đầu lại
+2041|Đóng bản thử
+2042|Hội thoại đã kết thúc.
+2043|Chơi lại
+2044|Biến thử
+2045|+ Biến
+2046|Không có biến nào.
+2047|Diễn biến
+2048|Đã lưu
+2049|Đã lưu trong bộ nhớ.
+2050|Lưu không thành công.
+2051|Mã định danh này đã có.
+2052|Không đọc được tệp hội thoại.
+2053|Tệp hội thoại trống.
+2054|Tệp hội thoại không đọc được (JSON không hợp lệ).
+2055|Cấu trúc hội thoại không hợp lệ.
+2056|Danh sách nút thiếu hoặc không hợp lệ.
+2057|Không có nút hợp lệ trong hội thoại.
+2058|Chưa tải hội thoại nào.
+2059|Phát hiện vòng lặp vô tận trong hội thoại.
+2060|Hội thoại không có nút nào.
+2061|Thiếu nút bắt đầu.
+2062|Điều kiện không có biến lẫn nhiệm vụ.
+2063|Nút không nối từ điểm bắt đầu.
+2064|(gần giống Rust, nên dùng khi tạo cùng AI),
+2065|Đã xóa {0} đối tượng
+2066|Đã chọn {0} đối tượng
+2067|Thời tiết (Môi trường > Thiên nhiên) làm sóng to hoặc lặng. Sinh vật phù du sáng về đêm ở nơi nước động. Thủy triều theo giờ của bầu trời chân thực. Khối lệnh:
+2068|Viền màu ống kính
+2069|Địa hình được vẽ trong dự án 3D.
+2070|Không có địa hình trong cảnh đang mở: tạo bằng add_object (kind terrain).
+2071|Cọ lạ: {0}
+2072|Đã vẽ địa hình “{0}”: {1} nét, tổng cộng {3} cây.
+2073|Đã lưu đoạn phim
+2074|Tên đoạn phim
+2075|Đã tạo đoạn phim: {0}. Chỉnh khung nhìn Cảnh, rồi “Đặt camera ở đây” (C).
+2076|Đã lưu hội thoại
+2077|Tên hội thoại
+2078|Kroma2D có trong ứng dụng MaxyEngine cho máy tính.
+2079|Đã mở “{0}” trong Kroma2D
+2080|Ctrl + nhấp
+2081|Khối 2D
+2082|Khối cảnh
+2083|Khối mạng
+2084|Khối MaxyCode+
+2085|Nhấp: chọn · Ctrl + nhấp: thêm · Nhấp phải: xoay · Nhấp phải + WASD: di chuyển · Con lăn: thu phóng · W E R: công cụ
+2086|{0}Lấy khóa
+2087|{0}Kết nối trợ lý AI
+2088|Máy chủ MCP đã dừng
+2089|{0}Tạo (dùng tín dụng {1} của bạn)
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|Cập nhật “{0}” ({1} lượt chơi)
+2097|Cập nhật trò chơi của tôi
+2098|Bước chân trên cỏ
+2099|Bước chân trên sỏi
+2100|Bước chân trên cát
+2101|Bước chân trong tuyết
+2102|Bước chân trong bùn
+2103|Bước chân trong nước
+2104|Bước chân trên gỗ
+2105|Bước chân trên đá
+2106|Bước chân trên kim loại
+2107|Nhiệm vụ {0}
+2108|{0} tồn tại
+2109|{0} trống
+2110|{0} cảnh báo
+2111|{0} ghi chú
+2112|Nhiệm vụ {0}{1}
+2113|{0} (không tìm thấy)
+2114|đang làm
+2115|Tìm sắt
+2116|Thanh kiếm gãy
+2117|Lời thoại: {0}
+2118|Lựa chọn: {0}
+2119|Nhiệm vụ {0}: {1}{2}
+2120|Hết hội thoại.
+2121|{0} chỉnh sửa khi mở.
+2122|{0} Tệp chưa bị ghi đè.
+2123|Bỏ qua nút số {0} (định dạng không hợp lệ).
+2124|Bỏ qua nút số {0} (thiếu mã định danh).
+2125|Bỏ qua mã định danh trùng: {0}
+2126|Không tìm thấy nút bắt đầu: {0}
+2127|{0} trỏ tới một nút không tồn tại ({1}).
+2128|Nhánh “Thì”
+2129|Nhánh “Nếu không”
+2130|Quặng của thợ rèn
+2131|Tìm quặng sắt trong hang.
+2132|Thợ rèn
+2133|Tôi sẵn lòng giúp bạn.
+2134|Tìm sắt trong hang
+2135|Mua một lưỡi kiếm (10 xu)
+2136|Để sau.
+2137|Tuyệt vời! Quay lại gặp ta ngay khi tìm được quặng.
+2138|Đây là lưỡi kiếm mới của bạn. Hãy giữ gìn nó!
+2139|Bạn cần 10 đồng vàng cho lưỡi kiếm này.
+2140|Hẹn sớm gặp lại ở lò rèn.
+2141|Mượt
+2142|Đều
+2143|Bắt đầu chậm
+2144|Kết thúc chậm
+2145|Cắt
+2146|Tiêu đề lớn
+2147|Phụ đề
+2148|“{0}” không có trong cảnh này.
+2149|Văn bản của bạn
+2150|Dự án không có âm thanh. Nhập một tệp hoặc mở Phòng thu âm.
+2151|Dự án không có chuyển động.
+2152|Đoạn phim đang mở
+2153|(không có đoạn phim)
+2154|Phát hoặc dừng (Phím cách)
+2155|Ghi vị trí khung nhìn Cảnh tại thời điểm con trỏ (C)
+2156|Nhìn qua camera của đoạn phim
+2157|Hút các khóa vào nhau và vào lưới
+2158|Thu phóng dòng thời gian
+2159|Tệp không thay đổi.
+2160|Không có đoạn phim nào mở.
+2161|Nhấp “Mới”. Sau đó đặt khung nhìn Cảnh ở nơi bạn muốn và nhấp “Đặt camera ở đây”: mỗi lần nhấp thêm một cảnh quay tại thời điểm con trỏ.
+2162|Tắt hoặc bật lại track
+2163|Thêm tại thời điểm con trỏ (K)
+2164|Khóa
+2165|Thời gian (giây)
+2166|Không đổi
+2167|Chỉ một lần
+2168|Gửi tới mọi tập lệnh, kể cả khi người chơi bỏ qua cảnh.
+2169|Cho tới cái tiếp theo
+2170|Track
+2171|Nhìn vào
+2172|Như đã đặt
+2173|Độ cao ngắm
+2174|Người chơi có thể bỏ qua (Esc)
+2175|Khóa điều khiển trò chơi
+2176|Chuyển tiếp lúc đầu (giây)
+2177|Chuyển tiếp lúc cuối (giây)
+2178|Trong tập lệnh:
+2179|Đoạn phim không đọc được: tệp bị hỏng.
+2180|Đoạn phim không đọc được: tệp này không phải đoạn phim.
+2181|Đoạn phim này đến từ phiên bản MaxyEngine mới hơn.
+2182|Không tìm thấy đoạn phim: “{0}”.
+2183|Đoạn phim “{0}”: không tìm thấy âm thanh ({1}).
+2184|Về khung 480 × 360 (0 hoặc F)
+2185|Khung 480 × 360
+2186|{0} cột {1} hàng {2}
+2187|Máy tính bảng
+2188|Mây nhỏ ngày đẹp trời
+2189|Mây lớn cuồn cuộn
+2190|Mây giông hình đe
+2191|Trời mây vảy cá
+2192|Tầng mây (biển mây)
+2193|Màn mây cao mỏng
+2194|Đá cuội (tròn, bị biển bào mòn)
+2195|Đá vỡ (mặt sắc)
+2196|Khối vách đá (các lớp)
+2197|Mảnh vỡ (nửa tảng đá)
+2198|Hành động phiêu lưu
+2199|Sắp xếp
+2200|Giai điệu đối
+2201|; chỗ vỡ để lộ phần trong sáng hơn.
+2202|Cực quang thấy vào ban đêm, cầu vồng thấy khi mặt trời ở sau lưng và đủ thấp.
+2203|. Nút Phát ở trên cùng chạy trò chơi.
+2204|. Tên phần tử là mã định danh của nó trong các khối.
+2205|. Trong MaxyCode, khối đầu tiên thường là
+2206|Viết {variable} để hiện một biến của trò chơi.
+2207|Ô tô
+2208|Đá cuội
+2209|. Sửa nó, rồi áp dụng thay đổi vào prefab, hoặc cập nhật mọi bản sao của nó trong cảnh.
+2210|không có
+2211|MB
+2212|Chào lữ khách. Bạn còn {0} xu và ta đang cần người giúp một tay.

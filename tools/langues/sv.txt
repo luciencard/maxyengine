@@ -1724,3 +1724,490 @@
 1723|Hoppa över (Esc)
 1724|Lägg till i markeringen
 1725|Dialog
+1726|Teckningen hamnar direkt i scenen: animerad sprajt, klädsel, rutor eller textur med relief
+1727|Stor ö: 1,2 km, med skogar, sjöar och en flod. Lägg till en ocean (Objekt, 3D, Ocean) för havet.
+1728|Träd och buskar växer av sig själva efter lutning, höjd och vatten. Noll: inga.
+1729|Stor karta
+1730|{0}Redigera i Kroma2D
+1731|Okänd stil: {0}. Stilar: {1}.
+1732|Okänt ljud: {0}. Ljud: {1}.
+1733|, perfekt slinga
+1734|Objektet hittades inte: {0}
+1735|”{0}” öppnad i Kroma2D med sina lager
+1736|Sprajtar och rutor hör hemma i ett 2D-projekt. I ett 3D-projekt blir teckningen en textur.
+1737|En textur hör hemma i ett 3D-projekt.
+1738|Markera först 3D-objektet som ska få texturen (kub, plan, sfär…).
+1739|Markera först sprajten som ska få klädseln.
+1740|”{0}” lagd på ”{1}”{2}
+1741|, med sin relief
+1742|Klädseln ”{0}” tillagd i ”{1}”
+1743|{0} rutor i ”{1}”
+1744|Rutor på {0} pixlar i ”{1}”
+1745|”{0}” uppdaterad: {1} bild(er)
+1746|Animerad sprajt ”{0}”: {1} bilder
+1747|Sprajten ”{0}” skapad
+1748|Textur för ”{0}”, med sin relief
+1749|Markera ett 3D-objekt i hierarkin: teckningen blir dess textur
+1750|Sprajt, med hela sin animation
+1751|En klädsel till för ”{0}”
+1752|Rutor för ”{0}”
+1753|© 2026 Haydar, alla rättigheter förbehållna. Motorn är gratis och dina spel är dina: du får publicera och sälja dem.
+1754|Vatten, moln, himmel, terränger, träd, gräs och blommor: MIT-licens.
+1755|Speldosa
+1756|Luta
+1757|Orkesterslagverk
+1758|Ljudeffekter ({0})
+1759|Retroeffekter
+1760|Mellanslag
+1761|Tysta det här spåret
+1762|Hör bara det här spåret
+1763|Vänster, höger
+1764|Ackord, tema, motmelodi, bas och trummor
+1765|Komponerar om bara det valda spåret
+1766|Filformat
+1767|Längd
+1768|Gör om spåret
+1769|Spår
+1770|Stycke
+1771|Plats
+1772|Taktart
+1773|Swing
+1774|Klick: lägg till en not, dra för att förlänga eller flytta. Högerklick: radera. Ctrl + hjul: zoom. Mellanslag: spela. Ctrl + Z: ångra.
+1775|4 takter
+1776|8 takter
+1777|16 takter
+1778|32 takter
+1779|48 takter
+1780|Efterklang
+1781|Eko
+1782|Bas
+1783|Diskant
+1784|4 slag
+1785|3 slag
+1786|WAV, perfekt slinga
+1787|WAV med naturligt slut
+1788|WAV 24 bitar
+1789|En fil per spår
+1790|MIDI-partitur
+1791|Det här spåret lades till för hand: välj ett spår skapat med ”Komponera”.
+1792|Partitur sparat: assets/sons/{0}.mid
+1793|Spår {0} av {1}…
+1794|{0} spår sparade i assets/sons/{1}. Samma längd: spelet kan lägga till eller tysta dem efter handlingen.
+1795|Musik sparad: assets/sons/{0}.wav ({1} s)
+1796|Välj musik
+1797|Litet eller stort föremål
+1798|Hårdhet
+1799|Mjuk eller torr stöt
+1800|Ljushet
+1801|Dovt eller klart ljud
+1802|Kraft
+1803|En motors varvtal
+1804|Avstånd
+1805|Alldeles nära eller långt bort
+1806|Mörkare eller ljusare
+1807|Varaktighet
+1808|Kortare eller längre
+1809|Platsens eko
+1810|Spelet väljer en slumpvis: ljudet upprepas inte
+1811|Naturligt för det här ljudet
+1812|Fem andra tagningar
+1813|Naturliga inställningar
+1814|Den här tagningen
+1815|Alla fem
+1816|Varje ljud finns i fem olika tagningar, som i en riktig studio. Ljuden beräknas på din dator: de är dina.
+1817|Tagning {0}
+1818|Ljud sparat: assets/sons/{0}.wav
+1819|Ljudet kunde inte sparas:
+1820|Fem tagningar sparade i assets/sons: {0} 1 till {1} 5
+1821|Fyrkant
+1822|Sågtand
+1823|Rund
+1824|Effekt sparad: assets/sons/{0}.wav
+1825|Ingen (torrt ljud)
+1826|Litet rum
+1827|Stor sal
+1828|Grotta
+1829|Katedral
+1830|Utomhus
+1831|Gata, byggnader
+1832|Vapen och explosioner
+1833|Avlägsen explosion
+1834|Pistolskott
+1835|Gevärsskott
+1836|Automateld
+1837|Omladdning
+1838|Draget svärd
+1839|Klingor som slår ihop
+1840|Avskjuten pil
+1841|Snabb rörelse (svisch)
+1842|Knytnävsslag
+1843|Stötar
+1844|Stöt mot trä
+1845|Stöt mot metall
+1846|Stöt mot sten
+1847|Krossat glas
+1848|Låda som går sönder
+1849|Dyk i vattnet
+1850|Stenras
+1851|i gräset
+1852|på grus
+1853|på sand
+1854|i snön
+1855|i leran
+1856|i vattnet
+1857|på trä
+1858|på sten
+1859|på metall
+1860|Löpning på jord (slinga)
+1861|Regn (slinga)
+1862|Natur och väder
+1863|Åskknall
+1864|Vind (slinga)
+1865|Havsvågor (slinga)
+1866|Flod (slinga)
+1867|Lägereld (slinga)
+1868|Fåglar (slinga)
+1869|Natt, syrsor (slinga)
+1870|Bilmotor (slinga)
+1871|Maskiner
+1872|Motor som startar
+1873|Propellerplan (slinga)
+1874|Jetmotor (slinga)
+1875|Helikopter (slinga)
+1876|Knarrande dörr
+1877|Dörr som smäller igen
+1878|Strömbrytare
+1879|Larm (slinga)
+1880|Mjukt klick
+1881|Bekräfta
+1882|Avisering
+1883|Upplockat mynt
+1884|Framgång
+1885|Trollformel
+1886|Magi och science fiction
+1887|Teleportering
+1888|Laserskott
+1889|Energisköld (slinga)
+1890|Bonus
+1891|Rytande
+1892|Varelser
+1893|Hjärtslag (slinga)
+1894|Spökandedräkt
+1895|Okänt ljud:
+1896|Episk
+1897|Action, jakt
+1898|Bossstrid
+1899|harmonisk moll
+1900|Mystik
+1901|Lugn, utforskning
+1902|Medeltida by
+1903|Känsla, sorg
+1904|Spelmeny
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|mollpentatonisk
+1909|Jazz
+1910|Öken, orientalisk
+1911|hijaz (orientalisk)
+1912|Savann, slagverk
+1913|Gamla Japan
+1914|japansk (in)
+1915|Retro 8 bitar
+1916|Tema
+1917|Ackord
+1918|Arpeggion
+1919|Puka
+1920|Cymbaler
+1921|Gonggong
+1922|Studio
+1923|Konsertsal
+1924|Plåt (modern)
+1925|Dialoger
+1926|+ Replik
+1927|+ Villkor
+1928|+ Handling / Uppdrag
+1929|Lägg till ett replikkort
+1930|Lägg till ett villkorskort
+1931|Lägg till ett handlings- eller uppdragskort
+1932|Ångra (Ctrl+Z)
+1933|Gör om (Ctrl+Y)
+1934|Zooma ut
+1935|Zooma in
+1936|Återställ zoomen till 100 %
+1937|Centrera
+1938|Centrera alla kort
+1939|Ordna korten automatiskt
+1940|Prova
+1941|Testa dialogen utan att starta spelet
+1942|Spara (Ctrl+S)
+1943|Skapa en standarddialog
+1944|Dra bakgrunden: flytta · Hjul: zoom · Dra en punkt: koppla · Dubbelklick: ny replik
+1945|Nod
+1946|Uppdrag
+1947|Uppdrag ({0})
+1948|Uppdragsdagbok
+1949|Uppdragsdagbok (J)
+1950|Inget aktivt uppdrag.
+1951|Nytt uppdrag
+1952|Uppdrag uppdaterat
+1953|Uppdrag slutfört
+1954|Uppdrag misslyckat
+1955|Fortsätt ▸
+1956|Replik
+1957|Villkor
+1958|Handling / Uppdrag
+1959|START
+1960|Då
+1961|Annars
+1962|Nästa
+1963|Berättare
+1964|Tom text…
+1965|Ingen effekt inställd
+1966|Tomt villkor
+1967|Porträtt valt
+1968|Ljud valt
+1969|Ändrar variabler
+1970|Uppdaterar ett uppdrag
+1971|Villkorat val
+1972|Nodens ingång
+1973|Ta bort den här noden
+1974|Dra för att koppla sant-grenen
+1975|Dra för att koppla falskt-grenen
+1976|Dra för att koppla till nästa nod
+1977|Dra för att koppla det här valet
+1978|Klicka på ett kort för att redigera det, eller lägg till ett nytt från raden högst upp.
+1979|Duplicera det här kortet
+1980|Ta bort det här kortet
+1981|Aktiv startnod
+1982|Ange som start
+1983|Figur
+1984|T.ex. Smed (tomt = berättare)
+1985|Porträtt (valfritt)
+1986|Ljud (valfritt)
+1987|Hastighet (tecken/s)
+1988|Tecken per sekund (0 = direkt)
+1989|Nästa (utan val)
+1990|— Slut på dialogen —
+1991|Spelarens val ({0})
+1992|+ Lägg till
+1993|Val {0}
+1994|Flytta ned
+1995|Valets text
+1996|Till noden
+1997|Visningsvillkor
+1998|Källa
+1999|Variabel
+2000|Uppdrag
+2001|Operator
+2002|Värde
+2003|är lika med (==)
+2004|är inte lika med (!=)
+2005|större än (>)
+2006|större eller lika (>=)
+2007|mindre än (<)
+2008|mindre eller lika (<=)
+2009|finns / sant
+2010|tom / falskt
+2011|Sätt (=)
+2012|Addera (+)
+2013|Subtrahera (-)
+2014|Multiplicera (×)
+2015|Växla (!)
+2016|Foga ihop (.=)
+2017|+ Effekt på variabel
+2018|Ta bort den här effekten
+2019|Uppdrag vid det här valet
+2020|Tillstånd
+2021|Visad titel
+2022|Valfritt
+2023|Steg / Mål
+2024|Inga val: repliken fortsätter till ”Nästa”.
+2025|Effekter när noden nås
+2026|Uppdragsuppdatering (valfritt)
+2027|Om sant (Då)
+2028|Om falskt (Annars)
+2029|Effekter på variabler
+2030|Uppdragssteg
+2031|Dialogens uppdrag ({0})
+2032|Titel
+2033|Kort beskrivning
+2034|Lägg till uppdrag här för att ange deras titel i spelarens dagbok.
+2035|Hittade variabler ({0})
+2036|Ingen variabel används i den här dialogen.
+2037|Kontroll ({0})
+2038|Inga problem hittades i grafen.
+2039|Dialogtest
+2040|Starta om
+2041|Stäng testet
+2042|Dialogen är slut.
+2043|Spela om
+2044|Testvariabler
+2045|+ Variabel
+2046|Inga variabler.
+2047|Förlopp
+2048|Sparat
+2049|Sparat i minnet.
+2050|Det gick inte att spara.
+2051|Den här identifieraren finns redan.
+2052|Det går inte att läsa dialogfilen.
+2053|Tom dialogfil.
+2054|Oläslig dialogfil (ogiltig JSON).
+2055|Ogiltig dialogstruktur.
+2056|Nodlistan saknas eller är ogiltig.
+2057|Ingen giltig nod i dialogen.
+2058|Ingen dialog inläst.
+2059|Oändlig slinga hittad i dialogen.
+2060|Dialogen innehåller inga noder.
+2061|Startnoden saknas.
+2062|Villkor utan variabel eller uppdrag.
+2063|Noden går inte att nå från starten.
+2064|(liknar Rust, rekommenderas för att skapa med en AI),
+2065|{0} objekt borttagna
+2066|{0} objekt markerade
+2067|Vädret (Miljö > Natur) gör vågorna större eller lugnare. Plankton lyser på natten där vattnet rörs om. Tidvattnet följer den realistiska himlens klockslag. Block:
+2068|Objektivets färgkant
+2069|Terräng målas i ett 3D-projekt.
+2070|Ingen terräng i den öppna scenen: skapa den med add_object (kind terrain).
+2071|Okänd pensel: {0}
+2072|Terrängen ”{0}” målad: {1} drag, {3} växter totalt.
+2073|Filmsekvens sparad
+2074|Filmsekvensens namn
+2075|Filmsekvens skapad: {0}. Ställ in vyn Scen och välj sedan ”Placera kameran här” (C).
+2076|Dialog sparad
+2077|Dialogens namn
+2078|Kroma2D finns i MaxyEngine-appen för datorer.
+2079|”{0}” öppnad i Kroma2D
+2080|Ctrl + klick
+2081|2D-block
+2082|Scenblock
+2083|Nätverksblock
+2084|MaxyCode+-block
+2085|Klick: markera · Ctrl + klick: lägg till · Högerklick: vrid · Högerklick + WASD: förflytta · Hjul: zoom · W E R: verktyg
+2086|{0}Skaffa en nyckel
+2087|{0}Anslut en AI-assistent
+2088|MCP-servern stoppad
+2089|{0}Skapa (använder dina {1}-krediter)
+2090|Alt+Insert
+2091|Skift+F6
+2092|Ctrl+Skift+N
+2093|Ctrl+Skift+S
+2094|Skift Skift
+2095|Skift+F10
+2096|Uppdatera ”{0}” (spelat {1} gånger)
+2097|Uppdatera mitt spel
+2098|Steg i gräset
+2099|Steg på grus
+2100|Steg på sand
+2101|Steg i snön
+2102|Steg i leran
+2103|Steg i vattnet
+2104|Steg på trä
+2105|Steg på sten
+2106|Steg på metall
+2107|Uppdrag {0}
+2108|{0} finns
+2109|{0} är tom
+2110|{0} varning(ar)
+2111|{0} anmärkning(ar)
+2112|Uppdrag {0}{1}
+2113|{0} (hittades inte)
+2114|pågår
+2115|Hitta järn
+2116|Det brutna svärdet
+2117|Replik: {0}
+2118|Val: {0}
+2119|Uppdrag {0}: {1}{2}
+2120|Slut på dialogen.
+2121|{0} justering(ar) vid öppning.
+2122|{0} Filen skrevs inte över.
+2123|Nod nr {0} hoppades över (ogiltigt format).
+2124|Nod nr {0} hoppades över (identifierare saknas).
+2125|Dubblerad identifierare hoppades över: {0}
+2126|Startnoden hittades inte: {0}
+2127|{0} pekar på en nod som saknas ({1}).
+2128|Grenen ”Då”
+2129|Grenen ”Annars”
+2130|Smedens malm
+2131|Hitta järnmalm i grottan.
+2132|Smed
+2133|Jag hjälper dig gärna.
+2134|Leta efter järn i grottan
+2135|Köp en klinga (10 mynt)
+2136|Senare.
+2137|Perfekt! Kom tillbaka så fort du har hittat malmen.
+2138|Här är din nya klinga. Var rädd om den!
+2139|Du behöver 10 guldmynt för den här klingan.
+2140|Vi ses snart vid smedjan.
+2141|Mjuk
+2142|Linjär
+2143|Långsam start
+2144|Långsamt slut
+2145|Klipp
+2146|Stor titel
+2147|Undertitel
+2148|”{0}” finns inte i den här scenen.
+2149|Din text
+2150|Inget ljud i projektet. Importera en fil eller öppna Ljudstudion.
+2151|Ingen animation i projektet.
+2152|Öppen filmsekvens
+2153|(ingen filmsekvens)
+2154|Spela eller stoppa (Mellanslag)
+2155|Sparar scenvyns position vid markörens tid (C)
+2156|Titta genom filmsekvensens kamera
+2157|Fäst nycklar mot varandra och mot rutnätet
+2158|Tidslinjens zoom
+2159|Filen har inte ändrats.
+2160|Ingen filmsekvens öppen.
+2161|Klicka på ”Ny”. Ställ sedan scenvyn där du vill och klicka på ”Placera kameran här”: varje klick lägger till en tagning vid markörens tid.
+2162|Tysta eller slå på spåret
+2163|Lägg till vid markörens tid (K)
+2164|Nyckel
+2165|Tid (s)
+2166|Oförändrat
+2167|Bara en gång
+2168|Skickas till alla skript, även om spelaren hoppar över scenen.
+2169|Till nästa
+2170|Spår
+2171|Tittar på
+2172|Som placerad
+2173|Sikthöjd
+2174|Spelaren får hoppa över (Esc)
+2175|Blockera spelets kontroller
+2176|Övergång i början (s)
+2177|Övergång i slutet (s)
+2178|I ett skript:
+2179|Oläslig filmsekvens: filen är skadad.
+2180|Oläslig filmsekvens: den här filen är ingen filmsekvens.
+2181|Den här filmsekvensen kommer från en nyare version av MaxyEngine.
+2182|Filmsekvensen hittades inte: ”{0}”.
+2183|Filmsekvensen ”{0}”: ljudet hittades inte ({1}).
+2184|Tillbaka till ramen 480 × 360 (0 eller F)
+2185|Ram 480 × 360
+2186|{0} kol {1} rad {2}
+2187|Surfplatta
+2188|Små vackertvädersmoln
+2189|Stora bulliga moln
+2190|Åskmoln med städ
+2191|Makrillhimmel
+2192|Molntäcke (hav av moln)
+2193|Höga slöjmoln
+2194|Kiselsten (rund, slipad av havet)
+2195|Bruten klippa (skarpa ytor)
+2196|Klippblock (lager)
+2197|Skärva (halv klippa)
+2198|Actionäventyr
+2199|Ordna
+2200|Motmelodi
+2201|; brottet visar det ljusare inre.
+2202|Norrskenet syns på natten, regnbågen med solen i ryggen när den står tillräckligt lågt.
+2203|. Spelknappen högst upp startar spelet.
+2204|. Elementets namn är dess identifierare i blocken.
+2205|. I MaxyCode är det första blocket ofta
+2206|Skriv {variable} för att visa en spelvariabel.
+2207|Bil
+2208|Kiselsten
+2209|. Ändra den och tillämpa sedan ändringarna på prefaben, eller uppdatera alla dess instanser i scenen.
+2210|otillgängligt
+2211|MB
+2212|Hej, resenär. Du har {0} mynt kvar och jag behöver en hjälpande hand.

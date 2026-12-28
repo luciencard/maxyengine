@@ -1724,3 +1724,490 @@
 1723|Pomiń (Esc)
 1724|Dodaj do zaznaczenia
 1725|Dialog
+1726|Rysunek trafia prosto do sceny: animowany duszek, kostium, kafelki lub tekstura z wypukłością
+1727|Duża wyspa: 1,2 km, z lasami, jeziorami i rzeką. Dodaj ocean (Obiekt, 3D, Ocean), aby mieć morze.
+1728|Drzewa i krzewy rosną same zależnie od nachylenia, wysokości i wody. Zero: brak.
+1729|Duża mapa
+1730|{0}Edytuj w Kroma2D
+1731|Nieznany styl: {0}. Style: {1}.
+1732|Nieznany dźwięk: {0}. Dźwięki: {1}.
+1733|, idealna pętla
+1734|Nie znaleziono obiektu: {0}
+1735|„{0}” otwarto w Kroma2D z warstwami
+1736|Duszki i kafelki trafiają do projektu 2D. W projekcie 3D rysunek staje się teksturą.
+1737|Tekstura trafia do projektu 3D.
+1738|Najpierw zaznacz obiekt 3D, który otrzyma teksturę (sześcian, płaszczyzna, kula…).
+1739|Najpierw zaznacz duszka, który otrzyma kostium.
+1740|„{0}” nałożono na „{1}”{2}
+1741|, z wypukłością
+1742|Kostium „{0}” dodano do „{1}”
+1743|Kafelki w „{1}”: {0}
+1744|Kafelki {0} pikseli w „{1}”
+1745|„{0}” zaktualizowano, obrazy: {1}
+1746|Animowany duszek „{0}”, obrazy: {1}
+1747|Utworzono duszka „{0}”
+1748|Tekstura dla „{0}”, z wypukłością
+1749|Zaznacz obiekt 3D w hierarchii: rysunek stanie się jego teksturą
+1750|Duszek z całą animacją
+1751|Kolejny kostium dla „{0}”
+1752|Kafelki dla „{0}”
+1753|© 2026 Haydar, wszelkie prawa zastrzeżone. Silnik jest darmowy, a twoje gry należą do ciebie: możesz je publikować i sprzedawać.
+1754|Woda, chmury, niebo, tereny, drzewa, trawa i kwiaty: licencja MIT.
+1755|Pozytywka
+1756|Lutnia
+1757|Perkusja orkiestrowa
+1758|Efekty dźwiękowe ({0})
+1759|Efekty retro
+1760|Spacja
+1761|Wycisz tę ścieżkę
+1762|Słuchaj tylko tej ścieżki
+1763|Lewo, prawo
+1764|Akordy, temat, kontrapunkt, bas i perkusja
+1765|Komponuje od nowa tylko wybraną ścieżkę
+1766|Format pliku
+1767|Długość
+1768|Zrób ścieżkę od nowa
+1769|Ścieżki
+1770|Utwór
+1771|Miejsce
+1772|Metrum
+1773|Swing
+1774|Klik: dodaj nutę, przeciągnij, aby ją wydłużyć lub przesunąć. Prawy klik: usuń. Ctrl + kółko: zoom. Spacja: odtwórz. Ctrl + Z: cofnij.
+1775|4 takty
+1776|8 taktów
+1777|16 taktów
+1778|32 takty
+1779|48 taktów
+1780|Pogłos
+1781|Echo
+1782|Niskie tony
+1783|Wysokie tony
+1784|4 uderzenia
+1785|3 uderzenia
+1786|WAV, idealna pętla
+1787|WAV z naturalnym końcem
+1788|WAV 24-bitowy
+1789|Jeden plik na ścieżkę
+1790|Partytura MIDI
+1791|Tę ścieżkę dodano ręcznie: wybierz ścieżkę utworzoną przez „Komponuj”.
+1792|Zapisano partyturę: assets/sons/{0}.mid
+1793|Ścieżka {0} z {1}…
+1794|Zapisane ścieżki: {0} w assets/sons/{1}. Ta sama długość: gra może je dodawać lub wyciszać zależnie od akcji.
+1795|Zapisano muzykę: assets/sons/{0}.wav ({1} s)
+1796|Wybierz muzykę
+1797|Mały lub duży obiekt
+1798|Twardość
+1799|Miękkie lub suche uderzenie
+1800|Jasność
+1801|Głuchy lub jasny dźwięk
+1802|Moc
+1803|Obroty silnika
+1804|Odległość
+1805|Bardzo blisko lub daleko
+1806|Niżej lub wyżej
+1807|Czas trwania
+1808|Krócej lub dłużej
+1809|Echo miejsca
+1810|Gra wybiera jedno losowo: dźwięk się nie powtarza
+1811|Naturalne dla tego dźwięku
+1812|Pięć innych ujęć
+1813|Naturalne ustawienia
+1814|To ujęcie
+1815|Wszystkie pięć
+1816|Każdy dźwięk ma pięć różnych ujęć, jak w prawdziwym studiu. Te dźwięki są obliczane na twoim komputerze: należą do ciebie.
+1817|Ujęcie {0}
+1818|Zapisano dźwięk: assets/sons/{0}.wav
+1819|Nie udało się zapisać dźwięku:
+1820|Zapisano pięć ujęć w assets/sons: od {0} 1 do {1} 5
+1821|Prostokątna
+1822|Piłokształtna
+1823|Okrągła
+1824|Zapisano efekt: assets/sons/{0}.wav
+1825|Brak (suchy dźwięk)
+1826|Mały pokój
+1827|Duża sala
+1828|Jaskinia
+1829|Katedra
+1830|Otwarta przestrzeń
+1831|Ulica, budynki
+1832|Broń i eksplozje
+1833|Odległa eksplozja
+1834|Strzał z pistoletu
+1835|Strzał z karabinu
+1836|Seria automatyczna
+1837|Przeładowanie
+1838|Dobyty miecz
+1839|Zderzenie ostrzy
+1840|Wystrzelona strzała
+1841|Szybki ruch (whoosh)
+1842|Cios pięścią
+1843|Uderzenia
+1844|Uderzenie w drewno
+1845|Uderzenie w metal
+1846|Uderzenie w kamień
+1847|Rozbite szkło
+1848|Pękająca skrzynia
+1849|Skok do wody
+1850|Osuwisko
+1851|w trawie
+1852|na żwirze
+1853|na piasku
+1854|w śniegu
+1855|w błocie
+1856|w wodzie
+1857|na drewnie
+1858|na kamieniu
+1859|na metalu
+1860|Bieg po ziemi (pętla)
+1861|Deszcz (pętla)
+1862|Przyroda i pogoda
+1863|Grzmot
+1864|Wiatr (pętla)
+1865|Fale morskie (pętla)
+1866|Rzeka (pętla)
+1867|Ognisko (pętla)
+1868|Ptaki (pętla)
+1869|Noc, świerszcze (pętla)
+1870|Silnik samochodu (pętla)
+1871|Maszyny
+1872|Uruchamiany silnik
+1873|Samolot śmigłowy (pętla)
+1874|Silnik odrzutowy (pętla)
+1875|Helikopter (pętla)
+1876|Skrzypiące drzwi
+1877|Trzaskające drzwi
+1878|Przełącznik
+1879|Alarm (pętla)
+1880|Delikatny klik
+1881|Zatwierdź
+1882|Powiadomienie
+1883|Zebrana moneta
+1884|Sukces
+1885|Zaklęcie
+1886|Magia i science fiction
+1887|Teleportacja
+1888|Strzał laserowy
+1889|Tarcza energetyczna (pętla)
+1890|Bonus
+1891|Ryk
+1892|Stworzenia
+1893|Bicie serca (pętla)
+1894|Tchnienie ducha
+1895|Nieznany dźwięk:
+1896|Epicka
+1897|Akcja, pościg
+1898|Walka z bossem
+1899|molowa harmoniczna
+1900|Tajemnica
+1901|Spokój, eksploracja
+1902|Średniowieczna wioska
+1903|Emocje, smutek
+1904|Menu gry
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|pentatonika molowa
+1909|Jazz
+1910|Pustynia, orientalna
+1911|hidżaz (orientalna)
+1912|Sawanna, bębny
+1913|Dawna Japonia
+1914|japońska (in)
+1915|Retro 8-bit
+1916|Temat
+1917|Akordy
+1918|Arpeggia
+1919|Kocioł
+1920|Talerze
+1921|Gong
+1922|Studio
+1923|Sala koncertowa
+1924|Płyta (nowoczesna)
+1925|Dialogi
+1926|+ Kwestia
+1927|+ Warunek
+1928|+ Akcja / Zadanie
+1929|Dodaj kartę kwestii
+1930|Dodaj kartę warunku
+1931|Dodaj kartę akcji lub zadania
+1932|Cofnij (Ctrl+Z)
+1933|Ponów (Ctrl+Y)
+1934|Pomniejsz
+1935|Powiększ
+1936|Przywróć zoom 100 %
+1937|Wyśrodkuj
+1938|Wyśrodkuj wszystkie karty
+1939|Ułóż karty automatycznie
+1940|Wypróbuj
+1941|Przetestuj dialog bez uruchamiania gry
+1942|Zapisz (Ctrl+S)
+1943|Utwórz domyślny dialog
+1944|Przeciągnij tło: przesuń · Kółko: zoom · Przeciągnij punkt: połącz · Dwuklik: nowa kwestia
+1945|Węzeł
+1946|Zadania
+1947|Zadania ({0})
+1948|Dziennik zadań
+1949|Dziennik zadań (J)
+1950|Brak aktywnych zadań.
+1951|Nowe zadanie
+1952|Zadanie zaktualizowane
+1953|Zadanie ukończone
+1954|Zadanie nieudane
+1955|Dalej ▸
+1956|Kwestia
+1957|Warunek
+1958|Akcja / Zadanie
+1959|START
+1960|Wtedy
+1961|W przeciwnym razie
+1962|Dalej
+1963|Narracja
+1964|Pusty tekst…
+1965|Brak ustawionego efektu
+1966|Pusty warunek
+1967|Portret ustawiony
+1968|Dźwięk ustawiony
+1969|Zmienia zmienne
+1970|Aktualizuje zadanie
+1971|Wybór warunkowy
+1972|Wejście węzła
+1973|Usuń ten węzeł
+1974|Przeciągnij, aby połączyć gałąź prawdy
+1975|Przeciągnij, aby połączyć gałąź fałszu
+1976|Przeciągnij, aby połączyć z następnym węzłem
+1977|Przeciągnij, aby połączyć ten wybór
+1978|Kliknij kartę, aby ją edytować, lub dodaj nową z górnego paska.
+1979|Powiel tę kartę
+1980|Usuń tę kartę
+1981|Aktywny węzeł startowy
+1982|Ustaw jako start
+1983|Postać
+1984|Np. Kowal (puste = narracja)
+1985|Portret (opcjonalnie)
+1986|Dźwięk (opcjonalnie)
+1987|Szybkość (zn./s)
+1988|Znaki na sekundę (0 = natychmiast)
+1989|Dalej (bez wyborów)
+1990|— Koniec dialogu —
+1991|Wybory gracza ({0})
+1992|+ Dodaj
+1993|Wybór {0}
+1994|W dół
+1995|Tekst wyboru
+1996|Do węzła
+1997|Warunek wyświetlania
+1998|Źródło
+1999|Zmienna
+2000|Zadanie
+2001|Operator
+2002|Wartość
+2003|jest równe (==)
+2004|jest różne od (!=)
+2005|większe niż (>)
+2006|większe lub równe (>=)
+2007|mniejsze niż (<)
+2008|mniejsze lub równe (<=)
+2009|istnieje / prawda
+2010|puste / fałsz
+2011|Ustaw (=)
+2012|Dodaj (+)
+2013|Odejmij (-)
+2014|Pomnóż (×)
+2015|Odwróć (!)
+2016|Doklej (.=)
+2017|+ Efekt na zmiennej
+2018|Usuń ten efekt
+2019|Zadanie przy tym wyborze
+2020|Stan
+2021|Wyświetlany tytuł
+2022|Opcjonalnie
+2023|Etap / Cel
+2024|Brak wyborów: kwestia przechodzi do „Dalej”.
+2025|Efekty po wejściu do węzła
+2026|Aktualizacja zadania (opcjonalnie)
+2027|Jeśli prawda (Wtedy)
+2028|Jeśli fałsz (W przeciwnym razie)
+2029|Efekty na zmiennych
+2030|Etap zadania
+2031|Zadania dialogu ({0})
+2032|Tytuł
+2033|Krótki opis
+2034|Dodaj tu zadania, aby podać ich tytuł w dzienniku gracza.
+2035|Wykryte zmienne ({0})
+2036|W tym dialogu nie użyto żadnej zmiennej.
+2037|Sprawdzenie ({0})
+2038|Nie wykryto problemów w grafie.
+2039|Próba dialogu
+2040|Zacznij od nowa
+2041|Zamknij próbę
+2042|Dialog zakończony.
+2043|Powtórz
+2044|Zmienne testowe
+2045|+ Zmienna
+2046|Brak zmiennych.
+2047|Przebieg
+2048|Zapisano
+2049|Zapisano w pamięci.
+2050|Zapis się nie udał.
+2051|Ten identyfikator już istnieje.
+2052|Nie można odczytać pliku dialogu.
+2053|Pusty plik dialogu.
+2054|Nieczytelny plik dialogu (nieprawidłowy JSON).
+2055|Nieprawidłowa struktura dialogu.
+2056|Brak listy węzłów lub jest nieprawidłowa.
+2057|Brak prawidłowych węzłów w dialogu.
+2058|Nie wczytano dialogu.
+2059|Wykryto nieskończoną pętlę w dialogu.
+2060|Dialog nie zawiera żadnych węzłów.
+2061|Brakuje węzła startowego.
+2062|Warunek bez zmiennej i bez zadania.
+2063|Węzeł niepołączony ze startem.
+2064|(podobny do Rusta, zalecany do tworzenia z AI),
+2065|Usunięte obiekty: {0}
+2066|Zaznaczone obiekty: {0}
+2067|Pogoda (Otoczenie > Przyroda) powiększa lub uspokaja fale. Plankton świeci nocą tam, gdzie woda jest poruszana. Pływy podążają za godziną realistycznego nieba. Bloki:
+2068|Obwódka obiektywu
+2069|Teren maluje się w projekcie 3D.
+2070|Brak terenu w otwartej scenie: utwórz go przez add_object (kind terrain).
+2071|Nieznany pędzel: {0}
+2072|Teren „{0}” pomalowany, pociągnięcia: {1}, rośliny łącznie: {3}.
+2073|Zapisano przerywnik filmowy
+2074|Nazwa przerywnika filmowego
+2075|Utworzono przerywnik: {0}. Ustaw widok Scena, a potem „Ustaw kamerę tutaj” (C).
+2076|Zapisano dialog
+2077|Nazwa dialogu
+2078|Kroma2D jest dostępna w aplikacji MaxyEngine na komputer.
+2079|„{0}” otwarto w Kroma2D
+2080|Ctrl + klik
+2081|Blok 2D
+2082|Blok sceny
+2083|Blok sieciowy
+2084|Blok MaxyCode+
+2085|Klik: zaznacz · Ctrl + klik: dodaj · Prawy klik: obracaj · Prawy klik + WASD: poruszaj się · Kółko: zoom · W E R: narzędzia
+2086|{0}Zdobądź klucz
+2087|{0}Połącz asystenta AI
+2088|Serwer MCP zatrzymany
+2089|{0}Utwórz (zużywa twoje kredyty {1})
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|Zaktualizuj „{0}” (rozgrywki: {1})
+2097|Zaktualizuj moją grę
+2098|Kroki w trawie
+2099|Kroki na żwirze
+2100|Kroki na piasku
+2101|Kroki w śniegu
+2102|Kroki w błocie
+2103|Kroki w wodzie
+2104|Kroki na drewnie
+2105|Kroki na kamieniu
+2106|Kroki na metalu
+2107|Zadanie {0}
+2108|{0} istnieje
+2109|{0} jest puste
+2110|Ostrzeżenia: {0}
+2111|Uwagi: {0}
+2112|Zadanie {0}{1}
+2113|{0} (nie znaleziono)
+2114|w toku
+2115|Znaleźć żelazo
+2116|Złamany miecz
+2117|Kwestia: {0}
+2118|Wybór: {0}
+2119|Zadanie {0}: {1}{2}
+2120|Koniec dialogu.
+2121|Poprawki przy otwarciu: {0}.
+2122|{0} Plik nie został nadpisany.
+2123|Pominięto węzeł nr {0} (nieprawidłowy format).
+2124|Pominięto węzeł nr {0} (brak identyfikatora).
+2125|Pominięto powtórzony identyfikator: {0}
+2126|Nie znaleziono węzła startowego: {0}
+2127|{0} wskazuje na brakujący węzeł ({1}).
+2128|Gałąź „Wtedy”
+2129|Gałąź „W przeciwnym razie”
+2130|Ruda kowala
+2131|Znajdź rudę żelaza w jaskini.
+2132|Kowal
+2133|Chętnie ci pomogę.
+2134|Szukać żelaza w jaskini
+2135|Kupić ostrze (10 monet)
+2136|Później.
+2137|Doskonale! Wróć, gdy tylko znajdziesz rudę.
+2138|Oto twoje nowe ostrze. Dbaj o nie!
+2139|Potrzebujesz 10 złotych monet za to ostrze.
+2140|Do zobaczenia przy kuźni.
+2141|Płynnie
+2142|Liniowo
+2143|Wolny start
+2144|Wolny koniec
+2145|Cięcie
+2146|Duży tytuł
+2147|Podtytuł
+2148|„{0}” nie ma w tej scenie.
+2149|Twój tekst
+2150|Brak dźwięku w projekcie. Zaimportuj plik lub otwórz Studio dźwięku.
+2151|Brak animacji w projekcie.
+2152|Otwarty przerywnik filmowy
+2153|(brak przerywnika)
+2154|Odtwórz lub zatrzymaj (Spacja)
+2155|Zapisuje pozycję widoku Scena w czasie kursora (C)
+2156|Patrz przez kamerę przerywnika
+2157|Przyciągaj klucze do siebie i do siatki
+2158|Zoom osi czasu
+2159|Plik nie został zmieniony.
+2160|Brak otwartego przerywnika.
+2161|Kliknij „Nowy”. Następnie ustaw widok Scena tam, gdzie chcesz, i kliknij „Ustaw kamerę tutaj”: każde kliknięcie dodaje ujęcie w czasie kursora.
+2162|Wycisz lub przywróć ścieżkę
+2163|Dodaj w czasie kursora (K)
+2164|Klucz
+2165|Czas (s)
+2166|Bez zmian
+2167|Tylko raz
+2168|Wysyłane do wszystkich skryptów, nawet gdy gracz pominie scenę.
+2169|Do następnego
+2170|Ścieżka
+2171|Patrzy na
+2172|Jak ustawiono
+2173|Wysokość celowania
+2174|Gracz może pominąć (Esc)
+2175|Zablokuj sterowanie w grze
+2176|Przejście na początku (s)
+2177|Przejście na końcu (s)
+2178|W skrypcie:
+2179|Nieczytelny przerywnik: plik jest uszkodzony.
+2180|Nieczytelny przerywnik: ten plik nim nie jest.
+2181|Ten przerywnik pochodzi z nowszej wersji MaxyEngine.
+2182|Nie znaleziono przerywnika: „{0}”.
+2183|Przerywnik „{0}”: nie znaleziono dźwięku ({1}).
+2184|Wróć do kadru 480 × 360 (0 lub F)
+2185|Kadr 480 × 360
+2186|{0} kol. {1} wiersz {2}
+2187|Tablet
+2188|Małe chmury ładnej pogody
+2189|Duże kłębiaste chmury
+2190|Chmury burzowe z kowadłem
+2191|Niebo w baranki
+2192|Warstwa (morze chmur)
+2193|Wysokie welony
+2194|Otoczak (okrągły, wygładzony przez morze)
+2195|Pęknięta skała (ostre krawędzie)
+2196|Blok klifu (warstwy)
+2197|Odłamek (połowa skały)
+2198|Przygodowa gra akcji
+2199|Ułóż
+2200|Kontrapunkt
+2201|; pęknięcie ukazuje jaśniejsze wnętrze.
+2202|Zorzę widać nocą, a tęczę ze słońcem za plecami, gdy jest dość nisko.
+2203|. Przycisk odtwarzania u góry uruchamia grę.
+2204|. Nazwa elementu jest jego identyfikatorem w blokach.
+2205|. W MaxyCode pierwszym blokiem jest często
+2206|Napisz {variable}, aby pokazać zmienną gry.
+2207|Samochód
+2208|Otoczak
+2209|. Zmień go, a potem zastosuj zmiany w prefabie albo zaktualizuj wszystkie jego wystąpienia w scenie.
+2210|niedostępne
+2211|MB
+2212|Witaj, wędrowcze. Zostało ci monet: {0}, a mnie przyda się pomoc.

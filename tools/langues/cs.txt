@@ -1724,3 +1724,490 @@
 1723|Přeskočit (Esc)
 1724|Přidat k výběru
 1725|Dialog
+1726|Kresba jde rovnou do scény: animovaný sprite, kostým, dlaždice nebo textura s reliéfem
+1727|Velký ostrov: 1,2 km, s lesy, jezery a řekou. Pro moře přidej oceán (Objekt, 3D, Oceán).
+1728|Stromy a keře rostou samy podle sklonu, výšky a vody. Nula: žádné.
+1729|Velká mapa
+1730|{0}Upravit v Kroma2D
+1731|Neznámý styl: {0}. Styly: {1}.
+1732|Neznámý zvuk: {0}. Zvuky: {1}.
+1733|, dokonalá smyčka
+1734|Objekt nenalezen: {0}
+1735|„{0}“ otevřeno v Kroma2D s vrstvami
+1736|Sprity a dlaždice patří do 2D projektu. Ve 3D projektu se z kresby stane textura.
+1737|Textura patří do 3D projektu.
+1738|Nejdřív vyber 3D objekt, který dostane texturu (krychle, rovina, koule…).
+1739|Nejdřív vyber sprite, který dostane kostým.
+1740|„{0}“ použito na „{1}“{2}
+1741|, s reliéfem
+1742|Kostým „{0}“ přidán k „{1}“
+1743|Dlaždice v „{1}“: {0}
+1744|Dlaždice {0} pixelů v „{1}“
+1745|„{0}“ aktualizováno, obrázků: {1}
+1746|Animovaný sprite „{0}“, obrázků: {1}
+1747|Sprite „{0}“ vytvořen
+1748|Textura pro „{0}“, s reliéfem
+1749|Vyber 3D objekt v hierarchii: kresba se stane jeho texturou
+1750|Sprite s celou animací
+1751|Další kostým pro „{0}“
+1752|Dlaždice pro „{0}“
+1753|© 2026 Haydar, všechna práva vyhrazena. Engine je zdarma a tvé hry patří tobě: můžeš je vydávat a prodávat.
+1754|Voda, mraky, obloha, terény, stromy, tráva a květiny: licence MIT.
+1755|Hrací skříňka
+1756|Loutna
+1757|Orchestrální bicí
+1758|Zvukové efekty ({0})
+1759|Retro efekty
+1760|Mezerník
+1761|Ztlumit tuto stopu
+1762|Slyšet jen tuto stopu
+1763|Vlevo, vpravo
+1764|Akordy, téma, protimelodie, basa a bicí
+1765|Znovu složí jen vybranou stopu
+1766|Formát souboru
+1767|Délka
+1768|Předělat stopu
+1769|Stopy
+1770|Skladba
+1771|Místo
+1772|Takt
+1773|Swing
+1774|Klik: přidat notu, tažením ji prodloužíš nebo přesuneš. Pravý klik: smazat. Ctrl + kolečko: zoom. Mezerník: přehrát. Ctrl + Z: zpět.
+1775|4 takty
+1776|8 taktů
+1777|16 taktů
+1778|32 taktů
+1779|48 taktů
+1780|Dozvuk
+1781|Ozvěna
+1782|Hloubky
+1783|Výšky
+1784|4 doby
+1785|3 doby
+1786|WAV, dokonalá smyčka
+1787|WAV s přirozeným koncem
+1788|WAV 24 bitů
+1789|Jeden soubor na stopu
+1790|MIDI partitura
+1791|Tato stopa byla přidána ručně: vyber stopu vytvořenou pomocí „Složit“.
+1792|Partitura uložena: assets/sons/{0}.mid
+1793|Stopa {0} z {1}…
+1794|Uložené stopy: {0} v assets/sons/{1}. Stejná délka: hra je může přidávat nebo tlumit podle děje.
+1795|Hudba uložena: assets/sons/{0}.wav ({1} s)
+1796|Vyber hudbu
+1797|Malý nebo velký předmět
+1798|Tvrdost
+1799|Měkký nebo suchý náraz
+1800|Jas
+1801|Tlumený nebo jasný zvuk
+1802|Síla
+1803|Otáčky motoru
+1804|Vzdálenost
+1805|Úplně blízko nebo v dálce
+1806|Hlubší nebo vyšší
+1807|Trvání
+1808|Kratší nebo delší
+1809|Ozvěna místa
+1810|Hra jednu vybere náhodně: zvuk se neopakuje
+1811|Přirozené pro tento zvuk
+1812|Pět dalších verzí
+1813|Přirozené nastavení
+1814|Tato verze
+1815|Všech pět
+1816|Každý zvuk existuje v pěti různých verzích, jako ve skutečném studiu. Tyto zvuky se počítají na tvém počítači: patří tobě.
+1817|Verze zvuku {0}
+1818|Zvuk uložen: assets/sons/{0}.wav
+1819|Zvuk se nepodařilo uložit:
+1820|Pět verzí uloženo v assets/sons: {0} 1 až {1} 5
+1821|Obdélníková
+1822|Pilová
+1823|Kulatá
+1824|Efekt uložen: assets/sons/{0}.wav
+1825|Žádný (suchý zvuk)
+1826|Malá místnost
+1827|Velký sál
+1828|Jeskyně
+1829|Katedrála
+1830|Pod širým nebem
+1831|Ulice, budovy
+1832|Zbraně a výbuchy
+1833|Vzdálený výbuch
+1834|Výstřel z pistole
+1835|Výstřel z pušky
+1836|Automatická dávka
+1837|Přebíjení
+1838|Tasený meč
+1839|Střet čepelí
+1840|Vystřelený šíp
+1841|Rychlý pohyb (whoosh)
+1842|Úder pěstí
+1843|Nárazy
+1844|Náraz na dřevo
+1845|Náraz na kov
+1846|Náraz na kámen
+1847|Rozbité sklo
+1848|Rozbíjená bedna
+1849|Skok do vody
+1850|Sesuv kamení
+1851|v trávě
+1852|na štěrku
+1853|na písku
+1854|ve sněhu
+1855|v blátě
+1856|ve vodě
+1857|na dřevě
+1858|na kameni
+1859|na kovu
+1860|Běh po hlíně (smyčka)
+1861|Déšť (smyčka)
+1862|Příroda a počasí
+1863|Úder hromu
+1864|Vítr (smyčka)
+1865|Mořské vlny (smyčka)
+1866|Řeka (smyčka)
+1867|Táborák (smyčka)
+1868|Ptáci (smyčka)
+1869|Noc, cvrčci (smyčka)
+1870|Motor auta (smyčka)
+1871|Stroje
+1872|Startující motor
+1873|Vrtulové letadlo (smyčka)
+1874|Proudový motor (smyčka)
+1875|Vrtulník (smyčka)
+1876|Vrzající dveře
+1877|Bouchnutí dveří
+1878|Vypínač
+1879|Alarm (smyčka)
+1880|Jemné kliknutí
+1881|Potvrdit
+1882|Oznámení
+1883|Sebraná mince
+1884|Úspěch
+1885|Kouzlo
+1886|Magie a sci-fi
+1887|Teleportace
+1888|Laserový výstřel
+1889|Energetický štít (smyčka)
+1890|Bonus
+1891|Řev
+1892|Tvorové
+1893|Tlukot srdce (smyčka)
+1894|Dech ducha
+1895|Neznámý zvuk:
+1896|Epická
+1897|Akce, pronásledování
+1898|Souboj s bossem
+1899|mollová harmonická
+1900|Tajemno
+1901|Klid, průzkum
+1902|Středověká vesnice
+1903|Emoce, smutek
+1904|Herní nabídka
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|mollová pentatonika
+1909|Jazz
+1910|Poušť, orientální
+1911|hidžáz (orientální)
+1912|Savana, bubny
+1913|Staré Japonsko
+1914|japonská (in)
+1915|Retro 8 bitů
+1916|Téma
+1917|Akordy
+1918|Arpeggia
+1919|Tympán
+1920|Činely
+1921|Gong
+1922|Studio
+1923|Koncertní sál
+1924|Deska (moderní)
+1925|Dialogy
+1926|+ Replika
+1927|+ Podmínka
+1928|+ Akce / Úkol
+1929|Přidat kartu repliky
+1930|Přidat kartu podmínky
+1931|Přidat kartu akce nebo úkolu
+1932|Zpět (Ctrl+Z)
+1933|Znovu (Ctrl+Y)
+1934|Oddálit
+1935|Přiblížit
+1936|Obnovit zoom na 100 %
+1937|Vystředit
+1938|Vystředit všechny karty
+1939|Automaticky uspořádat karty
+1940|Vyzkoušet
+1941|Vyzkoušet dialog bez spuštění hry
+1942|Uložit (Ctrl+S)
+1943|Vytvořit výchozí dialog
+1944|Táhni pozadí: posun · Kolečko: zoom · Táhni bod: propojit · Dvojklik: nová replika
+1945|Uzel
+1946|Úkoly
+1947|Úkoly ({0})
+1948|Deník úkolů
+1949|Deník úkolů (J)
+1950|Žádný aktivní úkol.
+1951|Nový úkol
+1952|Úkol aktualizován
+1953|Úkol splněn
+1954|Úkol nesplněn
+1955|Pokračovat ▸
+1956|Replika
+1957|Podmínka
+1958|Akce / Úkol
+1959|START
+1960|Pak
+1961|Jinak
+1962|Dále
+1963|Vyprávění
+1964|Prázdný text…
+1965|Žádný nastavený efekt
+1966|Prázdná podmínka
+1967|Portrét nastaven
+1968|Zvuk nastaven
+1969|Mění proměnné
+1970|Aktualizuje úkol
+1971|Podmíněná volba
+1972|Vstup uzlu
+1973|Smazat tento uzel
+1974|Táhni pro propojení větve pravda
+1975|Táhni pro propojení větve nepravda
+1976|Táhni pro propojení s dalším uzlem
+1977|Táhni pro propojení této volby
+1978|Klikni na kartu a uprav ji, nebo přidej novou z horní lišty.
+1979|Duplikovat tuto kartu
+1980|Smazat tuto kartu
+1981|Aktivní počáteční uzel
+1982|Nastavit jako začátek
+1983|Postava
+1984|Např. Kovář (prázdné = vyprávění)
+1985|Portrét (nepovinné)
+1986|Zvuk (nepovinné)
+1987|Rychlost (zn./s)
+1988|Znaků za sekundu (0 = okamžitě)
+1989|Dále (bez voleb)
+1990|— Konec dialogu —
+1991|Volby hráče ({0})
+1992|+ Přidat
+1993|Volba {0}
+1994|Posunout dolů
+1995|Text volby
+1996|Do uzlu
+1997|Podmínka zobrazení
+1998|Zdroj
+1999|Proměnná
+2000|Úkol
+2001|Operátor
+2002|Hodnota
+2003|rovná se (==)
+2004|nerovná se (!=)
+2005|větší než (>)
+2006|větší nebo rovno (>=)
+2007|menší než (<)
+2008|menší nebo rovno (<=)
+2009|existuje / pravda
+2010|prázdné / nepravda
+2011|Nastavit (=)
+2012|Přičíst (+)
+2013|Odečíst (-)
+2014|Vynásobit (×)
+2015|Obrátit (!)
+2016|Připojit (.=)
+2017|+ Efekt na proměnnou
+2018|Smazat tento efekt
+2019|Úkol u této volby
+2020|Stav
+2021|Zobrazený název
+2022|Nepovinné
+2023|Krok / Cíl
+2024|Žádné volby: replika pokračuje do „Dále“.
+2025|Efekty při vstupu do uzlu
+2026|Aktualizace úkolu (nepovinné)
+2027|Když pravda (Pak)
+2028|Když nepravda (Jinak)
+2029|Efekty na proměnné
+2030|Krok úkolu
+2031|Úkoly dialogu ({0})
+2032|Název
+2033|Krátký popis
+2034|Přidej sem úkoly a nastav jejich název v deníku hráče.
+2035|Nalezené proměnné ({0})
+2036|V tomto dialogu není žádná proměnná.
+2037|Kontrola ({0})
+2038|V grafu nebyl nalezen žádný problém.
+2039|Zkouška dialogu
+2040|Začít znovu
+2041|Zavřít zkoušku
+2042|Dialog skončil.
+2043|Přehrát znovu
+2044|Zkušební proměnné
+2045|+ Proměnná
+2046|Žádné proměnné.
+2047|Průběh
+2048|Uloženo
+2049|Uloženo v paměti.
+2050|Uložení selhalo.
+2051|Tento identifikátor už existuje.
+2052|Soubor dialogu nelze přečíst.
+2053|Prázdný soubor dialogu.
+2054|Nečitelný soubor dialogu (neplatný JSON).
+2055|Neplatná struktura dialogu.
+2056|Seznam uzlů chybí nebo je neplatný.
+2057|V dialogu není žádný platný uzel.
+2058|Žádný načtený dialog.
+2059|V dialogu nalezena nekonečná smyčka.
+2060|Dialog neobsahuje žádný uzel.
+2061|Chybí počáteční uzel.
+2062|Podmínka bez proměnné i bez úkolu.
+2063|Uzel není dosažitelný ze začátku.
+2064|(podobný Rustu, doporučený pro tvorbu s AI),
+2065|Smazané objekty: {0}
+2066|Vybrané objekty: {0}
+2067|Počasí (Prostředí > Příroda) vlny zvětšuje nebo uklidňuje. Plankton v noci svítí tam, kde se voda čeří. Příliv sleduje čas realistické oblohy. Bloky:
+2068|Barevný lem objektivu
+2069|Terén se maluje ve 3D projektu.
+2070|V otevřené scéně není terén: vytvoř ho pomocí add_object (kind terrain).
+2071|Neznámý štětec: {0}
+2072|Terén „{0}“ pomalován, tahů: {1}, rostlin celkem: {3}.
+2073|Filmová scéna uložena
+2074|Název filmové scény
+2075|Filmová scéna vytvořena: {0}. Nastav pohled Scéna a pak „Umístit kameru sem“ (C).
+2076|Dialog uložen
+2077|Název dialogu
+2078|Kroma2D je k dispozici v aplikaci MaxyEngine pro počítač.
+2079|„{0}“ otevřeno v Kroma2D
+2080|Ctrl + klik
+2081|2D blok
+2082|Blok scény
+2083|Síťový blok
+2084|Blok MaxyCode+
+2085|Klik: vybrat · Ctrl + klik: přidat · Pravý klik: otáčet · Pravý klik + WASD: pohyb · Kolečko: zoom · W E R: nástroje
+2086|{0}Získat klíč
+2087|{0}Připojit AI asistenta
+2088|Server MCP zastaven
+2089|{0}Vytvořit (použije tvé kredity {1})
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|Aktualizovat „{0}“ (her: {1})
+2097|Aktualizovat mou hru
+2098|Kroky v trávě
+2099|Kroky na štěrku
+2100|Kroky na písku
+2101|Kroky ve sněhu
+2102|Kroky v blátě
+2103|Kroky ve vodě
+2104|Kroky na dřevě
+2105|Kroky na kameni
+2106|Kroky na kovu
+2107|Úkol {0}
+2108|{0} existuje
+2109|{0} je prázdné
+2110|Varování: {0}
+2111|Poznámky: {0}
+2112|Úkol {0}{1}
+2113|{0} (nenalezeno)
+2114|probíhá
+2115|Najít železo
+2116|Zlomený meč
+2117|Replika: {0}
+2118|Volba: {0}
+2119|Úkol {0}: {1}{2}
+2120|Konec dialogu.
+2121|Úpravy při otevření: {0}.
+2122|{0} Soubor nebyl přepsán.
+2123|Uzel č. {0} přeskočen (neplatný formát).
+2124|Uzel č. {0} přeskočen (chybí identifikátor).
+2125|Duplicitní identifikátor přeskočen: {0}
+2126|Počáteční uzel nenalezen: {0}
+2127|{0} odkazuje na chybějící uzel ({1}).
+2128|Větev „Pak“
+2129|Větev „Jinak“
+2130|Kovářova ruda
+2131|Najdi železnou rudu v jeskyni.
+2132|Kovář
+2133|Rád ti pomůžu.
+2134|Hledat železo v jeskyni
+2135|Koupit čepel (10 mincí)
+2136|Později.
+2137|Výborně! Vrať se, jakmile rudu najdeš.
+2138|Tady je tvá nová čepel. Dávej na ni pozor!
+2139|Na tuto čepel potřebuješ 10 zlatých mincí.
+2140|Brzy na viděnou u kovárny.
+2141|Plynule
+2142|Lineárně
+2143|Pomalý začátek
+2144|Pomalý konec
+2145|Střih
+2146|Velký titulek
+2147|Podtitul
+2148|„{0}“ v této scéně není.
+2149|Tvůj text
+2150|V projektu není žádný zvuk. Importuj soubor nebo otevři Zvukové studio.
+2151|V projektu není žádná animace.
+2152|Otevřená filmová scéna
+2153|(žádná filmová scéna)
+2154|Přehrát nebo zastavit (Mezerník)
+2155|Uloží polohu pohledu Scéna v čase kurzoru (C)
+2156|Dívat se kamerou filmové scény
+2157|Přichytávat klíče k sobě a k mřížce
+2158|Zoom časové osy
+2159|Soubor nebyl změněn.
+2160|Není otevřená žádná filmová scéna.
+2161|Klikni na „Nová“. Pak nastav pohled Scéna, kam chceš, a klikni na „Umístit kameru sem“: každé kliknutí přidá záběr v čase kurzoru.
+2162|Ztlumit nebo zapnout stopu
+2163|Přidat v čase kurzoru (K)
+2164|Klíč
+2165|Čas (s)
+2166|Beze změny
+2167|Jen jednou
+2168|Odešle se všem skriptům, i když hráč scénu přeskočí.
+2169|Do dalšího
+2170|Stopa
+2171|Dívá se na
+2172|Jak je umístěna
+2173|Výška cíle
+2174|Hráč může přeskočit (Esc)
+2175|Zablokovat ovládání hry
+2176|Přechod na začátku (s)
+2177|Přechod na konci (s)
+2178|Ve skriptu:
+2179|Nečitelná filmová scéna: soubor je poškozený.
+2180|Nečitelná filmová scéna: tento soubor jí není.
+2181|Tato filmová scéna pochází z novější verze MaxyEngine.
+2182|Filmová scéna nenalezena: „{0}“.
+2183|Filmová scéna „{0}“: zvuk nenalezen ({1}).
+2184|Zpět na rámec 480 × 360 (0 nebo F)
+2185|Rámec 480 × 360
+2186|{0} sl. {1} řádek {2}
+2187|Tablet
+2188|Malé mraky hezkého počasí
+2189|Velké kupovité mraky
+2190|Bouřkové mraky s kovadlinou
+2191|Beránky na obloze
+2192|Vrstva (moře mraků)
+2193|Vysoké závoje
+2194|Oblázek (kulatý, obroušený mořem)
+2195|Rozbitá skála (ostré hrany)
+2196|Blok útesu (vrstvy)
+2197|Úlomek (půlka skály)
+2198|Akční dobrodružství
+2199|Uspořádat
+2200|Protimelodie
+2201|; lom ukazuje světlejší vnitřek.
+2202|Polární záře je vidět v noci, duha se sluncem v zádech, když je dost nízko.
+2203|. Tlačítko Přehrát nahoře spustí hru.
+2204|. Název prvku slouží v blocích jako identifikátor.
+2205|. V MaxyCode je první blok často
+2206|Napiš {variable} a zobrazí se proměnná hry.
+2207|Auto
+2208|Oblázek
+2209|. Uprav ho a pak použij změny na prefab, nebo aktualizuj všechny jeho instance ve scéně.
+2210|nedostupné
+2211|MB
+2212|Zdravím, poutníku. Zbývá ti mincí: {0} a mně by se hodila pomoc.

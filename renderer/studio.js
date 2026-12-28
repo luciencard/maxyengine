@@ -564,7 +564,7 @@ function renderInsp() {
 function head(o, ic) {
   const activeKey = S.type === '3d' ? 'active' : 'visible';
   const n = selIds().length;
-  return `<div class="in-head"><span class="big">${icon(ic, 18)}</span><input type="checkbox" data-k="${activeKey}" data-t="check" title="${S.type === '3d' ? 'Actif' : 'Visible'}"${o[activeKey] !== false ? ' checked' : ''} style="accent-color:var(--accent)"><input class="name" data-k="name" data-t="name" value="${esc(o.name)}" spellcheck="false"></div>${n > 1 ? `<div class="in-note">${n} objets sélectionnés</div>` : ''}`;
+  return `<div class="in-head"><span class="big">${icon(ic, 18)}</span><input type="checkbox" data-k="${activeKey}" data-t="check" title="${S.type === '3d' ? 'Actif' : 'Visible'}"${o[activeKey] !== false ? ' checked' : ''} style="accent-color:var(--accent)"><input class="name" data-k="name" data-t="name" value="${esc(o.name)}" spellcheck="false"></div>${n > 1 ? `<div class="in-note in-multi">${n} objets sélectionnés</div>` : ''}`;
 }
 function scriptComp(target, key = 'script') {
   const cur = getPath(target, key) || '';
@@ -2251,7 +2251,7 @@ async function openDialogue(rel) {
 }
 async function newDialogue() {
   const { createDefaultDialogue } = await import('./maxy-dialogue.js');
-  const rel = await newFileIn('assets/dialogues', 'Nom du dialogue', 'Dialogue', 'dialogue', JSON.stringify(createDefaultDialogue(), null, 2));
+  const rel = await newFileIn('assets/dialogues', 'Nom du dialogue', 'Dialogue', 'dialogue', JSON.stringify(createDefaultDialogue(window.maxyLangue.tr), null, 2));
   if (rel) openDialogue(rel);
 }
 
@@ -2514,7 +2514,7 @@ async function onEngineFrameLoad(doc) {
   });
   // Profiler : chargé ici et pas dans les jeux exportés
   const perf = doc.createElement('script'); perf.src = new URL('maxy-perf.js', location.href).href;
-  perf.onload = () => { const P = frame.contentWindow.__maxyPerf; if (P && studio.memory) P.memory = studio.memory; };
+  perf.onload = () => { const P = frame.contentWindow.__maxyPerf; if (P) { P.tr = window.maxyLangue.tr; P.langue = window.maxyLangue.code; if (studio.memory) P.memory = studio.memory; } };
   doc.head.appendChild(perf);
   doc.addEventListener('keydown', e => { if (e.key === 'F3') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) toggleProfiler(); } }, true);
   doc.addEventListener('scroll', () => { if (doc.scrollingElement && doc.scrollingElement.scrollTop) doc.scrollingElement.scrollTop = 0; }, true);
@@ -2705,7 +2705,7 @@ const MENUS = {
     { label: 'Écran d\'accueil', ic: 'home', fn: () => studio.showHub() }
   ],
   edit: () => [
-    { label: 'Annuler', ic: 'undo', key: 'Ctrl+Z', disabled: !S.undo.length, fn: undo },
+    { label: window.maxyLangue.undo, ic: 'undo', key: 'Ctrl+Z', disabled: !S.undo.length, fn: undo },
     { label: 'Rétablir', ic: 'redo', key: 'Ctrl+Y', disabled: !S.redo.length, fn: redo },
     '-',
     { label: 'Dupliquer', ic: 'copy', key: 'Ctrl+D', disabled: !findObj(S.sel) && !S.selUi, fn: duplicateSel },

@@ -1724,3 +1724,490 @@
 1723|Lewati (Esc)
 1724|Tambahkan ke pilihan
 1725|Dialog
+1726|Gambarmu langsung masuk ke adegan: karakter beranimasi, kostum, ubin, atau tekstur berrelief
+1727|Pulau besar: 1,2 km, dengan hutan, danau, dan sungai. Tambahkan samudra (Objek, 3D, Samudra) untuk laut.
+1728|Pohon dan semak tumbuh sendiri menurut kemiringan, ketinggian, dan air. Nol: tidak ada.
+1729|Peta besar
+1730|{0}Edit di Kroma2D
+1731|Gaya tidak dikenal: {0}. Gaya: {1}.
+1732|Suara tidak dikenal: {0}. Suara: {1}.
+1733|, ulangan sempurna
+1734|Objek tidak ditemukan: {0}
+1735|“{0}” dibuka di Kroma2D dengan lapisannya
+1736|Karakter dan ubin masuk ke proyek 2D. Di proyek 3D, gambar menjadi tekstur.
+1737|Tekstur masuk ke proyek 3D.
+1738|Pilih dulu objek 3D yang akan menerima tekstur (kubus, bidang, bola…).
+1739|Pilih dulu karakter yang akan menerima kostum.
+1740|“{0}” dipasang di “{1}”{2}
+1741|, dengan reliefnya
+1742|Kostum “{0}” ditambahkan ke “{1}”
+1743|{0} ubin di “{1}”
+1744|Ubin {0} piksel di “{1}”
+1745|“{0}” diperbarui: {1} gambar
+1746|Karakter beranimasi “{0}”: {1} gambar
+1747|Karakter “{0}” dibuat
+1748|Tekstur untuk “{0}”, dengan reliefnya
+1749|Pilih objek 3D di hierarki: gambar akan menjadi teksturnya
+1750|Karakter, dengan seluruh animasinya
+1751|Satu kostum lagi untuk “{0}”
+1752|Ubin untuk “{0}”
+1753|© 2026 Haydar, semua hak dilindungi. Mesin ini gratis dan gimmu milikmu: kamu boleh menerbitkan dan menjualnya.
+1754|Air, awan, langit, medan, pohon, rumput, dan bunga: lisensi MIT.
+1755|Kotak musik
+1756|Lute
+1757|Perkusi orkestra
+1758|Efek suara ({0})
+1759|Efek retro
+1760|Spasi
+1761|Bisukan trek ini
+1762|Dengar trek ini saja
+1763|Kiri, kanan
+1764|Akor, tema, melodi tandingan, bas, dan drum
+1765|Menggubah ulang hanya trek yang dipilih
+1766|Format berkas
+1767|Panjang
+1768|Buat ulang trek
+1769|Trek
+1770|Lagu
+1771|Tempat
+1772|Birama
+1773|Swing
+1774|Klik: tambah not, seret untuk memanjangkan atau memindahkan. Klik kanan: hapus. Ctrl + roda: zoom. Spasi: putar. Ctrl + Z: urungkan.
+1775|4 birama
+1776|8 birama
+1777|16 birama
+1778|32 birama
+1779|48 birama
+1780|Gema ruang
+1781|Gema
+1782|Nada rendah
+1783|Nada tinggi
+1784|4 ketukan
+1785|3 ketukan
+1786|WAV, ulangan sempurna
+1787|WAV dengan akhir alami
+1788|WAV 24 bit
+1789|Satu berkas per trek
+1790|Partitur MIDI
+1791|Trek ini ditambahkan dengan tangan: pilih trek yang dibuat oleh “Gubah”.
+1792|Partitur disimpan: assets/sons/{0}.mid
+1793|Trek {0} dari {1}…
+1794|{0} trek disimpan di assets/sons/{1}. Durasi sama: gim dapat menambah atau membisukannya sesuai aksi.
+1795|Musik disimpan: assets/sons/{0}.wav ({1} dtk)
+1796|Pilih musik
+1797|Benda kecil atau besar
+1798|Kekerasan
+1799|Benturan lunak atau kering
+1800|Kecerahan
+1801|Suara redam atau jernih
+1802|Kekuatan
+1803|Putaran mesin
+1804|Jarak
+1805|Sangat dekat atau jauh
+1806|Lebih rendah atau lebih tinggi
+1807|Durasi
+1808|Lebih pendek atau lebih panjang
+1809|Gema tempat
+1810|Gim memilih satu secara acak: suara tidak berulang
+1811|Alami untuk suara ini
+1812|Lima rekaman lain
+1813|Pengaturan alami
+1814|Rekaman ini
+1815|Kelimanya
+1816|Setiap suara punya lima rekaman berbeda, seperti di studio sungguhan. Suara ini dihitung di komputermu: semuanya milikmu.
+1817|Rekaman {0}
+1818|Suara disimpan: assets/sons/{0}.wav
+1819|Suara tidak dapat disimpan:
+1820|Lima rekaman disimpan di assets/sons: {0} 1 sampai {1} 5
+1821|Kotak
+1822|Gigi gergaji
+1823|Bulat
+1824|Efek disimpan: assets/sons/{0}.wav
+1825|Tidak ada (suara kering)
+1826|Ruangan kecil
+1827|Aula besar
+1828|Gua
+1829|Katedral
+1830|Udara terbuka
+1831|Jalan, bangunan
+1832|Senjata dan ledakan
+1833|Ledakan jauh
+1834|Tembakan pistol
+1835|Tembakan senapan
+1836|Rentetan otomatis
+1837|Isi ulang
+1838|Pedang dihunus
+1839|Benturan bilah
+1840|Anak panah dilepas
+1841|Gerakan cepat (whoosh)
+1842|Pukulan tinju
+1843|Benturan
+1844|Benturan pada kayu
+1845|Benturan pada logam
+1846|Benturan pada batu
+1847|Kaca pecah
+1848|Peti pecah
+1849|Terjun ke air
+1850|Batu longsor
+1851|di rumput
+1852|di kerikil
+1853|di pasir
+1854|di salju
+1855|di lumpur
+1856|di air
+1857|di kayu
+1858|di batu
+1859|di logam
+1860|Lari di tanah (ulang)
+1861|Hujan (ulang)
+1862|Alam dan cuaca
+1863|Guntur
+1864|Angin (ulang)
+1865|Ombak laut (ulang)
+1866|Sungai (ulang)
+1867|Api unggun (ulang)
+1868|Burung (ulang)
+1869|Malam, jangkrik (ulang)
+1870|Mesin mobil (ulang)
+1871|Mesin
+1872|Mesin menyala
+1873|Pesawat baling-baling (ulang)
+1874|Mesin jet (ulang)
+1875|Helikopter (ulang)
+1876|Pintu berderit
+1877|Pintu terbanting
+1878|Sakelar
+1879|Alarm (ulang)
+1880|Klik lembut
+1881|Konfirmasi
+1882|Notifikasi
+1883|Koin diambil
+1884|Berhasil
+1885|Mantra sihir
+1886|Sihir dan fiksi ilmiah
+1887|Teleportasi
+1888|Tembakan laser
+1889|Perisai energi (ulang)
+1890|Bonus
+1891|Auman
+1892|Makhluk
+1893|Detak jantung (ulang)
+1894|Napas hantu
+1895|Suara tidak dikenal:
+1896|Epik
+1897|Aksi, kejar-kejaran
+1898|Pertarungan bos
+1899|minor harmonik
+1900|Misteri
+1901|Tenang, penjelajahan
+1902|Desa abad pertengahan
+1903|Emosi, kesedihan
+1904|Menu gim
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|pentatonik minor
+1909|Jazz
+1910|Gurun, timur tengah
+1911|hijaz (timur tengah)
+1912|Sabana, perkusi
+1913|Jepang kuno
+1914|Jepang (in)
+1915|Retro 8 bit
+1916|Tema
+1917|Akor
+1918|Arpegio
+1919|Timpani
+1920|Simbal
+1921|Gong
+1922|Studio
+1923|Aula konser
+1924|Pelat (modern)
+1925|Dialog
+1926|+ Ucapan
+1927|+ Syarat
+1928|+ Aksi / Misi
+1929|Tambah kartu ucapan
+1930|Tambah kartu syarat
+1931|Tambah kartu aksi atau misi
+1932|Urungkan (Ctrl+Z)
+1933|Ulangi (Ctrl+Y)
+1934|Perkecil
+1935|Perbesar
+1936|Kembalikan zoom ke 100 %
+1937|Tengahkan
+1938|Tengahkan semua kartu
+1939|Tata kartu otomatis
+1940|Coba
+1941|Coba dialog tanpa menjalankan gim
+1942|Simpan (Ctrl+S)
+1943|Buat dialog bawaan
+1944|Seret latar: geser · Roda: zoom · Seret titik: hubungkan · Klik ganda: ucapan baru
+1945|Simpul
+1946|Misi
+1947|Misi ({0})
+1948|Buku misi
+1949|Buku misi (J)
+1950|Tidak ada misi aktif.
+1951|Misi baru
+1952|Misi diperbarui
+1953|Misi selesai
+1954|Misi gagal
+1955|Lanjut ▸
+1956|Ucapan
+1957|Syarat
+1958|Aksi / Misi
+1959|MULAI
+1960|Maka
+1961|Jika tidak
+1962|Berikutnya
+1963|Narasi
+1964|Teks kosong…
+1965|Tidak ada efek diatur
+1966|Syarat kosong
+1967|Potret diatur
+1968|Suara diatur
+1969|Mengubah variabel
+1970|Memperbarui misi
+1971|Pilihan bersyarat
+1972|Masukan simpul
+1973|Hapus simpul ini
+1974|Seret untuk menghubungkan cabang benar
+1975|Seret untuk menghubungkan cabang salah
+1976|Seret untuk menghubungkan ke simpul berikutnya
+1977|Seret untuk menghubungkan pilihan ini
+1978|Klik sebuah kartu untuk mengeditnya, atau tambah kartu baru dari bilah atas.
+1979|Gandakan kartu ini
+1980|Hapus kartu ini
+1981|Simpul awal aktif
+1982|Jadikan awal
+1983|Tokoh
+1984|Mis. Pandai besi (kosong = narasi)
+1985|Potret (opsional)
+1986|Suara (opsional)
+1987|Kecepatan (huruf/dtk)
+1988|Huruf per detik (0 = langsung)
+1989|Berikutnya (tanpa pilihan)
+1990|— Akhir dialog —
+1991|Pilihan pemain ({0})
+1992|+ Tambah
+1993|Pilihan {0}
+1994|Turunkan
+1995|Teks pilihan
+1996|Ke simpul
+1997|Syarat tampil
+1998|Sumber
+1999|Variabel
+2000|Misi
+2001|Operator
+2002|Nilai
+2003|sama dengan (==)
+2004|tidak sama dengan (!=)
+2005|lebih besar dari (>)
+2006|lebih besar atau sama (>=)
+2007|lebih kecil dari (<)
+2008|lebih kecil atau sama (<=)
+2009|ada / benar
+2010|kosong / salah
+2011|Atur (=)
+2012|Tambah (+)
+2013|Kurangi (-)
+2014|Kalikan (×)
+2015|Balikkan (!)
+2016|Sambung (.=)
+2017|+ Efek pada variabel
+2018|Hapus efek ini
+2019|Misi pada pilihan ini
+2020|Status
+2021|Judul yang tampil
+2022|Opsional
+2023|Tahap / Tujuan
+2024|Tanpa pilihan: ucapan berlanjut ke “Berikutnya”.
+2025|Efek saat masuk simpul
+2026|Pembaruan misi (opsional)
+2027|Jika benar (Maka)
+2028|Jika salah (Jika tidak)
+2029|Efek pada variabel
+2030|Tahap misi
+2031|Misi dalam dialog ({0})
+2032|Judul
+2033|Deskripsi singkat
+2034|Tambahkan misi di sini untuk mengisi judulnya di buku pemain.
+2035|Variabel ditemukan ({0})
+2036|Tidak ada variabel di dialog ini.
+2037|Pemeriksaan ({0})
+2038|Tidak ada masalah di grafik.
+2039|Uji dialog
+2040|Mulai lagi
+2041|Tutup uji
+2042|Dialog selesai.
+2043|Main lagi
+2044|Variabel uji
+2045|+ Variabel
+2046|Tidak ada variabel.
+2047|Jalannya
+2048|Disimpan
+2049|Disimpan di memori.
+2050|Gagal menyimpan.
+2051|Pengenal ini sudah ada.
+2052|Berkas dialog tidak dapat dibaca.
+2053|Berkas dialog kosong.
+2054|Berkas dialog tidak terbaca (JSON tidak valid).
+2055|Struktur dialog tidak valid.
+2056|Daftar simpul tidak ada atau tidak valid.
+2057|Tidak ada simpul valid di dialog.
+2058|Tidak ada dialog yang dimuat.
+2059|Ulangan tak berujung ditemukan di dialog.
+2060|Dialog tidak berisi simpul.
+2061|Simpul awal tidak ada.
+2062|Syarat tanpa variabel dan tanpa misi.
+2063|Simpul tidak terhubung dari awal.
+2064|(mirip Rust, disarankan untuk berkarya dengan AI),
+2065|{0} objek dihapus
+2066|{0} objek dipilih
+2067|Cuaca (Lingkungan > Alam) membesarkan atau menenangkan ombak. Plankton bersinar di malam hari di tempat air bergerak. Pasang surut mengikuti jam langit realistis. Blok:
+2068|Pinggiran warna lensa
+2069|Medan dilukis di proyek 3D.
+2070|Tidak ada medan di adegan yang terbuka: buat dengan add_object (kind terrain).
+2071|Kuas tidak dikenal: {0}
+2072|Medan “{0}” dilukis: {1} sapuan, total {3} tanaman.
+2073|Sinematik disimpan
+2074|Nama sinematik
+2075|Sinematik dibuat: {0}. Atur tampilan Adegan, lalu “Letakkan kamera di sini” (C).
+2076|Dialog disimpan
+2077|Nama dialog
+2078|Kroma2D tersedia di aplikasi MaxyEngine untuk komputer.
+2079|“{0}” dibuka di Kroma2D
+2080|Ctrl + klik
+2081|Blok 2D
+2082|Blok adegan
+2083|Blok jaringan
+2084|Blok MaxyCode+
+2085|Klik: pilih · Ctrl + klik: tambah · Klik kanan: putar · Klik kanan + WASD: bergerak · Roda: zoom · W E R: alat
+2086|{0}Dapatkan kunci
+2087|{0}Hubungkan asisten AI
+2088|Server MCP berhenti
+2089|{0}Buat (memakai kredit {1} milikmu)
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|Perbarui “{0}” ({1} kali dimainkan)
+2097|Perbarui gimku
+2098|Langkah di rumput
+2099|Langkah di kerikil
+2100|Langkah di pasir
+2101|Langkah di salju
+2102|Langkah di lumpur
+2103|Langkah di air
+2104|Langkah di kayu
+2105|Langkah di batu
+2106|Langkah di logam
+2107|Misi {0}
+2108|{0} ada
+2109|{0} kosong
+2110|{0} peringatan
+2111|{0} catatan
+2112|Misi {0}{1}
+2113|{0} (tidak ditemukan)
+2114|berlangsung
+2115|Temukan besi
+2116|Pedang yang patah
+2117|Ucapan: {0}
+2118|Pilihan: {0}
+2119|Misi {0}: {1}{2}
+2120|Akhir dialog.
+2121|{0} penyesuaian saat dibuka.
+2122|{0} Berkas tidak ditimpa.
+2123|Simpul no. {0} dilewati (format tidak valid).
+2124|Simpul no. {0} dilewati (tanpa pengenal).
+2125|Pengenal ganda dilewati: {0}
+2126|Simpul awal tidak ditemukan: {0}
+2127|{0} mengarah ke simpul yang tidak ada ({1}).
+2128|Cabang “Maka”
+2129|Cabang “Jika tidak”
+2130|Bijih sang pandai besi
+2131|Temukan bijih besi di gua.
+2132|Pandai besi
+2133|Dengan senang hati aku bantu.
+2134|Mencari besi di gua
+2135|Beli sebilah pedang (10 koin)
+2136|Nanti saja.
+2137|Sempurna! Kembalilah begitu bijihnya ketemu.
+2138|Ini bilah barumu. Rawat baik-baik!
+2139|Kamu butuh 10 koin emas untuk bilah ini.
+2140|Sampai jumpa di bengkel tempa.
+2141|Halus
+2142|Linear
+2143|Awal lambat
+2144|Akhir lambat
+2145|Potong
+2146|Judul besar
+2147|Subjudul
+2148|“{0}” tidak ada di adegan ini.
+2149|Teksmu
+2150|Tidak ada suara di proyek. Impor berkas atau buka Studio suara.
+2151|Tidak ada animasi di proyek.
+2152|Sinematik terbuka
+2153|(tidak ada sinematik)
+2154|Putar atau hentikan (Spasi)
+2155|Merekam posisi tampilan Adegan pada waktu kursor (C)
+2156|Lihat melalui kamera sinematik
+2157|Tempelkan kunci satu sama lain dan ke kisi
+2158|Zoom garis waktu
+2159|Berkas tidak diubah.
+2160|Tidak ada sinematik terbuka.
+2161|Klik “Baru”. Lalu atur tampilan Adegan sesukamu dan klik “Letakkan kamera di sini”: setiap klik menambah satu bidikan pada waktu kursor.
+2162|Bisukan atau bunyikan trek
+2163|Tambah pada waktu kursor (K)
+2164|Kunci
+2165|Waktu (dtk)
+2166|Tidak berubah
+2167|Sekali saja
+2168|Dikirim ke semua skrip, bahkan jika pemain melewati adegan.
+2169|Sampai berikutnya
+2170|Trek
+2171|Melihat ke
+2172|Seperti diletakkan
+2173|Tinggi bidikan
+2174|Pemain boleh melewati (Esc)
+2175|Kunci kendali gim
+2176|Peralihan di awal (dtk)
+2177|Peralihan di akhir (dtk)
+2178|Di dalam skrip:
+2179|Sinematik tidak terbaca: berkas rusak.
+2180|Sinematik tidak terbaca: berkas ini bukan sinematik.
+2181|Sinematik ini berasal dari versi MaxyEngine yang lebih baru.
+2182|Sinematik tidak ditemukan: “{0}”.
+2183|Sinematik “{0}”: suara tidak ditemukan ({1}).
+2184|Kembali ke bingkai 480 × 360 (0 atau F)
+2185|Bingkai 480 × 360
+2186|{0} kol {1} baris {2}
+2187|Tablet
+2188|Awan kecil cuaca cerah
+2189|Awan besar menggumpal
+2190|Awan badai berlandasan
+2191|Langit bersisik
+2192|Lapisan (lautan awan)
+2193|Selubung tinggi
+2194|Kerikil bulat (terkikis laut)
+2195|Batu pecah (sisi tajam)
+2196|Bongkah tebing (lapisan)
+2197|Serpihan (separuh batu)
+2198|Aksi petualangan
+2199|Tata
+2200|Melodi tandingan
+2201|; pecahannya memperlihatkan bagian dalam yang lebih terang.
+2202|Aurora terlihat di malam hari, pelangi terlihat saat matahari di belakangmu dan cukup rendah.
+2203|. Tombol Putar di atas menjalankan gim.
+2204|. Nama elemen menjadi pengenalnya di blok.
+2205|. Di MaxyCode, blok pertama sering kali
+2206|Tulis {variable} untuk menampilkan variabel gim.
+2207|Mobil
+2208|Kerikil bulat
+2209|. Ubah, lalu terapkan perubahan ke prefab, atau perbarui semua salinannya di adegan.
+2210|tidak tersedia
+2211|MB
+2212|Halo, pengembara. Koinmu tersisa {0} dan aku butuh bantuan.

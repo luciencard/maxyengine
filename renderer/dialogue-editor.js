@@ -93,7 +93,7 @@ export function openDialogueEditor(opts = {}) {
     return base + s.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
   });
 
-  let data = createDefaultDialogue();
+  let data = createDefaultDialogue(window.maxyLangue ? window.maxyLangue.tr : undefined);
   let selectedId = data.start;
   let selectedWire = null; // { fromId, port, toId }
   let inspTab = 'node'; // 'node' | 'quests'
@@ -120,7 +120,7 @@ export function openDialogueEditor(opts = {}) {
       <button type="button" class="dlg-btn" id="dlgAddCond" title="Ajouter une carte de condition">+ Condition</button>
       <button type="button" class="dlg-btn" id="dlgAddAct" title="Ajouter une carte d'action ou de quête">+ Action / Quête</button>
       <span class="dlg-sep"></span>
-      <button type="button" class="dlg-btn" id="dlgUndo" title="Annuler (Ctrl+Z)" disabled>Annuler</button>
+      <button type="button" class="dlg-btn" id="dlgUndo" title="Annuler (Ctrl+Z)" disabled>${window.maxyLangue ? window.maxyLangue.undo : 'Annuler'}</button>
       <button type="button" class="dlg-btn" id="dlgRedo" title="Rétablir (Ctrl+Y)" disabled>Rétablir</button>
       <span class="dlg-sep"></span>
       <button type="button" class="dlg-btn ic" id="dlgZoomOut" title="Dézoomer">−</button>
@@ -462,7 +462,7 @@ export function openDialogueEditor(opts = {}) {
         if (Array.isArray(n.actions) && n.actions.length) badges.push(`<span class="dlg-badge a" title="Change des variables">Var ×${n.actions.length}</span>`);
         if (n.quest && n.quest.id) badges.push('<span class="dlg-badge q" title="Met à jour une quête">Quête</span>');
         const speakerRow = (n.speaker || badges.length)
-          ? `<div class="dlg-nspeaker"><span class="dlg-nspeaker-name" data-brut>${esc(n.speaker || 'Narration')}</span>${badges.join('')}</div>`
+          ? `<div class="dlg-nspeaker"><span class="dlg-nspeaker-name"${n.speaker ? ' data-brut' : ''}>${esc(n.speaker || 'Narration')}</span>${badges.join('')}</div>`
           : '';
         const textHtml = n.text
           ? `<div class="dlg-ntext" data-brut>${esc(n.text)}</div>`
@@ -1120,11 +1120,12 @@ export function openDialogueEditor(opts = {}) {
     const $t = s => back.querySelector(s);
     const tryStage = $t('#tryStage'), tryDone = $t('#tryDone'), tryVars = $t('#tryVars'), tryLog = $t('#tryLog');
 
+    const dire = s => (window.maxyLangue ? window.maxyLangue.tr(s) : s);
     const log = (txt, cls = '') => {
       const d = document.createElement('div');
       if (cls) d.className = cls;
       d.setAttribute('data-brut', '');
-      d.textContent = txt;
+      d.textContent = dire(txt);
       tryLog.appendChild(d);
       tryLog.scrollTop = tryLog.scrollHeight;
     };
@@ -1169,9 +1170,9 @@ export function openDialogueEditor(opts = {}) {
           tryDone.hidden = true;
           log(`Réplique : ${detail.line.id}`);
         } else if (type === 'branch') {
-          log(`Condition ${detail.nodeId} → ${detail.result ? 'vrai' : 'faux'}`);
+          log(`${dire('Condition')} ${detail.nodeId} → ${detail.result ? '✓' : '✗'}`);
         } else if (type === 'action') {
-          log(`Action : ${detail.nodeId}`);
+          log(`${dire('Action')} : ${detail.nodeId}`);
         } else if (type === 'choice') {
           log(`Choix : ${detail.text}`, 'ok');
         } else if (type === 'quest' && detail.quest) {
@@ -1373,7 +1374,7 @@ export function openDialogueEditor(opts = {}) {
   warnBtn.onclick = () => { inspTab = 'quests'; renderInspector(); };
   $('#dlgResetDefault').onclick = () => {
     pushUndo();
-    data = createDefaultDialogue();
+    data = createDefaultDialogue(window.maxyLangue ? window.maxyLangue.tr : undefined);
     selectedId = data.start;
     loadError = '';
     bannerEl.hidden = true;
@@ -1387,7 +1388,7 @@ export function openDialogueEditor(opts = {}) {
   // Chargement initial (synchrone ou asynchrone)
   async function loadInitial() {
     if (typeof opts.lire !== 'function') {
-      data = createDefaultDialogue();
+      data = createDefaultDialogue(window.maxyLangue ? window.maxyLangue.tr : undefined);
       selectedId = data.start;
       renderAll();
       requestAnimationFrame(fitAll);
@@ -1396,7 +1397,7 @@ export function openDialogueEditor(opts = {}) {
     try {
       const raw = await opts.lire();
       if (raw == null || (typeof raw === 'string' && !raw.trim())) {
-        data = createDefaultDialogue();
+        data = createDefaultDialogue(window.maxyLangue ? window.maxyLangue.tr : undefined);
         selectedId = data.start;
         markDirty(true);
       } else {

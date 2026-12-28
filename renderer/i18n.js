@@ -111,6 +111,8 @@
   const pick = () => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json'; i.onchange = () => res(i.files[0] || null); i.click(); });
   window.maxyLangue = {
     get code() { return lang; }, get list() { return list; }, tr: s => tr(s) ?? s, message, ready: null,
+    /** « Annuler » veut dire deux choses : fermer une fenêtre (Cancel) ou défaire une action (Undo). Ici, le mot pour défaire. */
+    get undo() { return this.tr('Annuler (Ctrl+Z)').replace(/\s*[(（].*$/, ''); },
     set(code) { write(KEY, code); location.reload(); },
     /** Modèle à remplir : tous les textes anglais, à traduire. */
     async model() { const en = await load('en'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ code: 'xx', nom: 'Nom de la langue', rtl: false, textes: en.textes }, null, 1)], { type: 'application/json' })); a.download = 'langue-modele.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); },

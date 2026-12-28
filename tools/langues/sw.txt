@@ -1724,3 +1724,490 @@
 1723|Ruka (Esc)
 1724|Ongeza kwenye uteuzi
 1725|Mazungumzo
+1726|Mchoro unaingia moja kwa moja kwenye onyesho: mhusika anayesonga, vazi, vigae au umbile lenye vinundu
+1727|Kisiwa kikubwa: km 1.2, chenye misitu, maziwa na mto. Ongeza bahari (Kitu, 3D, Bahari) ili kupata bahari.
+1728|Miti na vichaka vinaota vyenyewe kulingana na mteremko, mwinuko na maji. Sifuri: hakuna.
+1729|Ramani kubwa
+1730|{0}Hariri katika Kroma2D
+1731|Mtindo usiojulikana: {0}. Mitindo: {1}.
+1732|Sauti isiyojulikana: {0}. Sauti: {1}.
+1733|, mzunguko kamili
+1734|Kitu hakijapatikana: {0}
+1735|“{0}” imefunguliwa katika Kroma2D na tabaka zake
+1736|Wahusika na vigae huenda kwenye mradi wa 2D. Katika mradi wa 3D, mchoro unakuwa umbile.
+1737|Umbile huenda kwenye mradi wa 3D.
+1738|Chagua kwanza kitu cha 3D kitakachopokea umbile (mchemraba, bapa, tufe…).
+1739|Chagua kwanza mhusika atakayepokea vazi.
+1740|“{0}” imewekwa kwenye “{1}”{2}
+1741|, pamoja na vinundu vyake
+1742|Vazi “{0}” limeongezwa kwa “{1}”
+1743|Vigae {0} katika “{1}”
+1744|Vigae vya pikseli {0} katika “{1}”
+1745|“{0}” imesasishwa: picha {1}
+1746|Mhusika anayesonga “{0}”: picha {1}
+1747|Mhusika “{0}” ameundwa
+1748|Umbile la “{0}”, pamoja na vinundu vyake
+1749|Chagua kitu cha 3D katika mpangilio: mchoro utakuwa umbile lake
+1750|Mhusika, pamoja na uhuishaji wake wote
+1751|Vazi moja zaidi kwa “{0}”
+1752|Vigae vya “{0}”
+1753|© 2026 Haydar, haki zote zimehifadhiwa. Injini ni ya bure na michezo yako ni yako: unaweza kuichapisha na kuiuza.
+1754|Maji, mawingu, anga, ardhi, miti, nyasi na maua: leseni ya MIT.
+1755|Sanduku la muziki
+1756|Udi wa Ulaya
+1757|Ngoma za okestra
+1758|Athari za sauti ({0})
+1759|Athari za zamani
+1760|Nafasi
+1761|Nyamazisha wimbo huu
+1762|Sikia wimbo huu tu
+1763|Kushoto, kulia
+1764|Kodi, wazo kuu, melodi pinzani, besi na ngoma
+1765|Hutunga upya wimbo uliochaguliwa tu
+1766|Aina ya faili
+1767|Urefu
+1768|Tengeneza upya wimbo
+1769|Nyimbo
+1770|Kipande
+1771|Mahali
+1772|Mizani
+1773|Swing
+1774|Bofya: ongeza noti, buruta ili kurefusha au kuhamisha. Bofya kulia: futa. Ctrl + gurudumu: kuza. Nafasi: cheza. Ctrl + Z: tendua.
+1775|Mizani 4
+1776|Mizani 8
+1777|Mizani 16
+1778|Mizani 32
+1779|Mizani 48
+1780|Mwangwi wa chumba
+1781|Mwangwi
+1782|Sauti nzito
+1783|Sauti nyembamba
+1784|Mapigo 4
+1785|Mapigo 3
+1786|WAV, mzunguko kamili
+1787|WAV yenye mwisho wa asili
+1788|WAV ya biti 24
+1789|Faili moja kwa kila wimbo
+1790|Nota za MIDI
+1791|Wimbo huu uliongezwa kwa mkono: chagua wimbo uliotengenezwa na “Tunga”.
+1792|Nota zimehifadhiwa: assets/sons/{0}.mid
+1793|Wimbo {0} kati ya {1}…
+1794|Nyimbo {0} zimehifadhiwa katika assets/sons/{1}. Muda sawa: mchezo unaweza kuziongeza au kuzinyamazisha kulingana na tukio.
+1795|Muziki umehifadhiwa: assets/sons/{0}.wav (sek {1})
+1796|Chagua muziki
+1797|Kitu kidogo au kikubwa
+1798|Ugumu
+1799|Mgongano laini au mkavu
+1800|Mng'ao
+1801|Sauti iliyofifia au safi
+1802|Nguvu
+1803|Kasi ya injini
+1804|Umbali
+1805|Karibu sana au mbali
+1806|Nzito zaidi au nyembamba zaidi
+1807|Muda
+1808|Mfupi zaidi au mrefu zaidi
+1809|Mwangwi wa mahali
+1810|Mchezo huchagua moja kwa bahati: sauti haijirudii
+1811|Ya asili kwa sauti hii
+1812|Rekodi nyingine tano
+1813|Mipangilio ya asili
+1814|Rekodi hii
+1815|Zote tano
+1816|Kila sauti ina rekodi tano tofauti, kama katika studio halisi. Sauti hizi zinakokotolewa kwenye kompyuta yako: ni zako.
+1817|Rekodi {0}
+1818|Sauti imehifadhiwa: assets/sons/{0}.wav
+1819|Sauti haikuweza kuhifadhiwa:
+1820|Rekodi tano zimehifadhiwa katika assets/sons: {0} 1 hadi {1} 5
+1821|Mraba
+1822|Meno ya msumeno
+1823|Duara
+1824|Athari imehifadhiwa: assets/sons/{0}.wav
+1825|Hakuna (sauti kavu)
+1826|Chumba kidogo
+1827|Ukumbi mkubwa
+1828|Pango
+1829|Kanisa kuu
+1830|Nje
+1831|Barabara, majengo
+1832|Silaha na milipuko
+1833|Mlipuko wa mbali
+1834|Risasi ya bastola
+1835|Risasi ya bunduki
+1836|Mfululizo wa risasi
+1837|Kujaza risasi
+1838|Upanga ukichomolewa
+1839|Mapanga yakigongana
+1840|Mshale ukirushwa
+1841|Mwendo wa kasi (whoosh)
+1842|Ngumi
+1843|Migongano
+1844|Mgongano kwenye mbao
+1845|Mgongano kwenye chuma
+1846|Mgongano kwenye jiwe
+1847|Kioo kikivunjika
+1848|Kreti ikivunjika
+1849|Kupiga mbizi majini
+1850|Maporomoko ya mawe
+1851|kwenye nyasi
+1852|kwenye kokoto
+1853|kwenye mchanga
+1854|kwenye theluji
+1855|kwenye matope
+1856|ndani ya maji
+1857|kwenye mbao
+1858|kwenye jiwe
+1859|kwenye chuma
+1860|Kukimbia ardhini (mzunguko)
+1861|Mvua (mzunguko)
+1862|Asili na hali ya hewa
+1863|Radi
+1864|Upepo (mzunguko)
+1865|Mawimbi ya bahari (mzunguko)
+1866|Mto (mzunguko)
+1867|Moto wa kambi (mzunguko)
+1868|Ndege (mzunguko)
+1869|Usiku, nyenje (mzunguko)
+1870|Injini ya gari (mzunguko)
+1871|Mashine
+1872|Injini ikiwaka
+1873|Ndege ya rafadha (mzunguko)
+1874|Injini ya jeti (mzunguko)
+1875|Helikopta (mzunguko)
+1876|Mlango unaolia
+1877|Mlango ukibamizwa
+1878|Swichi
+1879|Kengele ya hatari (mzunguko)
+1880|Mbofyo laini
+1881|Thibitisha
+1882|Arifa
+1883|Sarafu iliyookotwa
+1884|Mafanikio
+1885|Uchawi
+1886|Uchawi na sayansi ya kubuni
+1887|Kuhama papo hapo
+1888|Risasi ya leza
+1889|Ngao ya nishati (mzunguko)
+1890|Bonasi
+1891|Ngurumo ya mnyama
+1892|Viumbe
+1893|Mapigo ya moyo (mzunguko)
+1894|Pumzi ya mzimu
+1895|Sauti isiyojulikana:
+1896|Ya kishujaa
+1897|Vitendo, kufukuzana
+1898|Pambano na bosi
+1899|minor ya hamoni
+1900|Fumbo
+1901|Utulivu, uvumbuzi
+1902|Kijiji cha kale cha Ulaya
+1903|Hisia, huzuni
+1904|Menyu ya mchezo
+1905|Elektro
+1906|Synthwave
+1907|Roki
+1908|pentatoniki ndogo
+1909|Jazi
+1910|Jangwa, mashariki
+1911|hijaz (mashariki)
+1912|Savana, ngoma
+1913|Japani ya kale
+1914|ya Kijapani (in)
+1915|Ya zamani biti 8
+1916|Wazo kuu
+1917|Kodi
+1918|Arpeji
+1919|Timpani
+1920|Matoazi
+1921|Gongo
+1922|Studio
+1923|Ukumbi wa tamasha
+1924|Bamba (ya kisasa)
+1925|Mazungumzo
+1926|+ Kauli
+1927|+ Sharti
+1928|+ Kitendo / Kazi
+1929|Ongeza kadi ya kauli
+1930|Ongeza kadi ya sharti
+1931|Ongeza kadi ya kitendo au kazi
+1932|Tendua (Ctrl+Z)
+1933|Rudia (Ctrl+Y)
+1934|Punguza
+1935|Kuza
+1936|Rudisha ukuzaji hadi 100 %
+1937|Weka katikati
+1938|Weka kadi zote katikati
+1939|Panga kadi kiotomatiki
+1940|Jaribu
+1941|Jaribu mazungumzo bila kuanzisha mchezo
+1942|Hifadhi (Ctrl+S)
+1943|Unda mazungumzo ya kawaida
+1944|Buruta mandhari: sogeza · Gurudumu: kuza · Buruta nukta: unganisha · Bofya mara mbili: kauli mpya
+1945|Nodi
+1946|Kazi
+1947|Kazi ({0})
+1948|Daftari la kazi
+1949|Daftari la kazi (J)
+1950|Hakuna kazi inayoendelea.
+1951|Kazi mpya
+1952|Kazi imesasishwa
+1953|Kazi imekamilika
+1954|Kazi imeshindwa
+1955|Endelea ▸
+1956|Kauli
+1957|Sharti
+1958|Kitendo / Kazi
+1959|MWANZO
+1960|Basi
+1961|Vinginevyo
+1962|Inayofuata
+1963|Masimulizi
+1964|Maandishi matupu…
+1965|Hakuna athari iliyowekwa
+1966|Sharti tupu
+1967|Picha imewekwa
+1968|Sauti imewekwa
+1969|Hubadilisha vigeu
+1970|Husasisha kazi
+1971|Chaguo lenye sharti
+1972|Ingizo la nodi
+1973|Futa nodi hii
+1974|Buruta ili kuunganisha tawi la kweli
+1975|Buruta ili kuunganisha tawi la uongo
+1976|Buruta ili kuunganisha na nodi inayofuata
+1977|Buruta ili kuunganisha chaguo hili
+1978|Bofya kadi ili kuihariri, au ongeza kadi mpya kutoka upau wa juu.
+1979|Nakili kadi hii
+1980|Futa kadi hii
+1981|Nodi ya mwanzo inayotumika
+1982|Weka kama mwanzo
+1983|Msemaji
+1984|Mf. Mhunzi (tupu = masimulizi)
+1985|Picha (si lazima)
+1986|Sauti (si lazima)
+1987|Kasi (herufi/sek)
+1988|Herufi kwa sekunde (0 = papo hapo)
+1989|Inayofuata (bila chaguo)
+1990|— Mwisho wa mazungumzo —
+1991|Chaguo za mchezaji ({0})
+1992|+ Ongeza
+1993|Chaguo {0}
+1994|Shusha
+1995|Maandishi ya chaguo
+1996|Kwenda nodi
+1997|Sharti la kuonyesha
+1998|Chanzo
+1999|Kigeu
+2000|Kazi
+2001|Kiendeshi
+2002|Thamani
+2003|sawa na (==)
+2004|si sawa na (!=)
+2005|kubwa kuliko (>)
+2006|kubwa au sawa (>=)
+2007|ndogo kuliko (<)
+2008|ndogo au sawa (<=)
+2009|ipo / kweli
+2010|tupu / uongo
+2011|Weka (=)
+2012|Jumlisha (+)
+2013|Toa (-)
+2014|Zidisha (×)
+2015|Geuza (!)
+2016|Unganisha (.=)
+2017|+ Athari kwa kigeu
+2018|Futa athari hii
+2019|Kazi kwenye chaguo hili
+2020|Hali
+2021|Kichwa kinachoonyeshwa
+2022|Si lazima
+2023|Hatua / Lengo
+2024|Hakuna chaguo: kauli inaendelea hadi “Inayofuata”.
+2025|Athari wakati wa kuingia nodi
+2026|Usasishaji wa kazi (si lazima)
+2027|Ikiwa kweli (Basi)
+2028|Ikiwa uongo (Vinginevyo)
+2029|Athari kwa vigeu
+2030|Hatua ya kazi
+2031|Kazi za mazungumzo ({0})
+2032|Kichwa
+2033|Maelezo mafupi
+2034|Ongeza kazi hapa ili kuandika vichwa vyake kwenye daftari la mchezaji.
+2035|Vigeu vilivyopatikana ({0})
+2036|Hakuna kigeu katika mazungumzo haya.
+2037|Ukaguzi ({0})
+2038|Hakuna tatizo lililopatikana kwenye grafu.
+2039|Jaribio la mazungumzo
+2040|Anza upya
+2041|Funga jaribio
+2042|Mazungumzo yamekwisha.
+2043|Cheza tena
+2044|Vigeu vya jaribio
+2045|+ Kigeu
+2046|Hakuna vigeu.
+2047|Mtiririko
+2048|Imehifadhiwa
+2049|Imehifadhiwa kwenye kumbukumbu.
+2050|Imeshindwa kuhifadhi.
+2051|Kitambulisho hiki tayari kipo.
+2052|Faili ya mazungumzo haiwezi kusomwa.
+2053|Faili ya mazungumzo ni tupu.
+2054|Faili ya mazungumzo haisomeki (JSON batili).
+2055|Muundo wa mazungumzo ni batili.
+2056|Orodha ya nodi haipo au ni batili.
+2057|Hakuna nodi halali katika mazungumzo.
+2058|Hakuna mazungumzo yaliyopakiwa.
+2059|Mzunguko usio na mwisho umepatikana katika mazungumzo.
+2060|Mazungumzo hayana nodi yoyote.
+2061|Nodi ya mwanzo haipo.
+2062|Sharti halina kigeu wala kazi.
+2063|Nodi haijaunganishwa na mwanzo.
+2064|(inafanana na Rust, inapendekezwa kwa kuunda na AI),
+2065|Vitu {0} vimefutwa
+2066|Vitu {0} vimechaguliwa
+2067|Hali ya hewa (Mazingira > Asili) hukuza au kutuliza mawimbi. Planktoni hung'aa usiku maji yanapotikiswa. Maji kujaa na kupwa hufuata saa ya anga halisi. Bloku:
+2068|Ukingo wa rangi wa lenzi
+2069|Ardhi hupakwa rangi katika mradi wa 3D.
+2070|Hakuna ardhi katika onyesho lililofunguliwa: iunde kwa add_object (kind terrain).
+2071|Brashi isiyojulikana: {0}
+2072|Ardhi “{0}” imepakwa rangi: mipigo {1}, mimea {3} kwa jumla.
+2073|Sinema imehifadhiwa
+2074|Jina la sinema
+2075|Sinema imeundwa: {0}. Weka mwonekano wa Onyesho, kisha “Weka kamera hapa” (C).
+2076|Mazungumzo yamehifadhiwa
+2077|Jina la mazungumzo
+2078|Kroma2D inapatikana katika programu ya MaxyEngine ya kompyuta.
+2079|“{0}” imefunguliwa katika Kroma2D
+2080|Ctrl + bofya
+2081|Bloku ya 2D
+2082|Bloku ya onyesho
+2083|Bloku ya mtandao
+2084|Bloku ya MaxyCode+
+2085|Bofya: chagua · Ctrl + bofya: ongeza · Bofya kulia: zungusha · Bofya kulia + WASD: tembea · Gurudumu: kuza · W E R: zana
+2086|{0}Pata ufunguo
+2087|{0}Unganisha msaidizi wa AI
+2088|Seva ya MCP imesimama
+2089|{0}Unda (hutumia salio lako la {1})
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|Sasisha “{0}” (imechezwa mara {1})
+2097|Sasisha mchezo wangu
+2098|Hatua kwenye nyasi
+2099|Hatua kwenye kokoto
+2100|Hatua kwenye mchanga
+2101|Hatua kwenye theluji
+2102|Hatua kwenye matope
+2103|Hatua ndani ya maji
+2104|Hatua kwenye mbao
+2105|Hatua kwenye jiwe
+2106|Hatua kwenye chuma
+2107|Kazi {0}
+2108|{0} ipo
+2109|{0} ni tupu
+2110|Maonyo {0}
+2111|Maelezo {0}
+2112|Kazi {0}{1}
+2113|{0} (haijapatikana)
+2114|inaendelea
+2115|Tafuta chuma
+2116|Upanga uliovunjika
+2117|Kauli: {0}
+2118|Chaguo: {0}
+2119|Kazi {0}: {1}{2}
+2120|Mwisho wa mazungumzo.
+2121|Marekebisho {0} wakati wa kufungua.
+2122|{0} Faili haikuandikwa upya.
+2123|Nodi na. {0} imerukwa (muundo batili).
+2124|Nodi na. {0} imerukwa (haina kitambulisho).
+2125|Kitambulisho kilichorudiwa kimerukwa: {0}
+2126|Nodi ya mwanzo haijapatikana: {0}
+2127|{0} inaelekeza kwenye nodi isiyopo ({1}).
+2128|Tawi la “Basi”
+2129|Tawi la “Vinginevyo”
+2130|Madini ya mhunzi
+2131|Tafuta madini ya chuma pangoni.
+2132|Mhunzi
+2133|Nitafurahi kukusaidia.
+2134|Tafuta chuma pangoni
+2135|Nunua upanga (sarafu 10)
+2136|Baadaye.
+2137|Vizuri sana! Rudi kwangu mara tu utakapopata madini.
+2138|Huu hapa upanga wako mpya. Utunze!
+2139|Unahitaji sarafu 10 za dhahabu kwa upanga huu.
+2140|Tutaonana karibuni kwenye kiwanda cha mhunzi.
+2141|Laini
+2142|Sawia
+2143|Mwanzo wa polepole
+2144|Mwisho wa polepole
+2145|Kata
+2146|Kichwa kikubwa
+2147|Kichwa kidogo
+2148|“{0}” haimo katika onyesho hili.
+2149|Maandishi yako
+2150|Hakuna sauti katika mradi. Ingiza faili au fungua Studio ya sauti.
+2151|Hakuna uhuishaji katika mradi.
+2152|Sinema iliyofunguliwa
+2153|(hakuna sinema)
+2154|Cheza au simamisha (Nafasi)
+2155|Hurekodi mahali pa mwonekano wa Onyesho kwa wakati wa kishale (C)
+2156|Tazama kupitia kamera ya sinema
+2157|Nasa funguo zishikane na gridi
+2158|Ukuzaji wa mstari wa wakati
+2159|Faili haijabadilishwa.
+2160|Hakuna sinema iliyofunguliwa.
+2161|Bofya “Mpya”. Kisha weka mwonekano wa Onyesho unapotaka na ubofye “Weka kamera hapa”: kila mbofyo huongeza picha moja kwa wakati wa kishale.
+2162|Nyamazisha au rudisha wimbo
+2163|Ongeza kwa wakati wa kishale (K)
+2164|Ufunguo
+2165|Wakati (sek)
+2166|Haijabadilika
+2167|Mara moja tu
+2168|Hutumwa kwa hati zote, hata mchezaji akiruka onyesho.
+2169|Hadi inayofuata
+2170|Wimbo
+2171|Inatazama
+2172|Kama ilivyowekwa
+2173|Kimo cha kulenga
+2174|Mchezaji anaweza kuruka (Esc)
+2175|Funga vidhibiti vya mchezo
+2176|Mpito mwanzoni (sek)
+2177|Mpito mwishoni (sek)
+2178|Katika hati:
+2179|Sinema haisomeki: faili imeharibika.
+2180|Sinema haisomeki: faili hii si ya sinema.
+2181|Sinema hii inatoka katika toleo jipya zaidi la MaxyEngine.
+2182|Sinema haijapatikana: “{0}”.
+2183|Sinema “{0}”: sauti haijapatikana ({1}).
+2184|Rudi kwenye fremu ya 480 × 360 (0 au F)
+2185|Fremu ya 480 × 360
+2186|{0} safu {1} mstari {2}
+2187|Kompyuta kibao
+2188|Mawingu madogo ya hali nzuri
+2189|Mawingu makubwa yaliyotuna
+2190|Mawingu ya dhoruba yenye fuawe
+2191|Anga la mawingu ya mabaka
+2192|Tabaka (bahari ya mawingu)
+2193|Utando wa juu
+2194|Kokoto (duara, limelainishwa na bahari)
+2195|Mwamba uliovunjika (nyuso kali)
+2196|Kipande cha genge (matabaka)
+2197|Kibanzi (nusu ya mwamba)
+2198|Vitendo na matukio
+2199|Panga
+2200|Melodi pinzani
+2201|; mpasuko unaonyesha ndani yenye rangi nyepesi.
+2202|Mwanga wa ncha huonekana usiku, na upinde wa mvua jua likiwa nyuma yako na chini vya kutosha.
+2203|. Kitufe cha Cheza juu huanzisha mchezo.
+2204|. Jina la kipengele ndicho kitambulisho chake kwenye bloku.
+2205|. Katika MaxyCode, bloku ya kwanza mara nyingi ni
+2206|Andika {variable} ili kuonyesha kigeu cha mchezo.
+2207|Gari
+2208|Kokoto
+2209|. Ihariri, kisha tumia mabadiliko kwenye prefab, au sasisha nakala zake zote katika onyesho.
+2210|haipatikani
+2211|MB
+2212|Habari msafiri. Umebakiwa na sarafu {0} nami nahitaji msaada.

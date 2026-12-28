@@ -1724,3 +1724,490 @@
 1723|Sari peste (Esc)
 1724|Adaugă la selecție
 1725|Dialog
+1726|Desenul ajunge direct în scenă: personaj animat, costum, dale sau textură cu relief
+1727|Insulă mare: 1,2 km, cu păduri, lacuri și râu. Adaugă un ocean (Obiect, 3D, Ocean) pentru mare.
+1728|Copacii și tufișurile cresc singuri după pantă, altitudine și apă. Zero: niciunul.
+1729|Hartă mare
+1730|{0}Editează în Kroma2D
+1731|Stil necunoscut: {0}. Stiluri: {1}.
+1732|Sunet necunoscut: {0}. Sunete: {1}.
+1733|, buclă perfectă
+1734|Obiect negăsit: {0}
+1735|„{0}” deschis în Kroma2D cu straturile sale
+1736|Personajele și dalele merg într-un proiect 2D. Într-un proiect 3D, desenul devine o textură.
+1737|O textură merge într-un proiect 3D.
+1738|Selectează mai întâi obiectul 3D care va primi textura (cub, plan, sferă…).
+1739|Selectează mai întâi personajul care va primi costumul.
+1740|„{0}” aplicat pe „{1}”{2}
+1741|, cu relieful său
+1742|Costumul „{0}” adăugat la „{1}”
+1743|{0} dale în „{1}”
+1744|Dale de {0} pixeli în „{1}”
+1745|„{0}” actualizat: {1} imagini
+1746|Personaj animat „{0}”: {1} imagini
+1747|Personajul „{0}” a fost creat
+1748|Textură pentru „{0}”, cu relieful ei
+1749|Selectează un obiect 3D în ierarhie: desenul va deveni textura lui
+1750|Personaj, cu toată animația sa
+1751|Încă un costum pentru „{0}”
+1752|Dale pentru „{0}”
+1753|© 2026 Haydar, toate drepturile rezervate. Motorul este gratuit, iar jocurile tale îți aparțin: le poți publica și vinde.
+1754|Apă, nori, cer, terenuri, copaci, iarbă și flori: licență MIT.
+1755|Cutie muzicală
+1756|Lăută
+1757|Percuție de orchestră
+1758|Efecte sonore ({0})
+1759|Efecte retro
+1760|Spațiu
+1761|Oprește sunetul pistei
+1762|Ascultă doar această pistă
+1763|Stânga, dreapta
+1764|Acorduri, temă, contramelodie, bas și tobe
+1765|Recompune doar pista aleasă
+1766|Formatul fișierului
+1767|Lungime
+1768|Refă pista
+1769|Piste
+1770|Piesă
+1771|Loc
+1772|Măsură
+1773|Swing
+1774|Clic: adaugă o notă, trage pentru a o lungi sau muta. Clic dreapta: șterge. Ctrl + rotiță: zoom. Spațiu: redare. Ctrl + Z: anulează.
+1775|4 măsuri
+1776|8 măsuri
+1777|16 măsuri
+1778|32 de măsuri
+1779|48 de măsuri
+1780|Reverberație
+1781|Ecou
+1782|Joase
+1783|Înalte
+1784|4 timpi
+1785|3 timpi
+1786|WAV, buclă perfectă
+1787|WAV cu final natural
+1788|WAV pe 24 de biți
+1789|Un fișier pentru fiecare pistă
+1790|Partitură MIDI
+1791|Această pistă a fost adăugată manual: alege o pistă creată prin „Compune”.
+1792|Partitură salvată: assets/sons/{0}.mid
+1793|Pista {0} din {1}…
+1794|{0} piste salvate în assets/sons/{1}. Aceeași durată: jocul le poate adăuga sau opri după acțiune.
+1795|Muzică salvată: assets/sons/{0}.wav ({1} s)
+1796|Alege o muzică
+1797|Obiect mic sau mare
+1798|Duritate
+1799|Lovitură moale sau seacă
+1800|Strălucire
+1801|Sunet înfundat sau clar
+1802|Putere
+1803|Turația unui motor
+1804|Distanță
+1805|Foarte aproape sau departe
+1806|Mai grav sau mai acut
+1807|Durată
+1808|Mai scurt sau mai lung
+1809|Ecoul locului
+1810|Jocul alege una la întâmplare: sunetul nu se repetă
+1811|Natural pentru acest sunet
+1812|Alte cinci variante
+1813|Setări naturale
+1814|Această variantă
+1815|Toate cinci
+1816|Fiecare sunet există în cinci variante diferite, ca într-un studio adevărat. Aceste sunete sunt calculate pe computerul tău: sunt ale tale.
+1817|Varianta {0}
+1818|Sunet salvat: assets/sons/{0}.wav
+1819|Sunetul nu a putut fi salvat:
+1820|Cinci variante salvate în assets/sons: de la {0} 1 la {1} 5
+1821|Pătrată
+1822|Dinți de ferăstrău
+1823|Rotundă
+1824|Efect salvat: assets/sons/{0}.wav
+1825|Niciunul (sunet sec)
+1826|Cameră mică
+1827|Sală mare
+1828|Peșteră
+1829|Catedrală
+1830|Aer liber
+1831|Stradă, clădiri
+1832|Arme și explozii
+1833|Explozie îndepărtată
+1834|Foc de pistol
+1835|Foc de pușcă
+1836|Rafală automată
+1837|Reîncărcare
+1838|Sabie scoasă din teacă
+1839|Ciocnire de lame
+1840|Săgeată trasă
+1841|Mișcare rapidă (whoosh)
+1842|Lovitură de pumn
+1843|Lovituri
+1844|Lovitură pe lemn
+1845|Lovitură pe metal
+1846|Lovitură pe piatră
+1847|Sticlă spartă
+1848|Ladă care se sparge
+1849|Plonjon în apă
+1850|Alunecare de pietre
+1851|în iarbă
+1852|pe pietriș
+1853|pe nisip
+1854|în zăpadă
+1855|în noroi
+1856|în apă
+1857|pe lemn
+1858|pe piatră
+1859|pe metal
+1860|Alergare pe pământ (buclă)
+1861|Ploaie (buclă)
+1862|Natură și vreme
+1863|Tunet
+1864|Vânt (buclă)
+1865|Valurile mării (buclă)
+1866|Râu (buclă)
+1867|Foc de tabără (buclă)
+1868|Păsări (buclă)
+1869|Noapte, greieri (buclă)
+1870|Motor de mașină (buclă)
+1871|Mașinării
+1872|Motor care pornește
+1873|Avion cu elice (buclă)
+1874|Reactor de avion (buclă)
+1875|Elicopter (buclă)
+1876|Ușă care scârțâie
+1877|Ușă trântită
+1878|Întrerupător
+1879|Alarmă (buclă)
+1880|Clic ușor
+1881|Confirmă
+1882|Notificare
+1883|Monedă adunată
+1884|Reușită
+1885|Vrajă
+1886|Magie și science-fiction
+1887|Teleportare
+1888|Foc de laser
+1889|Scut de energie (buclă)
+1890|Bonus
+1891|Răget
+1892|Creaturi
+1893|Bătăi de inimă (buclă)
+1894|Suflare de fantomă
+1895|Sunet necunoscut:
+1896|Epic
+1897|Acțiune, urmărire
+1898|Luptă cu șeful
+1899|minoră armonică
+1900|Mister
+1901|Calm, explorare
+1902|Sat medieval
+1903|Emoție, tristețe
+1904|Meniul jocului
+1905|Electro
+1906|Synthwave
+1907|Rock
+1908|pentatonică minoră
+1909|Jazz
+1910|Deșert, oriental
+1911|hijaz (oriental)
+1912|Savană, percuție
+1913|Japonia veche
+1914|japoneză (in)
+1915|Retro pe 8 biți
+1916|Temă
+1917|Acorduri
+1918|Arpegii
+1919|Timpan
+1920|Talgere
+1921|Gong
+1922|Studio
+1923|Sală de concerte
+1924|Placă (modern)
+1925|Dialoguri
+1926|+ Replică
+1927|+ Condiție
+1928|+ Acțiune / Misiune
+1929|Adaugă un card de replică
+1930|Adaugă un card de condiție
+1931|Adaugă un card de acțiune sau de misiune
+1932|Anulează (Ctrl+Z)
+1933|Refă (Ctrl+Y)
+1934|Micșorează
+1935|Mărește
+1936|Readu zoomul la 100 %
+1937|Centrează
+1938|Centrează toate cardurile
+1939|Aranjează automat cardurile
+1940|Încearcă
+1941|Testează dialogul fără a porni jocul
+1942|Salvează (Ctrl+S)
+1943|Creează un dialog implicit
+1944|Trage fundalul: mută · Rotiță: zoom · Trage un punct: leagă · Dublu clic: replică nouă
+1945|Nod
+1946|Misiuni
+1947|Misiuni ({0})
+1948|Jurnal de misiuni
+1949|Jurnal de misiuni (J)
+1950|Nicio misiune activă.
+1951|Misiune nouă
+1952|Misiune actualizată
+1953|Misiune îndeplinită
+1954|Misiune eșuată
+1955|Continuă ▸
+1956|Replică
+1957|Condiție
+1958|Acțiune / Misiune
+1959|START
+1960|Atunci
+1961|Altfel
+1962|Urmează
+1963|Narațiune
+1964|Text gol…
+1965|Niciun efect configurat
+1966|Condiție goală
+1967|Portret definit
+1968|Sunet definit
+1969|Schimbă variabile
+1970|Actualizează o misiune
+1971|Alegere condiționată
+1972|Intrarea nodului
+1973|Șterge acest nod
+1974|Trage pentru a lega ramura adevărată
+1975|Trage pentru a lega ramura falsă
+1976|Trage pentru a lega de nodul următor
+1977|Trage pentru a lega această alegere
+1978|Fă clic pe un card pentru a-l edita sau adaugă unul nou din bara de sus.
+1979|Duplică acest card
+1980|Șterge acest card
+1981|Nod de start activ
+1982|Setează ca start
+1983|Personaj
+1984|Ex. Fierar (gol = narațiune)
+1985|Portret (opțional)
+1986|Sunet (opțional)
+1987|Viteză (car./s)
+1988|Caractere pe secundă (0 = instantaneu)
+1989|Urmează (fără alegeri)
+1990|— Sfârșitul dialogului —
+1991|Alegerile jucătorului ({0})
+1992|+ Adaugă
+1993|Alegerea {0}
+1994|Coboară
+1995|Textul alegerii
+1996|Către nodul
+1997|Condiție de afișare
+1998|Sursă
+1999|Variabilă
+2000|Misiune
+2001|Operator
+2002|Valoare
+2003|este egal cu (==)
+2004|este diferit de (!=)
+2005|mai mare decât (>)
+2006|mai mare sau egal (>=)
+2007|mai mic decât (<)
+2008|mai mic sau egal (<=)
+2009|există / adevărat
+2010|gol / fals
+2011|Setează (=)
+2012|Adună (+)
+2013|Scade (-)
+2014|Înmulțește (×)
+2015|Inversează (!)
+2016|Lipește (.=)
+2017|+ Efect pe variabilă
+2018|Șterge acest efect
+2019|Misiune la această alegere
+2020|Stare
+2021|Titlu afișat
+2022|Opțional
+2023|Etapă / Obiectiv
+2024|Fără alegeri: replica trece la „Urmează”.
+2025|Efecte la intrarea în nod
+2026|Actualizare de misiune (opțional)
+2027|Dacă e adevărat (Atunci)
+2028|Dacă e fals (Altfel)
+2029|Efecte asupra variabilelor
+2030|Etapa misiunii
+2031|Misiunile dialogului ({0})
+2032|Titlu
+2033|Descriere scurtă
+2034|Adaugă aici misiuni pentru a le da un titlu în jurnalul jucătorului.
+2035|Variabile detectate ({0})
+2036|Nicio variabilă folosită în acest dialog.
+2037|Verificare ({0})
+2038|Nicio problemă detectată în graf.
+2039|Testul dialogului
+2040|Repornește
+2041|Închide testul
+2042|Dialog încheiat.
+2043|Joacă din nou
+2044|Variabile de test
+2045|+ Variabilă
+2046|Nicio variabilă.
+2047|Desfășurare
+2048|Salvat
+2049|Salvat în memorie.
+2050|Salvarea a eșuat.
+2051|Acest identificator există deja.
+2052|Fișierul de dialog nu poate fi citit.
+2053|Fișier de dialog gol.
+2054|Fișier de dialog ilizibil (JSON nevalid).
+2055|Structură de dialog nevalidă.
+2056|Lista de noduri lipsește sau este nevalidă.
+2057|Niciun nod valid în dialog.
+2058|Niciun dialog încărcat.
+2059|Buclă infinită detectată în dialog.
+2060|Dialogul nu conține niciun nod.
+2061|Lipsește nodul de start.
+2062|Condiție fără variabilă și fără misiune.
+2063|Nod nelegat de start.
+2064|(apropiat de Rust, recomandat pentru a crea cu un AI),
+2065|{0} obiecte șterse
+2066|{0} obiecte selectate
+2067|Vremea (Mediu > Natură) mărește sau liniștește valurile. Planctonul strălucește noaptea, acolo unde apa e agitată. Mareea urmează ora cerului realist. Blocuri:
+2068|Franja obiectivului
+2069|Terenul se pictează într-un proiect 3D.
+2070|Niciun teren în scena deschisă: creează-l cu add_object (kind terrain).
+2071|Pensulă necunoscută: {0}
+2072|Terenul „{0}” pictat: {1} trăsături, {3} plante în total.
+2073|Cinematică salvată
+2074|Numele cinematicii
+2075|Cinematică creată: {0}. Așază vederea Scenă, apoi „Pune camera aici” (C).
+2076|Dialog salvat
+2077|Numele dialogului
+2078|Kroma2D este disponibil în aplicația MaxyEngine pentru computer.
+2079|„{0}” deschis în Kroma2D
+2080|Ctrl + clic
+2081|Bloc 2D
+2082|Bloc de scenă
+2083|Bloc de rețea
+2084|Bloc MaxyCode+
+2085|Clic: selectează · Ctrl + clic: adaugă · Clic dreapta: rotește · Clic dreapta + WASD: deplasare · Rotiță: zoom · W E R: unelte
+2086|{0}Obține o cheie
+2087|{0}Conectează un asistent AI
+2088|Server MCP oprit
+2089|{0}Creează (folosește creditele tale {1})
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|Actualizează „{0}” ({1} partide)
+2097|Actualizează jocul meu
+2098|Pași prin iarbă
+2099|Pași pe pietriș
+2100|Pași pe nisip
+2101|Pași prin zăpadă
+2102|Pași prin noroi
+2103|Pași prin apă
+2104|Pași pe lemn
+2105|Pași pe piatră
+2106|Pași pe metal
+2107|Misiunea {0}
+2108|{0} există
+2109|{0} este gol
+2110|{0} avertismente
+2111|{0} note
+2112|Misiunea {0}{1}
+2113|{0} (negăsit)
+2114|în curs
+2115|Găsește fier
+2116|Sabia ruptă
+2117|Replică: {0}
+2118|Alegere: {0}
+2119|Misiunea {0}: {1}{2}
+2120|Sfârșitul dialogului.
+2121|{0} ajustări la deschidere.
+2122|{0} Fișierul nu a fost suprascris.
+2123|Nodul nr. {0} ignorat (format nevalid).
+2124|Nodul nr. {0} ignorat (identificator lipsă).
+2125|Identificator dublu ignorat: {0}
+2126|Nod de start negăsit: {0}
+2127|{0} trimite la un nod inexistent ({1}).
+2128|Ramura „Atunci”
+2129|Ramura „Altfel”
+2130|Minereul fierarului
+2131|Găsește minereu de fier în peșteră.
+2132|Fierar
+2133|Te ajut cu plăcere.
+2134|Caută fier în peșteră
+2135|Cumpără o lamă (10 monede)
+2136|Mai târziu.
+2137|Perfect! Întoarce-te imediat ce găsești minereul.
+2138|Iată noua ta lamă. Ai grijă de ea!
+2139|Ai nevoie de 10 monede de aur pentru această lamă.
+2140|Pe curând la forjă.
+2141|Fluid
+2142|Liniar
+2143|Pornire lentă
+2144|Sosire lentă
+2145|Tăietură
+2146|Titlu mare
+2147|Subtitlu
+2148|„{0}” nu este în această scenă.
+2149|Textul tău
+2150|Niciun sunet în proiect. Importă un fișier sau deschide Studioul de sunet.
+2151|Nicio animație în proiect.
+2152|Cinematică deschisă
+2153|(nicio cinematică)
+2154|Redă sau oprește (Spațiu)
+2155|Salvează poziția vederii Scenă la timpul cursorului (C)
+2156|Privește prin camera cinematicii
+2157|Aliniază cheile între ele și la grilă
+2158|Zoomul liniei de timp
+2159|Fișierul nu a fost modificat.
+2160|Nicio cinematică deschisă.
+2161|Fă clic pe „Nouă”. Apoi așază vederea Scenă unde vrei și fă clic pe „Pune camera aici”: fiecare clic adaugă un cadru la timpul cursorului.
+2162|Oprește sau repornește sunetul pistei
+2163|Adaugă la timpul cursorului (K)
+2164|Cheie
+2165|Timp (s)
+2166|Neschimbat
+2167|O singură dată
+2168|Trimis tuturor scripturilor, chiar dacă jucătorul sare peste scenă.
+2169|Până la următoarea
+2170|Pistă
+2171|Privește spre
+2172|Așa cum e pusă
+2173|Înălțimea vizată
+2174|Jucătorul poate sări (Esc)
+2175|Blochează comenzile jocului
+2176|Tranziție la început (s)
+2177|Tranziție la sfârșit (s)
+2178|Într-un script:
+2179|Cinematică ilizibilă: fișierul este deteriorat.
+2180|Cinematică ilizibilă: acest fișier nu este o cinematică.
+2181|Această cinematică vine dintr-o versiune mai nouă de MaxyEngine.
+2182|Cinematică negăsită: „{0}”.
+2183|Cinematica „{0}”: sunet negăsit ({1}).
+2184|Înapoi la cadrul 480 × 360 (0 sau F)
+2185|Cadru 480 × 360
+2186|{0} col {1} rând {2}
+2187|Tabletă
+2188|Nori mici de vreme bună
+2189|Nori mari, umflați
+2190|Nori de furtună cu nicovală
+2191|Cer cu nori lânoși
+2192|Strat (mare de nori)
+2193|Văluri de altitudine
+2194|Piatră rotunjită (șlefuită de mare)
+2195|Stâncă spartă (fețe clare)
+2196|Bloc de faleză (straturi)
+2197|Așchie (jumătate de stâncă)
+2198|Acțiune-aventură
+2199|Aranjează
+2200|Contramelodie
+2201|; spărtura arată interiorul, mai deschis.
+2202|Aurora se vede noaptea, iar curcubeul cu spatele la soare, când e destul de jos.
+2203|. Butonul Redare de sus pornește jocul.
+2204|. Numele elementului este identificatorul lui în blocuri.
+2205|. În MaxyCode, primul bloc este adesea
+2206|Scrie {variable} pentru a afișa o variabilă a jocului.
+2207|Mașină
+2208|Piatră rotunjită
+2209|. Modific-o, apoi aplică schimbările la prefab sau actualizează toate instanțele sale din scenă.
+2210|indisponibil
+2211|MB
+2212|Salut, călătorule. Mai ai {0} monede, iar eu am nevoie de o mână de ajutor.

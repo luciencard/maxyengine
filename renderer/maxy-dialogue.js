@@ -230,14 +230,14 @@ export function validateDialogue(data) {
   return issues;
 }
 
-/** Dialogue d'exemple prêt à l'emploi pour un fichier nouvellement créé. */
-export function createDefaultDialogue() {
+/** Dialogue d'exemple prêt à l'emploi pour un fichier nouvellement créé. `tr` le donne dans la langue de l'éditeur. */
+export function createDefaultDialogue(tr = s => s) {
   return {
     format: DIALOGUE_FORMAT,
     version: DIALOGUE_VERSION,
     start: 'debut',
     quests: [
-      { id: 'forgeron', title: 'Le minerai du forgeron', description: 'Trouver du minerai de fer dans la grotte.' }
+      { id: 'forgeron', title: tr('Le minerai du forgeron'), description: tr('Trouver du minerai de fer dans la grotte.') }
     ],
     nodes: [
       {
@@ -245,15 +245,15 @@ export function createDefaultDialogue() {
         type: 'line',
         x: 70,
         y: 120,
-        speaker: 'Forgeron',
-        text: 'Bonjour voyageur. Il te reste {pieces} pièces et j\'ai besoin d\'un coup de main.',
+        speaker: tr('Forgeron'),
+        text: tr('Bonjour voyageur. Il te reste {pieces} pièces et j\'ai besoin d\'un coup de main.'),
         portrait: '',
         sound: '',
         speed: DEFAULT_SPEED,
         choices: [
-          { text: 'Je veux bien t\'aider.', next: 'accepter', quest: { id: 'forgeron', state: 'en cours', title: 'Le minerai du forgeron', step: 'Chercher du fer dans la grotte' } },
-          { text: 'Acheter une lame (10 pièces)', next: 'verif_or' },
-          { text: 'Plus tard.', next: 'depart' }
+          { text: tr('Je veux bien t\'aider.'), next: 'accepter', quest: { id: 'forgeron', state: tr('en cours'), title: tr('Le minerai du forgeron'), step: tr('Chercher du fer dans la grotte') } },
+          { text: tr('Acheter une lame (10 pièces)'), next: 'verif_or' },
+          { text: tr('Plus tard.'), next: 'depart' }
         ],
         next: ''
       },
@@ -262,8 +262,8 @@ export function createDefaultDialogue() {
         type: 'line',
         x: 410,
         y: 40,
-        speaker: 'Forgeron',
-        text: 'Parfait ! Reviens me voir dès que tu auras trouvé le minerai.',
+        speaker: tr('Forgeron'),
+        text: tr('Parfait ! Reviens me voir dès que tu auras trouvé le minerai.'),
         portrait: '',
         sound: '',
         speed: DEFAULT_SPEED,
@@ -284,8 +284,8 @@ export function createDefaultDialogue() {
         type: 'line',
         x: 740,
         y: 150,
-        speaker: 'Forgeron',
-        text: 'Voici ta nouvelle lame. Prends-en soin !',
+        speaker: tr('Forgeron'),
+        text: tr('Voici ta nouvelle lame. Prends-en soin !'),
         portrait: '',
         sound: '',
         speed: DEFAULT_SPEED,
@@ -298,8 +298,8 @@ export function createDefaultDialogue() {
         type: 'line',
         x: 740,
         y: 330,
-        speaker: 'Forgeron',
-        text: 'Il te faut 10 pièces d\'or pour cette lame.',
+        speaker: tr('Forgeron'),
+        text: tr('Il te faut 10 pièces d\'or pour cette lame.'),
         portrait: '',
         sound: '',
         speed: DEFAULT_SPEED,
@@ -311,8 +311,8 @@ export function createDefaultDialogue() {
         type: 'line',
         x: 410,
         y: 410,
-        speaker: 'Forgeron',
-        text: 'À bientôt devant la forge.',
+        speaker: tr('Forgeron'),
+        text: tr('À bientôt devant la forge.'),
         portrait: '',
         sound: '',
         speed: DEFAULT_SPEED,
@@ -730,6 +730,10 @@ const INGAME_CSS = `
 .mdlg-toast.on{opacity:1}
 .mdlg-toast.k-done{border-left-color:#5fb865}
 .mdlg-toast.k-failed{border-left-color:#e0605c}
+
+/* Arabe, hébreu… : chaque texte suit le sens de sa langue */
+.mdlg-text,.mdlg-clbl,.mdlg-speaker,.mdlg-qstep,.mdlg-qtitle{unicode-bidi:plaintext}
+.mdlg-text,.mdlg-choice .mdlg-clbl{text-align:start}
 
 .mdlg-root.mdlg-compact .mdlg-portrait{width:calc(var(--u) * 48);height:calc(var(--u) * 48)}
 .mdlg-root.mdlg-compact .mdlg-box{padding:calc(var(--u) * 9) calc(var(--u) * 11)}

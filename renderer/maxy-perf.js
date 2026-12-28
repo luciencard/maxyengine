@@ -137,20 +137,22 @@ let panel = null, nextPaint = 0, inv = null, nextInv = 0, ram = null;
 const CSS = `.mxp{position:fixed;right:8px;top:8px;z-index:50;width:252px;padding:8px 10px;background:rgba(25,26,28,.93);border:1px solid #111214;color:#b1b3b8;font:11px/16px "JetBrains Mono",Consolas,monospace;font-variant-numeric:tabular-nums;pointer-events:none;user-select:none}
 .mxp canvas{display:block;width:100%;height:44px;margin:4px 0 6px;background:#191a1c}.mxp div{display:flex;justify-content:space-between;white-space:pre}.mxp b{font-weight:400;color:#e6e7ea}
 .mxp .s{margin-top:5px;padding-top:5px;border-top:1px solid #3a3b40}.mxp .sub{color:#808389}`;
-const nb = (v, d = 1) => (v == null || !Number.isFinite(v) ? 'indisponible' : v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }));
-const big = v => (v == null ? 'indisponible' : v >= 1e6 ? nb(v / 1e6, 2) + ' M' : v >= 1e4 ? nb(v / 1e3, 0) + ' k' : nb(v, 0));
-const mo = v => (v == null ? 'indisponible' : nb(v / 1048576, 0) + ' Mo');
+// L'éditeur donne sa langue (P.tr, P.langue) ; sans lui, tout reste en français
+const T = s => (P.tr ? s.replace(/\S.*/, x => P.tr(x)) : s), none = () => T('indisponible');
+const nb = (v, d = 1) => (v == null || !Number.isFinite(v) ? none() : v.toLocaleString(P.langue && P.langue !== 'fr' ? [P.langue + '-u-nu-latn', 'en'] : 'fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }));
+const big = v => (v == null ? none() : v >= 1e6 ? nb(v / 1e6, 2) + ' M' : v >= 1e4 ? nb(v / 1e3, 0) + ' k' : nb(v, 0));
+const mo = v => (v == null ? none() : nb(v / 1048576, 0) + ' ' + T('Mo'));
 function refreshPanel(ts) {
   if (ts < nextPaint) return; nextPaint = ts + 250;
   if (ts >= nextInv) { nextInv = ts + 1000; inv = P.inventory(); if (P.memory) Promise.resolve(P.memory()).then(m => { ram = m; }, () => {}); }
   const list = rows.slice(-Math.max(30, rows.findLastIndex(r => r.t < ts - 10000) < 0 ? KEEP : rows.length - rows.findLastIndex(r => r.t < ts - 10000) - 1)), near = list.filter(r => r.t > ts - 1000);
   if (!near.length) return;
-  const s = summary(near), low = summary(list).low1, line = (a, b, c = '') => `<div class="${c}"><span>${a}</span><b>${b}</b></div>`;
+  const s = summary(near), low = summary(list).low1, line = (a, b, c = '') => `<div class="${c}"><span>${T(a)}</span><b>${b}</b></div>`;
   const scripts = SCRIPTS.reduce((n, k) => n + (s.cpu[k] || 0), 0), others = ['rendu', 'physique', 'souris', 'effets', 'autres'];
   panel.text.innerHTML = line('FPS', nb(s.fps, 0)) + line('Temps par image', nb(s.ms) + ' ms') + line('1 % low (10 s)', `${nb(low, 0)} FPS`);
   panel.more.innerHTML = line('Processeur', nb(s.cpuTotal, 2) + ' ms', 's') + line('  Rendu', nb(s.cpu.rendu || 0, 2) + ' ms') + line('  Physique', nb(s.cpu.physique || 0, 2) + ' ms') + line('  Scripts', nb(scripts, 2) + ' ms')
     + SCRIPTS.filter(k => s.cpu[k]).map(k => line('    ' + CATS[k], nb(s.cpu[k], 2) + ' ms', 'sub')).join('') + others.slice(2).filter(k => s.cpu[k] || k === 'autres').map(k => line('  ' + CATS[k], nb(s.cpu[k] || 0, 2) + ' ms')).join('')
-    + line('Carte graphique', s.gpu == null ? 'indisponible' : nb(s.gpu, 2) + ' ms', 's') + line('  Draw calls', big(s.calls)) + line('  Triangles', big(s.triangles))
+    + line('Carte graphique', s.gpu == null ? none() : nb(s.gpu, 2) + ' ms', 's') + line('  Draw calls', big(s.calls)) + line('  Triangles', big(s.triangles))
     + (inv && inv.programs != null ? line('  Shaders / matières', `${inv.programs} / ${inv.materials}`) + line('  Textures', big(inv.textures)) : '') + line('  VRAM estimée', mo(inv && inv.vram))
     + line(ram ? 'RAM (éditeur et jeu)' : 'RAM JavaScript', ram ? mo(ram.process * 1024) : mo(inv && inv.js), 's') + (ram ? line('  dont JavaScript', mo(inv && inv.js), 'sub') : '');
   const c = panel.canvas, x = c.getContext('2d'), w = c.width, h = c.height, last = rows.slice(-w / 2), top = Math.max(33.4, Math.min(100, ...[Math.max(...last.map(r => r.ms)) * 1.1]));
@@ -234,8 +236,8 @@ function graphicsCard() {
 }
 /** Résumé lisible d'une mesure, pour la console de l'éditeur. */
 P.report = r => {
-  const c = Object.entries(r.cpu).map(([k, v]) => `${CATS[k]} ${nb(v, 2)}`).join(', ');
-  return [`Mesure sur ${r.images} images, ${r.size.join(' x ')}, ${r.renderer}`, `FPS ${nb(r.fps, 0)} · 1 % low ${nb(r.low1, 0)} · ${nb(r.ms, 2)} ms par image`, `Processeur ${nb(r.cpuTotal, 2)} ms (${c}) · carte graphique ${r.gpu == null ? 'indisponible' : nb(r.gpu, 2) + ' ms'}`,
+  const c = Object.entries(r.cpu).map(([k, v]) => `${T(CATS[k])} ${nb(v, 2)}`).join(', ');
+  return [`Mesure sur ${r.images} images, ${r.size.join(' x ')}, ${r.renderer}`, `FPS ${nb(r.fps, 0)} · 1 % low ${nb(r.low1, 0)} · ${nb(r.ms, 2)} ms par image`, `Processeur ${nb(r.cpuTotal, 2)} ms (${c}) · carte graphique ${r.gpu == null ? none() : nb(r.gpu, 2) + ' ms'}`,
     `Draw calls ${big(r.calls)} · triangles ${big(r.triangles)} · VRAM estimée ${mo(r.inventory.vram)}`,
     `Coût processeur corrigé : ${nb(r.cost, 1)}. Pour comparer deux mesures, utilise ce nombre plutôt que les FPS : il dépend très peu de la vitesse du processeur au moment du test.`];
 };

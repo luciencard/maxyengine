@@ -1724,3 +1724,490 @@
 1723|Kihagyás (Esc)
 1724|Hozzáadás a kijelöléshez
 1725|Párbeszéd
+1726|A rajz egyenesen a jelenetbe kerül: animált szereplő, jelmez, csempék vagy domború textúra
+1727|Nagy sziget: 1,2 km, erdőkkel, tavakkal és folyóval. A tengerhez adj hozzá óceánt (Objektum, 3D, Óceán).
+1728|A fák és bokrok maguktól nőnek a lejtő, a magasság és a víz szerint. Nulla: nincs.
+1729|Nagy térkép
+1730|{0}Szerkesztés a Kroma2D-ben
+1731|Ismeretlen stílus: {0}. Stílusok: {1}.
+1732|Ismeretlen hang: {0}. Hangok: {1}.
+1733|, tökéletes ismétlés
+1734|Az objektum nem található: {0}
+1735|„{0}” megnyitva a Kroma2D-ben a rétegeivel
+1736|A szereplők és csempék 2D projektbe valók. 3D projektben a rajz textúra lesz.
+1737|A textúra 3D projektbe való.
+1738|Előbb jelöld ki a 3D objektumot, amely a textúrát kapja (kocka, sík, gömb…).
+1739|Előbb jelöld ki a szereplőt, amely a jelmezt kapja.
+1740|„{0}” alkalmazva erre: „{1}”{2}
+1741|, domborzattal
+1742|„{0}” jelmez hozzáadva ehhez: „{1}”
+1743|{0} csempe itt: „{1}”
+1744|{0} képpontos csempék itt: „{1}”
+1745|„{0}” frissítve: {1} kép
+1746|„{0}” animált szereplő: {1} kép
+1747|„{0}” szereplő létrehozva
+1748|Textúra ehhez: „{0}”, domborzattal
+1749|Jelölj ki egy 3D objektumot a hierarchiában: a rajz lesz a textúrája
+1750|Szereplő a teljes animációjával
+1751|Még egy jelmez ehhez: „{0}”
+1752|Csempék ehhez: „{0}”
+1753|© 2026 Haydar, minden jog fenntartva. A motor ingyenes, a játékaid a tieid: kiadhatod és eladhatod őket.
+1754|Víz, felhők, ég, terep, fák, fű és virágok: MIT-licenc.
+1755|Zenedoboz
+1756|Lant
+1757|Zenekari ütősök
+1758|Hangeffektek ({0})
+1759|Retró effektek
+1760|Szóköz
+1761|A sáv némítása
+1762|Csak ez a sáv szóljon
+1763|Bal, jobb
+1764|Akkordok, téma, ellendallam, basszus és dob
+1765|Csak a kiválasztott sávot komponálja újra
+1766|Fájlformátum
+1767|Hossz
+1768|Sáv újrakészítése
+1769|Sávok
+1770|Darab
+1771|Hely
+1772|Ütem
+1773|Swing
+1774|Kattintás: hang hozzáadása, húzás: nyújtás vagy mozgatás. Jobb gomb: törlés. Ctrl + görgő: nagyítás. Szóköz: lejátszás. Ctrl + Z: visszavonás.
+1775|4 ütem
+1776|8 ütem
+1777|16 ütem
+1778|32 ütem
+1779|48 ütem
+1780|Zengés
+1781|Visszhang
+1782|Mélyek
+1783|Magasak
+1784|4 ütés
+1785|3 ütés
+1786|WAV, tökéletes ismétlés
+1787|WAV természetes befejezéssel
+1788|24 bites WAV
+1789|Sávonként egy fájl
+1790|MIDI-kotta
+1791|Ezt a sávot kézzel adták hozzá: válassz egy „Komponálás” által készített sávot.
+1792|Kotta mentve: assets/sons/{0}.mid
+1793|{0}. sáv, összesen {1}…
+1794|{0} sáv mentve ide: assets/sons/{1}. Azonos hossz: a játék a cselekmény szerint adhatja hozzá vagy némíthatja őket.
+1795|Zene mentve: assets/sons/{0}.wav ({1} s)
+1796|Válassz zenét
+1797|Kis vagy nagy tárgy
+1798|Keménység
+1799|Puha vagy száraz ütés
+1800|Fényesség
+1801|Tompa vagy tiszta hang
+1802|Erő
+1803|A motor fordulatszáma
+1804|Távolság
+1805|Egészen közel vagy messze
+1806|Mélyebb vagy magasabb
+1807|Időtartam
+1808|Rövidebb vagy hosszabb
+1809|A hely visszhangja
+1810|A játék véletlenszerűen választ egyet: a hang nem ismétlődik
+1811|Természetes ehhez a hanghoz
+1812|Öt másik felvétel
+1813|Természetes beállítások
+1814|Ez a felvétel
+1815|Mind az öt
+1816|Minden hangnak öt különböző felvétele van, mint egy igazi stúdióban. Ezeket a hangokat a te géped számítja ki: a tieid.
+1817|{0}. felvétel
+1818|Hang mentve: assets/sons/{0}.wav
+1819|A hangot nem sikerült menteni:
+1820|Öt felvétel mentve az assets/sons mappába: {0} 1 – {1} 5
+1821|Négyszög
+1822|Fűrészfog
+1823|Kerek
+1824|Effekt mentve: assets/sons/{0}.wav
+1825|Nincs (száraz hang)
+1826|Kis szoba
+1827|Nagy terem
+1828|Barlang
+1829|Katedrális
+1830|Szabad ég
+1831|Utca, épületek
+1832|Fegyverek és robbanások
+1833|Távoli robbanás
+1834|Pisztolylövés
+1835|Puskalövés
+1836|Automata sorozat
+1837|Újratöltés
+1838|Kardrántás
+1839|Pengék csattanása
+1840|Kilőtt nyíl
+1841|Gyors mozdulat (suhanás)
+1842|Ökölcsapás
+1843|Ütések
+1844|Ütés fán
+1845|Ütés fémen
+1846|Ütés kövön
+1847|Törött üveg
+1848|Széttörő láda
+1849|Vízbe ugrás
+1850|Kőomlás
+1851|fűben
+1852|kavicson
+1853|homokon
+1854|hóban
+1855|sárban
+1856|vízben
+1857|fán
+1858|kövön
+1859|fémen
+1860|Futás földön (ismétlődő)
+1861|Eső (ismétlődő)
+1862|Természet és időjárás
+1863|Mennydörgés
+1864|Szél (ismétlődő)
+1865|Tenger hullámai (ismétlődő)
+1866|Folyó (ismétlődő)
+1867|Tábortűz (ismétlődő)
+1868|Madarak (ismétlődő)
+1869|Éjszaka, tücskök (ismétlődő)
+1870|Autómotor (ismétlődő)
+1871|Gépek
+1872|Induló motor
+1873|Légcsavaros repülő (ismétlődő)
+1874|Sugárhajtómű (ismétlődő)
+1875|Helikopter (ismétlődő)
+1876|Nyikorgó ajtó
+1877|Becsapódó ajtó
+1878|Kapcsoló
+1879|Riasztó (ismétlődő)
+1880|Lágy kattanás
+1881|Megerősítés
+1882|Értesítés
+1883|Felvett érme
+1884|Siker
+1885|Varázslat
+1886|Mágia és sci-fi
+1887|Teleportálás
+1888|Lézerlövés
+1889|Energiapajzs (ismétlődő)
+1890|Bónusz
+1891|Üvöltés
+1892|Lények
+1893|Szívverés (ismétlődő)
+1894|Szellemlehelet
+1895|Ismeretlen hang:
+1896|Epikus
+1897|Akció, üldözés
+1898|Harc a főellenséggel
+1899|összhangzatos moll
+1900|Rejtély
+1901|Nyugalom, felfedezés
+1902|Középkori falu
+1903|Érzelem, szomorúság
+1904|Játékmenü
+1905|Elektro
+1906|Synthwave
+1907|Rock
+1908|moll pentaton
+1909|Jazz
+1910|Sivatag, keleti
+1911|hidzsáz (keleti)
+1912|Szavanna, dobok
+1913|Régi Japán
+1914|japán (in)
+1915|Retró 8 bites
+1916|Téma
+1917|Akkordok
+1918|Arpeggiók
+1919|Üstdob
+1920|Cintányérok
+1921|Gong
+1922|Stúdió
+1923|Koncertterem
+1924|Lemez (modern)
+1925|Párbeszédek
+1926|+ Mondat
+1927|+ Feltétel
+1928|+ Művelet / Küldetés
+1929|Mondatkártya hozzáadása
+1930|Feltételkártya hozzáadása
+1931|Művelet- vagy küldetéskártya hozzáadása
+1932|Visszavonás (Ctrl+Z)
+1933|Ismét (Ctrl+Y)
+1934|Kicsinyítés
+1935|Nagyítás
+1936|Nagyítás visszaállítása 100 %-ra
+1937|Középre
+1938|Minden kártya középre
+1939|Kártyák automatikus elrendezése
+1940|Próba
+1941|A párbeszéd kipróbálása a játék indítása nélkül
+1942|Mentés (Ctrl+S)
+1943|Alapértelmezett párbeszéd létrehozása
+1944|Háttér húzása: mozgatás · Görgő: nagyítás · Pont húzása: összekötés · Dupla kattintás: új mondat
+1945|Csomópont
+1946|Küldetések
+1947|Küldetések ({0})
+1948|Küldetésnapló
+1949|Küldetésnapló (J)
+1950|Nincs aktív küldetés.
+1951|Új küldetés
+1952|Küldetés frissítve
+1953|Küldetés teljesítve
+1954|Küldetés elbukva
+1955|Tovább ▸
+1956|Mondat
+1957|Feltétel
+1958|Művelet / Küldetés
+1959|KEZDET
+1960|Akkor
+1961|Különben
+1962|Tovább
+1963|Narráció
+1964|Üres szöveg…
+1965|Nincs beállított hatás
+1966|Üres feltétel
+1967|Portré beállítva
+1968|Hang beállítva
+1969|Változókat módosít
+1970|Küldetést frissít
+1971|Feltételes választás
+1972|A csomópont bemenete
+1973|A csomópont törlése
+1974|Húzd az igaz ág összekötéséhez
+1975|Húzd a hamis ág összekötéséhez
+1976|Húzd a következő csomóponthoz kötéshez
+1977|Húzd a választás összekötéséhez
+1978|Kattints egy kártyára a szerkesztéshez, vagy adj hozzá újat a felső sávból.
+1979|A kártya kettőzése
+1980|A kártya törlése
+1981|Aktív kezdő csomópont
+1982|Beállítás kezdetként
+1983|Karakter
+1984|Pl. Kovács (üres = narráció)
+1985|Portré (nem kötelező)
+1986|Hang (nem kötelező)
+1987|Sebesség (kar./s)
+1988|Karakter másodpercenként (0 = azonnal)
+1989|Tovább (választás nélkül)
+1990|— A párbeszéd vége —
+1991|A játékos választásai ({0})
+1992|+ Hozzáadás
+1993|{0}. választás
+1994|Lejjebb
+1995|A választás szövege
+1996|Ehhez a csomóponthoz
+1997|Megjelenítés feltétele
+1998|Forrás
+1999|Változó
+2000|Küldetés
+2001|Operátor
+2002|Érték
+2003|egyenlő (==)
+2004|nem egyenlő (!=)
+2005|nagyobb, mint (>)
+2006|nagyobb vagy egyenlő (>=)
+2007|kisebb, mint (<)
+2008|kisebb vagy egyenlő (<=)
+2009|létezik / igaz
+2010|üres / hamis
+2011|Beállítás (=)
+2012|Hozzáadás (+)
+2013|Kivonás (-)
+2014|Szorzás (×)
+2015|Megfordítás (!)
+2016|Hozzáfűzés (.=)
+2017|+ Hatás változóra
+2018|A hatás törlése
+2019|Küldetés ennél a választásnál
+2020|Állapot
+2021|Megjelenített cím
+2022|Nem kötelező
+2023|Lépés / Cél
+2024|Nincs választás: a mondat a „Tovább” felé folytatódik.
+2025|Hatások a csomópontba lépéskor
+2026|Küldetés frissítése (nem kötelező)
+2027|Ha igaz (Akkor)
+2028|Ha hamis (Különben)
+2029|Hatások a változókra
+2030|Küldetéslépés
+2031|A párbeszéd küldetései ({0})
+2032|Cím
+2033|Rövid leírás
+2034|Adj hozzá küldetéseket, hogy megadd a címüket a játékos naplójában.
+2035|Talált változók ({0})
+2036|Ebben a párbeszédben nincs változó.
+2037|Ellenőrzés ({0})
+2038|Nincs hiba a gráfban.
+2039|Párbeszédpróba
+2040|Újrakezdés
+2041|Próba bezárása
+2042|A párbeszéd véget ért.
+2043|Újrajátszás
+2044|Próbaváltozók
+2045|+ Változó
+2046|Nincsenek változók.
+2047|Lefolyás
+2048|Mentve
+2049|Mentve a memóriába.
+2050|A mentés nem sikerült.
+2051|Ez az azonosító már létezik.
+2052|A párbeszédfájl nem olvasható.
+2053|Üres párbeszédfájl.
+2054|Olvashatatlan párbeszédfájl (érvénytelen JSON).
+2055|Érvénytelen párbeszéd-szerkezet.
+2056|A csomópontlista hiányzik vagy érvénytelen.
+2057|Nincs érvényes csomópont a párbeszédben.
+2058|Nincs betöltött párbeszéd.
+2059|Végtelen ciklus a párbeszédben.
+2060|A párbeszéd nem tartalmaz csomópontot.
+2061|Hiányzik a kezdő csomópont.
+2062|Feltétel változó és küldetés nélkül.
+2063|A csomópont nem érhető el a kezdettől.
+2064|(a Rusthoz hasonló, MI-vel való alkotáshoz ajánlott),
+2065|{0} objektum törölve
+2066|{0} objektum kijelölve
+2067|Az időjárás (Környezet > Természet) növeli vagy csillapítja a hullámokat. A plankton éjjel ott világít, ahol a víz mozog. Az árapály a valósághű ég óráját követi. Blokkok:
+2068|Objektív színszegélye
+2069|Terepet 3D projektben lehet festeni.
+2070|Nincs terep a megnyitott jelenetben: hozd létre az add_object paranccsal (kind terrain).
+2071|Ismeretlen ecset: {0}
+2072|„{0}” terep megfestve: {1} vonás, összesen {3} növény.
+2073|Átvezető jelenet mentve
+2074|Az átvezető jelenet neve
+2075|Átvezető jelenet létrehozva: {0}. Állítsd be a Jelenet nézetet, majd „Kamera elhelyezése itt” (C).
+2076|Párbeszéd mentve
+2077|A párbeszéd neve
+2078|A Kroma2D a számítógépes MaxyEngine alkalmazásban érhető el.
+2079|„{0}” megnyitva a Kroma2D-ben
+2080|Ctrl + kattintás
+2081|2D blokk
+2082|Jelenetblokk
+2083|Hálózati blokk
+2084|MaxyCode+ blokk
+2085|Kattintás: kijelölés · Ctrl + kattintás: hozzáadás · Jobb gomb: forgatás · Jobb gomb + WASD: mozgás · Görgő: nagyítás · W E R: eszközök
+2086|{0}Kulcs beszerzése
+2087|{0}MI-asszisztens csatlakoztatása
+2088|MCP-kiszolgáló leállítva
+2089|{0}Létrehozás (a te {1} kreditjeidet használja)
+2090|Alt+Insert
+2091|Shift+F6
+2092|Ctrl+Shift+N
+2093|Ctrl+Shift+S
+2094|Shift Shift
+2095|Shift+F10
+2096|„{0}” frissítése ({1} játék)
+2097|A játékom frissítése
+2098|Lépések fűben
+2099|Lépések kavicson
+2100|Lépések homokon
+2101|Lépések hóban
+2102|Lépések sárban
+2103|Lépések vízben
+2104|Lépések fán
+2105|Lépések kövön
+2106|Lépések fémen
+2107|{0} küldetés
+2108|{0} létezik
+2109|{0} üres
+2110|{0} figyelmeztetés
+2111|{0} megjegyzés
+2112|{0} küldetés{1}
+2113|{0} (nem található)
+2114|folyamatban
+2115|Vasat találni
+2116|A törött kard
+2117|Mondat: {0}
+2118|Választás: {0}
+2119|{0} küldetés: {1}{2}
+2120|A párbeszéd vége.
+2121|{0} javítás megnyitáskor.
+2122|{0} A fájl nem lett felülírva.
+2123|{0}. csomópont kihagyva (érvénytelen formátum).
+2124|{0}. csomópont kihagyva (hiányzó azonosító).
+2125|Ismétlődő azonosító kihagyva: {0}
+2126|A kezdő csomópont nem található: {0}
+2127|{0} hiányzó csomópontra mutat ({1}).
+2128|„Akkor” ág
+2129|„Különben” ág
+2130|A kovács érce
+2131|Találj vasércet a barlangban.
+2132|Kovács
+2133|Szívesen segítek neked.
+2134|Vasat keresni a barlangban
+2135|Pengét venni (10 érme)
+2136|Majd később.
+2137|Remek! Gyere vissza, amint megtaláltad az ércet.
+2138|Itt az új pengéd. Vigyázz rá!
+2139|10 aranyérme kell ehhez a pengéhez.
+2140|Viszlát hamarosan a kovácsműhelynél.
+2141|Folyékony
+2142|Lineáris
+2143|Lassú indulás
+2144|Lassú érkezés
+2145|Vágás
+2146|Nagy cím
+2147|Alcím
+2148|„{0}” nincs ebben a jelenetben.
+2149|A szöveged
+2150|Nincs hang a projektben. Importálj egy fájlt, vagy nyisd meg a Hangstúdiót.
+2151|Nincs animáció a projektben.
+2152|Megnyitott átvezető jelenet
+2153|(nincs átvezető jelenet)
+2154|Lejátszás vagy leállítás (Szóköz)
+2155|Rögzíti a Jelenet nézet helyzetét a kurzor idejénél (C)
+2156|Nézés az átvezető jelenet kameráján át
+2157|Kulcsok igazítása egymáshoz és a rácshoz
+2158|Az idővonal nagyítása
+2159|A fájl nem változott.
+2160|Nincs megnyitott átvezető jelenet.
+2161|Kattints az „Új” gombra. Állítsd a Jelenet nézetet, ahová szeretnéd, majd kattints a „Kamera elhelyezése itt” gombra: minden kattintás új beállítást ad a kurzor idejénél.
+2162|A sáv némítása vagy visszakapcsolása
+2163|Hozzáadás a kurzor idejénél (K)
+2164|Kulcs
+2165|Idő (s)
+2166|Változatlan
+2167|Csak egyszer
+2168|Minden szkript megkapja, akkor is, ha a játékos átugorja a jelenetet.
+2169|A következőig
+2170|Sáv
+2171|Erre néz
+2172|Ahogy elhelyezték
+2173|Célzási magasság
+2174|A játékos átugorhatja (Esc)
+2175|A játék irányításának zárolása
+2176|Átmenet az elején (s)
+2177|Átmenet a végén (s)
+2178|Egy szkriptben:
+2179|Olvashatatlan átvezető jelenet: a fájl sérült.
+2180|Olvashatatlan átvezető jelenet: ez a fájl nem az.
+2181|Ez az átvezető jelenet a MaxyEngine újabb verziójából származik.
+2182|Az átvezető jelenet nem található: „{0}”.
+2183|„{0}” átvezető jelenet: a hang nem található ({1}).
+2184|Vissza a 480 × 360-as kerethez (0 vagy F)
+2185|480 × 360-as keret
+2186|{0} {1}. oszlop {2}. sor
+2187|Táblagép
+2188|Kis felhők szép időben
+2189|Nagy gomolyfelhők
+2190|Üllős zivatarfelhők
+2191|Bárányfelhős ég
+2192|Takaró (felhőtenger)
+2193|Magas fátyolfelhők
+2194|Kavics (kerek, a tenger csiszolta)
+2195|Törött szikla (éles lapok)
+2196|Sziklafaltömb (rétegek)
+2197|Szilánk (fél szikla)
+2198|Akció-kaland
+2199|Elrendezés
+2200|Ellendallam
+2201|; a törés a világosabb belsejét mutatja.
+2202|A sarki fény éjjel látszik, a szivárvány pedig a nappal a hátad mögött, ha az elég alacsonyan áll.
+2203|. A fenti Lejátszás gomb elindítja a játékot.
+2204|. Az elem neve az azonosítója a blokkokban.
+2205|. A MaxyCode-ban az első blokk gyakran
+2206|Írd be: {variable}, hogy megjelenjen egy játékváltozó.
+2207|Autó
+2208|Kavics
+2209|. Módosítsd, majd alkalmazd a változásokat a prefabra, vagy frissítsd az összes példányát a jelenetben.
+2210|nem elérhető
+2211|MB
+2212|Üdv, vándor. Még {0} érméd van, nekem pedig jól jönne egy kis segítség.
