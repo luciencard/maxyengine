@@ -121,7 +121,34 @@ export function gameBridge({ maxy, say }) {
     }
     return 0;
   };
-  return { idOf, object, get, set, call, withText, world, height, num, tile, light };
+  // Commandes communes aux deux langages compilés (numéros de maxy_abi.h).
+  function command(op, o, a = '', b = '', x = 0, y = 0, z = 0, h = 0, c = '', d = '') {
+    switch (op) {
+      case 0: return +!!o?.drive?.(x, y, z, !!h);
+      case 1: return num(o?.vehicleSpeed);
+      case 2: return +!!o?.ragdoll?.(x, y, z);
+      case 3: o?.standUp?.(x); break;
+      case 4: return +!!o?.fadeAnimation?.(a, x);
+      case 5: return +!!o?.blendAnimation?.(a, b, x, y);
+      case 6: return +!!o?.animationState?.(x, !!y, a, b, c, d, z);
+      case 7: return +maxy.saveSlot(a, b, x);
+      case 8: return maxy.loadSlot(a, x);
+      case 9: return maxy.slotVersion(a);
+      case 10: return +maxy.deleteSlot(a);
+      case 11: maxy.playCine(a); break;
+      case 12: maxy.stopCine(); break;
+      case 13: return +maxy.cinePlaying();
+      case 14: maxy.startDialogue(a); break;
+      case 15: maxy.nextDialogue(); break;
+      case 16: maxy.chooseDialogue(x); break;
+      case 17: maxy.stopDialogue(); break;
+      case 18: return +maxy.dialogueActive();
+      case 19: return String(maxy.quest(a));
+      case 20: maxy.setQuest(a, b); break;
+    }
+    return 0;
+  }
+  return { idOf, object, get, set, call, withText, world, height, num, tile, light, command };
 }
 
 /**
@@ -131,7 +158,7 @@ export function gameBridge({ maxy, say }) {
  */
 export function wasmScript({ module, rel, me, maxy, say, stuck }) {
   let lines = null; const info = WebAssembly.Module.customSections(module, 'maxy.lines')[0]; if (info) try { lines = JSON.parse(dec.decode(info)); } catch { /* sans lignes */ }
-  let ex = null, pending = ''; const { idOf, object, get, set, call, withText, world, height, num, tile, light } = gameBridge({ maxy, say });
+  let ex = null, pending = ''; const { idOf, object, get, set, call, withText, world, height, num, tile, light, command } = gameBridge({ maxy, say });
   const mem = () => new Uint8Array(ex.memory.buffer), view = () => new DataView(ex.memory.buffer);
   const text = (p, n) => dec.decode(mem().subarray(p >>> 0, (p >>> 0) + n));
   /** Copie un texte dans la mémoire du script et renvoie sa longueur totale (le script redemande s'il manque de la place). */
@@ -141,6 +168,8 @@ export function wasmScript({ module, rel, me, maxy, say, stuck }) {
     panic: (p, n) => { throw stop(text(p, n)); },
     tick: () => { if (stuck()) throw stop('boucle sans fin : le script a bloqué le jeu pendant 5 secondes. Vérifie la condition de sortie'); },
     object_find: (p, n) => idOf(maxy.find(text(p, n))),
+    command: (op, i, a, an, b, bn, x, y, z, h, c, cn, d, dn) => num(command(op, i ? object(i) : null, text(a, an), text(b, bn), x, y, z, h, text(c, cn), text(d, dn))),
+    read_text: (op, a, n, x, out, cap) => give(String(command(op, null, text(a, n), '', x)), out, cap),
     object_name: (i, p, cap) => give(String(object(i).name), p, cap),
     object_get: get, object_set: set, object_call: call, object_text: (i, a, p, n, v) => withText(i, a, text(p, n), v), world,
     key: (p, n, once) => +!!(once ? maxy.keyPressed(text(p, n)) : maxy.key(text(p, n))),

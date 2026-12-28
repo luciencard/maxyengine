@@ -3,6 +3,16 @@
 // Ce fichier ne dépend pas de la page : tools/test-csharp.mjs l'essaie dans Node.
 import { gameBridge } from './maxywasm.js';
 
+// Maxy4.cs emploie un préfixe réservé du canal de lecture. Aucune variable de scène n'est créée.
+export function readGameText(game, key) {
+  if (!key.startsWith('\u0001maxy4:')) return String(game.maxy.vars[key] ?? '');
+  let i = 7;
+  const number = () => { const end = key.indexOf(':', i), n = Number(key.slice(i, end)); i = end + 1; return n; };
+  const field = () => { const n = number(), s = key.slice(i, i + n); i += n; return s; };
+  const op = number(), x = number(), y = number(), z = number(), h = number(), name = field();
+  return String(game.b.command(op, name ? game.maxy.find(name) : null, field(), field(), x, y, z, h, field(), field()));
+}
+
 const ABI = 1, HOOKS = ['start', 'update', 'fixedUpdate', 'onCollision', 'onMessage', 'onClick', 'onDestroy'];
 let host = null, game = null, boots = 0;      // host : .NET démarré ; game : la partie en cours, que les appels du C# utilisent
 
@@ -12,7 +22,7 @@ const imports = {
   tile: (a, n, x, y, z, u, v) => now().b.tile(a, n, x, y, z, u, v), light: (a, n, t, x, y, r) => now().b.light(a, n, t, x, y, r),
   name: i => String(now().b.object(i).name), world: k => now().b.world(k), log: (l, t) => now().say(t, l === 2 ? 'error' : l === 1 ? 'warn' : 'log'), stuck: () => now().stuck(),
   find: n => now().b.idOf(now().maxy.find(n)), key: (k, once) => !!(once ? now().maxy.keyPressed(k) : now().maxy.key(k)), height: (w, x, z) => { const h = now().b.height(w, x, z); return h == null ? NaN : h; },
-  varGet: k => now().b.num(now().maxy.vars[k]), varSet: (k, v) => { now().maxy.vars[k] = v; }, varText: k => { const v = now().maxy.vars[k]; return v == null ? '' : String(v); }, varSetText: (k, v) => { now().maxy.vars[k] = v; },
+  varGet: k => now().b.num(now().maxy.vars[k]), varSet: (k, v) => { now().maxy.vars[k] = v; }, varText: k => readGameText(now(), k), varSetText: (k, v) => { now().maxy.vars[k] = v; },
   later: () => { const g = now(); setTimeout(() => g.pump()); },
   send: m => now().maxy.send(m), goToScene: n => now().maxy.goToScene(n), uiText: (n, v) => { now().maxy.ui(n).text = v; }, uiValue: (n, v) => { now().maxy.ui(n).value = v; }, uiShow: (n, on) => { const u = now().maxy.ui(n); on ? u.show() : u.hide(); }
 };

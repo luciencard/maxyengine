@@ -14,6 +14,7 @@ const SIZE = Math.round(PACKAGES.reduce((a, p) => a + p.size, 0) / 1e6);
 const BIN = path.join(__dirname, 'csharp', 'bin'), isCs = r => /\.cs$/i.test(r || '');
 /** Fichier du jeu : classes, bibliothèque compilée, lignes et fautes. L'éditeur le fabrique à la demande. */
 const CS_DATA = 'scripts/csharp.compiled.json';
+const GAME4 = fs.readFileSync(path.join(__dirname, 'csharp', 'Maxy4.cs'), 'utf8');
 const SKIP = /^(exports?|types|node_modules|bin|obj|library)$/i;
 const ignored = name => name.startsWith('.') || SKIP.test(name);
 const isProjectCs = r => r.startsWith('scripts/') && isCs(r) && !r.split('/').some(ignored);
@@ -34,7 +35,9 @@ class CsharpCompiler extends Tool {
     const files = {}, walk = (d, r) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { if (ignored(e.name)) continue; if (e.isDirectory()) walk(path.join(d, e.name), r + e.name + '/'); else if (isCs(e.name)) files[r + e.name] = fs.readFileSync(path.join(d, e.name), 'utf8').replace(/^\uFEFF/, ''); } };
     try { walk(path.join(project, 'scripts'), 'scripts/'); } catch (e) { if (e.code !== 'ENOENT') throw e; } return Object.fromEntries(Object.entries(files).sort(([a], [b]) => a < b ? -1 : 1));
   }
-  async ask(request) { const r = await this.run({ request }); if (r.error) { this.stop(); throw new Error('Le compilateur C# a eu un problème : ' + r.error.split('\n')[0]); } return { ms: r.ms, ...JSON.parse(r.result) }; }
+  async ask(request) {
+    request = { ...request, files: { ...request.files, 'Maxy4.cs': GAME4 } };
+    const r = await this.run({ request }); if (r.error) { this.stop(); throw new Error('Le compilateur C# a eu un problème : ' + r.error.split('\n')[0]); } return { ms: r.ms, ...JSON.parse(r.result) }; }
   /** Démarre .NET d'avance : la première compilation est la plus longue. */
   warm() { if (this.installed() && !this.proc) this.ask({ files: { 'a.cs': 'class A : Script { public override void Start() { foreach (var x in new List<int> { 1 }) Log("a", x, Me.X); } }' } }).catch(() => { /* sera redit à la compilation */ }); }
   /** Fautes pendant l'écriture. source : texte non enregistré. null : le C# n'est pas installé. */
@@ -45,7 +48,7 @@ class CsharpCompiler extends Tool {
   /** Compile tous les scripts. files : { chemin: texte } à la place du dossier. Un fichier fautif n'empêche pas les autres de marcher : ok dit s'il n'y a aucune faute. */
   compile(project, files) { const p = this.last.catch(() => {}).then(() => this.compile1(files || this.gather(project))); this.last = p; p.catch(() => {}); return p; }
   async compile1(files) {
-    const api = this.api || (this.api = crypto.createHash('sha256').update(fs.readFileSync(path.join(BIN, 'Maxy.dll'))).update(fs.readFileSync(path.join(BIN, 'MaxyCompiler.dll'))).digest('hex'));
+    const api = this.api || (this.api = crypto.createHash('sha256').update(GAME4).update(fs.readFileSync(path.join(BIN, 'Maxy.dll'))).update(fs.readFileSync(path.join(BIN, 'MaxyCompiler.dll'))).digest('hex'));
     const hash = crypto.createHash('sha256').update(JSON.stringify([NET, PACKAGES[1].sha256, api, files])).digest('hex').slice(0, 32), file = path.join(this.cache, hash + '.json');
     try { return { ...JSON.parse(fs.readFileSync(file, 'utf8')), cached: true }; } catch { /* pas encore compilé */ }
     const first = Object.keys(files)[0] || 'scripts';
@@ -90,6 +93,9 @@ ${d3 ? '        Me.Move(Axis("horizontal") * vitesse * dt, 0, -Axis("vertical") 
 function csApi() {
   const src = fs.readFileSync(path.join(__dirname, 'csharp', 'Maxy.cs'), 'utf8'), part = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
   const read = t => { const o = new Map(); for (const m of t.matchAll(/^        public (?:static )?(?!override|static|readonly)([\w<>]+) (\w+)(\(([^)]*)\))?/gm)) if (!o.has(m[2])) o.set(m[2], { name: m[2], sig: `${m[1]} ${m[2]}${m[3] || ''}`, args: !!(m[4] || '').trim(), prop: !m[3] }); return [...o.values()]; };
-  return { methods: read(part('class GameObject', 'struct Var')), functions: read(part('// ---------- Le jeu', 'internal static string Join')) };
+  const more = GAME4.split('\n').filter(s => s.startsWith('        public static '));
+  const methods = more.filter(s => s.includes('(this GameObject obj')).join('\n').replace(/this GameObject obj(, )?/g, '');
+  const functions = more.filter(s => !s.includes('(this GameObject obj')).join('\n');
+  return { methods: read(part('class GameObject', 'struct Var') + '\n' + methods), functions: read(part('// ---------- Le jeu', 'internal static string Join') + '\n' + functions) };
 }
 module.exports = { CsharpCompiler, csTemplate, csApi, isCs, isProjectCs, CS_DATA, CS_SIZE: SIZE };
