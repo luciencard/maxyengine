@@ -398,6 +398,10 @@ const BLOCKS_3D = `
 - Moteur physique (Inspecteur de la scène, ou \`"environment": { "physics": "rapier" }\` dans la scène) : Rapier fait basculer, rouler et empiler les objets avec leur vraie forme, et donne le même résultat à 30 ou 144 images par seconde. Champs d'un objet : \`"rigidbody": { "enabled": true, "gravity": 1, "bounce": 0.2, "mass": 5, "friction": 0.6, "upright": false }\`. Un objet déplacé par un script (move) reste debout tout seul. Sans ce réglage, la scène garde la physique classique : des boîtes droites qui ne basculent pas.
 - Se déplacer tout seul : \`walk to object [Joueur] at speed (3)\` et \`walk to x: (4) y: (0) z: (8) at speed (3)\` trouvent un chemin qui contourne les murs, monte les marches et suit le terrain. Un seul appel suffit : l'objet suit le but s'il bouge. \`stop walking\`, \`<walking?>\` (faux quand il est arrivé ou bloqué), \`(path length to object [Joueur])\` (-1 : inaccessible), \`<object [Joueur] in sight within (20) m?>\` (devant lui, sans mur entre les deux). En JavaScript et Python : walkTo('Joueur', 3), stopWalking(), walking, pathLength('Joueur'), canSee('Joueur', 20).
 - Liaisons (physique Rapier) : \`attach this object to [Montant] with [charnière y v]\` (charnière x, y ou z, rotule, corde, ressort, fixe), \`detach this object\`. Le point de liaison est le centre de l'autre objet : une porte se relie à son montant, une lampe pendue à son crochet. En JavaScript : attach('Montant', 'charnière y'), detach().
+- Voitures (physique Rapier) : \`drive gas (axis [vertical v]) steer (axis [horizontal v]) brake (0) handbrake (0)\` dans une boucle \`forever\` : quatre roues avec suspension, l'avant de la voiture regarde vers -z. \`(vehicle speed)\` en m/s.
+  JavaScript : \`this.vehicle({ grip: 2.2, power: 8 })\` dans start, puis \`this.drive(gaz, direction, frein, frein_main)\` dans update, \`this.vehicleSpeed\`. L'objet doit avoir la physique activée.
+- Personnages (modèle avec squelette, physique Rapier) : \`ragdoll impulse x: (0) y: (2) z: (1)\` le fait tomber, \`stand up in (0.4) seconds\` le relève. \`fade to animation [Idle] in (0.25) seconds\`, \`blend animations [Walk] and [Run] weight (0.5) in (0.25) seconds\`.
+  JavaScript : \`this.ragdoll(0, 2, 1)\`, \`this.standUp(0.4)\`. C++ : \`me.ragdoll(0, 2, 1)\`, \`me.stand_up()\`, \`me.drive(gaz, direction)\`. C# : \`Me.Ragdoll(0, 2, 1)\`, \`Me.StandUp()\`, \`Me.Drive(gaz, direction)\`.
 - Effets d'image (Inspecteur de la scène, Effets d'image) : halo lumineux, ombres de contact, rayons du soleil, flou de profondeur, exposition, contraste, couleurs, température, coins sombres, grain. \`set image effect [halo v] to (0.5)\`, \`turn image effects [on v]\` ; en JavaScript Maxy.image.set('halo', 0.5). Une forme peut émettre de la lumière : \`"mesh": { "emission": 5, "emissionColor": "#ff9a3c" }\`.
 - Caméra : \`camera follow [myself] distance (7) height (3)\`, \`first person camera on [myself] eye height (1.6)\`, \`set camera position to x: () y: () z: ()\`,
   \`point camera at x: () y: () z: ()\`, \`set camera field of view to (60)\`, \`stop camera follow\`
@@ -405,7 +409,7 @@ const BLOCKS_3D = `
   \`unlock mouse pointer\`, \`when this object clicked\`, \`(object under mouse)\`
 - Monde : \`set sky colors top [#5d9fe8] bottom [#dcecfb]\`, \`set fog from (20) to (90)\`, \`remove fog\`, \`set sun brightness to (1.6)\`,
   \`set ambient light to (0.5)\`, \`show message [Texte]\`, \`hide message\`, \`play sound file [assets/son.mp3]\`, \`stop sound files\`, \`(delta time)\`, \`print [Texte]\`
-- Nature réaliste : dans l'Inspecteur de la scène, Nature > Ciel réaliste (soleil, lune, étoiles, nuages réels), l'heure, le jour/nuit qui avance et la météo (clair, nuageux, pluie, orage avec éclairs, brouillard, neige). \`set time of day to (19.5) h\`, \`(time of day)\`, \`set weather to [orage v]\`.
+- Nature réaliste : dans l'Inspecteur de la scène, Nature > Ciel réaliste (soleil, lune, étoiles, nuages réels), l'heure, le jour/nuit qui avance et la météo (clair, nuageux, pluie, orage avec éclairs, brouillard, neige). \`set time of day to (19.5) h\`, \`(time of day)\`, \`set weather to [orage v]\`. Réglages de la scène (\`environment.nature\`) : \`cloudType\` (sorte de nuages), \`cloudAmount\` (0 à 1), \`aurora\` (0 à 2), \`rainbow\`, \`bolts\` (éclairs ramifiés), \`sound\` (sons de la nature). Eau : \`water.glow\` (plancton lumineux), \`water.tide\` (marée en mètres).
 - Eau : Objet > Monde > Océan ou Lac. Dans l'Inspecteur : état de la mer (miroir, calme, petites vagues, agitée, tempête), ou réglage fin des vagues (hauteur, longueur, vitesse, direction, crêtes, rides du vent ; hauteur 0 : eau lisse comme un miroir), couleurs, écume, et la physique : flottaison des objets avec physique, éclaboussures, ronds dans l'eau. \`(water height at x: (0) z: (0))\` donne la surface, \`splash at x: (0) y: (0) z: (0) strength (1)\` fait une éclaboussure (un tir dans l'eau), \`set wave height to (2)\`, \`turn waves [off v]\`, \`leave foam trail at x: (0) z: (0) width (0.8)\` (sillage d'une planche ou d'un bateau, à répéter pendant qu'il avance). Les petites vagues sont du vrai relief 3D (grille fine autour de la caméra) et l'eau reflète le ciel, les nuages et les objets (option Reflets). En JavaScript : \`Maxy.nature.waterHeight(x, z)\` (avec \`true\` en 3e valeur : la houle seule, sans le petit clapot, utile pour la pente d'une vague), \`Maxy.terrainHeight(x, z)\` (hauteur du sol d'un terrain), \`Maxy.nature.splash(x, y, z, force)\`, \`Maxy.nature.setWeather('pluie')\`, \`Maxy.nature.setTime(21)\`, \`Maxy.nature.trail(x, z, largeur)\` (sillage), \`Maxy.nature.spray(x, y, z, dx, dz, force)\` (gerbe d'eau sur le côté dans un virage). Vent : \`Maxy.nature.setWind(vitesse, direction)\` (m/s, degrés) et \`Maxy.nature.wind()\` ({ x, z, speed, dir }, avec les rafales : à ajouter à la vitesse d'un avion). Nuages en volume : couche à partir de « Base des nuages » (380 m par défaut), on peut y entrer en avion. Arbres : Objet > Monde > Arbre (espèce, graine, hauteur), ils bougent avec le vent. Très grandes cartes : \`Maxy.nature.setOrigin(x, z)\` (la scène reste près de 0, l'eau et les nuages continuent sans saut). Forêts en JavaScript : \`Maxy.nature.tree('sapin', graine, hauteur)\` renvoie un arbre (tronc et feuillage) à placer ou à copier en InstancedMesh. Plugin « Nature » (gestionnaire de plugins) : terrain réaliste avec érosion, océan et forêt en un clic. Près d'un terrain, l'eau devient transparente et turquoise sur le sable et la vague monte sur la plage avec de l'écume.
 - Terrain : Créer > Terrain. Choisis un relief (collines, montagnes, hautes montagnes, vallée, canyon, désert de mesas, dunes, plage, île, archipel, falaises, volcan ou au hasard) et clique sur « Autre » pour un nouveau paysage. Puis sculpte-le dans l'Inspecteur (Lever, Abaisser, Lisser, Aplatir). Les objets avec la physique marchent dessus. \`(terrain height at x: (0) z: (0))\` donne la hauteur du sol.
 - Particules : Créer > Particules (feu, fumée, étincelles, pluie, neige, explosion, magie, poussière). \`start particles [Feu]\`, \`stop particles [Feu]\`, \`burst (30) particles from [Feu]\`,
@@ -434,6 +438,21 @@ const BLOCKS_2D = `
   \`Lights2D.Enabled = true\`, \`Lights2D.Darkness = 0.8f\`, \`CreateLight2D("Torche", x, y, 160, "#ffd9a0").Flicker = 0.3f\`, \`Light2D("Lumière").Radius = 200\` (\`SetPosition\`, \`SetColor\`, \`Follow\`, \`Visible\`, \`Remove\`)
 `;
 
+const BLOCKS_4 = `
+## Cinématiques, dialogues, quêtes et sauvegardes (tous les projets)
+- Cinématique : onglet Cinématique, en bas (caméra, objets, sons, textes, fondus, animations, messages). Fichier \`assets/cinematiques/<nom>.cine\`, en JSON :
+  \`{"format":"maxy-cine","version":1,"duration":6,"bars":true,"skip":true,"lock":true,"blendIn":0,"blendOut":1,"tracks":[...]}\`. Pistes :
+  \`{"type":"camera","look":"Joueur","keys":[{"t":0,"p":[8,3,9],"q":[0,0,0,1],"fov":50}]}\` (3D ; en 2D : \`x\`, \`y\`, \`zoom\`), \`{"type":"objet","name":"Porte","keys":[{"t":1,"rotation":[0,90,0]}]}\`,
+  \`{"type":"texte","items":[{"t":1,"d":2.5,"text":"Chapitre 1","style":"titre"}]}\` (titre, sous-titre, bas), \`{"type":"son","items":[{"t":0,"file":"assets/sons/vent.ogg","volume":1}]}\`,
+  \`{"type":"fondu","color":"#000000","keys":[{"t":0,"v":1},{"t":1,"v":0}]}\`, \`{"type":"anim","name":"Garde","items":[{"t":0,"clip":"Walk"}]}\`, \`{"type":"message","items":[{"t":5.5,"name":"fini"}]}\`.
+  \`"ease"\` d'une clé : fluide, lineaire, douce, depart, arrivee ou coupe. Blocs : \`play cinematic [Intro]\`, \`stop cinematic\`, \`<cinematic playing?>\` ; le message est reçu par \`when I receive [fini v]\`, même si le joueur passe la scène.
+- Dialogue : Créer > Dialogue, puis double-clic pour ouvrir l'éditeur (répliques, choix, conditions, quêtes). Fichier \`assets/dialogues/<nom>.dialogue\`. Dans une réplique, \`{variable}\` affiche une variable du jeu.
+  Blocs : \`start dialogue [Accueil]\`, \`next dialogue line\`, \`choose dialogue option (0)\`, \`stop dialogue\`, \`<dialogue active?>\`, \`(quest state [Trésor])\`, \`set quest [Trésor] to [active]\`
+- Sauvegardes à emplacements : \`save (100) to slot [A] version (1)\`, \`(load slot [A] version (0))\`, \`(version of slot [A])\`, \`delete slot [A]\`
+- JavaScript : \`Maxy.playCine("Intro")\`, \`Maxy.cinePlaying()\`, \`Maxy.startDialogue("Accueil")\`, \`Maxy.dialogueActive()\`, \`Maxy.quest("Trésor")\`, \`Maxy.setQuest("Trésor", "active")\`, \`Maxy.saveSlot("A", {...}, 1)\`, \`Maxy.loadSlot("A")\`
+- Rattle et C++ : \`play_cine("Intro")\`, \`start_dialogue("Accueil")\`, \`quest("Trésor")\`, \`save_slot("A", "texte", 1)\`, \`load_slot("A", 0)\`. C# : \`PlayCine\`, \`StartDialogue\`, \`Quest\`, \`SaveSlot\`, \`LoadSlot\`.
+`;
+
 const BLOCKS_UI = `
 ## Blocs Interface (projets Application)
 - \`add title [id] text [Mon application]\`, \`add label [id] text [Bonjour]\`, \`add button [id] text [OK]\`, \`add text field [id] hint [Ton prénom]\`, \`add image [id] from [assets/logo.png]\`
@@ -455,7 +474,7 @@ Ce dossier est un projet de jeu MaxyEngine. Lis MAXYCODE.md avant d'écrire du c
 `;
 function guide(type) {
   const api = rattleApi(), cpp = require('./compilers/cpp.js').cppApi(), cs = require('./compilers/csharp.js').csApi();
-  return `# Projet MaxyEngine 2.0 (${type === '3d' ? '3D' : type === 'app' ? 'Application' : '2D'})
+  return `# Projet MaxyEngine 4.0 (${type === '3d' ? '3D' : type === 'app' ? 'Application' : '2D'})
 
 Ce dossier est un projet **MaxyEngine** : des blocs Scratch écrits en texte, dans un moteur de jeu.
 
@@ -487,7 +506,7 @@ Pour partager le projet, utilise Fichier > Exporter : tout le dossier devient un
 - Moments de vie, les mêmes dans tous les langages : \`when physics step\` (60 fois par seconde de jeu, sur tous les ordinateurs), \`when this object collides with [anything]\` (une fois par contact ; \`(object hit)\` donne le nom de l'autre), \`when this object is deleted\` (projets 3D). En JavaScript : fixedUpdate, onCollision, onDestroy ; en Python et Rattle : fixed_update, on_collision, on_destroy.
 - Boucle sans fin : dans l'éditeur, un script qui bloque le jeu plus de 5 secondes est arrêté, avec sa ligne dans la console. Les autres continuent.
 - Commentaires : \`// comme ceci\`
-${type === '3d' ? BLOCKS_3D : type === 'app' ? BLOCKS_UI : BLOCKS_2D}
+${type === '3d' ? BLOCKS_3D : type === 'app' ? BLOCKS_UI : BLOCKS_2D}${BLOCKS_4}
 ## JavaScript (le langage rapide)
 Comme Blueprint et C++ dans Unreal : MaxyCode pour aller vite, JavaScript pour la puissance. À la création d'un script, choisis « JavaScript » : le fichier \`scripts/Nom.js\` s'exécute tel quel dans le moteur, sans traduction. Fichier > Ouvrir dans VS Code (ou VS Code Insiders, Visual Studio 2022) ouvre le projet avec l'autocomplétion (\`types/maxy.d.ts\`) ; ce que tu enregistres là-bas revient tout seul dans MaxyEngine.
 \`\`\`js

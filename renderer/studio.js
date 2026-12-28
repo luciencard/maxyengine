@@ -2909,6 +2909,8 @@ const BLOCKS_3D = [
   'turn physics [on v]', 'set velocity to x: (0) y: (0) z: (0)', 'change velocity by x: (0) y: (5) z: (0)', 'jump with force (6)', 'set world gravity to (9.81)', '<on ground?>', '<touching object [anything]?>', 'when this object touches [Joueur]', '([y v] velocity)',
   'walk to object [Joueur] at speed (3)', 'walk to x: (0) y: (0) z: (0) at speed (3)', 'stop walking', '<walking?>', '(path length to object [Joueur])', '<object [Joueur] in sight within (20) m?>', 'attach this object to [Cube] with [charnière y v]', 'detach this object', 'set image effect [halo v] to (0.5)', 'turn image effects [on v]',
   'camera follow [myself] distance (7) height (3)', 'first person camera on [myself] eye height (1.6)', 'set camera position to x: (0) y: (4) z: (9)', 'point camera at x: (0) y: (0) z: (0)', 'set camera field of view to (60)', 'stop camera follow', 'start particles [Feu]', 'stop particles [Feu]', 'burst (30) particles from [Feu]', 'set particle rate of [Feu] to (50)', 'create effect [explosion v] named [Boum] at x: (0) y: (1) z: (0)', '(terrain height at x: (0) z: (0))', 'set bar [Vie] to (50) %', 'set image of [Icone] to [assets/image.png]', 'show element [Menu]', 'hide element [Menu]', 'play clip [Porte]', 'play clip [Porte] once', 'stop clip', '<clip playing?>',
+  'drive gas (axis [vertical v]) steer (axis [horizontal v]) brake (0) handbrake (0)', '(vehicle speed)', 'ragdoll impulse x: (0) y: (2) z: (1)', 'stand up in (0.4) seconds',
+  'fade to animation [Idle] in (0.25) seconds', 'blend animations [Walk] and [Run] weight (0.5) in (0.25) seconds',
   '(axis [horizontal v])', '(axis [vertical v])', '(mouse movement [x v])', 'lock mouse pointer', 'unlock mouse pointer', 'when this object clicked', '(object under mouse)',
   'set sky colors top [#5d9fe8] bottom [#dcecfb]', 'set fog from (20) to (90)', 'remove fog', 'set sun brightness to (1.6)', 'set ambient light to (0.5)', 'show message [Bienvenue !]', 'hide message',
   'play sound file [assets/son.mp3]', 'stop sound files', '(delta time)', 'print [Bonjour]'
@@ -2941,7 +2943,9 @@ const BLOCKS_PLUS = [
   'save [100] as [record]', '(saved value [record])', '<saved value [record] exists?>', 'delete saved value [record]',
   'start stopwatch [course]', '(seconds on stopwatch [course])', '(milliseconds since 1970)', '(date and time as text)',
   'broadcast [message1] with data [{}]', '(message data)', '(text from web address [https://example.com/donnees.json])',
-  'copy [Bonjour] to clipboard', 'open web page [https://maxyengine.web.app]', 'print warning [Attention]', 'print error [Erreur]'
+  'copy [Bonjour] to clipboard', 'open web page [https://maxyengine.web.app]', 'print warning [Attention]', 'print error [Erreur]',
+  'play cinematic [Intro]', 'stop cinematic', '<cinematic playing?>', 'start dialogue [Accueil]', 'next dialogue line', 'choose dialogue option (0)', 'stop dialogue', '<dialogue active?>',
+  '(quest state [Trésor])', 'set quest [Trésor] to [active]', 'save (100) to slot [A] version (1)', '(load slot [A] version (0))', '(version of slot [A])', 'delete slot [A]'
 ];
 const BLOCKS_UI = [
   'add title [titre] text [Mon application]', 'add label [info] text [Bonjour !]', 'add button [ok] text [OK]', 'add text field [nom] hint [Ton prénom]', 'add image [logo] from [assets/image.png]',

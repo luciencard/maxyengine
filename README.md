@@ -17,6 +17,10 @@ Un moteur de jeu 2D et 3D gratuit, en français, pour Windows, macOS et Linux. S
 - **Une mer réglable d'un geste** : miroir, calme, petites vagues, agitée ou tempête. Les objets avec la physique flottent dessus et suivent les vagues.
 - **Peindre le terrain** : relief, sable, herbe, terre, désert, canyon, neige, arbres, rochers et fleurs se posent à la souris, avec la palette de la vue Scène.
 - **Kroma2D Studio intégré** : dessin, animation, effets, musique et vidéo. Il s'ouvre depuis le panneau des assets (bouton Kroma2D, menu **Assets**, ou double-clic sur une image d'un projet 3D) ; ce que tu enregistres arrive dans les assets du projet.
+- **Cinématiques** (nouveau en 4.0) : une ligne de temps pour la caméra, les objets, les sons, les textes, les fondus et les messages au jeu, avec l'aperçu en direct dans la vue Scène.
+- **Dialogues et quêtes** (nouveau en 4.0) : un éditeur en graphe avec choix, conditions et étapes de quête, à essayer sans lancer le jeu.
+- **Voitures et personnages** (nouveau en 4.0) : quatre roues avec suspension, personnages qui tombent et se relèvent, passages doux d'une animation à l'autre, sauvegardes à emplacements, dans les six langages.
+- **Un ciel et une eau vivants** (nouveau en 4.0) : six sortes de nuages, aurores, arcs-en-ciel, éclairs ramifiés, plancton lumineux, marées et sons de la nature.
 - **MCP** : Claude, ChatGPT (Codex) et Gemini peuvent construire le jeu avec toi. L'onglet MCP cherche aussi des modèles 3D (Poly Haven, Sketchfab, Poly Pizza) et en crée par IA avec ta propre clé (Meshy, Tripo, Hyper3D Rodin, Tencent Hunyuan 3D, World Labs Atlas). Les clés sont chiffrées sur ton ordinateur.
 - **Les plugins** (nouveau en 2.0) : menu **Plugins → Ajouter un plugin**. Un plugin ajoute des boutons et des outils au studio (générateurs de niveaux, vérification des builds, assistants...). Deux exemples sont fournis : le Vérificateur de build et le Bâtisseur d'arène. Pour créer le tien, lis [PLUGINS.md](PLUGINS.md).
 
