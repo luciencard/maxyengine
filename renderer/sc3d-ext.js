@@ -7,7 +7,9 @@
   const Cast = Scratch.Cast;
   const BASE = new URL('/studio/', location.href).href;
   let core = null;
-  const coreReady = Scratch.external.importModule(BASE + 'sc3d-core.js').then(m => (core = m));
+  let animations;
+  const coreReady = Promise.all(['sc3d-core.js', 'sc3d-ragdoll.js'].map(f => Scratch.external.importModule(BASE + f)))
+    .then(([m, rig]) => { core = m; animations = rig.animations; return core; });
 
   // Changement de scène (et chaque lancement dans MaxyEngine) : le moteur recharge l'extension, mais il exécute toujours
   // les blocs avec la PREMIÈRE copie. On réutilise donc cette copie : sinon deux mondes 3D seraient simulés et dessinés.
@@ -681,7 +683,9 @@
     for (const t of dirtyTerrains) { core.refreshTerrainGeometry(t.geometry, t.userData.def.terrain); if (W.rapier) W.rapier.terrainChanged(t); }
     dirtyTerrains.clear();
     if (P) { P.end(); P.begin('effets'); }
-    for (const m of W.mixers.values()) m.mixer.update(dt);
+    W.rapier?.beforeAnimation();
+    for (const m of W.mixers.values()) { m.motion?.step(dt); m.mixer.update(dt); }
+    W.rapier?.afterAnimation(dt);
     W.world.roots = roots; core.updateEffects(W.world.scene, dt, false, W.world);
     core.updateNature(W.world, dt, { camera: W.camera, renderer: W.renderer, playing: true });
     for (const o of W.objects.values()) {
@@ -788,6 +792,20 @@
     listen: life => W.listen(life),
     physics: (o, on) => { if (!on) W.bodies.delete(o); else if (!W.bodies.has(o)) W.bodies.set(o, { v: new core.THREE.Vector3(), grounded: false, gravity: 1, bounce: 0 }); },
     playAnim: (o, name, once) => playAnim(o, name, once),
+    vehicle(o, options) {
+      if (!W.rapier || !o?.parent) return false;
+      if (options !== false) { o.userData.def.collider = true; this.physics(o, true); if (walk) walk.stop(o); }
+      return W.rapier.vehicle(o, options);
+    },
+    drive(o, gas, steer, brake, hand) {
+      if (!W.rapier?.cars.has(o) && !this.vehicle(o)) return false;
+      W.rapier.cars.get(o).drive(gas, steer, brake, hand); return true;
+    },
+    vehicleSpeed: o => W.rapier?.cars.get(o)?.speed ?? 0,
+    ragdoll(o, x, y, z) { if (!W.rapier?.ragdoll(o, x, y, z)) return false; if (walk) walk.stop(o); return true; },
+    standUp: (o, seconds) => W.rapier?.standUp(o, seconds),
+    blendAnim: (o, ...args) => !!motion(o)?.blend(...args),
+    animState: (o, ...args) => !!motion(o)?.state(...args),
     remove: o => removeObject(o),
     waterHeight: (x, z, swellOnly) => { const r = W.world && core.waterAt(W.world, +x, +z, !!swellOnly); return r ? r.height : null; },
     terrainHeight: (x, z) => groundAt(+x, +z, null),
@@ -847,9 +865,14 @@
       if (obj.userData.animations && obj.userData.animations.length) W.mixers.set(obj, { mixer: new core.THREE.AnimationMixer(obj), action: null });
     });
   }
+  function motion(obj) {
+    const m = W.mixers.get(obj);
+    if (m) return m.motion ||= animations(m, obj.userData.animations);
+  }
   function playAnim(obj, name, once) {
     const m = W.mixers.get(obj);
     if (!m) return;
+    if (m.motion) { m.motion.clear(); m.motion = null; }
     const clips = obj.userData.animations;
     const n = Cast.toString(name).toLowerCase();
     const clip = clips.find(c => c.name.toLowerCase() === n) || clips.find(c => c.name.toLowerCase().includes(n)) || clips[Math.max(0, Math.round(num(name)) - 1)] || clips[0];
@@ -922,6 +945,13 @@
           cmd('playAnim', 'play animation [NAME]', { NAME: S('Walk') }),
           cmd('stopAnim', 'stop animations'),
           rep('animNames', 'animations of this object'),
+          cmd('driveCar', 'drive gas [G] steer [S] brake [B] handbrake [H]', { G: N(1), S: N(0), B: N(0), H: N(0) }),
+          rep('carSpeed', 'vehicle speed'),
+          cmd('fallDoll', 'ragdoll impulse x: [X] y: [Y] z: [Z]', XYZ()),
+          cmd('getUp', 'stand up in [T] seconds', { T: N(0.4) }),
+          cmd('fadeAnim', 'fade to animation [A] in [T] seconds', { A: S('Idle'), T: N(0.25) }),
+          cmd('blendAnim', 'blend animations [A] and [B] weight [V] in [T] seconds', { A: S('Walk'), B: S('Run'), V: N(0.5), T: N(0.25) }),
+          cmd('animState', 'animation speed [V] airborne [J] idle [A] walk [B] run [C] jump [D]', { V: N(0), J: N(0), A: S('Idle'), B: S('Walk'), C: S('Run'), D: S('Jump') }),
           cmd('createShape', 'create [SHAPE] named [NAME] at x: [X] y: [Y] z: [Z]', { SHAPE: { type: Scratch.ArgumentType.STRING, menu: 'shapes', defaultValue: 'cube' }, NAME: S('Cube 2'), ...XYZ(0, 3, 0) }),
           cmd('createModel', 'create model [ASSET] named [NAME] at x: [X] y: [Y] z: [Z]', { ASSET: S('assets/model.glb'), NAME: S('Modèle'), ...XYZ() }),
           cmd('cloneObject', 'clone object [OBJ] as [NAME]', { OBJ, NAME: S('Copie') }),
@@ -1070,7 +1100,14 @@
     hideObject(a, u) { return withObj(a.OBJ, u, o => { o.visible = false; }); }
     playAnim(a, u) { return withObj('', u, o => playAnim(o, a.NAME, false)); }
     playAnimOnce(a, u) { return withObj('', u, o => playAnim(o, a.NAME, true)); }
-    stopAnim(a, u) { return withObj('', u, o => { const m = W.mixers.get(o); if (m) { m.mixer.stopAllAction(); m.action = null; } }); }
+    stopAnim(a, u) { return withObj('', u, o => { const m = W.mixers.get(o); if (m) { m.motion?.clear(); m.motion = null; m.mixer.stopAllAction(); m.action = null; } }); }
+    driveCar(a, u) { return withObj('', u, o => W.api.drive(o, num(a.G), num(a.S), num(a.B), !!num(a.H))); }
+    carSpeed(a, u) { return withObj('', u, o => W.api.vehicleSpeed(o)) ?? 0; }
+    fallDoll(a, u) { return withObj('', u, o => W.api.ragdoll(o, num(a.X), num(a.Y), num(a.Z))); }
+    getUp(a, u) { return withObj('', u, o => W.api.standUp(o, num(a.T))); }
+    fadeAnim(a, u) { return withObj('', u, o => W.api.blendAnim(o, a.A, '', 0, num(a.T))); }
+    blendAnim(a, u) { return withObj('', u, o => W.api.blendAnim(o, a.A, a.B, num(a.V), num(a.T))); }
+    animState(a, u) { return withObj('', u, o => W.api.animState(o, num(a.V), !!num(a.J), a.A, a.B, a.C, a.D)); }
     animNames(a, u) { return withObj('', u, o => (o.userData.animations || []).map(c => c.name).join(', ')) ?? ''; }
     createShape(a) {
       const shape = core && core.SHAPES.includes(a.SHAPE) ? a.SHAPE : 'cube';

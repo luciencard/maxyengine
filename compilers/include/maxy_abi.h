@@ -58,6 +58,12 @@ MAXY_IMPORT(ui_value)      void    maxy_ui_value(const char *t, int32_t n, doubl
 MAXY_IMPORT(ui_show)       void    maxy_ui_show(const char *t, int32_t n, int32_t visible);
 MAXY_IMPORT(tile)          double  maxy_tile(int32_t action, const char *carte, int32_t n, double a, double b, double c, double d, double e);
 MAXY_IMPORT(light)         double  maxy_light(int32_t action, const char *nom, int32_t n, const char *t, int32_t tn, double a, double b, double c);
+/* 4 : commandes de jeu. Deux textes supplémentaires pour les quatre états d'animation. */
+enum { MAXY_DRIVE, MAXY_CAR_SPEED, MAXY_RAGDOLL, MAXY_STAND, MAXY_FADE, MAXY_BLEND, MAXY_STATE,
+       MAXY_SAVE_SLOT, MAXY_LOAD_SLOT, MAXY_SLOT_VERSION, MAXY_DELETE_SLOT, MAXY_CINE, MAXY_STOP_CINE, MAXY_CINE_PLAYING,
+       MAXY_DIALOGUE, MAXY_NEXT_DIALOGUE, MAXY_CHOOSE, MAXY_STOP_DIALOGUE, MAXY_DIALOGUE_ACTIVE, MAXY_QUEST, MAXY_SET_QUEST };
+MAXY_IMPORT(command) double maxy_command(int32_t op, int32_t o, const char *a, int32_t an, const char *b, int32_t bn, double x, double y, double z, double h, const char *c, int32_t cn, const char *d, int32_t dn);
+MAXY_IMPORT(read_text) int32_t maxy_read_text(int32_t op, const char *a, int32_t an, double x, char *out, int32_t cap);
 
 /* ---------- Ce que le script donne au moteur ----------
    int32_t maxy_abi(void)                    version de l'ABI

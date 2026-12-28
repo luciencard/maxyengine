@@ -159,6 +159,17 @@ public:
 /// Liaisons de attach() : fixe, rotule, corde, ressort, charnières autour de x, y ou z.
 enum class Joint { Fixed, Ball, Rope, Spring, HingeX, HingeY, HingeZ };
 
+namespace detail {
+inline double command(int op, int id = 0, TextRef a = {}, TextRef b = {}, double x = 0, double y = 0, double z = 0, double h = 0, TextRef c = {}, TextRef d = {}) {
+  return maxy_command(op, id, a.p, a.n, b.p, b.n, x, y, z, h, c.p, c.n, d.p, d.n);
+}
+inline Text read(int op, TextRef a, int version = 0) {
+  Text t; const int n = maxy_read_text(op, a.p, a.n, version, t.resize(64), 64);
+  t.resize(n); if (n > 64) maxy_read_text(op, a.p, a.n, version, t.resize(n), n);
+  return t;
+}
+}
+
 /// Un objet du jeu. Copier un Object ne copie pas l'objet : les deux désignent le même.
 class Object {
   int id_ = 0;
@@ -213,6 +224,13 @@ public:
   template <class T> void say(const T &t, float secondes = 0) const { with(MAXY_SAY, join(t), secondes); }
   void set_color(TextRef couleur) const { with(MAXY_COLOR, couleur); }
   void play_animation(TextRef nom, bool une_fois = false) const { with(MAXY_ANIMATION, nom, une_fois); }
+  bool drive(float gas, float turn = 0, float brake = 0, bool hand = false) const { return detail::command(MAXY_DRIVE, id_, {}, {}, gas, turn, brake, hand) != 0; }
+  float vehicle_speed() const { return (float)detail::command(MAXY_CAR_SPEED, id_); }
+  bool ragdoll(float dx = 0, float dy = 0, float dz = 0) const { return detail::command(MAXY_RAGDOLL, id_, {}, {}, dx, dy, dz) != 0; }
+  void stand_up(float seconds = 0.4f) const { detail::command(MAXY_STAND, id_, {}, {}, seconds); }
+  bool fade_animation(TextRef clip, float seconds = 0.25f) const { return detail::command(MAXY_FADE, id_, clip, {}, seconds) != 0; }
+  bool blend_animation(TextRef a, TextRef b, float weight, float seconds = 0.25f) const { return detail::command(MAXY_BLEND, id_, a, b, weight, seconds) != 0; }
+  bool animation_state(float speed, bool air = false, TextRef idle = "Idle", TextRef walk = "Walk", TextRef run = "Run", TextRef jump = "Jump", float seconds = 0.2f) const { return detail::command(MAXY_STATE, id_, idle, walk, speed, air, seconds, 0, run, jump) != 0; }
   void play_clip(TextRef nom, bool une_fois = false) const { with(MAXY_CLIP, nom, une_fois); }
 
   /// 3D : marche vers un objet ou un point en contournant les obstacles (vitesse en mètres par seconde).
@@ -245,6 +263,20 @@ inline Mouse mouse() { return {(float)maxy_world(MAXY_MOUSE_X), (float)maxy_worl
 inline float random(float a = 0, float b = 1) { return (float)maxy_random(a, b); }
 inline void send(TextRef message) { maxy_send(message.p, message.n); }
 inline void go_to_scene(TextRef nom) { maxy_go_to_scene(nom.p, nom.n); }
+inline bool save_slot(TextRef slot, TextRef text, int version = 1) { return detail::command(MAXY_SAVE_SLOT, 0, slot, text, version) != 0; }
+inline Text load_slot(TextRef slot, int version = 0) { return detail::read(MAXY_LOAD_SLOT, slot, version); }
+inline int slot_version(TextRef slot) { return (int)detail::command(MAXY_SLOT_VERSION, 0, slot); }
+inline bool delete_slot(TextRef slot) { return detail::command(MAXY_DELETE_SLOT, 0, slot) != 0; }
+inline void play_cine(TextRef name) { detail::command(MAXY_CINE, 0, name); }
+inline void stop_cine() { detail::command(MAXY_STOP_CINE); }
+inline bool cine_playing() { return detail::command(MAXY_CINE_PLAYING) != 0; }
+inline void start_dialogue(TextRef name) { detail::command(MAXY_DIALOGUE, 0, name); }
+inline void next_dialogue() { detail::command(MAXY_NEXT_DIALOGUE); }
+inline void choose_dialogue(int index) { detail::command(MAXY_CHOOSE, 0, {}, {}, index); }
+inline void stop_dialogue() { detail::command(MAXY_STOP_DIALOGUE); }
+inline bool dialogue_active() { return detail::command(MAXY_DIALOGUE_ACTIVE) != 0; }
+inline Text quest(TextRef name) { return detail::read(MAXY_QUEST, name); }
+inline void set_quest(TextRef name, TextRef state) { detail::command(MAXY_SET_QUEST, 0, name, state); }
 /// Hauteur du sol ou de l'eau ; « sinon » s'il n'y en a pas à cet endroit.
 inline float terrain_height(float x, float z, float sinon = 0) { double h; return maxy_height(0, x, z, &h) ? (float)h : sinon; }
 inline float water_height(float x, float z, float sinon = 0) { double h; return maxy_height(1, x, z, &h) ? (float)h : sinon; }

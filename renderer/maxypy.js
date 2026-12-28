@@ -56,6 +56,15 @@ vars = _Vars()
 class _Maxy:
     """L'API globale du moteur (Maxy en JavaScript) : maxy.key("d"), maxy.axis("horizontal"), maxy.find("Porte")…"""
     vars = vars
+    def save_slot(self, slot, text, version=1):
+        """Sauvegarde un texte, ou un dictionnaire ou une liste sous forme de JSON."""
+        if isinstance(text, (list, dict, tuple)):
+            import json
+            text = json.dumps(text, ensure_ascii=False)
+        return js.Maxy.saveSlot(str(slot), str(text), version)
+
+    def load_slot(self, slot, version=0):
+        return js.Maxy.loadSlot(str(slot), version)
 
     def __getattr__(self, k):
         for n in (k, _camel(k)):
@@ -85,6 +94,9 @@ class Script:
             if js.Reflect.has(j, n):
                 return getattr(j, n)
         raise AttributeError(f"{type(self).__name__} : « {k} » n'existe pas (ni sur l'objet {j.name})")
+
+    def vehicle(self, options=None):
+        return self._js.vehicle() if options is None else self._js.vehicle(_js(options))
 
     def __setattr__(self, k, v):
         j = self.__dict__.get("_js")
