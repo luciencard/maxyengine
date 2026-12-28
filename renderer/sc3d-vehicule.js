@@ -3,6 +3,30 @@ import * as THREE from 'three';
 
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(+n) ? +n : 0));
 const axle = new THREE.Vector3(-1, 0, 0);
+/** Plusieurs formes en une seule : une roue coûte deux dessins, quel que soit le nombre de branches. */
+function merge(list) {
+  const flat = list.map(g => { const f = g.index ? g.toNonIndexed() : g; if (f !== g) g.dispose(); return f; }), out = new THREE.BufferGeometry();
+  for (const [k, n] of [['position', 3], ['normal', 3]]) {
+    const a = new Float32Array(flat.reduce((t, g) => t + g.attributes[k].array.length, 0)); let i = 0;
+    for (const g of flat) { a.set(g.attributes[k].array, i); i += g.attributes[k].array.length; }
+    out.setAttribute(k, new THREE.BufferAttribute(a, n));
+  }
+  flat.forEach(g => g.dispose()); return out;
+}
+/** Pneu aux épaules arrondies et rainuré ; jante creuse à cinq branches doubles, vue des deux côtés. */
+export function wheelShapes(r) {
+  const w = 0.3 * r, lathe = (pts, n = 40) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x * r, y * r)), n).rotateZ(Math.PI / 2);
+  const side = [[0.66, 0.24], [0.7, 0.3], [0.82, 0.32], [0.92, 0.29], [0.98, 0.23]], tread = [];
+  for (const y of [0.15, 0.05]) tread.push([1, y + 0.045], [1, y + 0.012], [0.965, y + 0.008], [0.965, y - 0.008], [1, y - 0.012]);
+  const half = [...side, ...tread], tyre = lathe([...half, ...half.slice().reverse().map(([x, y]) => [x, -y])].reverse());
+  const parts = [lathe([[0.6, -0.27], [0.69, -0.27], [0.69, 0.27], [0.6, 0.27], [0.57, 0.2], [0.57, -0.2], [0.6, -0.27]], 32)];
+  for (const s of [-1, 1]) {
+    parts.push(new THREE.CylinderGeometry(0.13 * r, 0.16 * r, 0.1 * r, 20).rotateZ(-s * Math.PI / 2).translate(s * 0.2 * r, 0, 0));
+    for (let i = 0; i < 5; i++) for (const d of [-0.12, 0.12]) parts.push(new THREE.BoxGeometry(0.07 * r, 0.5 * r, 0.075 * r).rotateZ(s * 0.1).translate(s * 0.19 * r, 0.35 * r, 0).rotateX(i * Math.PI * 2 / 5 + d));
+  }
+  const disc = lathe([[0.001, -0.03], [0.46, -0.03], [0.46, 0.03], [0.001, 0.03]], 32);
+  return { tyre, rim: merge(parts), disc, width: w * 2 };
+}
 export function vehicle(R, world, r, options = {}) {
   const { obj, body } = r, scale = obj.getWorldScale(new THREE.Vector3());
   if (!r.dynamic || !r.colliders.length || !scale.x || !scale.y || !scale.z) return null;
@@ -26,10 +50,9 @@ export function vehicle(R, world, r, options = {}) {
   const mount = new THREE.Group(), wheels = [], points = [];
   mount.userData.isFx = true;
   mount.scale.set(1 / scale.x, 1 / scale.y, 1 / scale.z);
-  const tyre = new THREE.CylinderGeometry(radius, radius, 0.64 * radius, 24).rotateZ(Math.PI / 2);
-  const rim = new THREE.BoxGeometry(0.67 * radius, radius * 1.2, radius * 0.26);
-  const rubber = new THREE.MeshStandardMaterial({ color: 0x202127, roughness: 0.93 });
-  const metal = new THREE.MeshStandardMaterial({ color: 0x9da5af, metalness: 0.6 });
+  const { tyre, rim, disc } = wheelShapes(radius);
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x17181b, roughness: 0.92 });
+  const metal = new THREE.MeshStandardMaterial({ color: 0xc3c9d0, metalness: 0.75, roughness: 0.3 }), steel = new THREE.MeshStandardMaterial({ color: 0x4a4d52, metalness: 0.7, roughness: 0.5 });
   for (let i = 0; i < 4; i++) {
     const p = new THREE.Vector3(center.x + (i % 2 ? 1 : -1) * size.x * 0.48, bounds.min.y + travel, center.z + (i < 2 ? 1 : -1) * size.z * 0.35);
     points.push(p);
@@ -39,9 +62,9 @@ export function vehicle(R, world, r, options = {}) {
     car.setWheelSuspensionCompression(i, 4); car.setWheelSuspensionRelaxation(i, 5);
     car.setWheelMaxSuspensionForce(i, mass * 20);
     car.setWheelFrictionSlip(i, grip);
-    const wheel = new THREE.Mesh(tyre, rubber), hub = new THREE.Mesh(rim, metal);
-    wheel.userData.fx = hub.userData.fx = true; wheel.castShadow = true;
-    wheel.add(hub); mount.add(wheel); wheels.push(wheel);
+    const wheel = new THREE.Mesh(tyre, rubber), hub = new THREE.Mesh(rim, metal), brakes = new THREE.Mesh(disc, steel);
+    wheel.userData.fx = hub.userData.fx = brakes.userData.fx = true; wheel.castShadow = true;
+    wheel.add(hub, brakes); mount.add(wheel); wheels.push(wheel);
   }
   if (options.wheels !== false) obj.add(mount);
   let throttle = 0, steer = 0, brake = 0, hand = false, angle = 0, speed = 0, contacts = 0;
@@ -90,7 +113,7 @@ export function vehicle(R, world, r, options = {}) {
     },
     show,
     dispose() {
-      mount.removeFromParent(); tyre.dispose(); rim.dispose(); rubber.dispose(); metal.dispose();
+      mount.removeFromParent(); for (const x of [tyre, rim, disc, rubber, metal, steel]) x.dispose();
       body.setAngularDamping(damp); world.removeVehicleController(car);
     }
   };
