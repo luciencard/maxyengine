@@ -45,6 +45,12 @@
   // Sauvegardes : propres à chaque projet (titre de la page), gardées entre deux parties
   const saveKey = k => 'maxy-save:' + (document.title || 'jeu') + ':' + str(k);
   const watches = new Map();
+  let services, loading;
+  const use = fn => {
+    if (services) return fn(services);
+    loading ||= Scratch.external.importModule(new URL('/studio/maxy-save.js', location.href).href).then(m => services = m.services);
+    return loading.then(fn);
+  };
   let msgData = '';
   const listOf = (util, name) => util.target.lookupVariableByNameAndType(str(name), 'list') || runtime.getTargetForStage().lookupVariableByNameAndType(str(name), 'list');
 
@@ -127,6 +133,17 @@
           rep('loadValue', 'saved value [KEY]', { KEY: S('record') }),
           bool('hasSave', 'saved value [KEY] exists?', { KEY: S('record') }),
           cmd('deleteSave', 'delete saved value [KEY]', { KEY: S('record') }),
+          cmd('saveSlot', 'save [V] to slot [K] version [N]', { V: S('100'), K: S('A'), N: N(1) }),
+          rep('loadSlot', 'load slot [K] version [N]', { K: S('A'), N: N(0) }),
+          rep('slotVersion', 'version of slot [K]', { K: S('A') }),
+          cmd('deleteSlot', 'delete slot [K]', { K: S('A') }),
+          cmd('playCine', 'play cinematic [K]', { K: S('Intro') }),
+          cmd('stopCine', 'stop cinematic'), bool('cinePlaying', 'cinematic playing?'),
+          cmd('startDialogue', 'start dialogue [K]', { K: S('Accueil') }),
+          cmd('nextDialogue', 'next dialogue line'), cmd('chooseDialogue', 'choose dialogue option [I]', { I: N(0) }),
+          cmd('stopDialogue', 'stop dialogue'), bool('dialogueActive', 'dialogue active?'),
+          rep('quest', 'quest state [K]', { K: S('Trésor') }),
+          cmd('setQuest', 'set quest [K] to [V]', { K: S('Trésor'), V: S('active') }),
           '---',
           cmd('watchStart', 'start stopwatch [NAME]', { NAME: S('course') }),
           rep('watchGet', 'seconds on stopwatch [NAME]', { NAME: S('course') }),
@@ -205,6 +222,20 @@
     loadValue(a) { try { return localStorage.getItem(saveKey(a.KEY)) ?? ''; } catch (e) { return ''; } }
     hasSave(a) { try { return localStorage.getItem(saveKey(a.KEY)) !== null; } catch (e) { return false; } }
     deleteSave(a) { try { localStorage.removeItem(saveKey(a.KEY)); } catch (e) { /* rien */ } }
+    saveSlot(a) { return use(s => { if (!s.saveSlot(str(a.K), str(a.V), num(a.N))) print('Sauvegarde impossible.', 'warn'); }); }
+    loadSlot(a) { return use(s => s.loadSlot(str(a.K), num(a.N))); }
+    slotVersion(a) { return use(s => s.slotVersion(str(a.K))); }
+    deleteSlot(a) { return use(s => s.deleteSlot(str(a.K))); }
+    playCine(a) { return use(s => s.playCine(str(a.K))); }
+    stopCine() { return use(s => s.stopCine()); }
+    cinePlaying() { return use(s => s.cinePlaying()); }
+    startDialogue(a) { return use(s => s.startDialogue(str(a.K))); }
+    nextDialogue() { return use(s => s.nextDialogue()); }
+    chooseDialogue(a) { return use(s => s.chooseDialogue(num(a.I))); }
+    stopDialogue() { return use(s => s.stopDialogue()); }
+    dialogueActive() { return use(s => s.dialogueActive()); }
+    quest(a) { return use(s => s.quest(str(a.K))); }
+    setQuest(a) { return use(s => s.setQuest(str(a.K), str(a.V))); }
 
     watchStart(a) { watches.set(str(a.NAME), performance.now()); }
     watchGet(a) { const t = watches.get(str(a.NAME)); return t == null ? 0 : Math.round(performance.now() - t) / 1000; }

@@ -334,11 +334,19 @@ const SETM = { len: 'usize|#.size', is_empty: 'bool|(#.size===0)', insert: 'bool
 const V3M = { length: 'f32|Math.hypot(#.x,#.y,#.z)', normalize: 'Vec3|$.v3n(#)', dot: 'f32,Vec3|(#.x*$0.x+#.y*$0.y+#.z*$0.z)', cross: 'Vec3,Vec3|$.v3x(#,$0)', distance: 'f32,Vec3|Math.hypot(#.x-$0.x,#.y-$0.y,#.z-$0.z)', lerp: 'Vec3,Vec3,f32|$.v3l(#,$0,$1)', clone: 'Vec3|$.clone(#)' };
 /** L'objet du script (2D ou 3D) et les autres objets de la scène. */
 const OBJM = {
+  drive: 'bool,f32,f32,f32,bool|!!#.drive($0,$1,$2,$3)', vehicle_speed: 'f32|#.vehicleSpeed',
+  ragdoll: 'bool,f32,f32,f32|!!#.ragdoll($0,$1,$2)', stand_up: '(),f32|#.standUp($0)',
+  fade_animation: 'bool,str,f32|!!#.fadeAnimation($0,$1)', blend_animation: 'bool,str,str,f32,f32|!!#.blendAnimation($0,$1,$2,$3)',
+  animation_state: 'bool,f32,bool,str,str,str,str|!!#.animationState($0,$1,$2,$3,$4,$5)',
   name: 'str|#.name', go_to: '(),f32,f32|#.goTo($0,$1)', advance: '(),f32|#.move($0)', turn: '(),f32|#.turn($0)', point_towards: '(),f32,f32|#.pointTowards($0,$1)', say: '(),str|#.say($0)', say_for: '(),str,f32|#.say($0,$1)', touching: 'bool,str|#.touching($0)', touching_solid_tiles: 'bool,str|!!(#.touchingSolidTiles&&#.touchingSolidTiles($0))', distance_to: 'f32,str|#.distanceTo($0)', set_costume: '(),str|(#.costume=$0)', costume: 'str|#.costume', set_ghost: '(),f32|(#.ghost=$0)',
   position: 'Vec3|$.v3(#.x,#.y,#.z||0)', set_position: '(),f32,f32,f32|$.setpos(#,$0,$1,$2)', rotation: 'Vec3|$.rot(#)', set_rotation: '(),f32,f32,f32|$.setrot(#,$0,$1,$2)', set_scale: '(),f32,f32,f32|#.scale.set($0,$1,$2)', translate: '(),f32,f32,f32|#.move($0,$1,$2)', move_forward: '(),f32|#.moveForward($0)', rotate: '(),f32,f32,f32|#.rotate($0,$1,$2)', look_at: '(),f32,f32,f32|#.lookAt($0,$1,$2)', look_at_object: '(),str|#.lookAt($0)', physics: '(),bool|#.physics($0)', jump: '(),f32|#.jump($0)', on_ground: 'bool|!!#.onGround', velocity: 'Vec3|$.vel(#)', set_velocity: '(),f32,f32,f32|$.setvel(#,$0,$1,$2)', set_color: '(),str|#.setColor($0)', play_animation: '(),str|#.playAnimation($0)', play_animation_once: '(),str|#.playAnimation($0,true)', play_clip: '(),str|#.playClip($0)', walk_to: '(),f32,f32,f32,f32|#.walkTo($0,$1,$2,$3)', walk_to_object: '(),str,f32|#.walkTo($0,$1)', stop_walking: '()|#.stopWalking()', walking: 'bool|!!#.walking', path_length: 'f32,str|#.pathLength($0)', can_see: 'bool,str,f32|#.canSee($0,$1)', attach: 'bool,str,str|#.attach($0,$1)', detach: '()|#.detach()', destroy: '()|#.destroy()', clone: 'Object|#'
 };
 /** Fonctions de « use maxy::*; ». */
 export const MAXY_FNS = {
+  save_slot: 'bool,str,str,i32|M.saveSlot($0,$1,$2)', load_slot: 'str,str,i32|M.loadSlot($0,$1)', slot_version: 'i32,str|M.slotVersion($0)', delete_slot: 'bool,str|M.deleteSlot($0)',
+  play_cine: '(),str|M.playCine($0)', stop_cine: '()|M.stopCine()', cine_playing: 'bool|M.cinePlaying()',
+  start_dialogue: '(),str|M.startDialogue($0)', next_dialogue: '()|M.nextDialogue()', choose_dialogue: '(),i32|M.chooseDialogue($0)', stop_dialogue: '()|M.stopDialogue()', dialogue_active: 'bool|M.dialogueActive()',
+  quest: 'str,str|String(M.quest($0))', set_quest: '(),str,str|M.setQuest($0,$1)',
   axis: 'f32,str|M.axis($0)', key: 'bool,str|M.key($0)', key_pressed: 'bool,str|M.keyPressed($0)', time: 'f32|M.time', mouse: 'Mouse|M.mouse', random: 'f32,f32,f32|($0+Math.random()*($1-$0))', random_int: 'i32,i32,i32|($0+Math.floor(Math.random()*($1-$0+1)))', find: 'Option<Object>,str|$.opt(M.find($0))', send: '(),str|M.send($0)', go_to_scene: '(),str|M.goToScene($0)', scene_name: 'str|M.scene',
   number_var: 'f32,str|(+M.vars[$0]||0)', text_var: 'str,str|String(M.vars[$0]??"")', set_number_var: '(),str,f32|(M.vars[$0]=$1)', set_text_var: '(),str,str|(M.vars[$0]=$1)',
   ui_text: '(),str,str|(M.ui($0).text=$1)', ui_bar: '(),str,f32|(M.ui($0).value=$1)', ui_show: '(),str|M.ui($0).show()', ui_hide: '(),str|M.ui($0).hide()',

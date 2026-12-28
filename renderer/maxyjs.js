@@ -10,6 +10,7 @@
 // Variables de la Scène, messages, interface et clips sont partagés avec MaxyCode.
 
 import { net } from './maxynet.js';
+import { services } from './maxy-save.js';
 import { pythonScript } from './maxypy.js';
 import { rattleScript } from './rattle.js';
 import { wasmScript } from './maxywasm.js';
@@ -110,6 +111,15 @@ class Object3D {
     });
   }
   playAnimation(name, once = false) { this.W.api.playAnim(this.o, name, once); }
+  /** Rapier, +Z vers l'avant. Les commandes restent valables jusqu'au prochain appel. */
+  vehicle(options) { return !!this.W?.api?.vehicle?.(this.o, options); }
+  drive(gas, steer = 0, brake = 0, handbrake = false) { return !!this.W?.api?.drive?.(this.o, gas, steer, brake, handbrake); }
+  get vehicleSpeed() { return this.W?.api?.vehicleSpeed?.(this.o) ?? 0; }
+  ragdoll(x = 0, y = 0, z = 0) { return !!this.W?.api?.ragdoll?.(this.o, x, y, z); }
+  standUp(seconds = 0.4) { this.W?.api?.standUp?.(this.o, seconds); }
+  fadeAnimation(name, seconds = 0.25) { return !!this.W?.api?.blendAnim?.(this.o, name, '', 0, seconds); }
+  blendAnimation(a, b, weight, seconds = 0.25) { return !!this.W?.api?.blendAnim?.(this.o, a, b, weight, seconds); }
+  animationState(speed, airborne = false, ...clips) { return !!this.W?.api?.animState?.(this.o, speed, airborne, ...clips); }
   touching(name = 'anything') { return this.W.api.touching(this.o, name); }
   distanceTo(name) { const t = Maxy.find(name); return t && t.o ? this.o.getWorldPosition(this.o.position.clone()).distanceTo(t.o.getWorldPosition(this.o.position.clone())) : Infinity; }
   destroy() { this.W.api.remove(this.o); }
@@ -182,6 +192,7 @@ const vars = new Proxy({}, {
   getOwnPropertyDescriptor(_o, name) { return state && Object.values(stage().variables).some(x => x.name === name) ? { enumerable: true, configurable: true, value: vars[name] } : undefined; }
 });
 const Maxy = {
+  ...services,
   Script,
   vars,
   get dt() { return state ? state.dt : 0; },

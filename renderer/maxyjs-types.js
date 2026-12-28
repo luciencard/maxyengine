@@ -4,6 +4,14 @@
 export const MAXY_DTS = `// Types de l'API JavaScript de MaxyEngine (autocomplétion). Ne pas modifier : MaxyEngine réécrit ce fichier.
 interface Window { [key: string]: any }
 declare namespace Maxy {
+  /** Texte ou JSON. Version 0 en lecture = dernière version valide. */
+  function saveSlot(slot: string, text: string, version?: number): boolean;
+  function loadSlot(slot: string, version?: number): string;
+  function slotVersion(slot: string): number; function deleteSlot(slot: string): boolean;
+  function playCine(name: string): void; function stopCine(): void; function cinePlaying(): boolean;
+  function startDialogue(name: string): void; function nextDialogue(): void; function chooseDialogue(index: number): void;
+  function stopDialogue(): void; function dialogueActive(): boolean;
+  function quest(name: string): string; function setQuest(name: string, state: string): void;
   /** Objet 2D (lutin). */
   interface Sprite2D {
     readonly name: string;
@@ -28,6 +36,14 @@ declare namespace Maxy {
   }
   /** Objet 3D. */
   interface Object3D {
+    /** Rapier. Gaz et direction de -1 à 1, frein de 0 à 1. Vitesse signée en mètres par seconde. */
+    vehicle(options?: false | { radius?: number; suspension?: number; power?: number; grip?: number; maxSpeed?: number; wheels?: boolean }): boolean;
+    drive(gas: number, steer?: number, brake?: number, handbrake?: boolean): boolean;
+    readonly vehicleSpeed: number;
+    ragdoll(x?: number, y?: number, z?: number): boolean; standUp(seconds?: number): void;
+    fadeAnimation(clip: string, seconds?: number): boolean;
+    blendAnimation(a: string, b: string, weight: number, seconds?: number): boolean;
+    animationState(speed: number, airborne?: boolean, idle?: string, walk?: string, run?: string, jump?: string, seconds?: number): boolean;
     readonly name: string;
     /** L'objet three.js (accès avancé). */
     readonly object3D: any;
@@ -60,6 +76,14 @@ declare namespace Maxy {
 
   /** Classe de base d'un script : this donne accès à l'objet (this.x, this.move()…). */
   class Script implements Partial<Sprite2D>, Partial<Object3D> {
+    /** Rapier. Gaz et direction de -1 à 1, frein de 0 à 1. Vitesse signée en mètres par seconde. */
+    vehicle(options?: false | { radius?: number; suspension?: number; power?: number; grip?: number; maxSpeed?: number; wheels?: boolean }): boolean;
+    drive(gas: number, steer?: number, brake?: number, handbrake?: boolean): boolean;
+    readonly vehicleSpeed: number;
+    ragdoll(x?: number, y?: number, z?: number): boolean; standUp(seconds?: number): void;
+    fadeAnimation(clip: string, seconds?: number): boolean;
+    blendAnimation(a: string, b: string, weight: number, seconds?: number): boolean;
+    animationState(speed: number, airborne?: boolean, idle?: string, walk?: string, run?: string, jump?: string, seconds?: number): boolean;
     readonly name: string;
     readonly object: Sprite2D & Object3D;
     /** Appelé une fois au lancement du jeu. */
