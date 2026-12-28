@@ -274,11 +274,11 @@ async function createObject(kind, extra = {}, parent = null) {
   snapshot();
   let def;
   if (S.type === '3d') {
-    const label = { empty: 'Objet vide', light: 'Lumière', camera: 'Caméra', model: 'Modèle', terrain: 'Terrain', particles: 'Particules', water: 'Océan', tree: 'Arbre' }[kind] || core.SHAPE_NAMES[kind] || kind;
+    const label = { empty: 'Objet vide', light: 'Lumière', camera: 'Caméra', model: 'Modèle', terrain: 'Terrain', particles: 'Particules', water: 'Océan', tree: 'Arbre' }[kind] || core.SHAPE_NAMES[kind] || kind, dit = extra.model ? extra.name || label : window.maxyLangue.tr(extra.name || label);
     const spawn = spawnPoint();
     if (kind === 'plane' || kind === 'model' || kind === 'tree' || kind === 'rock') spawn[1] = 0;
     if (kind === 'terrain') { spawn[0] = 0; spawn[1] = S.scene.objects.some(o => o.kind === 'plane' && Math.abs(o.position[1]) < 0.03) ? 0.05 : 0; spawn[2] = 0; }
-    def = core.defaultObject(kind, uniqueName(extra.name || label), Object.assign({ position: spawn }, extra));
+    def = core.defaultObject(kind, uniqueName(dit), Object.assign({ position: spawn }, extra, { name: dit }));
     def.name = uniqueName(def.name);
     def.parent = parent;
     if (parent) def.position = [0, 1, 0];
@@ -832,7 +832,7 @@ function renderEnv(box) {
     ${lbl('Aurore boréale')}${range('nature.aurora', n.aurora || 0, 0, 2, 0.05)}
     ${lbl('Arc-en-ciel')}${range('nature.rainbow', n.rainbow || 0, 0, 1, 0.05)}
     ${lbl('Phase de la lune')}${range('nature.moonPhase', n.moonPhase, 0, 1, 0.01)}
-    <div class="full in-note">Jour/nuit qui avance : heures par minute de jeu (0 = l'heure reste fixe). L'orage fait des éclairs et de grosses vagues, la pluie et la neige tombent autour de la caméra. Blocs : <code>set time of day to (21) h</code>, <code>set weather to [orage v]</code>, <code>(time of day)</code>. Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine. L'aurore se voit la nuit, l'arc-en-ciel dos au soleil quand il est assez bas.</div>`);
+    <div class="full in-note">Jour/nuit qui avance : heures par minute de jeu (0 = l'heure reste fixe). L'orage fait des éclairs et de grosses vagues, la pluie et la neige tombent autour de la caméra. Blocs : <code>set time of day to (21) h</code>, <code>set weather to [orage v]</code>, <code>(time of day)</code>. Le vent pousse la pluie, les nuages et les arbres et forme le clapot. Phase de la lune : 0 nouvelle, 0,25 premier quartier, 0,5 pleine.<br>L'aurore se voit la nuit, l'arc-en-ciel dos au soleil quand il est assez bas.</div>`);
   const im = e.post = Object.assign(core.defaultPost(), e.post || {});
   html += comp('post', 'image', 'Effets d\u2019image', `${lbl('Effets')}${check('post.enabled', !!im.enabled, 'Activés')}
     ${im.enabled ? `${lbl('Halo lumineux')}${range('post.bloom', im.bloom, 0, 2, 0.01)}${lbl('Seuil du halo')}${range('post.bloomLimit', im.bloomLimit, 0.1, 5, 0.05)}

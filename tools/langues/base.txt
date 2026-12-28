@@ -173,3 +173,32 @@ zh|大岛|森林|淡水|河流、瀑布和湖泊|枫树|樱桃树|柳树|蕨类|
 ja|大きな島|森林|淡水|川・滝・湖|カエデ|サクラ|ヤナギ|シダ|花畑|マーガレット|ヒナゲシ|ヤグルマギク|キンポウゲ|ラベンダー|チューリップ|ヒマワリ|スイセン|バラ|ジギタリス|タンポポ|クローバー|作曲する|選択中のトラック|シーンに送る
 ko|큰 섬|숲|민물|강, 폭포, 호수|단풍나무|벚나무|버드나무|고사리|꽃밭|데이지|양귀비|수레국화|미나리아재비|라벤더|튤립|해바라기|수선화|장미|디기탈리스|민들레|클로버|작곡|선택한 트랙|장면으로 보내기
 sw|Kisiwa kikubwa|Misitu|Maji baridi|Mto, maporomoko na maziwa|Mpeli|Mcheri|Mwilo|Jimbi|Uwanda wa maua|Dezi|Popi|Ua la buluu|Ua la dhahabu|Lavenda|Tulipu|Alizeti|Dafodili|Waridi|Digitali|Dandelioni|Klova|Tunga muziki|Wimbo uliochaguliwa|Tuma kwenye onyesho
+@ Arc
+fr|Arc-en-ciel
+es|Arcoíris
+pt|Arco-íris
+de|Regenbogen
+it|Arcobaleno
+nl|Regenboog
+pl|Tęcza
+ro|Curcubeu
+cs|Duha
+hu|Szivárvány
+sv|Regnbåge
+ru|Радуга
+uk|Веселка
+tr|Gökkuşağı
+fa|رنگین‌کمان
+he|קשת
+bn|রংধনু
+zh|彩虹
+ja|虹
+ko|무지개
+id|Pelangi
+th|รุ้ง
+ur|دھنک
+el|Ουράνιο τόξο
+ar|قوس قزح
+hi|इंद्रधनुष
+vi|Cầu vồng
+sw|Upinde wa mvua
