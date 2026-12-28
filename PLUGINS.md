@@ -111,12 +111,20 @@ Un objet 3D ressemble à ceci :
 
 ## 5. Exemples fournis
 
-Deux plugins sont fournis avec MaxyEngine (menu **Plugins → Ajouter un plugin…**). Leur code est un bon point de départ :
+Six plugins sont fournis avec MaxyEngine (menu **Plugins → Ajouter un plugin…**). Leur code est un bon point de départ :
 
 - **Vérificateur de build** : fichiers manquants, noms en double, scripts vides ou jamais utilisés, avec réparation
   automatique et vérification avant l'export (`api.on('beforeExport')`, `api.scene.update`).
 - **Bâtisseur d'arène** : une fenêtre de réglages (`api.ui.dialog` avec `onOpen`), des réglages retenus
   (`api.storage`), et la construction d'une arène 3D en une fois (`api.scene.update`).
+- **Nature : terrains et forêts** : un terrain réaliste (relief, plages, montagnes, île) et une forêt d'arbres
+  qui bougent avec le vent, choisis selon l'altitude.
+- **Disperser** : sème des copies de l'objet sélectionné sur une zone, avec un angle et une taille au hasard,
+  en respectant une distance minimale, et les pose sur le terrain s'il y en a un.
+- **Copies en série** : répète l'objet sélectionné en ligne, en grille ou en cercle (clôtures, piliers,
+  lampadaires, escaliers).
+- **Labyrinthe** : construit un labyrinthe 3D qui a toujours une solution, avec un départ et une arrivée.
+  Un numéro donne toujours le même labyrinthe.
 
 ## 6. Idées de plugins
 

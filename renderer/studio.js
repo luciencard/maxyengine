@@ -31,7 +31,7 @@ const LUTIN_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96
 
 const S = {
   config: null, type: '2d', tree: [], base: '', scenePath: 'scenes/Main.scene', scene: null,
-  sel: null, selAsset: null, mode: 'edit', paused: false, undo: [], redo: [], lastSnap: { key: '', t: 0 },
+  sel: null, sels: [], selAsset: null, mode: 'edit', paused: false, undo: [], redo: [], lastSnap: { key: '', t: 0 },
   models: new Map(), saved: new Map(), tabs: ['scene', 'ui', 'game'], active: 'scene', selUi: null, folder: 'assets',
   folderOpen: new Set(['', 'assets', 'scripts', 'scenes']), collapsed: new Set(), closedComps: new Set(), sculpt: { tool: null, radius: 8, strength: 1 },
   logs: [], levels: { log: true, warn: true, error: true }, collapse: false, clearOnPlay: true, problems: {}
@@ -153,7 +153,9 @@ function normalizeScene(sc = S.scene) {
 async function loadScene() {
   S.scene = JSON.parse(await studio.readFile(DIR, S.scenePath));
   normalizeScene();
+  pruneSels();
   await view.load(S.scene);
+  syncViewSel();
   renderHier(); renderInsp();
 }
 async function saveSceneNow() {
@@ -175,9 +177,9 @@ async function restore(from, to) {
   to.push(JSON.stringify(S.scene));
   S.scene = JSON.parse(from.pop());
   normalizeScene();
-  if (S.sel && S.sel[0] !== '_' && !findObj(S.sel)) S.sel = null;
+  pruneSels();
   await view.load(S.scene);
-  view.select(S.sel && S.sel[0] !== '_' ? S.sel : null);
+  syncViewSel();
   renderHier(); renderInsp(); saveScene();
 }
 const undo = () => restore(S.undo, S.redo).then(() => status('Annulé'));
@@ -196,16 +198,45 @@ function uniqueName(name, exceptId) {
 }
 
 // ---------------- Sélection ----------------
-function select(id, { fromView } = {}) {
-  if (S.sculpt.tool && id !== S.sel) setSculpt(null);
-  S.sel = id;
+const selIds = () => {
+  const ids = (S.sels || []).filter(id => findObj(id));
+  if (S.sel && S.sel[0] !== '_' && findObj(S.sel) && !ids.includes(S.sel)) ids.push(S.sel);
+  return ids;
+};
+const isSel = id => S.sel === id || (S.sels || []).includes(id);
+function pruneSels() {
+  S.sels = (S.sels || []).filter(id => findObj(id));
+  if (S.sel && S.sel[0] !== '_' && !findObj(S.sel)) S.sel = S.sels[S.sels.length - 1] || null;
+  if (S.sel && S.sel[0] !== '_' && findObj(S.sel) && !S.sels.includes(S.sel)) S.sels.push(S.sel);
+  if (!S.sel || S.sel[0] === '_') S.sels = [];
+}
+function syncViewSel() {
+  const primary = S.sel && S.sel[0] !== '_' ? S.sel : null;
+  if (view.selectMany) view.selectMany(selIds(), primary);
+  else view.select(primary);
+}
+function selRoots() {
+  const ids = selIds();
+  return ids.filter(id => { let p = findObj(id) && findObj(id).parent; while (p) { if (ids.includes(p)) return false; const o = findObj(p); p = o && o.parent; } return true; }).map(findObj).filter(Boolean);
+}
+function paintSel() {
   S.selAsset = null;
-  if (id) S.selUi = null;
-  view.select(id && id[0] !== '_' ? id : null);
+  if (S.sel) S.selUi = null;
+  syncViewSel();
   if (uiEd) uiEd.render();
   if (anim && !$('#animView').hidden) { anim.render(); anim.apply(); }
   renderHier(); renderInsp(); renderAssets();
-  if (plugins) plugins.emit('select', id);
+  if (plugins) plugins.emit('select', S.sel);
+}
+function select(id, { fromView, add } = {}) {
+  if (S.sculpt.tool && id !== S.sel) setSculpt(null);
+  const real = id && id[0] !== '_' && findObj(id);
+  if (add && real) {
+    const ids = selIds(), i = ids.indexOf(id);
+    if (i >= 0) { ids.splice(i, 1); S.sels = ids; S.sel = ids.length ? ids[ids.length - 1] : null; }
+    else { ids.push(id); S.sels = ids; S.sel = id; }
+  } else { S.sel = id; S.sels = real ? [id] : []; }
+  paintSel();
 }
 function selectAsset(rel) {
   S.selAsset = rel;
@@ -273,36 +304,42 @@ async function createObject(kind, extra = {}, parent = null) {
 }
 async function duplicateSel() {
   if (S.selUi && S.active === 'ui') return duplicateUi();
-  const o = findObj(S.sel);
-  if (!o || S.mode !== 'edit') return;
+  const roots = selRoots();
+  if (!roots.length || S.mode !== 'edit') return;
   snapshot();
-  const map = new Map();
-  const copies = [o, ...(S.type === '3d' ? descendants(o.id) : [])].map(src => {
-    const c = JSON.parse(JSON.stringify(src));
-    c.id = core.newId(); map.set(src.id, c.id);
-    return c;
-  });
-  for (const c of copies) if (c.parent && map.has(c.parent)) c.parent = map.get(c.parent);
-  copies[0].name = uniqueName(o.name);
-  for (const c of copies.slice(1)) c.name = uniqueName(c.name);
-  if (S.type === '3d') copies[0].position = copies[0].position.map((v, i) => i === 0 ? +v + 1 : v);
-  else { copies[0].x += 20; copies[0].y -= 20; }
-  S.scene.objects.push(...copies);
-  for (const c of copies) await view.addObject(c);
-  select(copies[0].id);
+  const made = [];
+  for (const o of roots) {
+    const map = new Map();
+    const copies = [o, ...(S.type === '3d' ? descendants(o.id) : [])].map(src => {
+      const c = JSON.parse(JSON.stringify(src));
+      c.id = core.newId(); map.set(src.id, c.id);
+      return c;
+    });
+    for (const c of copies) if (c.parent && map.has(c.parent)) c.parent = map.get(c.parent);
+    copies[0].name = uniqueName(o.name);
+    for (const c of copies.slice(1)) c.name = uniqueName(c.name);
+    if (S.type === '3d') copies[0].position = copies[0].position.map((v, i) => i === 0 ? +v + 1 : v);
+    else { copies[0].x += 20; copies[0].y -= 20; }
+    S.scene.objects.push(...copies);
+    for (const c of copies) await view.addObject(c);
+    made.push(copies[0].id);
+  }
+  S.sels = made; S.sel = made[made.length - 1];
+  paintSel();
   saveScene();
 }
 async function deleteSel() {
   if (S.selUi && S.active === 'ui') return deleteUi();
-  const o = findObj(S.sel);
-  if (!o || S.mode !== 'edit') return;
+  const roots = selRoots();
+  if (!roots.length || S.mode !== 'edit') return;
   snapshot();
-  const gone = new Set([o.id, ...descendants(o.id).map(d => d.id)]);
+  const gone = new Set();
+  for (const o of roots) { gone.add(o.id); for (const d of descendants(o.id)) gone.add(d.id); }
   S.scene.objects = S.scene.objects.filter(x => !gone.has(x.id));
   for (const id of gone) view.removeObject(id);
   select(null);
   saveScene();
-  status(`« ${o.name} » supprimé`);
+  status(roots.length > 1 ? `${roots.length} objets supprimés` : `« ${roots[0].name} » supprimé`);
 }
 async function renameSel() {
   const o = findObj(S.sel);
@@ -382,7 +419,7 @@ function renderHier() {
   const row = (o, depth, hasKids) => {
     const k = o.kind === 'sprite' ? 'sprite' : o.kind;
     const off = o.active === false || o.visible === false;
-    return `<div class="un-row${S.sel === o.id ? ' sel' : ''}${off ? ' off' : ''}" data-id="${o.id}" draggable="true" style="padding-left:${6 + depth * 14}px">
+    return `<div class="un-row${isSel(o.id) ? ' sel' : ''}${off ? ' off' : ''}" data-id="${o.id}" draggable="true" style="padding-left:${6 + depth * 14}px">
       <span class="tw" data-tw="${o.id}">${hasKids ? icon(S.collapsed.has(o.id) ? 'chevronRight' : 'chevronDown', 12) : ''}</span>
       <span class="oi k-${k}">${icon(OBJ_ICON[o.kind] || 'box', 14)}</span><span class="nm">${esc(o.name)}</span>${o.script ? `<span class="tag" title="${esc(o.script)}">script</span>` : ''}</div>`;
   };
@@ -408,10 +445,10 @@ function renderHier() {
   box.innerHTML = html;
   box.querySelectorAll('.un-row').forEach(el => {
     const id = el.dataset.id;
-    el.onmousedown = e => { if (e.button === 0 && !e.target.closest('[data-tw]')) select(id); };
+    el.onmousedown = e => { if (e.button === 0 && !e.target.closest('[data-tw]')) select(id, { add: !!(e.ctrlKey || e.metaKey) && id[0] !== '_' }); };
     el.querySelector('[data-tw]') && (el.querySelector('[data-tw]').onclick = e => { e.stopPropagation(); S.collapsed.has(id) ? S.collapsed.delete(id) : S.collapsed.add(id); renderHier(); });
     el.ondblclick = () => { if (id[0] !== '_') { activateTab('scene'); view.focus(id); } };
-    el.oncontextmenu = e => { e.preventDefault(); select(id); showMenu(e.clientX, e.clientY, objectMenu(id)); };
+    el.oncontextmenu = e => { e.preventDefault(); if (!isSel(id)) select(id); showMenu(e.clientX, e.clientY, objectMenu(id)); };
     if (id[0] === '_') {
       el.ondragover = e => { if (e.dataTransfer.types.includes('text/sc-obj')) { e.preventDefault(); el.classList.add('drop'); } };
       el.ondragleave = () => el.classList.remove('drop');
@@ -522,7 +559,8 @@ function renderInsp() {
 }
 function head(o, ic) {
   const activeKey = S.type === '3d' ? 'active' : 'visible';
-  return `<div class="in-head"><span class="big">${icon(ic, 18)}</span><input type="checkbox" data-k="${activeKey}" data-t="check" title="${S.type === '3d' ? 'Actif' : 'Visible'}"${o[activeKey] !== false ? ' checked' : ''} style="accent-color:var(--accent)"><input class="name" data-k="name" data-t="name" value="${esc(o.name)}" spellcheck="false"></div>`;
+  const n = selIds().length;
+  return `<div class="in-head"><span class="big">${icon(ic, 18)}</span><input type="checkbox" data-k="${activeKey}" data-t="check" title="${S.type === '3d' ? 'Actif' : 'Visible'}"${o[activeKey] !== false ? ' checked' : ''} style="accent-color:var(--accent)"><input class="name" data-k="name" data-t="name" value="${esc(o.name)}" spellcheck="false"></div>${n > 1 ? `<div class="in-note">${n} objets sélectionnés</div>` : ''}`;
 }
 function scriptComp(target, key = 'script') {
   const cur = getPath(target, key) || '';
@@ -538,7 +576,7 @@ function renderObj3D(box, o) {
     html += comp('mesh', 'palette', 'Rendu', `${lbl('Forme')}${selectF('kind', o.kind, SHAPES_MENU)}${lbl('Couleur')}${color('mesh.color', o.mesh.color)}
       ${lbl('Texture')}${selectF('mesh.texture', o.mesh.texture || '', textures)}${lbl('Opacité')}${range('mesh.opacity', o.mesh.opacity ?? 1, 0, 1, 0.01)}
       ${lbl('Relief')}${selectF('mesh.normalMap', o.mesh.normalMap || '', textures)}${o.mesh.normalMap ? lbl('Force du relief') + range('mesh.relief', o.mesh.relief ?? 1, 0, 3, 0.05) : ''}
-      ${lbl('Carte de rugosité')}${selectF('mesh.roughnessMap', o.mesh.roughnessMap || '', textures)}${o.mesh.metalnessMap ? lbl('Carte de métal') + selectF('mesh.metalnessMap', o.mesh.metalnessMap, textures) : ''}
+      ${lbl('Carte de rugosité')}${selectF('mesh.roughnessMap', o.mesh.roughnessMap || '', textures)}${lbl('Carte de métal')}${selectF('mesh.metalnessMap', o.mesh.metalnessMap || '', textures)}
       ${lbl('Motif (m)', 'mesh.tile', 0.02)}${num('mesh.tile', o.mesh.tile || 0, 0.1)}
       ${lbl('Métal')}${range('mesh.metalness', o.mesh.metalness || 0, 0, 1, 0.01)}${lbl('Rugosité')}${range('mesh.roughness', o.mesh.roughness ?? 0.75, 0, 1, 0.01)}
       ${lbl('Lumière émise')}${range('mesh.emission', o.mesh.emission || 0, 0, 20, 0.1)}${lbl('Couleur émise')}${color('mesh.emissionColor', o.mesh.emissionColor || o.mesh.color || '#ffffff')}
@@ -1624,7 +1662,7 @@ async function openScene(rel) {
   if (rel === S.scenePath) return;
   if (S.mode !== 'edit') return toast('Arrête le jeu pour changer de scène.', true);
   await saveSceneNow();
-  S.scenePath = rel; S.undo = []; S.redo = []; S.sel = null;
+  S.scenePath = rel; S.undo = []; S.redo = []; S.sel = null; S.sels = [];
   await loadScene();
   activateTab('scene');
   status(`Scène « ${stem(rel)} » ouverte`);
@@ -1981,7 +2019,7 @@ function uiBackground() {
 }
 function selectUi(id) {
   S.selUi = id || null;
-  if (id) { S.sel = null; S.selAsset = null; view.select(null); renderHier(); }
+  if (id) { S.sel = null; S.sels = []; S.selAsset = null; view.select(null); renderHier(); }
   uiEd.render(); renderInsp();
 }
 function addUi(type) {
@@ -2568,7 +2606,7 @@ const MENUS = {
     { label: 'Tout enregistrer', ic: 'save', key: 'Ctrl+S', fn: saveAll },
     ...(publisher ? [{ label: 'Compte pour le jeu en ligne…', ic: 'settings', fn: () => publisher.accountMenu() }] : []),
     { label: 'Exporter le projet (.maxycode)…', ic: 'share', fn: exportProject },
-    { label: 'Exporter le jeu…', ic: 'rocket', fn: () => exporter.open() },
+    { label: 'Exporter le jeu…', ic: 'rocket', fn: () => openExport() },
     '-',
     ...(EDITORS.length
       ? EDITORS.map(ed => ({ label: `Ouvrir dans ${ed.label}`, ic: 'code', fn: () => openInEditor(ed.id) }))
@@ -2580,9 +2618,9 @@ const MENUS = {
     { label: 'Annuler', ic: 'undo', key: 'Ctrl+Z', disabled: !S.undo.length, fn: undo },
     { label: 'Rétablir', ic: 'redo', key: 'Ctrl+Y', disabled: !S.redo.length, fn: redo },
     '-',
-    { label: 'Dupliquer', ic: 'copy', key: 'Ctrl+D', disabled: !findObj(S.sel), fn: duplicateSel },
+    { label: 'Dupliquer', ic: 'copy', key: 'Ctrl+D', disabled: !findObj(S.sel) && !S.selUi, fn: duplicateSel },
     { label: 'Renommer', ic: 'edit', key: 'F2', disabled: !findObj(S.sel), fn: renameSel },
-    { label: 'Supprimer', ic: 'trash', key: 'Suppr', disabled: !findObj(S.sel), fn: deleteSel },
+    { label: 'Supprimer', ic: 'trash', key: 'Suppr', disabled: !findObj(S.sel) && !S.selUi, fn: deleteSel },
     S.type === '3d' && { label: 'Cadrer la sélection', ic: 'maximize', key: 'F', disabled: !findObj(S.sel), fn: () => view.focus() },
     '-',
     { label: S.mode === 'edit' ? 'Lancer' : 'Arrêter', ic: S.mode === 'edit' ? 'play' : 'stop', key: 'Ctrl+P', fn: play },
@@ -2652,7 +2690,7 @@ async function languageDialog() {
 }
 function shortcutsHelp() {
   const rows = [['Lancer / arrêter', 'Ctrl+P'], ['Pause', 'Ctrl+Maj+P'], ['Image suivante', 'Ctrl+Alt+P'], ['Profiler du jeu', 'F3'], ['Tout enregistrer', 'Ctrl+S'], ['Annuler / rétablir', 'Ctrl+Z / Ctrl+Y'],
-    ['Dupliquer', 'Ctrl+D'], ['Supprimer', 'Suppr'], ['Renommer', 'F2'], ['Cadrer la sélection', 'F'], ['Outils Main / Déplacer / Pivoter / Redimensionner', 'Q / W / E / R'],
+    ['Dupliquer', 'Ctrl+D'], ['Supprimer', 'Suppr'], ['Renommer', 'F2'], ['Cadrer la sélection', 'F'], ['Ajouter à la sélection', 'Ctrl + clic'], ['Outils Main / Déplacer / Pivoter / Redimensionner', 'Q / W / E / R'],
     ['Tourner la caméra de la scène', 'Clic droit'], ['Se déplacer dans la scène', 'Clic droit + ZQSD/WASD'], ['Panoramique', 'Clic molette'], ['Aimantation pendant un déplacement', 'Ctrl'], ['Nouvel objet vide', 'Ctrl+Maj+N']];
   modal('Raccourcis clavier', `<div class="kb">${rows.map(([a, k]) => `<span>${esc(a)}</span><kbd>${esc(k)}</kbd>`).join('')}</div>`, { cancel: '' });
 }
@@ -2664,7 +2702,14 @@ async function exportProject() {
     if (p) { toast('Projet exporté : ' + p); log('ok', 'Projet exporté : ' + p); }
   } catch (e) { toast(cleanErr(e), true); }
 }
-$('#exportBtn').onclick = () => exporter.open();
+async function openExport() {
+  try {
+    await saveAll();
+    if (plugins && !(await plugins.beforeExport())) return;
+    exporter.open();
+  } catch (e) { toast(cleanErr(e), true); }
+}
+$('#exportBtn').onclick = () => openExport();
 // Compte utilisé par le jeu en ligne (salons multijoueurs)
 const publisher = studio.publish ? initPublish({ $, esc, modal, toast, log, status, S, DIR, cleanErr, play: () => play(), stop: () => stop(), saveAll: () => saveAll(), activateTab: t => activateTab(t) }) : null;
 $('#projBtn').onclick = async e => {
@@ -2693,6 +2738,7 @@ window.addEventListener('keydown', e => {
   if (ctrl && k === '1') { e.preventDefault(); activateTab('scene'); return; }
   if (ctrl && k === '2') { e.preventDefault(); activateTab('game'); return; }
   if (ctrl && k === '3') { e.preventDefault(); activateTab('ui'); return; }
+  if (ctrl && k === '5') { e.preventDefault(); showBottom('project'); return; }
   if (ctrl && e.shiftKey && k === 'm') { e.preventDefault(); soundStudio(); return; }
   if (ctrl && e.shiftKey && k === 'c') { e.preventDefault(); showBottom('console'); return; }
   if (ctrl && e.shiftKey && k === 'n' && S.type === '3d') { e.preventDefault(); createObject('empty'); return; }
@@ -2777,6 +2823,36 @@ const BLOCKS_3D = [
   'set sky colors top [#5d9fe8] bottom [#dcecfb]', 'set fog from (20) to (90)', 'remove fog', 'set sun brightness to (1.6)', 'set ambient light to (0.5)', 'show message [Bienvenue !]', 'hide message',
   'play sound file [assets/son.mp3]', 'stop sound files', '(delta time)', 'print [Bonjour]'
 ];
+const BLOCKS_2D = [
+  'set tile at column (0) row (0) of [Tuiles] to (0)', '(tile at column (0) row (0) of [Tuiles])', '(tile at x: (0) y: (0) of [Tuiles])',
+  '<solid tile at x: (0) y: (0) of [Tuiles]?>', '<touching solid tiles of [Tuiles]?>', '(column at x: (0) of [Tuiles])', '(row at y: (0) of [Tuiles])',
+  'fill tiles of [Tuiles] from column (0) row (0) to column (3) row (0) with (2)', 'scroll tile map [Tuiles] to x: (0) y: (0)', '(scroll [x v] of tile map [Tuiles])',
+  'turn 2D lights [on v]', 'set darkness to (80) %', 'set ambient light color to [#141a2e]',
+  'create light named [Torche] at x: (0) y: (0) radius (160) color [#ffffff]', 'delete light [Torche]', 'move light [Lumière] to x: (0) y: (0)',
+  'light [Lumière] follows [Joueur]', 'set light [Lumière] [radius v] to (160)', 'set light [Lumière] color to [#ffffff]', 'turn light [Lumière] [on v]'
+];
+const BLOCKS_SCENE = ['go to scene [Niveau 2]', '(scene name)'];
+const BLOCKS_NET = [
+  'join room [general]', 'send [Salut !] to room [general]', 'send instant [x:0 y:0] to room [general]', 'when message received in room [general]',
+  '(last message)', '(last message author)', '(last message author id)', '<last message instant?>', '(my player name)', '(my player id)',
+  '(players in room [general])', '<connected to room [general]?>', '(new private room code)', 'leave room [general]'
+];
+const BLOCKS_PLUS = [
+  'when physics step', 'when this object collides with [anything]', '(object hit)', 'when this object is deleted',
+  '(clamp (15) between (0) and (10))', '(lerp from (0) to (100) by (0.5))', '(map (5) from (0) (10) to (0) (100))', '((2) to the power of (8))',
+  '(angle of x: (1) y: (1))', '(distance from x: (0) y: (0) to x: (3) y: (4))', '(min of (3) and (7))', '(max of (3) and (7))',
+  '(round (3.14159) to (2) decimals)', '(random decimal from (0) to (1))', '(sign of (-4))', '<(42) is a number?>',
+  '(replace [chat] with [chien] in [le chat dort])', '(part (2) of [a,b,c] split by [,])', '(number of parts of [a,b,c] split by [,])',
+  '(letters (1) to (5) of [MaxyEngine])', '(position of [Studio] in [MaxyEngine])', '(convert [Bonjour] to [UPPERCASE v])',
+  '(trim spaces of [  bonjour  ])', '(repeat text [ha] (3) times)', '<[MaxyEngine] starts with [Maxy]?>', '<[MaxyEngine] ends with [Studio]?>',
+  '<[abc123] matches pattern [^[a-z]+[0-9]+]$?>', '(format (3.5) with (2) decimals)', '(pad (7) to (3) digits)', '(type of [42])',
+  '(value of [joueur.vies] in JSON [{}])', '(JSON [{}] with [score] set to [10])', '(keys of JSON [{}])',
+  '(size of JSON [{}])', '<JSON [{}] has key [a]?>', '(list [ma liste] as JSON)', 'set list [ma liste] to items of JSON [{}]',
+  'save [100] as [record]', '(saved value [record])', '<saved value [record] exists?>', 'delete saved value [record]',
+  'start stopwatch [course]', '(seconds on stopwatch [course])', '(milliseconds since 1970)', '(date and time as text)',
+  'broadcast [message1] with data [{}]', '(message data)', '(text from web address [https://example.com/donnees.json])',
+  'copy [Bonjour] to clipboard', 'open web page [https://maxyengine.web.app]', 'print warning [Attention]', 'print error [Erreur]'
+];
 const BLOCKS_UI = [
   'add title [titre] text [Mon application]', 'add label [info] text [Bonjour !]', 'add button [ok] text [OK]', 'add text field [nom] hint [Ton prénom]', 'add image [logo] from [assets/image.png]',
   'when button [ok] clicked', 'set text of [info] to [Merci !]', '(text of [nom])', 'set [color v] of [ok] to [#4c97ff]', 'remove element [info]', 'clear interface', 'arrange elements in [row v]',
@@ -2799,6 +2875,7 @@ function setupMonaco() {
         [/^\s*import\b.*$/, 'hat'],
         [/\b(forever|repeat until|repeat|if|then|else|end|wait until|wait|stop|create clone of|delete this clone|broadcast and wait|broadcast)\b/, 'control'],
         [/\b(set position|change position|move forward|move sideways|rotate by|set rotation|look at|set scale|set color|set opacity|set texture|show object|hide object|walk to|stop walking|attach this object|detach this object|set image effect|turn image effects|play animation|stop animations|create|clone object|delete object|turn physics|set velocity|change velocity|jump with force|set world gravity|camera follow|first person camera|start particles|set bar|set image of|show element|hide element|play clip|stop clip|stop particles|burst|set particle rate|create effect|terrain height at|set camera|point camera|stop camera follow|lock mouse pointer|unlock mouse pointer|set sky colors|set fog|remove fog|set sun brightness|set ambient light|show message|hide message|play sound file|stop sound files|print|add title|add label|add button|add text field|add image|set text of|remove element|clear interface|arrange elements|set app background|show notification)\b/, 'engine'],
+        [/\b(set tile|tile at|solid tile|touching solid|column at|row at|fill tiles|scroll tile|turn 2D lights|set darkness|set ambient light color|create light named|delete light|move light|set light|turn light|go to scene|scene name|join room|send instant|leave room|last message|my player|players in room|connected to room|new private room|when message received|when physics step|when this object collides|object hit|when this object is deleted|to the power of|angle of|distance from|min of|max of|random decimal|sign of|is a number|trim spaces|repeat text|starts with|ends with|matches pattern|saved value|stopwatch|milliseconds since|date and time|message data|text from web|open web page|print warning|print error|set list)\b/, 'engine'],
         [/\b(set|change|go to|glide|move|turn|point in direction|point towards|say|think|show|hide|switch costume to|next costume|play sound|start sound|add|delete|insert|replace)\b/, 'action'],
         [/\[[^\]]*\]/, 'string'],
         [/\(\s*-?\d+(\.\d+)?\s*\)/, 'number'],
@@ -2810,11 +2887,12 @@ function setupMonaco() {
     monaco.languages.registerCompletionItemProvider('scratchcode', { provideCompletionItems: (model, pos) => {
       const w = model.getWordUntilPosition(pos);
       const range = { startLineNumber: pos.lineNumber, endLineNumber: pos.lineNumber, startColumn: w.startColumn, endColumn: w.endColumn };
-      const extra = S.type === '3d' ? BLOCKS_3D.concat(BLOCKS_UI) : BLOCKS_UI;
+      const extra = [...(S.type === '3d' ? BLOCKS_3D : BLOCKS_2D), ...BLOCKS_UI, ...BLOCKS_SCENE, ...BLOCKS_NET, ...BLOCKS_PLUS];
+      const detailOf = k => BLOCKS_3D.includes(k) ? 'Bloc 3D' : BLOCKS_2D.includes(k) ? 'Bloc 2D' : BLOCKS_SCENE.includes(k) ? 'Bloc scène' : BLOCKS_NET.includes(k) ? 'Bloc réseau' : BLOCKS_PLUS.includes(k) ? 'Bloc MaxyCode+' : 'Bloc Interface';
       const names = (S.scene ? S.scene.objects.map(o => o.name) : []);
       return { suggestions: [
         ...BLOCK_SNIPPETS.map(k => ({ label: k, kind: monaco.languages.CompletionItemKind.Keyword, insertText: k, range })),
-        ...extra.map(k => ({ label: k, kind: monaco.languages.CompletionItemKind.Function, insertText: k, range, detail: S.type === '3d' && BLOCKS_3D.includes(k) ? 'Bloc 3D' : 'Bloc Interface' })),
+        ...extra.map(k => ({ label: k, kind: monaco.languages.CompletionItemKind.Function, insertText: k, range, detail: detailOf(k) })),
         ...names.map(n => ({ label: n, kind: monaco.languages.CompletionItemKind.Variable, insertText: n, range, detail: 'Objet de la scène' }))
       ] };
     } });
@@ -2856,7 +2934,7 @@ function setupMonaco() {
     if (p.config.migratedFrom) log('log', `Projet ${p.config.migratedFrom}.x converti au format 1.2 (une scène 2D a été créée).`);
     const opts = {
       resolveUrl,
-      onSelect: id => select(id, { fromView: true }),
+      onSelect: (id, extra) => select(id, { fromView: true, add: extra && extra.add }),
       onBeforeChange: () => snapshot(),
       onChange: () => { saveScene(); renderInsp(); },
       onLiveTransform: def => {
@@ -2874,7 +2952,7 @@ function setupMonaco() {
     $('#gridBtn').classList.add('on');
     if (S.type !== '3d') { $('#tools').style.display = 'none'; $('#spaceBtn').style.display = 'none'; $('#snapBtn').style.display = 'none'; $('#focusBtn').style.display = 'none'; }
     $('#sceneHint').textContent = S.type === '3d'
-      ? 'Clic : sélectionner  ·  Clic droit : tourner  ·  Clic droit + ZQSD : se déplacer  ·  Molette : zoom  ·  W E R : outils'
+      ? 'Clic : sélectionner  ·  Ctrl + clic : ajouter  ·  Clic droit : tourner  ·  Clic droit + ZQSD : se déplacer  ·  Molette : zoom  ·  W E R : outils'
       : 'Glisse un lutin pour le placer  ·  Flèches : déplacer d\'un pixel  ·  Ctrl : aimanter à 10  ·  Carte de tuiles : clic pour peindre, clic droit pour gommer';
     renderTabs(); activateTab('scene');
     renderFolders(); renderAssets(); showBottom('project');
@@ -2892,9 +2970,9 @@ function setupMonaco() {
       play, stop,
       async reloadScene() {
         normalizeScene();
-        if (S.sel && S.sel[0] !== '_' && !findObj(S.sel)) S.sel = null;
+        pruneSels();
         await view.load(S.scene);
-        view.select(S.sel && S.sel[0] !== '_' ? S.sel : null);
+        syncViewSel();
         renderHier(); renderInsp(); saveScene();
       }
     });

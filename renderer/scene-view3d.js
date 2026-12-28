@@ -52,6 +52,8 @@ export class SceneView3D {
     this.opts = opts;
     this.world = null;
     this.selected = null;
+    this.also = [];
+    this.groupDrag = null;
     this.tool = 'translate';
     this.snap = false;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -76,16 +78,32 @@ export class SceneView3D {
     this.gizmo.setSize(0.9);
     this.gizmo.addEventListener('dragging-changed', e => {
       this.orbit.enabled = !e.value;
-      if (e.value) this.opts.onBeforeChange && this.opts.onBeforeChange();
-      else this.commitTransform();
+      if (e.value) {
+        this.opts.onBeforeChange && this.opts.onBeforeChange();
+        this.groupDrag = this.tool === 'translate' ? this.groupRoots().map(o => { const w = new THREE.Vector3(); o.getWorldPosition(w); return { o, w }; }) : null;
+        if (this.groupDrag && this.selected) { this.groupOrigin = new THREE.Vector3(); this.selected.getWorldPosition(this.groupOrigin); }
+      } else { this.groupDrag = null; this.commitTransform(); }
     });
-    this.gizmo.addEventListener('objectChange', () => this.opts.onLiveTransform && this.selected && this.opts.onLiveTransform(this.defOf(this.selected)));
+    this.gizmo.addEventListener('objectChange', () => {
+      if (this.groupDrag && this.selected && this.tool === 'translate') {
+        const now = new THREE.Vector3(); this.selected.getWorldPosition(now);
+        const d = now.sub(this.groupOrigin);
+        for (const g of this.groupDrag) {
+          if (g.o === this.selected) continue;
+          const dest = g.w.clone().add(d);
+          if (g.o.parent) g.o.parent.worldToLocal(dest);
+          g.o.position.copy(dest);
+        }
+      }
+      this.opts.onLiveTransform && this.selected && this.opts.onLiveTransform(this.defOf(this.selected));
+    });
     this.helperRoot = new THREE.Group();
     this.grid = grille();
     this.helperRoot.add(this.grid);
     this.box = new THREE.Box3Helper(new THREE.Box3(), 0xffa733);
     this.box.visible = false;
     this.helperRoot.add(this.box);
+    this.extraBoxes = [];
     // Cercle du pinceau de sculpture du terrain
     this.brush = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(96 * 3), 3)), new THREE.LineBasicMaterial({ color: 0xffa733, transparent: true, opacity: 0.95, depthTest: false }));
     this.brush.frustumCulled = false;
@@ -112,7 +130,7 @@ export class SceneView3D {
     world.scene.add(this.helperRoot);
     world.scene.add(this.gizmo.getHelper ? this.gizmo.getHelper() : this.gizmo);
     for (const obj of world.byId.values()) this.decorate(obj);
-    if (this.selected) this.select(this.selected.userData.id);
+    if (this.selected) this.selectMany([this.selected.userData.id, ...(this.also || [])], this.selected.userData.id);
     if (!this.placee) { this.placee = true; this.placeVue(sceneDef); }
   }
 
@@ -165,7 +183,8 @@ export class SceneView3D {
     }
     (parent || this.world.scene).add(obj);
     this.world.byId.set(def.id, obj);
-    if (this.selected === old || (this.selected && this.selected.userData.id === def.id)) this.select(def.id);
+    if (this.selected === old || (this.selected && this.selected.userData.id === def.id)) this.selectMany([def.id, ...(this.also || [])], def.id);
+    else if ((this.also || []).includes(def.id) && this.selected) this.selectMany([this.selected.userData.id, ...(this.also || [])], this.selected.userData.id);
   }
   // Mise à jour rapide de la seule transformation (pendant qu'on fait glisser une valeur).
   setTransform(def) {
@@ -177,16 +196,31 @@ export class SceneView3D {
     const o = this.objById(id);
     if (!o) return;
     if (this.selected === o) this.select(null);
+    else this.also = (this.also || []).filter(x => x !== id);
     o.parent && o.parent.remove(o); this.forget(o);
     this.world.byId.delete(id);
   }
   setEnvironment(env) { if (this.world) core.applyEnvironment(this.world, env); }
 
-  select(id) {
-    const o = id ? this.objById(id) : null;
+  select(id) { this.selectMany(id ? [id] : [], id); }
+  selectMany(ids, primary) {
+    const list = (ids || []).filter(id => this.objById(id));
+    this.also = list.filter(id => id !== primary);
+    const o = primary ? this.objById(primary) : null;
     this.selected = o;
     if (o) { this.gizmo.attach(o); this.applyTool(); }
     else this.gizmo.detach();
+  }
+  groupRoots() {
+    const ids = new Set([this.selected && this.selected.userData.id, ...(this.also || [])].filter(Boolean));
+    const roots = [];
+    for (const id of ids) {
+      const o = this.objById(id); if (!o) continue;
+      let p = o.parent, skip = false;
+      while (p) { if (p.userData && ids.has(p.userData.id)) { skip = true; break; } p = p.parent; }
+      if (!skip) roots.push(o);
+    }
+    return roots;
   }
   setTool(t) { this.tool = t; this.applyTool(); }
   /** Pinceau sur le terrain sélectionné : { mode: relief|sol|plante, tool, radius, strength, spacing, size } ou null. */
@@ -234,13 +268,17 @@ export class SceneView3D {
   setGrid(on) { this.grid.visible = on; }
 
   commitTransform() {
-    const o = this.selected;
-    if (!o) return;
-    const def = o.userData.def;
-    def.position = o.position.toArray().map(v => +v.toFixed(4));
-    def.rotation = [o.rotation.x, o.rotation.y, o.rotation.z].map(r => +(r * R2D).toFixed(3));
-    def.scale = o.scale.toArray().map(v => +v.toFixed(4));
-    this.opts.onChange && this.opts.onChange(def);
+    const ids = [this.selected && this.selected.userData.id, ...(this.also || [])].filter(Boolean);
+    let def = null;
+    for (const id of ids) {
+      const o = this.objById(id); if (!o) continue;
+      const d = o.userData.def;
+      d.position = o.position.toArray().map(v => +v.toFixed(4));
+      d.rotation = [o.rotation.x, o.rotation.y, o.rotation.z].map(r => +(r * R2D).toFixed(3));
+      d.scale = o.scale.toArray().map(v => +v.toFixed(4));
+      if (!def) def = d;
+    }
+    if (def) this.opts.onChange && this.opts.onChange(def);
   }
 
   focus(id) {
@@ -282,6 +320,13 @@ export class SceneView3D {
     } else this.brush.visible = false;
     if (this.selected && !this.sculptTarget()) { this.box.box.copy(core.worldBox(this.selected)); this.box.visible = !this.box.box.isEmpty(); }
     else this.box.visible = false;
+    const extras = (this.also || []).map(id => this.objById(id)).filter(Boolean);
+    while (this.extraBoxes.length < extras.length) { const b = new THREE.Box3Helper(new THREE.Box3(), 0xffa733); this.helperRoot.add(b); this.extraBoxes.push(b); }
+    this.extraBoxes.forEach((b, i) => {
+      const o = extras[i];
+      if (o && !this.sculptTarget()) { b.box.copy(core.worldBox(o)); b.visible = !b.box.isEmpty(); }
+      else b.visible = false;
+    });
     const r = this.renderer;
     const w = this.el.clientWidth, h = this.el.clientHeight;
     r.setViewport(0, 0, w, h); r.setScissorTest(false);
@@ -298,14 +343,14 @@ export class SceneView3D {
       cam.aspect = 4 / 3; cam.updateProjectionMatrix();
       icons.forEach(o => { o.visible = false; });
       const gh = this.gizmo.getHelper ? this.gizmo.getHelper() : this.gizmo;
-      const vis = [this.grid.visible, this.box.visible, gh.visible];
-      this.grid.visible = this.box.visible = gh.visible = false;
+      const vis = [this.grid.visible, this.box.visible, gh.visible, ...this.extraBoxes.map(b => b.visible)];
+      this.grid.visible = this.box.visible = gh.visible = false; this.extraBoxes.forEach(b => { b.visible = false; });
       r.setScissorTest(true);
       r.setViewport(12, 12, pw, ph); r.setScissor(12, 12, pw, ph);
       r.clear();
       r.render(this.world.scene, cam);
       r.setScissorTest(false);
-      [this.grid.visible, this.box.visible, gh.visible] = vis;
+      [this.grid.visible, this.box.visible, gh.visible] = vis; this.extraBoxes.forEach((b, i) => { b.visible = vis[3 + i]; });
       icons.forEach(o => { o.visible = true; });
     }
     this.freeMemory();
@@ -352,7 +397,7 @@ export class SceneView3D {
     c.addEventListener('pointerdown', e => {
       c.focus();
       if (e.button === 2) this.rmb = true;
-      if (e.button === 0) down = { x: e.clientX, y: e.clientY };
+      if (e.button === 0) down = { x: e.clientX, y: e.clientY, add: e.ctrlKey || e.metaKey };
       if (e.button === 0 && this.sculptTarget()) {
         const p = this.terrainHit(e.clientX, e.clientY);
         if (p) {
@@ -382,12 +427,14 @@ export class SceneView3D {
         return;
       }
       if (e.button !== 0 || !down) return;
-      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4;
+      const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4, add = down.add;
       down = null;
       if (moved || this.gizmo.dragging || e.target !== c) return;
       if (this.gizmo.axis) return;
       const hit = this.pickAt(e.clientX, e.clientY);
-      this.opts.onSelect && this.opts.onSelect(hit && hit.obj ? hit.obj.userData.id : null);
+      const id = hit && hit.obj ? hit.obj.userData.id : null;
+      if (!id && add) return;
+      this.opts.onSelect && this.opts.onSelect(id, { add });
     });
     c.addEventListener('pointerdown', e => { if (e.button === 0 && this.viewHelper.handleClick(e)) down = null; });
     c.addEventListener('dblclick', () => this.focus());

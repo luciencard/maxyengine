@@ -437,7 +437,7 @@ const CSS = `
 .ss-side { width: 292px; flex: none; background: var(--p); overflow: auto; display: flex; flex-direction: column; }
 .ss-bloc { padding: 7px 8px 9px; border-bottom: 1px solid var(--l); display: grid; gap: 5px; }
 .ss-bloc h3 { margin: 0; font-size: 11px; font-weight: 600; color: var(--m); display: flex; align-items: center; justify-content: space-between; }
-.ss-bloc > label { display: grid; grid-template-columns: 88px 1fr 34px; align-items: center; gap: 6px; color: var(--t2); } .ss-bloc > label > :first-child:last-child { grid-column: 2 / -1; } .ss-bloc output { color: var(--m); text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; }
+.ss-bloc > label { display: grid; grid-template-columns: 88px 1fr 34px; align-items: center; gap: 6px; color: var(--t2); } .ss-bloc > label > :first-child:last-child, .ss-bloc > label > span:first-child + input { grid-column: 2 / -1; } .ss-bloc output { color: var(--m); text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; }
 .ss-bloc input, .ss-bloc select { width: 100%; min-width: 0; box-sizing: border-box; } .ss-duo { display: flex; gap: 5px; } .ss-duo > * { flex: 1; }
 .ss-main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--p); }
 .ss-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 30px; padding: 3px 6px; background: var(--h); border-bottom: 1px solid var(--l); }
@@ -575,7 +575,7 @@ export function openSoundStudio(env) {
           <div class="ss-duo"><button class="ss-btn pri" id="cGo" title="Accords, thème, contre-chant, basse et batterie">Composer</button><button class="ss-btn" id="cPiste" title="Recompose seulement la piste choisie">Refaire la piste</button></div></div>
         <div class="ss-bloc" style="padding:7px 0 0;gap:4px"><h3 style="padding:0 8px"><span>Pistes</span><span class="ss-duo"><button class="ss-btn" id="ssNewTrack">Ajouter</button><button class="ss-btn" id="ssDelTrack"${song.tracks.length < 2 ? ' disabled' : ''}>Supprimer</button></span></h3><div id="ssPistes"></div></div>
         <div class="ss-bloc"><h3>Piste choisie</h3>
-          <label>Nom<input type="text" id="ssTrName" value="${esc(tr.name)}"></label><label>Instrument<select id="ssInst">${instOptions(tr.inst)}</select></label>
+          <label><span>Nom</span><input type="text" id="ssTrName" value="${esc(tr.name)}"></label><label>Instrument<select id="ssInst">${instOptions(tr.inst)}</select></label>
           ${glisse('rev', 'Réverbération', 0, 1, 0.01, tr.rev || 0)}${glisse('echo', 'Écho', 0, 1, 0.01, tr.echo || 0)}${glisse('grave', 'Graves', -12, 12, 1, tr.grave || 0, ' dB')}${glisse('aigu', 'Aigus', -12, 12, 1, tr.aigu || 0, ' dB')}</div>
         <div class="ss-bloc"><h3>Morceau</h3>
           <label>Lieu<select id="ssLieu">${sel(Object.entries(LIEUX_MUSIQUE).map(([k, l]) => [k, l[0]]), song.lieu)}</select></label>
@@ -587,7 +587,7 @@ export function openSoundStudio(env) {
       <div class="ss-main"><div class="ss-bar">
           <button class="ss-btn pri" id="ssPlay" style="width:70px">${jeu ? 'Stop' : 'Lecture'}</button><label><input type="checkbox" id="ssLoop" checked> en boucle</label>
           <label>Tempo <input type="number" id="ssTempo" min="40" max="240" value="${song.tempo}" style="width:58px"></label><label>Mesures <input type="number" id="ssBars" min="1" max="96" value="${song.bars}" style="width:52px"></label>
-          <span class="ss-grow"></span><label>Nom <input type="text" id="ssName" value="${esc(song.name)}" style="width:130px"></label><button class="ss-btn" id="ssOpen">Ouvrir</button>
+          <span class="ss-grow"></span><label><span>Nom</span> <input type="text" id="ssName" value="${esc(song.name)}" style="width:130px"></label><button class="ss-btn" id="ssOpen">Ouvrir</button>
           <select id="ssFmt" title="Format du fichier">${sel([['boucle', 'WAV, boucle parfaite'], ['wav', 'WAV avec fin naturelle'], ['wav24', 'WAV 24 bits'], ['stems', 'Une piste par fichier'], ['midi', 'Partition MIDI']], reg.fmt || 'boucle')}</select><button class="ss-btn pri" id="ssSave">Enregistrer</button></div>
         <div class="ss-toile"><canvas id="ssRoll"></canvas></div></div>`;
     majPistes(); branche($('#ssRoll')); dessine(); const rep = () => { if (jeu) play(); };
@@ -634,7 +634,7 @@ export function openSoundStudio(env) {
     $('#ssBody').innerHTML = `<div class="ss-side"><div class="ss-bloc"><h3>${esc(S.nom)}</h3>${RFX.map(([k, n, a, b, st, t]) => `<label title="${esc(t)}">${n}<input type="range" data-fx="${k}" min="${a}" max="${b}" step="${st}" value="${fx.o[k]}"><output>${fmt(k, fx.o[k])}</output></label>`).join('')}
         <label>Lieu<select id="fxLieu"><option value="">Naturel pour ce son</option>${Object.entries(LIEUX_NOMS).map(([k, n]) => `<option value="${k}"${fx.o.lieu === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
         <div class="ss-duo"><button class="ss-btn" id="fxNeuf">Cinq autres prises</button><button class="ss-btn" id="fxZero">Réglages naturels</button></div></div>
-        <div class="ss-bloc"><h3>Enregistrer dans le projet</h3><label>Nom<input type="text" id="fxNom" value="${esc(S.nom.replace(/ \(.*\)/, ''))}"></label><div class="ss-duo"><button class="ss-btn pri" id="fxSave">Cette prise</button><button class="ss-btn" id="fxTout" title="Le jeu en choisit une au hasard : le son ne se répète pas">Les cinq</button></div></div>
+        <div class="ss-bloc"><h3>Enregistrer dans le projet</h3><label><span>Nom</span><input type="text" id="fxNom" value="${esc(S.nom.replace(/ \(.*\)/, ''))}"></label><div class="ss-duo"><button class="ss-btn pri" id="fxSave">Cette prise</button><button class="ss-btn" id="fxTout" title="Le jeu en choisit une au hasard : le son ne se répète pas">Les cinq</button></div></div>
         <p class="ss-aide">Chaque son existe en cinq prises différentes, comme dans un vrai studio. Ces sons sont calculés sur ton ordinateur : ils sont à toi.</p></div>
       <div class="ss-main"><div class="ss-prises">${[1, 2, 3, 4, 5].map((n, i) => `<button class="ss-prise${i === fx.choix ? ' on' : ''}" data-prise="${i}"><canvas></canvas><span>Prise ${n}</span><em></em></button>`).join('')}</div><div class="ss-inst">${FAMILLES_SONS.map(f => `<div class="ss-fam">${esc(f)}</div>${Object.entries(SONS).filter(([, s]) => s.famille === f).map(([k, s]) => `<button data-son="${k}" class="${k === fx.id ? 'on' : ''}"><b>${esc(s.nom)}</b></button>`).join('')}`).join('')}</div></div>`;
     const B = $('#ssBody'); B.querySelectorAll('[data-prise]').forEach(b => b.onclick = () => ecoute(+b.dataset.prise)); B.querySelectorAll('[data-son]').forEach(b => b.onclick = () => { fx.id = b.dataset.son; fx.choix = 0; const y = B.querySelector('.ss-inst').scrollTop; renderFx(); B.querySelector('.ss-inst').scrollTop = y; prises(); });
@@ -658,7 +658,7 @@ export function openSoundStudio(env) {
     $('#ssBody').innerHTML = `<div class="ss-side"><div class="ss-inst" style="grid-template-columns:1fr;flex:none">${Object.entries(SFX_KINDS).map(([k, n]) => `<button class="${sfx.kind === k ? 'on' : ''}" data-kind="${k}"><b>${n}</b></button>`).join('')}</div><div class="ss-bloc"><div class="ss-duo"><button class="ss-btn" id="sfxMut">Varier un peu</button><button class="ss-btn" id="sfxRnd">Au hasard</button></div></div></div>
       <div class="ss-main"><div class="ss-bar"><button class="ss-btn pri" id="sfxPlay">Écouter</button>
         <label>Forme <select id="sfxWave">${[['square', 'Carrée'], ['sawtooth', 'Dents de scie'], ['triangle', 'Triangle'], ['sine', 'Ronde'], ['noise', 'Bruit']].map(([w, n]) => `<option value="${w}"${sfx.wave === w ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
-        <span class="ss-grow"></span><label>Nom <input type="text" id="sfxName" value="${sfx.kind}" style="width:140px"></label><button class="ss-btn pri" id="sfxSave">Enregistrer</button></div>
+        <span class="ss-grow"></span><label><span>Nom</span> <input type="text" id="sfxName" value="${sfx.kind}" style="width:140px"></label><button class="ss-btn pri" id="sfxSave">Enregistrer</button></div>
         <div class="ss-bloc" style="overflow:auto"><canvas id="sfxWaveC" width="900" height="90" style="width:100%;height:80px;background:var(--b);border-radius:2px"></canvas>${SFX_PARAMS.map(([k, l, a, b, st]) => `<label style="grid-template-columns:170px 1fr 48px">${l}<input type="range" data-sp="${k}" min="${a}" max="${b}" step="${st}" value="${sfx[k] ?? 0}"><output data-sv="${k}">${(+sfx[k] || 0).toFixed(st < 1 ? 2 : 0)}</output></label>`).join('')}</div></div>`;
     const go = () => { ctx.resume(); playSfx(ctx, master, sfx, ctx.currentTime + 0.02); drawWave(); };
     $('#ssBody').querySelectorAll('[data-kind]').forEach(b => b.onclick = () => { sfx = sfxPreset(b.dataset.kind); renderSfx(); go(); });
