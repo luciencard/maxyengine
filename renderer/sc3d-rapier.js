@@ -2,6 +2,8 @@
 // Réglage de la scène : environment.physics = 'rapier'. Le calcul avance toujours par pas de 1/60 s : le jeu donne
 // le même résultat à 30 et à 144 images par seconde. L'image affichée est placée entre les deux derniers pas.
 import * as THREE from 'three';
+import { vehicle } from './sc3d-vehicule.js';
+import { ragdoll } from './sc3d-ragdoll.js';
 
 export const STEP = 1 / 60;
 const MAX_STEPS = 8, SKIN = 0.01, MAX_HULL = 3000;
@@ -21,7 +23,9 @@ export function rapierWorld(R, game) {
   const recs = new Map(), byCollider = new Map(), queue = new R.EventQueue(true), ctrl = world.createCharacterController(SKIN);
   ctrl.setSlideEnabled(true); ctrl.setApplyImpulsesToDynamicBodies(true); ctrl.setMaxSlopeClimbAngle(50 * Math.PI / 180);
   let rest = 0, ticks = 0, moved = false;
-  const joints = [];
+  const joints = [], cars = new Map(), dolls = new Map();
+  function stopCar(obj) { cars.get(obj)?.dispose(); cars.delete(obj); }
+  function stopDoll(obj) { dolls.get(obj)?.dispose(); dolls.delete(obj); }
 
   // ---------- Formes ----------
   const isTerrain = o => o.userData.def && o.userData.def.kind === 'terrain';
@@ -110,7 +114,7 @@ export function rapierWorld(R, game) {
     recs.set(obj, r); shapes(r); r.state = shapeState(r, []);
     return r;
   }
-  function drop(r) { for (const c of r.colliders) byCollider.delete(c.handle); world.removeRigidBody(r.body); recs.delete(r.obj); moved = true; }
+  function drop(r) { stopCar(r.obj); stopDoll(r.obj); for (const c of r.colliders) byCollider.delete(c.handle); world.removeRigidBody(r.body); recs.delete(r.obj); moved = true; }
   /** Le corps qui porte cet objet : le sien, ou celui de son parent (un enfant suit son parent). */
   const carrier = o => { let top = null; for (let p = o; p; p = p.parent) if (p.userData.def && solid(p)) top = p; return top; };
   const solid = o => o.visible && (isTerrain(o) || o.userData.def.collider);
@@ -119,12 +123,15 @@ export function rapierWorld(R, game) {
   /** Reprend ce que les scripts ont changé : objets créés, supprimés, déplacés, agrandis, vitesses. */
   function readGame() {
     const g = -game.gravity(); if (world.gravity.y !== g) { world.gravity = { x: 0, y: g, z: 0 }; world.forEachRigidBody(b => b.wakeUp()); }
+    for (const o of dolls.keys()) if (!o.parent || game.objects.get(o.userData.id) !== o) stopDoll(o);
     for (const r of recs.values()) if (!r.obj.parent || game.objects.get(r.obj.userData.id) !== r.obj || carrier(r.obj) !== r.obj) drop(r);
     for (const obj of game.objects.values()) {
       if (!obj.parent || !solid(obj)) continue;
       let r = recs.get(obj);
       if (!r) { if (carrier(obj) !== obj) continue; r = create(obj); }
+      if (dolls.get(obj)?.down) continue;
       const body = game.bodies.get(obj);
+      if (!body && cars.has(obj)) stopCar(obj);
       if (r.dynamic !== !!body) {
         r.dynamic = !!body; r.body.setBodyType(body ? R.RigidBodyType.Dynamic : R.RigidBodyType.KinematicPositionBased, true);
         if (body) r.body.enableCcd(true); r.v.set(NaN, 0, 0);
@@ -149,7 +156,7 @@ export function rapierWorld(R, game) {
       if (body) {
         if (!(body.v.x === r.v.x && body.v.y === r.v.y && body.v.z === r.v.z)) { if (Number.isFinite(body.v.x + body.v.y + body.v.z)) r.body.setLinvel(body.v, true); r.v.copy(body.v); }
         if (body.gravity !== r.gravity) { r.gravity = body.gravity; r.body.setGravityScale(body.gravity, true); }
-        const up = !!(r.driven || (obj.userData.def.rigidbody && obj.userData.def.rigidbody.upright)); if (up !== r.upright) { r.upright = up; r.body.lockRotations(up, true); }
+        const up = !cars.has(obj) && !!(r.driven || (obj.userData.def.rigidbody && obj.userData.def.rigidbody.upright)); if (up !== r.upright) { r.upright = up; r.body.lockRotations(up, true); }
       }
     }
   }
@@ -193,15 +200,16 @@ export function rapierWorld(R, game) {
   function tick() {
     if (game.fixed) game.fixed(STEP);
     readGame(); if (joints.length) keepJoints();
-    if (game.float) for (const [obj, b] of game.bodies) { const r = recs.get(obj); if (!r) continue; writePose(r, r.p, r.q); game.float(obj, b, STEP); if (!b.v.equals(r.v)) { r.body.setLinvel(b.v, true); r.v.copy(b.v); } }
+    if (game.float) for (const [obj, b] of game.bodies) { const r = recs.get(obj); if (!r || dolls.get(obj)?.down) continue; writePose(r, r.p, r.q); game.float(obj, b, STEP); if (!b.v.equals(r.v)) { r.body.setLinvel(b.v, true); r.v.copy(b.v); } }
+    for (const car of cars.values()) car.step(STEP);
     world.step(queue); ticks++; moved = false;
     queue.drainCollisionEvents((h1, h2, start) => { if (!start || !game.hit) return; const a = byCollider.get(h1), b = byCollider.get(h2); if (a && b && a !== b) game.hit(a, b); });
     for (const r of recs.values()) {
-      if (!r.dynamic) continue;
+      if (!r.dynamic || dolls.get(r.obj)?.down) continue;
       r.p0.copy(r.p); r.q0.copy(r.q);
       const b = game.bodies.get(r.obj); if (r.body.isSleeping()) { if (b) { b.v.set(0, 0, 0); r.v.copy(b.v); } continue; }
       r.p.copy(r.body.translation()); r.q.copy(r.body.rotation());
-      if (b) { const v = r.body.linvel(); b.v.set(v.x, v.y, v.z); r.v.copy(b.v); b.grounded = standing(r) || (b.grounded && !!b.floating); }
+      if (b) { const v = r.body.linvel(); b.v.set(v.x, v.y, v.z); r.v.copy(b.v); b.grounded = cars.get(r.obj)?.grounded || standing(r) || (b.grounded && !!b.floating); }
     }
   }
   /** Après un déplacement, les recherches de contact doivent voir les nouvelles places. */
@@ -209,7 +217,32 @@ export function rapierWorld(R, game) {
 
   readGame();
   return {
-    name: 'rapier', world, recs,
+    name: 'rapier', world, recs, cars, dolls,
+    vehicle(obj, options) {
+      if (options === false) { stopCar(obj); return true; }
+      if (cars.has(obj)) return true;
+      if (dolls.has(obj)) return false;
+      readGame(); const r = recs.get(obj);
+      const car = r && vehicle(R, world, r, options);
+      if (!car) return false;
+      cars.set(obj, car); r.driven = false; r.body.wakeUp(); return true;
+    },
+    ragdoll(obj, x = 0, y = 0, z = 0) {
+      if (!obj.parent || cars.has(obj) || !Number.isFinite(x + y + z)) return false;
+      if (dolls.get(obj)?.down) return true;
+      stopDoll(obj); readGame();
+      const d = ragdoll(R, world, obj, recs.get(obj)?.body, game.bodies.get(obj)?.v, new THREE.Vector3(x, y, z));
+      if (!d) return false;
+      dolls.set(obj, d); return true;
+    },
+    standUp(obj, seconds) {
+      const d = dolls.get(obj); if (!d?.down) return;
+      d.stand(seconds); const r = recs.get(obj), b = game.bodies.get(obj);
+      if (b) b.v.set(0, 0, 0);
+      if (r) { const p = poseOf(obj).p; r.p.copy(p); r.p0.copy(p); r.at.copy(p); r.body.setTranslation(p, true); r.still = false; }
+    },
+    beforeAnimation() { for (const d of dolls.values()) d.before(); },
+    afterAnimation(dt) { for (const [o, d] of dolls) if (d.after(dt)) dolls.delete(o); },
     /** Avance de dt secondes, par pas de 1/60 s. Renvoie le nombre de pas. */
     step(dt) {
       rest += dt; let n = 0;
@@ -217,7 +250,8 @@ export function rapierWorld(R, game) {
       if (rest < 0) rest = 0; if (n === MAX_STEPS) rest = Math.min(rest, STEP);      // ordinateur trop lent : le jeu ralentit au lieu de se bloquer
       if (!n) readGame();
       const k = Math.min(1, rest / STEP);
-      for (const r of recs.values()) if (r.dynamic && (!r.still || !r.body.isSleeping())) { writePose(r, _v.lerpVectors(r.p0, r.p, k).clone(), _q2.slerpQuaternions(r.q0, r.q, k)); r.still = r.body.isSleeping() && r.p0.equals(r.p); }
+      for (const r of recs.values()) if (r.dynamic && !dolls.get(r.obj)?.down && (!r.still || !r.body.isSleeping())) { writePose(r, _v.lerpVectors(r.p0, r.p, k).clone(), _q2.slerpQuaternions(r.q0, r.q, k)); r.still = r.body.isSleeping() && r.p0.equals(r.p); }
+      for (const car of cars.values()) car.show(k);
       return n;
     },
     /** Déplacement demandé par un script : l'objet glisse le long des murs. Répond tout de suite, comme la physique classique. */
@@ -277,6 +311,6 @@ export function rapierWorld(R, game) {
     },
     /** Terrain creusé : sa forme est refaite au plus dix fois par seconde. */
     terrainChanged(obj) { const r = recs.get(obj); if (r && !r.dirty) r.dirty = ticks + 6; },
-    dispose() { ctrl.free && ctrl.free(); queue.free(); world.free(); recs.clear(); byCollider.clear(); }
+    dispose() { for (const o of cars.keys()) stopCar(o); for (const o of dolls.keys()) stopDoll(o); ctrl.free && ctrl.free(); queue.free(); world.free(); recs.clear(); byCollider.clear(); }
   };
 }
