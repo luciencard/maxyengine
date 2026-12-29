@@ -6,225 +6,103 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="ide.css">
   <link rel="stylesheet" href="hub.css">
-  <style>
-    .wl-proj .p-type { flex: none; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: #3b2d63; color: #cbb6ff; }
-    .wl-proj .p-type.t3d { background: #213d63; color: #9cc5ff; }
-    .wl-proj .p-type.tapp { background: #5a2440; color: #ffadcf; }
-    .wl-proj .p-x { opacity: 0; width: 26px; height: 26px; border: 0; border-radius: 5px; background: none; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-    .wl-proj:hover .p-x { opacity: 1; }
-    .wl-proj .p-x:hover { background: var(--hover); color: var(--text); }
-    .wl-dialog { width: min(900px, 94vw); height: min(560px, 90vh); }
-    .tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 6px; }
-    .tp { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 2px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); text-align: left; cursor: pointer; }
-    .tp:hover { border-color: #4a4d55; }
-    .tp.sel { border-color: var(--accent); background: #1d2433; }
-    .tp .tp-art { height: 70px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #fff; }
-    .tp b { font-weight: 600; }
-    .tp span { color: var(--muted); font-size: 12px; line-height: 1.45; }
-    .wl-lang { display: flex; flex-direction: column; gap: 5px; padding: 0 10px 12px; color: var(--muted); font-size: 12px; }
-    .wl-form { overflow: auto; }
-    .wl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
-  </style>
   <script src="bridge.js"></script>
   <script src="icons.js"></script>
   <script src="i18n.js"></script>
 </head>
 <body class="jb">
-  <div class="wl">
-    <aside class="wl-side">
-      <div class="wl-brand">
-        <img src="logo.svg" width="40" height="40" alt="">
-        <div><b>MaxyEngine</b><span id="ver">2.0.0</span></div>
-      </div>
-      <button class="wl-nav active" data-panel="projects">Projets</button>
-      <button class="wl-nav" data-panel="learn">Apprendre</button>
+  <div class="hb-bar"></div>
+  <div class="hb">
+    <aside class="hb-side">
+      <div class="hb-brand"><img src="logo.svg" width="30" height="30" alt=""><div><b>MaxyEngine</b><span id="ver"></span></div></div>
+      <nav>
+        <button data-panel="projects" class="on"><span data-ic="box" data-size="16"></span>Projets</button>
+        <button data-panel="installs"><span data-ic="layers" data-size="16"></span>Installations</button>
+        <button data-panel="store"><span data-ic="download" data-size="16"></span>Magasin</button>
+        <button data-panel="learn"><span data-ic="book" data-size="16"></span>Apprendre</button>
+      </nav>
       <span class="grow"></span>
-      <label class="wl-lang"><span>Langue</span><select id="lang" class="field notranslate"></select></label>
+      <button class="hb-job" id="job" hidden></button>
+      <button class="hb-new" id="maj" hidden></button>
+      <nav>
+        <button data-url="https://maxyengine.web.app/nouveautes/"><span data-ic="sparkles" data-size="16"></span>Nouveautés</button>
+        <button data-panel="settings"><span data-ic="settings" data-size="16"></span>Réglages</button>
+      </nav>
     </aside>
 
-    <main class="wl-main">
-      <section class="wl-panel active" id="panel-projects">
-        <div class="wl-top">
-          <div class="wl-search"><span data-ic="search" data-size="15"></span><input id="projSearch" placeholder="Rechercher des projets" spellcheck="false"></div>
-          <button class="wl-btn" id="openBtn"><span data-ic="folderOpen" data-size="15"></span>Ouvrir</button>
-          <button class="wl-btn primary" id="goNew"><span data-ic="plus" data-size="15"></span>Nouveau projet</button>
+    <main class="hb-main">
+      <section class="hb-panel on" id="panel-projects">
+        <header><h1>Projets</h1><span class="grow"></span>
+          <button class="hb-btn" id="openBtn"><span>Ouvrir</span><span data-ic="chevronDown" data-size="14"></span></button>
+          <button class="hb-btn primary" id="goNew">Nouveau projet</button></header>
+        <div class="hb-tools">
+          <div class="hb-seg" id="filtre"><button data-f="" class="on">Tout</button><button data-f="2d">2D</button><button data-f="3d">3D</button><button data-f="app">Application</button><button data-f="fav">Favoris</button></div>
+          <span class="grow"></span>
+          <label class="hb-search"><span data-ic="search" data-size="15"></span><input id="projSearch" placeholder="Rechercher des projets" spellcheck="false"></label>
+          <div class="hb-seg ic" id="vue"><button data-v="liste" title="Liste"><span data-ic="list" data-size="15"></span></button><button data-v="grille" title="Grille"><span data-ic="grid" data-size="15"></span></button></div>
         </div>
-        <div id="recent"></div>
+        <div class="hb-table" id="recent"></div>
       </section>
 
-      <section class="wl-panel" id="panel-learn">
-        <h1>Apprendre MaxyEngine</h1>
-        <div class="wl-learn">
-          <div class="wl-card"><b>Trois types de projets</b><p><b>2D</b> : la scène Scratch, des lutins et leurs costumes. <b>3D</b> : une scène en trois dimensions avec des objets, des lumières, une caméra, la physique et des modèles importés. <b>Application</b> : des boutons, des textes et des champs de saisie.</p></div>
-          <div class="wl-card"><b>Comme dans un moteur de jeu</b><p>À gauche la <b>Hiérarchie</b> (les objets de la scène), au centre les vues <b>Scène</b> et <b>Jeu</b>, à droite l'<b>Inspecteur</b> (position, couleur, physique, script), en bas le panneau <b>Projet</b> (tes fichiers) et la <b>Console</b>. Le bouton Lecture en haut lance le jeu.</p></div>
-          <div class="wl-card"><b>Le code</b><p>Chaque objet peut avoir un script, dans le langage que tu veux : <b>MaxyCode</b> (blocs en texte), <b>JavaScript</b>, <b>Python</b>, <b>Rattle</b> (proche de Rust, conseillé pour créer avec une IA), <b>C++</b> ou <b>C#</b>. En MaxyCode, le premier bloc est souvent <code>when app run</code>, qui remplace le drapeau vert. En 3D, de nouveaux blocs déplacent les objets : <code>move forward (0.1)</code>, <code>jump with force (6)</code>, <code>camera follow [myself] distance (7) height (3)</code>...</p></div>
-          <div class="wl-card"><b>Importer des assets</b><p>Glisse tes fichiers dans le panneau Projet, ou clique sur Importer : modèles 3D <code>.glb</code> <code>.gltf</code> <code>.obj</code> <code>.fbx</code> <code>.stl</code> <code>.ply</code> <code>.dae</code>, images et sons. Glisse ensuite un modèle dans la vue Scène pour l'ajouter.</p></div>
-          <div class="wl-card"><b>Raccourcis essentiels</b><p><kbd>Ctrl</kbd>+<kbd>P</kbd> lancer ou arrêter · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler · <kbd>Ctrl</kbd>+<kbd>D</kbd> dupliquer · <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> déplacer, pivoter, redimensionner · <kbd>F</kbd> cadrer la sélection</p></div>
-          <div class="wl-card"><b>Partager un projet</b><p>Fichier &gt; Exporter crée un seul fichier <code>.maxycode</code> avec tout le projet. Pour l'ouvrir sur un autre ordinateur : bouton Ouvrir, ou double-clic sur le fichier.</p></div>
+      <section class="hb-panel" id="panel-installs">
+        <header><h1>Installations</h1><span class="grow"></span><button class="hb-btn" id="check">Rechercher une mise à jour</button></header>
+        <div class="hb-scroll" id="installs"></div>
+      </section>
+
+      <section class="hb-panel" id="panel-store">
+        <header><h1>Magasin</h1></header>
+        <div class="hb-store" id="modalBack"><div class="un-modal"><div id="modalBody"></div><button id="modalOk" hidden></button></div></div>
+      </section>
+
+      <section class="hb-panel" id="panel-learn">
+        <header><h1>Apprendre</h1><span class="grow"></span><button class="hb-btn" data-url="https://maxyengine.web.app/moteur/">Découvrir le moteur</button></header>
+        <div class="hb-scroll">
+          <h2>Apprendre avec un vrai jeu</h2>
+          <div class="hb-cards" id="learnCards"></div>
+          <h2>Les bases</h2>
+          <div class="hb-docs">
+            <article><b>Trois types de projets</b><p><b>2D</b> : la scène Scratch, des lutins et leurs costumes. <b>3D</b> : une scène en trois dimensions avec des objets, des lumières, une caméra, la physique et des modèles importés. <b>Application</b> : des boutons, des textes et des champs de saisie.</p></article>
+            <article><b>Comme dans un moteur de jeu</b><p>À gauche la <b>Hiérarchie</b> (les objets de la scène), au centre les vues <b>Scène</b>, <b>Jeu</b>, à droite l'<b>Inspecteur</b><span>, en bas :</span> <b>Projet</b>, <b>Console</b>. Le bouton Lecture en haut lance le jeu.</p></article>
+            <article><b>Le code</b><p>Chaque objet peut avoir un script, dans le langage que tu veux : <b>MaxyCode</b>, <b>JavaScript</b>, <b>Python</b>, <b>Rattle</b> (proche de Rust, conseillé pour créer avec une IA), <b>C++</b>, <b>C#</b>. En MaxyCode, le premier bloc est souvent <code>when app run</code>, qui remplace le drapeau vert. En 3D, de nouveaux blocs déplacent les objets : <code>move forward (0.1)</code>, <code>jump with force (6)</code>, <code>camera follow [myself] distance (7) height (3)</code>...</p></article>
+            <article><b>Importer des assets</b><p>Glisse tes fichiers dans le panneau Projet, ou clique sur Importer : modèles 3D <code>.glb</code> <code>.gltf</code> <code>.obj</code> <code>.fbx</code> <code>.stl</code> <code>.ply</code> <code>.dae</code>, images et sons. Glisse ensuite un modèle dans la vue Scène pour l'ajouter.</p></article>
+            <article><b>Raccourcis essentiels</b><p><kbd>Ctrl</kbd>+<kbd>P</kbd> lancer ou arrêter · <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer · <kbd>Ctrl</kbd>+<kbd>Z</kbd> annuler · <kbd>Ctrl</kbd>+<kbd>D</kbd> dupliquer · <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> déplacer, pivoter, redimensionner · <kbd>F</kbd> cadrer la sélection</p></article>
+            <article><b>Partager un projet</b><p>Fichier &gt; Exporter crée un seul fichier <code>.maxycode</code> avec tout le projet. Pour l'ouvrir sur un autre ordinateur : bouton Ouvrir, ou double-clic sur le fichier.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="hb-panel" id="panel-settings">
+        <header><h1>Réglages</h1></header>
+        <div class="hb-scroll">
+          <div class="hb-set"><div><b>Langue</b><p>La langue de l'éditeur et de cet écran.</p></div><select id="lang" class="field notranslate"></select></div>
+          <div class="hb-set"><div><b>Dossier des projets</b><p class="path" data-brut id="setDir"></p></div><button class="hb-btn" id="setPick">Choisir un dossier</button><button class="hb-btn" data-dossier="projets">Ouvrir</button></div>
+          <div class="hb-set"><div><b>Données de MaxyEngine</b><p class="path" data-brut id="setData"></p></div><button class="hb-btn" data-dossier="donnees">Ouvrir</button></div>
+          <div class="hb-set"><div><b>Dossier du moteur</b><p class="path" data-brut id="setExe"></p></div><button class="hb-btn" data-dossier="moteur">Ouvrir</button></div>
         </div>
       </section>
     </main>
   </div>
 
-  <div class="wl-dialog-back" id="newBack">
-    <div class="wl-dialog">
-      <div class="wl-dialog-head">Nouveau projet</div>
-      <div class="wl-dialog-body">
-        <div class="wl-gens" id="types">
-          <div class="wl-gens-title">Type de projet</div>
-          <button class="wl-gen sel" data-type="2d"><span class="g-ic" style="background:#855cd6" data-ic="image" data-size="14"></span>2D</button>
-          <button class="wl-gen" data-type="3d"><span class="g-ic" style="background:#3d7bd9" data-ic="box" data-size="14"></span>3D</button>
-          <button class="wl-gen" data-type="app"><span class="g-ic" style="background:#e6457a" data-ic="app" data-size="14"></span>Application</button>
-        </div>
-        <div class="wl-form">
-          <div class="tp-grid" id="tpl"></div>
-          <div class="wl-cols">
-            <div style="display:flex;flex-direction:column;gap:6px"><label for="pName">Nom</label><input class="field" id="pName" value="MonJeu" spellcheck="false"></div>
-            <div style="display:flex;flex-direction:column;gap:6px"><label for="pLoc">Emplacement</label>
-              <div class="loc-row"><input class="field" id="pLoc" spellcheck="false"><button class="wl-btn" id="pickLoc" title="Parcourir"><span data-ic="folder" data-size="15"></span></button></div></div>
+  <div class="hb-back" id="newBack">
+    <div class="np">
+      <div class="np-head"><h1>Nouveau projet</h1><span class="np-ver">Version de l'éditeur : <b id="npVer" data-brut></b></span><span class="grow"></span><button class="hb-x" id="closeNew" title="Fermer"><span data-ic="x" data-size="18"></span></button></div>
+      <div class="np-body">
+        <nav class="np-cats" id="cats"></nav>
+        <div class="np-mid"><label class="hb-search"><span data-ic="search" data-size="15"></span><input id="tplSearch" placeholder="Rechercher un modèle" spellcheck="false"></label><div class="np-list" id="tpl"></div></div>
+        <div class="np-side">
+          <div class="np-info"><div class="np-img" id="npImg"></div><h2 id="npName"></h2><div class="np-tags" id="npTags"></div><p id="npDesc"></p></div>
+          <div class="np-form">
+            <label for="pName">Nom du projet</label><input class="field" id="pName" spellcheck="false">
+            <label for="pLoc">Emplacement</label><div class="np-loc"><input class="field" id="pLoc" spellcheck="false"><button class="hb-btn" id="pickLoc" title="Parcourir"><span data-ic="folder" data-size="15"></span></button></div>
+            <div class="np-path" id="pathPreview" data-brut></div>
           </div>
-          <div class="path-preview" id="pathPreview"></div>
-          <div class="wl-note">Le projet est un dossier : scènes, scripts <b>.mc</b> et assets. Il s'exporte en un seul fichier <b>.maxycode</b>.</div>
         </div>
       </div>
-      <div class="wl-dialog-foot">
-        <span class="grow"></span>
-        <button class="wl-btn" id="cancelNew">Annuler</button>
-        <button class="wl-btn primary" id="createBtn">Créer le projet</button>
-      </div>
+      <div class="np-foot"><span class="np-err" id="npErr"></span><span class="grow"></span><button class="hb-btn" id="cancelNew">Annuler</button><button class="hb-btn primary" id="createBtn">Créer le projet</button></div>
     </div>
   </div>
+  <div class="hb-back" id="askBack"><div class="hb-ask"><h2 id="askTitle"></h2><p id="askText"></p><div><button class="hb-btn" id="askNo">Annuler</button><button class="hb-btn danger" id="askYes"></button></div></div></div>
   <div class="toast" id="toast"></div>
-
-  <script>
-    hydrateIcons();
-    const $ = s => document.querySelector(s);
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    const sep = studio.platform === 'win32' ? '\\' : '/';
-    const TEMPLATES = {
-      '2d': [
-        { id: 'vide', name: 'Projet 2D vide', desc: 'Une scène blanche, sans lutin ni code : tu pars de zéro.', color: '#855cd6', ic: 'sprite', file: 'MonJeu' },
-        { id: 'plateforme', name: 'Plateforme', desc: 'Un joueur avec gravité, saut et déplacements.', color: '#59c059', ic: 'layers', file: 'Plateforme' },
-        { id: 'arcade', name: 'Arcade', desc: 'Un vaisseau qui suit la souris et tire des lasers.', color: '#ff8c1a', ic: 'rocket', file: 'Arcade' }
-      ],
-      '3d': [
-        { id: 'vide', name: 'Projet 3D vide', desc: 'Une caméra et un sol, sans code : tu pars de zéro.', color: '#3d7bd9', ic: 'box', file: 'MonJeu3D' },
-        { id: 'aventure', name: 'Aventure 3D', desc: 'Un personnage en vue à la troisième personne, des plateformes et 5 pièces à ramasser.', color: '#0fbd8c', ic: 'gamepad', file: 'Aventure' },
-        { id: 'fps', name: 'Première personne', desc: 'Caméra subjective, visée à la souris et cibles à toucher.', color: '#d9534f', ic: 'camera', file: 'Cibles' },
-        { id: 'vr', name: 'Réalité virtuelle', desc: 'Casque VR (WebXR) : marcher au joystick, tourner par crans, toucher des cubes à la gâchette.', color: '#7c5cff', ic: 'eye', file: 'SalleVR' },
-        { id: 'mobile', name: 'Jeu mobile', desc: 'Joystick et bouton Saut à l\'écran, vibrations : jouable sur téléphone et tablette.', color: '#ff6680', ic: 'hand', file: 'JeuMobile' },
-        { id: 'plage', name: 'Plage réaliste', desc: 'Coucher de soleil, vagues sur le sable, rochers à pousser et à casser, sable à creuser.', color: '#e0a050', ic: 'sun', file: 'Plage' },
-        { id: 'ile', name: 'Grande île', desc: 'Une île réaliste de 1,2 km à survoler : montagne enneigée, forêts, lacs, rivière et cascade, plages, océan.', color: '#1b8a8f', ic: 'mountain', file: 'GrandeIle' },
-        { id: 'monde', name: 'Monde ouvert', desc: 'Vallée érodée, forêt et cycle jour-nuit, en première personne.', color: '#4f9a5a', ic: 'mountain', file: 'MondeOuvert' },
-        { id: 'langages', name: 'Six langages', desc: 'Six cubes, un script par langage, qui se passent le relais. C++ et C# demandent un téléchargement (27 et 47 Mo).', color: '#cf63cf', ic: 'layers', file: 'SixLangages' }
-      ],
-      app: [
-        { id: 'vide', name: 'Application vide', desc: 'Un fond blanc, sans code : tu pars de zéro.', color: '#e6457a', ic: 'app', file: 'MonApp' },
-        { id: 'quiz', name: 'Quiz', desc: 'Une question, trois réponses et un score.', color: '#cf63cf', ic: 'list', file: 'Quiz' }
-      ]
-    };
-    const COLORS = ['#4c97ff', '#9966ff', '#59c059', '#ff8c1a', '#ff6680', '#0fbd8c', '#cf63cf', '#5cb1d6'];
-    let type = '2d', template = 'vide', projects = [], nameTouched = false;
-
-    maxyLangue.ready.then(() => {
-      const s = $('#lang'); s.innerHTML = maxyLangue.list.map(l => `<option value="${esc(l.code)}">${esc(l.nom)}</option>`).join('') + `<option value="+">${esc(maxyLangue.tr('Ajouter une langue…'))}</option>`;
-      s.value = maxyLangue.code; s.onchange = () => { if (s.value !== '+') return maxyLangue.set(s.value); s.value = maxyLangue.code; maxyLangue.add().catch(e => toast(e.message, true)); };
-    });
-    function toast(msg, err) {
-      const t = $('#toast');
-      t.className = 'toast show' + (err ? ' err' : '');
-      t.innerHTML = icon(err ? 'alert' : 'check') + '<span></span>';
-      t.querySelector('span').textContent = maxyLangue.message(msg);
-      clearTimeout(t._h); t._h = setTimeout(() => t.className = 'toast', 4500);
-    }
-    const clean = e => e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '');
-    document.querySelectorAll('.wl-nav').forEach(b => b.onclick = () => {
-      document.querySelectorAll('.wl-nav').forEach(x => x.classList.toggle('active', x === b));
-      document.querySelectorAll('.wl-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.panel));
-    });
-    function ago(t) {
-      const m = Math.round((Date.now() - t) / 60000);
-      if (m < 1) return "à l'instant"; if (m < 60) return `il y a ${m} min`;
-      const h = Math.round(m / 60); if (h < 24) return `il y a ${h} h`;
-      return `il y a ${Math.round(h / 24)} j`;
-    }
-    function renderRecent() {
-      const q = $('#projSearch').value.trim().toLowerCase();
-      const list = projects.filter(p => !q || p.name.toLowerCase().includes(q) || p.path.toLowerCase().includes(q));
-      const box = $('#recent');
-      if (!projects.length) {
-        box.innerHTML = `<div class="wl-empty"><b>Bienvenue dans MaxyEngine</b><p>Crée un projet 2D, 3D ou une application pour commencer,<br>ou ouvre un projet existant.</p></div>`;
-        return;
-      }
-      box.innerHTML = list.length ? list.map(p => {
-        const t = p.type === '3d' ? '3D' : p.type === 'app' ? 'APP' : '2D';
-        return `<div class="wl-proj" data-path="${esc(p.path)}">
-          <span class="p-ic" style="background:${COLORS[[...p.name].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length]}">${esc(p.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || 'SC')}</span>
-          <div class="p-text"><b>${esc(p.name)}</b><span>${esc(p.path)}</span></div>
-          <span class="p-time">${ago(p.openedAt)}</span><span class="p-type ${p.type === '3d' ? 't3d' : p.type === 'app' ? 'tapp' : ''}">${t}</span>
-          <button class="p-x" title="Retirer de la liste (le dossier n'est pas supprimé)">${icon('x', 14)}</button>
-        </div>`;
-      }).join('') : '<div class="wl-empty"><p>Aucun projet ne correspond à cette recherche.</p></div>';
-      box.querySelectorAll('.wl-proj').forEach(el => el.onclick = async e => {
-        if (e.target.closest('.p-x')) { await studio.removeRecent(el.dataset.path); projects = projects.filter(p => p.path !== el.dataset.path); renderRecent(); return; }
-        studio.openProject(el.dataset.path).catch(err => toast(clean(err), true));
-      });
-    }
-    $('#projSearch').oninput = renderRecent;
-    $('#openBtn').onclick = async () => {
-      const r = $('#openBtn').getBoundingClientRect();
-      const choice = await new Promise(res => {
-        const m = document.createElement('div');
-        m.className = 'menu show';
-        m.style.cssText = `position:fixed;left:${r.left}px;top:${r.bottom + 4}px;z-index:60`;
-        m.innerHTML = `<button data-c="folder">${icon('folderOpen', 14)}<span>Ouvrir un dossier de projet…</span></button><button data-c="file">${icon('box', 14)}<span>Ouvrir un fichier .maxycode…</span></button>`;
-        document.body.appendChild(m);
-        const close = c => { m.remove(); removeEventListener('mousedown', out, true); res(c); };
-        const out = e => { if (!m.contains(e.target)) close(null); };
-        setTimeout(() => addEventListener('mousedown', out, true));
-        m.querySelectorAll('button').forEach(b => b.onclick = () => close(b.dataset.c));
-      });
-      try {
-        if (choice === 'folder') { const dir = await studio.pickFolder('Ouvrir un projet MaxyEngine'); if (dir) await studio.openProject(dir); }
-        else if (choice === 'file') await studio.openAny();
-      } catch (e) { toast(clean(e), true); }
-    };
-
-    const preview = () => $('#pathPreview').textContent = ($('#pLoc').value.replace(/[\\/]$/, '') + sep + ($('#pName').value.trim() || 'MonProjet'));
-    function renderTemplates() {
-      $('#tpl').innerHTML = TEMPLATES[type].map(t => `<button class="tp${t.id === template ? ' sel' : ''}" data-tpl="${t.id}">
-        <div class="tp-art" style="background:linear-gradient(135deg, ${t.color}, ${t.color}aa)">${icon(t.ic, 30)}</div><b>${esc(t.name)}</b><span>${esc(t.desc)}</span></button>`).join('');
-      $('#tpl').querySelectorAll('.tp').forEach(b => b.onclick = () => { template = b.dataset.tpl; renderTemplates(); suggestName(); });
-    }
-    function suggestName() {
-      if (nameTouched) return;
-      const t = TEMPLATES[type].find(x => x.id === template);
-      $('#pName').value = t ? t.file : 'MonJeu'; preview();
-    }
-    document.querySelectorAll('[data-type]').forEach(b => b.onclick = () => {
-      type = b.dataset.type; template = TEMPLATES[type][0].id;
-      document.querySelectorAll('[data-type]').forEach(x => x.classList.toggle('sel', x === b));
-      renderTemplates(); suggestName();
-    });
-    $('#goNew').onclick = () => { $('#newBack').classList.add('show'); nameTouched = false; suggestName(); $('#pName').focus(); $('#pName').select(); };
-    $('#cancelNew').onclick = () => $('#newBack').classList.remove('show');
-    $('#pName').oninput = () => { nameTouched = true; preview(); };
-    $('#pLoc').oninput = preview;
-    $('#pickLoc').onclick = async () => { const d = await studio.pickFolder("Choisir l'emplacement du projet"); if (d) { $('#pLoc').value = d; preview(); } };
-    $('#createBtn').onclick = async () => {
-      const btn = $('#createBtn'); btn.disabled = true;
-      try { await studio.createProject({ parentDir: $('#pLoc').value, name: $('#pName').value, type, template }); }
-      catch (e) { toast(clean(e), true); btn.disabled = false; }
-    };
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') $('#newBack').classList.remove('show');
-      if (e.key === 'Enter' && $('#newBack').classList.contains('show')) $('#createBtn').click();
-    });
-
-    renderTemplates();
-    studio.version().then(v => { $('#ver').textContent = v; });
-    studio.defaultLocation().then(d => { $('#pLoc').value = d; preview(); });
-    studio.recent().then(list => { projects = list; renderRecent(); });
-  </script>
+  <script type="module" src="hub.js"></script>
 </body>
 </html>

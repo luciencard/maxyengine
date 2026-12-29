@@ -1373,6 +1373,20 @@ async function saveAll() {
   await saveSceneNow();
   savedNote('Tout est enregistré');
   if (plugins) plugins.emit('save');
+  vignette();
+}
+/** Image du projet montrée sur l'écran d'accueil : la vue Scène à l'enregistrement, ou le jeu quand il tourne. */
+let vigT = 0;
+function vignette(wait = 350) {
+  clearTimeout(vigT);
+  vigT = setTimeout(() => {
+    if ($('#modalBack') && $('#modalBack').classList.contains('show')) return;
+    const jeu = S.mode === 'play' && S.active === 'game', box = $(jeu ? '#gameView' : '#sceneView'); if (!jeu && S.active !== 'scene' || !box || box.hidden) return;
+    let r = box.getBoundingClientRect();
+    if (jeu) { const st = frame.contentWindow && frame.contentWindow.document.querySelector('.stage-wrap'), f = frame.getBoundingClientRect(), q = st && st.getBoundingClientRect(); if (q && q.width) r = { x: f.x + q.x, y: f.y + q.y, width: q.width, height: q.height }; }
+    const w = Math.min(r.width, r.height * 16 / 9) * (jeu || S.type === '3d' ? 1 : 0.84), h = w * 9 / 16;      // le milieu de la vue, en 16:9, sans les réglettes autour de la scène 2D
+    studio.vignette({ x: r.x + (r.width - w) / 2, y: r.y + (r.height - h) / 2, width: w, height: h }).catch(() => {});
+  }, wait);
 }
 function closeTab(rel, force) {
   if (!force && isDirty(rel)) saveScript(rel);
@@ -2573,6 +2587,7 @@ async function play(debug = false) {
     setMode('play');
     activateTab('game');
     if (debug) { log('log', `Mode débogage : ${countBreakpoints()} point${countBreakpoints() > 1 ? 's' : ''} d'arrêt. F8 continuer, F10 ligne suivante.`); showBottom('debug'); }
+    vignette(4000);
     if (plugins) plugins.emit('play');
   } catch (e) {
     log('error', 'Lancement impossible : ' + cleanErr(e));
@@ -3072,6 +3087,7 @@ function setupMonaco() {
       }
     });
     await plugins.loadAll();
+    vignette(2500);
   } catch (e) {
     console.error(e);
     toast(cleanErr(e), true);

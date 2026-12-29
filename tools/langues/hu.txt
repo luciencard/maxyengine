@@ -2211,3 +2211,101 @@
 2210|nem elérhető
 2211|MB
 2212|Üdv, vándor. Még {0} érméd van, nekem pedig jól jönne egy kis segítség.
+2213|Lista
+2214|Sablon keresése
+2215|Telepítések
+2216|Újdonságok
+2217|Beállítások
+2218|Kedvencek
+2219|Frissítés keresése
+2220|A motor felfedezése
+2221|Tanulás igazi játékkal
+2222|Az alapok
+2223|A szerkesztő és ennek a képernyőnek a nyelve.
+2224|Projektek mappája
+2225|A MaxyEngine adatai
+2226|A motor mappája
+2227|Szerkesztő verziója:
+2228|Projekt neve
+2229|Kiváló minőségű 3D
+2230|Égbolt, víz, tükröződések, fény és képhatások, már valósághű megjelenésre beállítva. Jó videokártyával rendelkező számítógéphez.
+2231|Harmadik személy
+2232|Animált szereplő, aki a tenger fölött blokkról blokkra sétál, fut és ugrik, és 5 összegyűjthető érme.
+2233|Körülnézés egérrel, mozgás, ugrás és pisztoly egy próbapályán 6 céltáblával.
+2234|Gokartverseny
+2235|Teljes pálya, három ellenfél, időmérő és három kör. Az autónak valódi felfüggesztése van.
+2236|2D kazamata
+2237|Felülnézet: csempékből álló falak, valódi árnyékot vető fáklyák, megkeresendő ládák és egy szellem, amely követ téged.
+2238|Valósághű, 1,2 km-es sziget, amely fölött repülhetsz: havas hegy, erdők, tavak, folyó és vízesés, strandok, óceán.
+2239|Platformjáték
+2240|Hős, aki egy csempetérképen fut és ugrik, 5 érme, tüskék és egy zászló.
+2241|Minden sablon
+2242|Alap
+2243|Példák
+2244|Tanulás
+2245|Még nincsenek projektek
+2246|Készítsd el az első játékodat egy sablonból, vagy nyiss meg egy meglévő projektet.
+2247|Egy projekt sem felel meg ennek a keresésnek.
+2248|Kedvenc
+2249|További műveletek
+2250|Módosítva
+2251|Eltávolítás a kedvencekből
+2252|Hozzáadás a kedvencekhez
+2253|Projekt megkettőzve.
+2254|Eltávolítás a listából
+2255|Áthelyezés a kukába
+2256|A projekt teljes mappája a számítógép kukájába kerül. Onnan még visszaállíthatod.
+2257|Clang fordító
+2258|.NET és a Microsoft fordítója
+2259|Keresés…
+2260|Elérhető a(z) {0} verzió
+2261|Naprakész
+2262|Telepítve
+2263|Tartalmazza
+2264|Szkriptnyelvek
+2265|Játék exportálása ide
+2266|A Scratch blokkjai szövegként írva
+2267|A web nyelve, kódkiegészítéssel
+2268|Az iskolák és a tudomány nyelve
+2269|A Rusthoz hasonló, a hibák még indítás előtt kiderülnek
+2270|Xcode-projekt
+2271|Nem lehet ellenőrizni: nincs kapcsolat.
+2272|Egy sablon sem felel meg ennek a keresésnek.
+2273|Letöltés {0} %
+2274|Sablon letöltése
+2275|Ez a projekt nyitva van: előbb zárd be.
+2276|GB
+2277|Alapvető anyagok
+2278|A 80 leggyakrabban használt felület: tégla, fa, beton, fű, fém. Ezzel a csomaggal érdemes kezdeni, gyorsan letölthető.
+2279|Falak, téglák és beton
+2280|Homlokzatok, vakolatok, nyers vagy festett beton, tetők. 2K képek domborzattal és érdességgel.
+2281|Fa, parketta és kéreg
+2282|Deszkák, parketta, rétegelt lemez, fakéreg. 2K képek domborzattal és érdességgel.
+2283|Szövet, bőr, fém és csempe
+2284|Belső terekhez, ruhákhoz és gépekhez. 2K képek domborzattal, érdességgel és fémességgel.
+2285|Talajok, sziklák és utak
+2286|Föld, fű, homok, hó, sziklafalak, macskakő és aszfalt. 2K képek domborzattal és érdességgel.
+2287|Alapvető égboltok
+2288|24 lefényképezett égbolt: reggel, nappal, naplemente, felhők, éjszaka. Megvilágítják a jelenetet és elhelyezik a napot.
+2289|Kültér: város és természet
+2290|200 helyszín 360°-ban fényképezve: utcák, erdők, strandok, hegyek, mezők.
+2291|Tiszta égboltok 4K-ban
+2292|Csak az égbolt, talaj és épületek nélkül, 4K-ban. A saját díszleteid mögé.
+2293|Belső terek és fotóstúdiók
+2294|Műhelyek, termek, raktárak és stúdiók. Egy szoba megvilágításához vagy egy tárgy bemutatásához.
+2295|Alapvető modellek
+2296|60 a leggyakrabban használt valósághű tárgyakból: bútorok, növények, sziklák, szerszámok. Gyorsan letölthető.
+2297|Bútor és dekoráció
+2298|Fotelek, asztalok, lámpák, edények, keretek, háztartási gépek. 2K textúrák.
+2299|Ipar, szerszámok és város
+2300|Hordók, ládák, gépek, szerszámok, korlátok, épületelemek. 2K textúrák.
+2301|Fotórealisztikus természet
+2302|Beszkennelt sziklák és sziklafalak, fák, bokrok, virágok, tuskók és holtfa.
+2303|Valósághű projektek
+2304|Teljes jelenetek megnyitáshoz és módosításhoz, belső nézetben.
+2305|Átjáró beszkennelt sziklafalak között, késő délutáni napfényben. Sziklák, pozsgások és tegezfák.
+2306|Sikátor
+2307|Téglás sikátor a nap végén: letakart autó, hordók, klímaberendezések, tűzlétra.
+2308|Nappali
+2309|Nappali parkettával, kanapéval, növényekkel és a nagy ablakon besütő nappal.
+2310|, alul:

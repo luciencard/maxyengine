@@ -4,7 +4,8 @@
 const KINDS = [['tout', 'Tout', 'layers'], ['matieres', 'Matières', 'palette'], ['ciels', 'Ciels', 'sun'], ['modeles', 'Modèles 3D', 'box'], ['projets', 'Projets', 'gamepad'], ['plugins', 'Plugins', 'plug'], ['installes', 'Installés', 'check']];
 const STEPS = { wait: 'Connexion perdue, nouvel essai', check: 'Vérification', unpack: 'Installation' };
 
-export function size(n) { return n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace('.', ',') + ' Go' : Math.max(1, Math.round(n / 1e6)) + ' Mo'; }
+const L = () => window.maxyLangue, unit = u => L() ? L().tr(u) : u, num = (v, d) => v.toLocaleString((L() ? L().code : 'fr') + '-u-nu-latn', { minimumFractionDigits: d, maximumFractionDigits: d });
+export function size(n) { return n >= 1e9 ? num(n / 1e9, n >= 1e10 ? 0 : 1) + ' ' + unit('Go') : Math.max(1, Math.round(n / 1e6)) + ' ' + unit('Mo'); }
 
 export function initStore(host) {
   const { $, esc, icon } = host;
@@ -35,7 +36,7 @@ export function initStore(host) {
     if (STEPS[j.step]) return STEPS[j.step] + (j.step === 'wait' ? '…' : ` ${Math.floor(j.ratio * 100)} %`);
     const v = (speed.get(j.id) || {}).v || 0, left = pack && v > 1000 ? (pack.size - j.bytes) / v : 0;
     const time = !left ? '' : left > 5400 ? ` · encore ${(left / 3600).toFixed(1).replace('.', ',')} h` : left > 90 ? ` · encore ${Math.round(left / 60)} min` : ' · presque fini';
-    return `${size(j.bytes || 0)} sur ${size(pack ? pack.size : 0)}${v > 1000 ? ` · ${(v / 1e6).toFixed(1).replace('.', ',')} Mo/s` : ''}${time}`;
+    return `${size(j.bytes || 0)} sur ${size(pack ? pack.size : 0)}${v > 1000 ? ` · ${num(v / 1e6, 1)} ${unit('Mo')}/s` : ''}${time}`;
   }
 
   let loading = false;
@@ -61,7 +62,7 @@ export function initStore(host) {
     return `<div class="st-row" data-id="${esc(p.id)}">
       <div class="st-cover">${p.cover && /^data:image\//.test(p.cover) ? `<img src="${esc(p.cover)}" alt="">` : icon('box', 22)}</div>
       <div class="st-txt"><b>${esc(p.name)}</b><p>${esc(p.description || '')}</p>
-        ${j ? `<div class="st-bar"><i style="width:${(j.ratio * 100).toFixed(1)}%"></i></div><span class="st-state">${esc(state(j, p))}</span>` : `<span class="st-meta">${p.count ? `${p.count} éléments · ` : ''}${esc(p.source || '')}${p.licence ? ` · ${esc(p.licence)}` : ''}${!p.installed && p.partial ? ` · ${size(p.partial)} déjà reçus` : ''}</span>`}</div>
+        ${j ? `<div class="st-bar"><i style="width:${(j.ratio * 100).toFixed(1)}%"></i></div><span class="st-state">${esc(state(j, p))}</span>` : `<span class="st-meta">${p.count ? `${p.count} éléments · ` : ''}${esc(p.source || '')}${p.licence ? ` · ${esc(p.licence)}` : ''}${!p.installed && p.partial ? ` <span>· ${size(p.partial)} déjà reçus</span>` : ''}</span>`}</div>
       <span class="st-size">${size(p.size)}</span><div class="st-act">${btn}</div></div>`;
   }
   function rowPlugin(p) {

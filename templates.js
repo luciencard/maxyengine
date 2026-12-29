@@ -45,12 +45,6 @@ const T2D = {
     'assets/Fond.svg': SVG.fondBlanc,
     'scenes/Main.scene': scene('2d', { stage: { backdrops: ['assets/Fond.svg'], script: '' }, objects: [] })
   }),
-  plateforme: () => ({
-    'assets/Joueur.svg': SVG.joueur, 'assets/Fond.svg': SVG.fondJour,
-    'scripts/Scène.mc': 'when app run\nset [niveau v] to (1)\n',
-    'scripts/Joueur.mc': 'when app run\ngo to x: (-180) y: (-110)\nset [vy v] to (0)\nforever\n    change [vy v] by (-1)\n    change y by (vy)\n    if <(y position) < (-110)> then\n        set y to (-110)\n        set [vy v] to (0)\n        if <key (up arrow v) pressed?> then\n            set [vy v] to (14)\n        end\n    end\n    if <key (right arrow v) pressed?> then\n        change x by (6)\n    end\n    if <key (left arrow v) pressed?> then\n        change x by (-6)\n    end\nend\n',
-    'scenes/Main.scene': scene('2d', { stage: { backdrops: ['assets/Fond.svg'], script: 'scripts/Scène.mc' }, objects: [sprite('Joueur', { x: -180, y: -110, costumes: ['assets/Joueur.svg'] })] })
-  }),
   arcade: () => ({
     'assets/Vaisseau.svg': SVG.vaisseau, 'assets/Laser.svg': SVG.laser, 'assets/Espace.svg': SVG.fondEspace,
     'scripts/Scène.mc': 'when app run\nset [score v] to (0)\n',
@@ -77,43 +71,6 @@ const T3D = {
       ]
     })
   }),
-  aventure: () => {
-    const plats = [[4, 1, -3, '#ff8c1a'], [8, 2.2, -7, '#4c97ff'], [3, 3.4, -12, '#59c059'], [-3, 4.6, -10, '#cf63cf']];
-    const coins = [[4, 2.3, -3], [8, 3.5, -7], [3, 4.7, -12], [-3, 5.9, -10], [-6, 0.9, 2]];
-    return {
-      'scripts/Monde.mc': 'when app run\nset [pièces v] to (0)\n\nwhen I receive [gagné v]\nshow message [Bravo, tu as ramassé les 5 pièces !]\n',
-      'scripts/Joueur.mc': 'when app run\nturn physics [on v]\ncamera follow [myself] distance (7) height (3.5)\nshow message [Ramasse les 5 pièces. Flèches ou ZQSD pour bouger, espace pour sauter.]\nforever\n    rotate by x: (0) y: ((axis [horizontal v]) * (-3)) z: (0) degrees\n    move forward ((axis [vertical v]) * (0.12))\n    if <key (space v) pressed?> then\n        jump with force (6.5)\n    end\n    if <([y position v] of object [myself]) < (-10)> then\n        set position to x: (0) y: (2) z: (0)\n    end\nend\n',
-      'scripts/Pièce.mc': 'when app run\nshow object [myself]\nforever\n    rotate by x: (0) y: (4) z: (0) degrees\nend\n\nwhen this object touches [Joueur]\nhide object [myself]\nchange [pièces v] by (1)\nif <(pièces) = (5)> then\n    broadcast [gagné v]\nend\n',
-      'scenes/Main.scene': scene('3d', {
-        environment: env({ fog: { enabled: true, near: 30, far: 90 } }), worldScript: 'scripts/Monde.mc',
-        objects: [
-          camera([0, 4, 9], [-18, 0, 0]),
-          obj('plane', 'Sol', { scale: [40, 1, 40], mesh: { color: '#79c06a' } }),
-          obj('capsule', 'Joueur', { position: [0, 1, 0], script: 'scripts/Joueur.mc', rigidbody: { enabled: true }, mesh: { color: '#ff6680' } }),
-          ...plats.map(([x, y, z, c], i) => obj('cube', `Plateforme ${i + 1}`, { position: [x, y, z], scale: [3, 0.5, 3], mesh: { color: c } })),
-          ...coins.map(([x, y, z], i) => obj('torus', `Pièce ${i + 1}`, { position: [x, y, z], script: 'scripts/Pièce.mc', collider: false, mesh: { color: '#ffcc33', metalness: 0.6, roughness: 0.3 } })),
-          obj('light', 'Lampe', { position: [-6, 3, 2], light: { color: '#ffd28a', intensity: 3, range: 10 } })
-        ]
-      })
-    };
-  },
-  fps: () => {
-    const targets = [[-4, 1, -8], [0, 2, -12], [4, 1, -8], [7, 3, -14], [-7, 3, -14]];
-    return {
-      'scripts/Monde.mc': 'when app run\nset [cibles v] to (0)\nshow message [Clique sur la scène pour viser à la souris. Clique sur les cibles !]\n\nwhen stage clicked\nlock mouse pointer\n',
-      'scripts/Joueur.mc': 'when app run\nturn physics [on v]\nfirst person camera on [myself] eye height (1.6)\nforever\n    move forward ((axis [vertical v]) * (0.12))\n    move sideways ((axis [horizontal v]) * (0.1))\n    if <key (space v) pressed?> then\n        jump with force (6)\n    end\nend\n',
-      'scripts/Cible.mc': 'when app run\nshow object [myself]\n\nwhen this object clicked\nhide object [myself]\nchange [cibles v] by (1)\nshow message (join [Cibles touchées : ] (cibles))\n',
-      'scenes/Main.scene': scene('3d', {
-        environment: env({ skyTop: '#2f3b63', skyBottom: '#f0a868', ambient: 0.45, sun: { color: '#ffd9a8', intensity: 1.3, direction: [0.7, -0.6, 0.3] } }), worldScript: 'scripts/Monde.mc',
-        objects: [
-          obj('plane', 'Sol', { scale: [50, 1, 50], mesh: { color: '#8a8f99' } }),
-          obj('capsule', 'Joueur', { position: [0, 1, 4], rotation: [0, 180, 0], script: 'scripts/Joueur.mc', rigidbody: { enabled: true }, mesh: { color: '#4c97ff' } }),
-          obj('cube', 'Mur', { position: [0, 1.5, -18], scale: [30, 3, 1], mesh: { color: '#b7a07a' } }),
-          ...targets.map(([x, y, z], i) => obj('cylinder', `Cible ${i + 1}`, { position: [x, y, z], rotation: [90, 0, 0], scale: [1.2, 0.2, 1.2], script: 'scripts/Cible.mc', mesh: { color: '#ff4d4d' } }))
-        ]
-      })
-    };
-  }
 };
 
 // Nature réaliste : ciel physique, heure, météo (le moteur calcule soleil, nuages, ombres)
@@ -368,11 +325,17 @@ const TAPP = {
   })
 };
 
+const plus = require('./modeles.js')({ obj, sprite, scene, env, natureEnv, camera, id, SVG });
+T2D.plateforme = plus.plateforme; T2D.donjon = plus.donjon;
+T3D.aventure = plus.aventure; T3D.fps = plus.fps; T3D.karts = plus.karts; T3D.qualite = plus.qualite;
+
+/** Fichiers d'un modèle. `copie` : éléments de la bibliothèque à copier dans le projet. */
 function build(type, template) {
   const t = type === '3d' ? '3d' : type === 'app' ? 'app' : '2d';
   const set = t === '3d' ? T3D : t === 'app' ? TAPP : T2D;
   const make = set[template] || set.vide;
-  return { type: t, files: make() };
+  const m = make();
+  return { type: t, files: m.copie ? m.files : m, copie: m.copie || [] };
 }
 
 function legacyScene(names, hasStage) {

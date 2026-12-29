@@ -2211,3 +2211,101 @@
 2210|niet beschikbaar
 2211|MB
 2212|Hallo reiziger. Je hebt nog {0} munten en ik kan wel wat hulp gebruiken.
+2213|Lijst
+2214|Sjabloon zoeken
+2215|Installaties
+2216|Nieuw
+2217|Instellingen
+2218|Favorieten
+2219|Zoeken naar updates
+2220|Ontdek de engine
+2221|Leren met een echt spel
+2222|De basis
+2223|De taal van de editor en van dit scherm.
+2224|Projectenmap
+2225|Gegevens van MaxyEngine
+2226|Map van de engine
+2227|Versie van de editor:
+2228|Projectnaam
+2229|3D in hoge kwaliteit
+2230|Lucht, water, weerspiegelingen, licht en beeldeffecten zijn al ingesteld voor een realistisch beeld. Voor een computer met een goede videokaart.
+2231|Derde persoon
+2232|Een geanimeerd personage dat boven zee van blok naar blok loopt, rent en springt, en 5 munten om te pakken.
+2233|Rondkijken met de muis, bewegen, springen en een pistool op een testterrein met 6 doelen.
+2234|Kartrace
+2235|Een volledig circuit, drie tegenstanders, een klok en drie ronden. De auto heeft echte vering.
+2236|2D-kerker
+2237|Bovenaanzicht: muren van tegels, fakkels met echte schaduwen, kisten om te vinden en een spook dat je volgt.
+2238|Een realistisch eiland van 1,2 km om overheen te vliegen: besneeuwde berg, bossen, meren, rivier en waterval, stranden, oceaan.
+2239|Platformspel
+2240|Een held die rent en springt op een tegelkaart, 5 munten, stekels en een vlag.
+2241|Alle sjablonen
+2242|Basis
+2243|Voorbeelden
+2244|Leren
+2245|Nog geen projecten
+2246|Maak je eerste spel met een sjabloon of open een bestaand project.
+2247|Geen project gevonden voor deze zoekopdracht.
+2248|Favoriet
+2249|Meer acties
+2250|Gewijzigd
+2251|Verwijderen uit favorieten
+2252|Toevoegen aan favorieten
+2253|Project gedupliceerd.
+2254|Uit de lijst verwijderen
+2255|Naar de prullenbak verplaatsen
+2256|De hele projectmap gaat naar de prullenbak van de computer. Daar kun je hem nog terughalen.
+2257|Clang-compiler
+2258|.NET en de compiler van Microsoft
+2259|Zoeken…
+2260|Versie {0} is beschikbaar
+2261|Up-to-date
+2262|Geïnstalleerd
+2263|Inbegrepen
+2264|Scripttalen
+2265|Een spel exporteren naar
+2266|De blokken van Scratch, als tekst geschreven
+2267|De taal van het web, met codeaanvulling
+2268|De taal van scholen en wetenschap
+2269|Lijkt op Rust, fouten gevonden vóór het starten
+2270|Xcode-project
+2271|Controleren niet mogelijk: geen verbinding.
+2272|Geen sjabloon gevonden voor deze zoekopdracht.
+2273|Downloaden {0} %
+2274|Sjabloon downloaden
+2275|Dit project is open: sluit het eerst.
+2276|GB
+2277|Essentiële materialen
+2278|De 80 meest gebruikte oppervlakken: baksteen, hout, beton, gras, metaal. Het pakket om mee te beginnen, licht om te downloaden.
+2279|Muren, bakstenen en beton
+2280|Gevels, pleisterwerk, ruw of geverfd beton, daken. 2K-beelden met reliëf en ruwheid.
+2281|Hout, parket en schors
+2282|Planken, parket, multiplex, boomschors. 2K-beelden met reliëf en ruwheid.
+2283|Stoffen, leer, metaal en tegels
+2284|Voor interieurs, kleding en machines. 2K-beelden met reliëf, ruwheid en metaal.
+2285|Grond, rotsen en wegen
+2286|Aarde, gras, zand, sneeuw, kliffen, kasseien en asfalt. 2K-beelden met reliëf en ruwheid.
+2287|Essentiële luchten
+2288|24 gefotografeerde luchten: ochtend, daglicht, zonsondergang, wolken, nacht. Ze verlichten de scène en plaatsen de zon.
+2289|Buiten: stad en natuur
+2290|200 plekken gefotografeerd in 360°: straten, bossen, stranden, bergen, velden.
+2291|Zuivere luchten in 4K
+2292|Alleen de lucht, zonder grond of gebouwen, in 4K. Om achter je eigen decors te zetten.
+2293|Interieurs en fotostudio's
+2294|Werkplaatsen, zalen, loodsen en studio's. Om een kamer te verlichten of een voorwerp te tonen.
+2295|Essentiële modellen
+2296|60 van de meest gebruikte realistische objecten: meubels, planten, rotsen, gereedschap. Licht om te downloaden.
+2297|Meubels en decoratie
+2298|Fauteuils, tafels, lampen, servies, lijsten, huishoudapparaten. 2K-texturen.
+2299|Industrie, gereedschap en stad
+2300|Vaten, kisten, machines, gereedschap, hekken, delen van gebouwen. 2K-texturen.
+2301|Fotorealistische natuur
+2302|Gescande rotsen en kliffen, bomen, struiken, bloemen, stronken en dood hout.
+2303|Realistische projecten
+2304|Complete scènes om te openen en aan te passen, in de eerste persoon.
+2305|Een doorgang tussen gescande kliffen, in de late middagzon. Rotsen, vetplanten en kokerbomen.
+2306|Steegje
+2307|Een bakstenen steegje aan het eind van de dag: afgedekte auto, vaten, airco's, brandtrap.
+2308|Woonkamer
+2309|Een woonkamer met parket, bank, planten en zon door het grote raam.
+2310|, onderaan:

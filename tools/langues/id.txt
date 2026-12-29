@@ -2211,3 +2211,101 @@
 2210|tidak tersedia
 2211|MB
 2212|Halo, pengembara. Koinmu tersisa {0} dan aku butuh bantuan.
+2213|Daftar
+2214|Cari templat
+2215|Instalasi
+2216|Yang baru
+2217|Pengaturan
+2218|Favorit
+2219|Cari pembaruan
+2220|Kenali mesinnya
+2221|Belajar dengan gim sungguhan
+2222|Dasar-dasar
+2223|Bahasa editor dan layar ini.
+2224|Folder proyek
+2225|Data MaxyEngine
+2226|Folder mesin
+2227|Versi editor:
+2228|Nama proyek
+2229|3D kualitas tinggi
+2230|Langit, air, pantulan, cahaya, dan efek gambar sudah diatur untuk tampilan realistis. Untuk komputer dengan kartu grafis yang bagus.
+2231|Orang ketiga
+2232|Karakter beranimasi yang berjalan, berlari, dan melompat dari balok ke balok di atas laut, serta 5 koin untuk dikumpulkan.
+2233|Melihat dengan mouse, bergerak, melompat, dan pistol di arena uji dengan 6 sasaran.
+2234|Balap gokar
+2235|Sirkuit lengkap, tiga lawan, pencatat waktu, dan tiga putaran. Mobilnya punya suspensi sungguhan.
+2236|Penjara bawah tanah 2D
+2237|Tampilan dari atas: dinding ubin, obor dengan bayangan sungguhan, peti untuk dicari, dan hantu yang mengikutimu.
+2238|Pulau realistis sepanjang 1,2 km untuk diterbangi: gunung bersalju, hutan, danau, sungai dan air terjun, pantai, samudra.
+2239|Gim platform
+2240|Pahlawan yang berlari dan melompat di peta ubin, 5 koin, duri, dan bendera.
+2241|Semua templat
+2242|Dasar
+2243|Contoh
+2244|Pembelajaran
+2245|Belum ada proyek
+2246|Buat gim pertamamu dari templat, atau buka proyek yang sudah ada.
+2247|Tidak ada proyek yang cocok dengan pencarian ini.
+2248|Favorit
+2249|Tindakan lain
+2250|Diubah
+2251|Hapus dari favorit
+2252|Tambahkan ke favorit
+2253|Proyek digandakan.
+2254|Hapus dari daftar
+2255|Pindahkan ke tempat sampah
+2256|Seluruh folder proyek masuk ke tempat sampah komputer. Kamu masih bisa memulihkannya dari sana.
+2257|Kompilator Clang
+2258|.NET dan kompilator Microsoft
+2259|Mencari…
+2260|Versi {0} tersedia
+2261|Terbaru
+2262|Terpasang
+2263|Termasuk
+2264|Bahasa skrip
+2265|Ekspor gim ke
+2266|Blok Scratch yang ditulis sebagai teks
+2267|Bahasa web, dengan pelengkapan kode
+2268|Bahasa sekolah dan sains
+2269|Mirip Rust, kesalahan ditemukan sebelum dijalankan
+2270|Proyek Xcode
+2271|Tidak dapat memeriksa: tidak ada koneksi.
+2272|Tidak ada templat yang cocok dengan pencarian ini.
+2273|Mengunduh {0} %
+2274|Unduh templat
+2275|Proyek ini sedang terbuka: tutup dulu.
+2276|GB
+2277|Material penting
+2278|80 permukaan yang paling sering dipakai: bata, kayu, beton, rumput, logam. Paket pertama yang sebaiknya diambil, ringan diunduh.
+2279|Dinding, bata, dan beton
+2280|Fasad, plester, beton polos atau dicat, atap. Gambar 2K dengan relief dan kekasaran.
+2281|Kayu, parket, dan kulit kayu
+2282|Papan, parket, kayu lapis, kulit pohon. Gambar 2K dengan relief dan kekasaran.
+2283|Kain, kulit, logam, dan keramik
+2284|Untuk interior, pakaian, dan mesin. Gambar 2K dengan relief, kekasaran, dan logam.
+2285|Tanah, batu, dan jalan
+2286|Tanah, rumput, pasir, salju, tebing, batu jalan, dan aspal. Gambar 2K dengan relief dan kekasaran.
+2287|Langit penting
+2288|24 langit yang difoto: pagi, siang, matahari terbenam, awan, malam. Menerangi adegan dan menempatkan matahari.
+2289|Luar ruangan: kota dan alam
+2290|200 tempat yang difoto 360°: jalan, hutan, pantai, gunung, ladang.
+2291|Langit murni 4K
+2292|Hanya langit, tanpa tanah atau bangunan, dalam 4K. Untuk ditaruh di belakang latarmu sendiri.
+2293|Interior dan studio foto
+2294|Bengkel, aula, gudang, dan studio. Untuk menerangi ruangan atau menampilkan benda.
+2295|Model penting
+2296|60 objek realistis yang paling sering dipakai: furnitur, tanaman, batu, perkakas. Ringan diunduh.
+2297|Furnitur dan dekorasi
+2298|Kursi, meja, lampu, peralatan makan, bingkai, alat rumah tangga. Tekstur 2K.
+2299|Industri, perkakas, dan kota
+2300|Tong, peti, mesin, perkakas, pembatas, bagian bangunan. Tekstur 2K.
+2301|Alam fotorealistis
+2302|Batu dan tebing hasil pindai, pohon, semak, bunga, tunggul, dan kayu mati.
+2303|Proyek realistis
+2304|Adegan lengkap untuk dibuka dan diubah, dengan sudut pandang orang pertama.
+2305|Celah di antara tebing hasil pindai, di bawah matahari sore. Batu, sukulen, dan pohon quiver.
+2306|Gang
+2307|Gang bata di penghujung hari: mobil tertutup kain, tong, AC, tangga darurat.
+2308|Ruang tamu
+2309|Ruang keluarga dengan parket, sofa, tanaman, dan sinar matahari dari jendela besar.
+2310|, di bawah:

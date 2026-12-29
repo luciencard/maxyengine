@@ -2211,3 +2211,101 @@
 2210|otillgängligt
 2211|MB
 2212|Hej, resenär. Du har {0} mynt kvar och jag behöver en hjälpande hand.
+2213|Lista
+2214|Sök en mall
+2215|Installationer
+2216|Nyheter
+2217|Inställningar
+2218|Favoriter
+2219|Sök efter uppdateringar
+2220|Upptäck motorn
+2221|Lär dig med ett riktigt spel
+2222|Grunderna
+2223|Språket i editorn och på den här skärmen.
+2224|Projektmapp
+2225|MaxyEngine-data
+2226|Motorns mapp
+2227|Editorns version:
+2228|Projektnamn
+2229|3D i hög kvalitet
+2230|Himmel, vatten, reflexer, ljus och bildeffekter är redan inställda för ett realistiskt utseende. För en dator med ett bra grafikkort.
+2231|Tredje person
+2232|En animerad figur som går, springer och hoppar från block till block över havet, och 5 mynt att plocka.
+2233|Titta med musen, rörelse, hopp och pistol på en testbana med 6 måltavlor.
+2234|Kartrace
+2235|En hel bana, tre motståndare, tidtagning och tre varv. Bilen har riktig fjädring.
+2236|2D-fängelsehåla
+2237|Vy uppifrån: väggar av rutor, facklor som ger riktiga skuggor, kistor att hitta och ett spöke som följer dig.
+2238|En realistisk ö på 1,2 km att flyga över: snöigt berg, skogar, sjöar, flod och vattenfall, stränder, hav.
+2239|Plattformsspel
+2240|En hjälte som springer och hoppar på en karta av rutor, 5 mynt, taggar och en flagga.
+2241|Alla mallar
+2242|Grund
+2243|Exempel
+2244|Lärande
+2245|Inga projekt ännu
+2246|Skapa ditt första spel från en mall eller öppna ett befintligt projekt.
+2247|Inget projekt matchar sökningen.
+2248|Favorit
+2249|Fler åtgärder
+2250|Ändrad
+2251|Ta bort från favoriter
+2252|Lägg till i favoriter
+2253|Projektet har duplicerats.
+2254|Ta bort från listan
+2255|Flytta till papperskorgen
+2256|Hela projektmappen hamnar i datorns papperskorg. Du kan fortfarande återställa den därifrån.
+2257|Clang-kompilator
+2258|.NET och Microsofts kompilator
+2259|Söker…
+2260|Version {0} är tillgänglig
+2261|Uppdaterad
+2262|Installerad
+2263|Ingår
+2264|Skriptspråk
+2265|Exportera ett spel till
+2266|Scratchs block, skrivna som text
+2267|Webbens språk, med kodkomplettering
+2268|Skolornas och vetenskapens språk
+2269|Liknar Rust, fel hittas innan start
+2270|Xcode-projekt
+2271|Det gick inte att kontrollera: ingen anslutning.
+2272|Ingen mall matchar sökningen.
+2273|Laddar ner {0} %
+2274|Ladda ner mallen
+2275|Projektet är öppet: stäng det först.
+2276|GB
+2277|Viktiga material
+2278|De 80 mest använda ytorna: tegel, trä, betong, gräs, metall. Paketet att börja med, går snabbt att ladda ner.
+2279|Väggar, tegel och betong
+2280|Fasader, puts, rå eller målad betong, tak. 2K-bilder med relief och grovhet.
+2281|Trä, parkett och bark
+2282|Plankor, parkett, plywood, trädbark. 2K-bilder med relief och grovhet.
+2283|Tyg, läder, metall och kakel
+2284|För interiörer, kläder och maskiner. 2K-bilder med relief, grovhet och metall.
+2285|Mark, klippor och vägar
+2286|Jord, gräs, sand, snö, klippväggar, gatsten och asfalt. 2K-bilder med relief och grovhet.
+2287|Viktiga himlar
+2288|24 fotograferade himlar: morgon, dagsljus, solnedgång, moln, natt. De lyser upp scenen och placerar solen.
+2289|Utomhus: stad och natur
+2290|200 platser fotograferade i 360°: gator, skogar, stränder, berg, fält.
+2291|Rena himlar i 4K
+2292|Bara himlen, utan mark eller byggnader, i 4K. Att sätta bakom dina egna miljöer.
+2293|Interiörer och fotostudior
+2294|Verkstäder, salar, lager och studior. För att lysa upp ett rum eller visa ett föremål.
+2295|Viktiga modeller
+2296|60 av de mest använda realistiska objekten: möbler, växter, stenar, verktyg. Går snabbt att ladda ner.
+2297|Möbler och dekoration
+2298|Fåtöljer, bord, lampor, porslin, ramar, hushållsapparater. 2K-texturer.
+2299|Industri, verktyg och stad
+2300|Tunnor, lådor, maskiner, verktyg, staket, byggnadsdelar. 2K-texturer.
+2301|Fotorealistisk natur
+2302|Skannade stenar och klippor, träd, buskar, blommor, stubbar och död ved.
+2303|Realistiska projekt
+2304|Kompletta scener att öppna och ändra, i förstapersonsvy.
+2305|En passage mellan skannade klippor i den sena eftermiddagssolen. Stenar, suckulenter och kogerträd.
+2306|Gränd
+2307|En tegelgränd i slutet av dagen: täckt bil, tunnor, luftkonditionering, brandtrappa.
+2308|Vardagsrum
+2309|Ett vardagsrum med parkett, soffa, växter och sol genom det stora fönstret.
+2310|, längst ner:

@@ -2211,3 +2211,101 @@
 2210|không có
 2211|MB
 2212|Chào lữ khách. Bạn còn {0} xu và ta đang cần người giúp một tay.
+2213|Danh sách
+2214|Tìm mẫu
+2215|Bản cài đặt
+2216|Có gì mới
+2217|Cài đặt
+2218|Yêu thích
+2219|Tìm bản cập nhật
+2220|Khám phá engine
+2221|Học với một trò chơi thật
+2222|Kiến thức cơ bản
+2223|Ngôn ngữ của trình chỉnh sửa và màn hình này.
+2224|Thư mục dự án
+2225|Dữ liệu MaxyEngine
+2226|Thư mục engine
+2227|Phiên bản trình chỉnh sửa:
+2228|Tên dự án
+2229|3D chất lượng cao
+2230|Bầu trời, nước, phản chiếu, ánh sáng và hiệu ứng hình ảnh đã được chỉnh sẵn để trông chân thực. Dành cho máy tính có card đồ họa tốt.
+2231|Góc nhìn thứ ba
+2232|Một nhân vật hoạt hình đi, chạy và nhảy từ khối này sang khối khác trên mặt biển, cùng 5 đồng xu để nhặt.
+2233|Nhìn bằng chuột, di chuyển, nhảy và súng lục trong bãi thử với 6 mục tiêu.
+2234|Đua xe kart
+2235|Một đường đua hoàn chỉnh, ba đối thủ, đồng hồ bấm giờ và ba vòng. Xe có hệ thống treo thật.
+2236|Hầm ngục 2D
+2237|Nhìn từ trên xuống: tường bằng ô gạch, đuốc tạo bóng thật, rương cần tìm và một con ma đi theo bạn.
+2238|Một hòn đảo chân thực rộng 1,2 km để bay qua: núi tuyết, rừng, hồ, sông và thác nước, bãi biển, đại dương.
+2239|Trò chơi đi cảnh
+2240|Một anh hùng chạy và nhảy trên bản đồ ô gạch, 5 đồng xu, gai nhọn và một lá cờ.
+2241|Tất cả mẫu
+2242|Cơ bản
+2243|Ví dụ
+2244|Học tập
+2245|Chưa có dự án nào
+2246|Tạo trò chơi đầu tiên từ một mẫu, hoặc mở một dự án có sẵn.
+2247|Không có dự án nào khớp với tìm kiếm này.
+2248|Yêu thích
+2249|Thao tác khác
+2250|Đã sửa đổi
+2251|Bỏ khỏi mục yêu thích
+2252|Thêm vào mục yêu thích
+2253|Đã nhân bản dự án.
+2254|Xóa khỏi danh sách
+2255|Chuyển vào thùng rác
+2256|Toàn bộ thư mục dự án sẽ vào thùng rác của máy tính. Bạn vẫn có thể khôi phục từ đó.
+2257|Trình biên dịch Clang
+2258|.NET và trình biên dịch của Microsoft
+2259|Đang tìm…
+2260|Đã có phiên bản {0}
+2261|Mới nhất
+2262|Đã cài đặt
+2263|Có sẵn
+2264|Ngôn ngữ kịch bản
+2265|Xuất trò chơi sang
+2266|Các khối Scratch được viết thành văn bản
+2267|Ngôn ngữ của web, có gợi ý mã
+2268|Ngôn ngữ của trường học và khoa học
+2269|Gần giống Rust, lỗi được tìm ra trước khi chạy
+2270|Dự án Xcode
+2271|Không thể kiểm tra: không có kết nối.
+2272|Không có mẫu nào khớp với tìm kiếm này.
+2273|Đang tải {0} %
+2274|Tải mẫu
+2275|Dự án này đang mở: hãy đóng nó trước.
+2276|GB
+2277|Vật liệu thiết yếu
+2278|80 bề mặt được dùng nhiều nhất: gạch, gỗ, bê tông, cỏ, kim loại. Gói nên lấy đầu tiên, tải nhẹ.
+2279|Tường, gạch và bê tông
+2280|Mặt tiền, vữa trát, bê tông thô hoặc sơn, mái nhà. Ảnh 2K có độ nổi và độ nhám.
+2281|Gỗ, sàn gỗ và vỏ cây
+2282|Ván, sàn gỗ, gỗ dán, vỏ cây. Ảnh 2K có độ nổi và độ nhám.
+2283|Vải, da, kim loại và gạch men
+2284|Cho nội thất, quần áo và máy móc. Ảnh 2K có độ nổi, độ nhám và kim loại.
+2285|Mặt đất, đá và đường
+2286|Đất, cỏ, cát, tuyết, vách đá, đá lát và nhựa đường. Ảnh 2K có độ nổi và độ nhám.
+2287|Bầu trời thiết yếu
+2288|24 bầu trời được chụp: buổi sáng, ban ngày, hoàng hôn, mây, ban đêm. Chúng chiếu sáng cảnh và đặt vị trí mặt trời.
+2289|Ngoài trời: thành phố và thiên nhiên
+2290|200 địa điểm được chụp 360°: đường phố, rừng, bãi biển, núi, cánh đồng.
+2291|Bầu trời thuần 4K
+2292|Chỉ có bầu trời, không có mặt đất hay tòa nhà, ở độ phân giải 4K. Để đặt sau bối cảnh của riêng bạn.
+2293|Nội thất và phòng chụp ảnh
+2294|Xưởng, hội trường, nhà kho và phòng chụp. Để chiếu sáng căn phòng hoặc giới thiệu đồ vật.
+2295|Mô hình thiết yếu
+2296|60 vật thể chân thực được dùng nhiều nhất: đồ nội thất, cây, đá, dụng cụ. Tải nhẹ.
+2297|Nội thất và trang trí
+2298|Ghế bành, bàn, đèn, bát đĩa, khung tranh, đồ điện gia dụng. Texture 2K.
+2299|Công nghiệp, dụng cụ và thành phố
+2300|Thùng phuy, thùng gỗ, máy móc, dụng cụ, rào chắn, bộ phận tòa nhà. Texture 2K.
+2301|Thiên nhiên như thật
+2302|Đá và vách đá được quét, cây, bụi rậm, hoa, gốc cây và gỗ khô.
+2303|Dự án chân thực
+2304|Những cảnh hoàn chỉnh để mở và chỉnh sửa, góc nhìn thứ nhất.
+2305|Lối đi giữa các vách đá được quét, dưới nắng cuối chiều. Đá, cây mọng nước và cây ống tên.
+2306|Con hẻm
+2307|Một con hẻm gạch lúc cuối ngày: xe phủ bạt, thùng phuy, máy lạnh, thang thoát hiểm.
+2308|Phòng khách
+2309|Phòng khách có sàn gỗ, ghế sofa, cây xanh và nắng qua cửa sổ lớn.
+2310|, bên dưới:

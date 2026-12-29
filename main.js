@@ -138,6 +138,8 @@ function resolveAppPath(urlPath) {
     if (!PLUGIN_ID.test(id || '')) return null;
     return safeJoin(path.join(pluginsDir(), id), rest.join('/'));
   }
+  // Vignettes des projets récents (écran d'accueil)
+  if (p.startsWith('/vignettes/')) return /^\/vignettes\/[0-9a-f]{32}\.jpg$/.test(p) ? path.join(vignettesDir(), p.slice(11)) : null;
   if (p.startsWith('/project/')) {
     const [, , key, ...rest] = p.split('/');
     const dir = decDir(key);
@@ -265,13 +267,19 @@ async function installPluginArchive(file) {
 async function readRecent() {
   try { return JSON.parse(await fsp.readFile(recentFile(), 'utf8')); } catch { return []; }
 }
-async function addRecent(dir, name, type) {
-  let list = (await readRecent()).filter(p => p.path !== dir);
-  list.unshift({ path: dir, name, type, openedAt: Date.now() });
-  list = list.slice(0, 16);
+async function writeRecent(list) {
   await fsp.mkdir(path.dirname(recentFile()), { recursive: true });
   await fsp.writeFile(recentFile(), JSON.stringify(list, null, 2));
 }
+async function addRecent(dir, name, type) {
+  const old = await readRecent(), had = old.find(p => p.path === dir);
+  const list = [{ path: dir, name, type, openedAt: Date.now(), moteur: app.getVersion(), ...(had && had.favori ? { favori: true } : {}) }, ...old.filter(p => p.path !== dir)];
+  // 60 projets au plus ; un favori ne disparaît jamais de la liste
+  await writeRecent(list.filter((p, i) => i < 60 || p.favori));
+}
+// Vignette d'un projet : la dernière image de sa vue Scène ou Jeu, gardée hors du projet.
+const vignettesDir = () => path.join(app.getPath('userData'), 'vignettes');
+const vignetteFile = dir => path.join(vignettesDir(), crypto.createHash('md5').update(path.resolve(dir).toLowerCase()).digest('hex') + '.jpg');
 
 // ---------- Création, lecture et migration ----------
 const safeName = n => String(n || 'MonProjet').replace(/[<>:"/\\|?*\x00-\x1f]/g, '').trim() || 'MonProjet';
@@ -286,6 +294,7 @@ async function createProject({ parentDir, name, type, template }) {
     await fsp.mkdir(path.dirname(full), { recursive: true });
     await fsp.writeFile(full, content);
   }
+  for (const f of tpl.copie) await require('./maxy-tools.js').importLibraryFile(LIB_DIR, dir, f, packs.resolve);
   await fsp.mkdir(path.join(dir, 'assets'), { recursive: true });
   const config = {
     format: 'scratchcode', version: 2, engine: '1.2', name: safe, type: tpl.type, template: template || 'vide',
@@ -509,7 +518,8 @@ let lastProjectWin = null;
 function createHub() {
   if (hubWin && !hubWin.isDestroyed()) { hubWin.focus(); return; }
   hubWin = new BrowserWindow({
-    width: 980, height: 660, minWidth: 800, minHeight: 540, title: 'MaxyEngine',
+    width: 1240, height: 780, minWidth: 940, minHeight: 600, title: 'MaxyEngine',
+    ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset' } : { titleBarStyle: 'hidden', titleBarOverlay: { color: '#1e1f22', symbolColor: '#bcbec4', height: 36 } }),
     backgroundColor: '#1e1f22', icon: path.join(ROOT, 'build', 'icon.png'),
     webPreferences: { preload: path.join(ROOT, 'preload.js'), contextIsolation: true }
   });
@@ -581,11 +591,68 @@ async function openPathArg(p) {
 
 // ---------- IPC ----------
 // Le dossier d'avant le changement de nom reste utilisé s'il existe : les projets ne bougent pas
-const defaultLocation = () => { const d = app.getPath('documents'), old = path.join(d, 'MaxyStudio Projects'); return fs.existsSync(old) ? old : path.join(d, 'MaxyEngine Projects'); };
-ipcMain.handle('recent:list', async () => (await readRecent()).filter(p => isProjectDir(p.path)));
+const accueilFile = () => path.join(app.getPath('userData'), 'accueil.json');
+const readAccueil = () => { try { return JSON.parse(fs.readFileSync(accueilFile(), 'utf8')); } catch { return {}; } };
+const defaultLocation = () => { const choisi = readAccueil().projets; if (choisi && fs.existsSync(choisi)) return choisi; const d = app.getPath('documents'), old = path.join(d, 'MaxyStudio Projects'); return fs.existsSync(old) ? old : path.join(d, 'MaxyEngine Projects'); };
+ipcMain.handle('recent:list', async () => Promise.all((await readRecent()).filter(p => isProjectDir(p.path)).map(async p => {
+  const f = vignetteFile(p.path), v = await fsp.stat(f).catch(() => null);
+  return { ...p, vignette: v ? `/vignettes/${path.basename(f)}?${Math.round(v.mtimeMs)}` : '' };
+})));
+/** Taille d'un projet et date de sa dernière modification (20 000 fichiers au plus). */
+ipcMain.handle('recent:infos', async (_e, dir) => {
+  if (!(await readRecent()).some(p => p.path === dir)) return null;
+  let size = 0, modifie = 0, n = 0; const pile = [dir];
+  while (pile.length && n < 20000) {
+    const d = pile.pop();
+    for (const e of await fsp.readdir(d, { withFileTypes: true }).catch(() => [])) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) { pile.push(f); continue; }
+      if (!e.isFile() || ++n > 20000) continue;
+      const s = await fsp.stat(f).catch(() => null); if (s) { size += s.size; modifie = Math.max(modifie, s.mtimeMs); }
+    }
+  }
+  return { size, modifie };
+});
+ipcMain.handle('recent:favori', async (_e, dir, on) => { await writeRecent((await readRecent()).map(p => p.path === dir ? { ...p, favori: !!on } : p)); return true; });
+ipcMain.handle('project:duplicate', async (_e, dir) => {
+  const src = (await readRecent()).find(p => p.path === dir); if (!src || !isProjectDir(dir)) throw new Error('Projet introuvable.');
+  let i = 2, to; const base = path.basename(dir).replace(/ \(\d+\)$/, ''); do to = path.join(path.dirname(dir), `${base} (${i++})`); while (fs.existsSync(to));
+  await copyDir(dir, to);
+  const f = await configFile(to), cfg = JSON.parse(await fsp.readFile(f, 'utf8')); cfg.name = path.basename(to); await fsp.writeFile(f, JSON.stringify(cfg, null, 2));
+  await fsp.copyFile(vignetteFile(dir), vignetteFile(to)).catch(() => {});
+  await addRecent(to, cfg.name, src.type);
+  return to;
+});
+/** Met un projet de la liste à la corbeille (récupérable), après la confirmation de l'écran d'accueil. */
+ipcMain.handle('project:trash', async (_e, dir) => {
+  if (!(await readRecent()).some(p => p.path === dir) || !isProjectDir(dir)) throw new Error('Projet introuvable.');
+  if ([...projectWins.values()].includes(dir)) throw new Error('Ce projet est ouvert : ferme-le d\'abord.');
+  await shell.trashItem(dir);
+  await writeRecent((await readRecent()).filter(p => p.path !== dir));
+  return true;
+});
+ipcMain.handle('project:vignette', async (e, rect) => {
+  const win = BrowserWindow.fromWebContents(e.sender), dir = win && projectWins.get(win.id); if (!dir || win.isMinimized()) return false;
+  const r = Object.fromEntries(['x', 'y', 'width', 'height'].map(k => [k, Math.max(0, Math.round(+rect[k] || 0))])); if (r.width < 80 || r.height < 60) return false;
+  const img = await e.sender.capturePage(r); if (img.isEmpty()) return false;
+  await fsp.mkdir(vignettesDir(), { recursive: true });
+  await fsp.writeFile(vignetteFile(dir), img.resize({ width: 480, quality: 'good' }).toJPEG(82));
+  return true;
+});
+ipcMain.handle('accueil:reglages', async (_e, set) => {
+  if (set) { const f = accueilFile(); await fsp.mkdir(path.dirname(f), { recursive: true }); await fsp.writeFile(f, JSON.stringify({ ...readAccueil(), ...set }, null, 2)); }
+  return { projets: defaultLocation(), moteur: path.dirname(process.execPath), donnees: app.getPath('userData') };
+});
+ipcMain.handle('accueil:dossier', (_e, quoi) => { const d = { projets: defaultLocation(), moteur: path.dirname(process.execPath), donnees: app.getPath('userData') }[quoi]; return d ? shell.openPath(d) : null; });
+/** Dernière version publiée du moteur (numéro seulement : le téléchargement se fait sur le site). */
+ipcMain.handle('app:derniere', async () => {
+  const r = await fetch('https://api.github.com/repos/luciencard/maxyengine/releases/latest', { headers: { accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(12000) });
+  if (!r.ok) throw new Error(`réponse ${r.status} du serveur`);
+  const v = String((await r.json()).tag_name || '').replace(/^v/, ''); if (!/^\d+\.\d+\.\d+$/.test(v)) throw new Error('Version illisible.');
+  return v;
+});
 ipcMain.handle('recent:remove', async (_e, dir) => {
-  const list = (await readRecent()).filter(p => p.path !== dir);
-  await fsp.writeFile(recentFile(), JSON.stringify(list, null, 2));
+  await writeRecent((await readRecent()).filter(p => p.path !== dir));
   return true;
 });
 ipcMain.handle('dialog:pickFolder', async (e, title) => {
@@ -688,7 +755,7 @@ ipcMain.handle('library:index', async () => {
   return { ...libIndex, packs: [...extra.packs, ...libIndex.packs], items: [...extra.items, ...libIndex.items] };
 });
 // ---------- Magasin de packs ----------
-ipcMain.handle('packs:catalog', () => packs.catalog());
+ipcMain.handle('packs:catalog', (_e, local) => packs.catalog(!!local));
 ipcMain.handle('packs:install', (_e, id) => packs.install(id, p => { for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('packs:progress', p); }));
 ipcMain.handle('packs:pause', (_e, id) => packs.pause(id));
 ipcMain.handle('packs:remove', (_e, id) => packs.remove(id));

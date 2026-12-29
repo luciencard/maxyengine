@@ -2211,3 +2211,101 @@
 2210|nedostupné
 2211|MB
 2212|Zdravím, poutníku. Zbývá ti mincí: {0} a mně by se hodila pomoc.
+2213|Seznam
+2214|Hledat šablonu
+2215|Instalace
+2216|Novinky
+2217|Nastavení
+2218|Oblíbené
+2219|Vyhledat aktualizace
+2220|Poznej engine
+2221|Učení na opravdové hře
+2222|Základy
+2223|Jazyk editoru a této obrazovky.
+2224|Složka projektů
+2225|Data MaxyEngine
+2226|Složka enginu
+2227|Verze editoru:
+2228|Název projektu
+2229|3D ve vysoké kvalitě
+2230|Obloha, voda, odrazy, světlo a obrazové efekty už nastavené pro realistický vzhled. Pro počítač s dobrou grafickou kartou.
+2231|Třetí osoba
+2232|Animovaná postava, která chodí, běhá a skáče z bloku na blok nad mořem, a 5 mincí k sebrání.
+2233|Rozhlížení myší, pohyb, skok a pistole na zkušebním poli se 6 terči.
+2234|Závod motokár
+2235|Celý okruh, tři soupeři, stopky a tři kola. Auto má opravdové odpružení.
+2236|2D kobka
+2237|Pohled shora: zdi z dlaždic, pochodně s opravdovými stíny, truhly k nalezení a duch, který tě sleduje.
+2238|Realistický ostrov o velikosti 1,2 km k přeletu: zasněžená hora, lesy, jezera, řeka a vodopád, pláže, oceán.
+2239|Plošinovka
+2240|Hrdina, který běhá a skáče po mapě z dlaždic, 5 mincí, bodce a vlajka.
+2241|Všechny šablony
+2242|Základní
+2243|Ukázky
+2244|Výuka
+2245|Zatím žádné projekty
+2246|Vytvoř svou první hru ze šablony nebo otevři existující projekt.
+2247|Tomuto hledání neodpovídá žádný projekt.
+2248|Oblíbený
+2249|Další akce
+2250|Změněno
+2251|Odebrat z oblíbených
+2252|Přidat k oblíbeným
+2253|Projekt zkopírován.
+2254|Odebrat ze seznamu
+2255|Přesunout do koše
+2256|Celá složka projektu se přesune do koše počítače. Odtud ji můžeš ještě obnovit.
+2257|Kompilátor Clang
+2258|.NET a kompilátor Microsoftu
+2259|Hledání…
+2260|Je dostupná verze {0}
+2261|Aktuální
+2262|Nainstalováno
+2263|Součástí
+2264|Skriptovací jazyky
+2265|Exportovat hru pro
+2266|Bloky Scratche zapsané jako text
+2267|Jazyk webu, s doplňováním kódu
+2268|Jazyk škol a vědy
+2269|Podobný Rustu, chyby nalezené před spuštěním
+2270|Projekt Xcode
+2271|Nelze zkontrolovat: chybí připojení.
+2272|Tomuto hledání neodpovídá žádná šablona.
+2273|Stahování {0} %
+2274|Stáhnout šablonu
+2275|Tento projekt je otevřený: nejdřív ho zavři.
+2276|GB
+2277|Základní materiály
+2278|80 nejpoužívanějších povrchů: cihla, dřevo, beton, tráva, kov. Balíček pro začátek, rychle stažený.
+2279|Zdi, cihly a beton
+2280|Fasády, omítky, surový nebo malovaný beton, střechy. Obrázky 2K s reliéfem a drsností.
+2281|Dřevo, parkety a kůra
+2282|Prkna, parkety, překližka, kůra stromů. Obrázky 2K s reliéfem a drsností.
+2283|Látky, kůže, kov a dlaždice
+2284|Pro interiéry, oblečení a stroje. Obrázky 2K s reliéfem, drsností a kovovostí.
+2285|Půda, skály a cesty
+2286|Hlína, tráva, písek, sníh, útesy, dlažba a asfalt. Obrázky 2K s reliéfem a drsností.
+2287|Základní oblohy
+2288|24 vyfocených obloh: ráno, den, západ slunce, mraky, noc. Osvětlují scénu a umisťují slunce.
+2289|Exteriéry: město a příroda
+2290|200 míst vyfocených v 360°: ulice, lesy, pláže, hory, pole.
+2291|Čisté oblohy ve 4K
+2292|Jen obloha, bez země a budov, ve 4K. K umístění za tvé vlastní kulisy.
+2293|Interiéry a fotostudia
+2294|Dílny, sály, sklady a studia. K osvětlení místnosti nebo představení předmětu.
+2295|Základní modely
+2296|60 nejpoužívanějších realistických objektů: nábytek, rostliny, skály, nářadí. Rychle stažené.
+2297|Nábytek a dekorace
+2298|Křesla, stoly, lampy, nádobí, rámy, spotřebiče. Textury 2K.
+2299|Průmysl, nářadí a město
+2300|Sudy, bedny, stroje, nářadí, zábrany, části budov. Textury 2K.
+2301|Fotorealistická příroda
+2302|Naskenované skály a útesy, stromy, keře, květiny, pařezy a mrtvé dřevo.
+2303|Realistické projekty
+2304|Kompletní scény k otevření a úpravám, z pohledu první osoby.
+2305|Průchod mezi naskenovanými útesy v pozdním odpoledním slunci. Skály, sukulenty a toulcové stromy.
+2306|Ulička
+2307|Cihlová ulička na sklonku dne: zakryté auto, sudy, klimatizace, požární schodiště.
+2308|Obývací pokoj
+2309|Obývací pokoj s parketami, pohovkou, rostlinami a sluncem z velkého okna.
+2310|, dole:

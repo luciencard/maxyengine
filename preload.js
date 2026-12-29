@@ -6,6 +6,14 @@ contextBridge.exposeInMainWorld('studio', {
   langue: (code) => ipcRenderer.send('app:langue', code),
   memory: async () => { const m = await process.getProcessMemoryInfo(); return { process: m.residentSet || m.private }; },
   recent: () => ipcRenderer.invoke('recent:list'),
+  recentInfos: (dir) => ipcRenderer.invoke('recent:infos', dir),
+  favori: (dir, on) => ipcRenderer.invoke('recent:favori', dir, on),
+  duplicateProject: (dir) => ipcRenderer.invoke('project:duplicate', dir),
+  trashProject: (dir) => ipcRenderer.invoke('project:trash', dir),
+  vignette: (rect) => ipcRenderer.invoke('project:vignette', rect),
+  accueil: (set) => ipcRenderer.invoke('accueil:reglages', set),
+  accueilDossier: (quoi) => ipcRenderer.invoke('accueil:dossier', quoi),
+  derniereVersion: () => ipcRenderer.invoke('app:derniere'),
   removeRecent: (dir) => ipcRenderer.invoke('recent:remove', dir),
   pickFolder: (title) => ipcRenderer.invoke('dialog:pickFolder', title),
   defaultLocation: () => ipcRenderer.invoke('app:defaultLocation'),
@@ -68,7 +76,7 @@ contextBridge.exposeInMainWorld('studio', {
     import: (dir, file) => ipcRenderer.invoke('library:import', dir, file)
   },
   packs: {
-    catalog: () => ipcRenderer.invoke('packs:catalog'),
+    catalog: (local) => ipcRenderer.invoke('packs:catalog', !!local),
     install: (id) => ipcRenderer.invoke('packs:install', id),
     pause: (id) => ipcRenderer.invoke('packs:pause', id),
     remove: (id) => ipcRenderer.invoke('packs:remove', id),

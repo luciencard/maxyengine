@@ -2211,3 +2211,101 @@
 2210|non disponibile
 2211|MB
 2212|Salve, viaggiatore. Ti restano {0} monete e mi serve una mano.
+2213|Elenco
+2214|Cerca un modello
+2215|Installazioni
+2216|Novità
+2217|Impostazioni
+2218|Preferiti
+2219|Cerca aggiornamenti
+2220|Scopri il motore
+2221|Impara con un vero gioco
+2222|Le basi
+2223|La lingua dell'editor e di questa schermata.
+2224|Cartella dei progetti
+2225|Dati di MaxyEngine
+2226|Cartella del motore
+2227|Versione dell'editor:
+2228|Nome del progetto
+2229|3D ad alta qualità
+2230|Cielo, acqua, riflessi, luce ed effetti d'immagine già regolati per un aspetto realistico. Per un computer con una buona scheda grafica.
+2231|Terza persona
+2232|Un personaggio animato che cammina, corre e salta di blocco in blocco sopra il mare, e 5 monete da raccogliere.
+2233|Visuale con il mouse, movimento, salto e pistola in un campo di prova con 6 bersagli.
+2234|Gara di kart
+2235|Un circuito completo, tre avversari, il cronometro e tre giri. L'auto ha vere sospensioni.
+2236|Dungeon 2D
+2237|Vista dall'alto: muri a tessere, torce che fanno vere ombre, forzieri da trovare e un fantasma che ti segue.
+2238|Un'isola realistica di 1,2 km da sorvolare: montagna innevata, foreste, laghi, fiume e cascata, spiagge, oceano.
+2239|Gioco a piattaforme
+2240|Un eroe che corre e salta su una mappa a tessere, 5 monete, spuntoni e una bandiera.
+2241|Tutti i modelli
+2242|Di base
+2243|Esempi
+2244|Apprendimento
+2245|Ancora nessun progetto
+2246|Crea il tuo primo gioco da un modello oppure apri un progetto esistente.
+2247|Nessun progetto corrisponde a questa ricerca.
+2248|Preferito
+2249|Altre azioni
+2250|Modificato
+2251|Rimuovi dai preferiti
+2252|Aggiungi ai preferiti
+2253|Progetto duplicato.
+2254|Rimuovi dall'elenco
+2255|Sposta nel cestino
+2256|Tutta la cartella del progetto va nel cestino del computer. Da lì puoi ancora recuperarla.
+2257|Compilatore Clang
+2258|.NET e il compilatore di Microsoft
+2259|Ricerca…
+2260|È disponibile la versione {0}
+2261|Aggiornato
+2262|Installato
+2263|Incluso
+2264|Linguaggi di script
+2265|Esporta un gioco per
+2266|I blocchi di Scratch, scritti come testo
+2267|Il linguaggio del web, con completamento automatico
+2268|Il linguaggio delle scuole e della scienza
+2269|Simile a Rust, errori trovati prima dell'avvio
+2270|Progetto Xcode
+2271|Impossibile verificare: nessuna connessione.
+2272|Nessun modello corrisponde a questa ricerca.
+2273|Download {0} %
+2274|Scarica il modello
+2275|Questo progetto è aperto: chiudilo prima.
+2276|GB
+2277|Materiali essenziali
+2278|Le 80 superfici più usate: mattone, legno, cemento, erba, metallo. Il pacchetto da prendere per primo, leggero da scaricare.
+2279|Muri, mattoni e cemento
+2280|Facciate, intonaci, cemento grezzo o dipinto, tetti. Immagini 2K con rilievo e rugosità.
+2281|Legno, parquet e cortecce
+2282|Assi, parquet, compensato, cortecce d'albero. Immagini 2K con rilievo e rugosità.
+2283|Tessuti, pelle, metallo e piastrelle
+2284|Per interni, vestiti e macchine. Immagini 2K con rilievo, rugosità e metallo.
+2285|Terreni, rocce e strade
+2286|Terra, erba, sabbia, neve, scogliere, selciato e asfalto. Immagini 2K con rilievo e rugosità.
+2287|Cieli essenziali
+2288|24 cieli fotografati: mattino, pieno giorno, tramonto, nuvole, notte. Illuminano la scena e posizionano il sole.
+2289|Esterni: città e natura
+2290|200 luoghi fotografati a 360°: strade, foreste, spiagge, montagne, campi.
+2291|Cieli puri in 4K
+2292|Solo il cielo, senza terreno né edifici, in 4K. Da mettere dietro le tue scenografie.
+2293|Interni e studi fotografici
+2294|Officine, sale, magazzini e studi. Per illuminare una stanza o presentare un oggetto.
+2295|Modelli essenziali
+2296|60 oggetti realistici tra i più usati: mobili, piante, rocce, attrezzi. Leggero da scaricare.
+2297|Mobili e decorazione
+2298|Poltrone, tavoli, lampade, stoviglie, cornici, elettrodomestici. Texture 2K.
+2299|Industria, attrezzi e città
+2300|Barili, casse, macchine, attrezzi, barriere, parti di edifici. Texture 2K.
+2301|Natura fotorealistica
+2302|Rocce e scogliere scansionate, alberi, cespugli, fiori, ceppi e legno morto.
+2303|Progetti realistici
+2304|Scene complete da aprire e modificare, in prima persona.
+2305|Un passaggio tra scogliere scansionate, al sole del tardo pomeriggio. Rocce, piante grasse e alberi faretra.
+2306|Vicolo
+2307|Un vicolo di mattoni a fine giornata: auto coperta, barili, condizionatori, scala antincendio.
+2308|Soggiorno
+2309|Un soggiorno con parquet, divano, piante e sole dalla vetrata.
+2310|, in basso:

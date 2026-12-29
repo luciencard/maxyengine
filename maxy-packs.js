@@ -22,9 +22,9 @@ module.exports = function createPacks({ dir, bundled, base: BASE = ONLINE }) {
   const clean = list => (Array.isArray(list && list.packs) ? list.packs : []).filter(p => p && ID.test(p.id || '') && /^[0-9a-f]{64}$/.test(p.sha256 || '') && String(p.url || '').startsWith(BASE) && p.size > 0);
 
   /** Liste du magasin : en ligne d'abord, sinon la dernière lue, sinon celle livrée avec le moteur. */
-  async function catalog() {
+  async function catalog(local) {
     let list = null, online = false;
-    try {
+    if (!local) try {
       const r = await fetch(LIST, { redirect: 'follow', signal: AbortSignal.timeout(12000) });
       if (r.ok) { list = await r.json(); online = clean(list).length > 0; if (online) { await fsp.mkdir(root(), { recursive: true }); await fsp.writeFile(listFile(), JSON.stringify(list)); } }
     } catch { /* pas de connexion */ }

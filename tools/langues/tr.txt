@@ -2211,3 +2211,101 @@
 2210|kullanılamıyor
 2211|MB
 2212|Merhaba yolcu. {0} altının kaldı ve bir yardıma ihtiyacım var.
+2213|Liste
+2214|Şablon ara
+2215|Kurulumlar
+2216|Yenilikler
+2217|Ayarlar
+2218|Favoriler
+2219|Güncelleme ara
+2220|Motoru keşfet
+2221|Gerçek bir oyunla öğren
+2222|Temel bilgiler
+2223|Düzenleyicinin ve bu ekranın dili.
+2224|Projeler klasörü
+2225|MaxyEngine verileri
+2226|Motor klasörü
+2227|Düzenleyici sürümü:
+2228|Proje adı
+2229|Yüksek kaliteli 3D
+2230|Gökyüzü, su, yansımalar, ışık ve görüntü efektleri gerçekçi bir görünüm için hazır ayarlı. İyi bir ekran kartı olan bilgisayarlar için.
+2231|Üçüncü şahıs
+2232|Denizin üzerinde bloktan bloğa yürüyen, koşan ve zıplayan animasyonlu bir karakter ve toplanacak 5 madeni para.
+2233|Fareyle bakış, hareket, zıplama ve 6 hedefli deneme alanında tabanca.
+2234|Karting yarışı
+2235|Tam bir pist, üç rakip, kronometre ve üç tur. Arabanın gerçek süspansiyonu var.
+2236|2D zindan
+2237|Üstten görünüm: karolardan duvarlar, gerçek gölge yapan meşaleler, bulunacak sandıklar ve seni takip eden bir hayalet.
+2238|Üzerinde uçulacak 1,2 km'lik gerçekçi bir ada: karlı dağ, ormanlar, göller, nehir ve şelale, plajlar, okyanus.
+2239|Platform oyunu
+2240|Karo haritada koşan ve zıplayan bir kahraman, 5 madeni para, dikenler ve bir bayrak.
+2241|Tüm şablonlar
+2242|Temel
+2243|Örnekler
+2244|Öğrenme
+2245|Henüz proje yok
+2246|İlk oyununu bir şablondan oluştur ya da var olan bir projeyi aç.
+2247|Bu aramayla eşleşen proje yok.
+2248|Favori
+2249|Diğer işlemler
+2250|Değiştirilme
+2251|Favorilerden çıkar
+2252|Favorilere ekle
+2253|Proje çoğaltıldı.
+2254|Listeden çıkar
+2255|Çöp kutusuna taşı
+2256|Projenin tüm klasörü bilgisayarın çöp kutusuna gider. Oradan hâlâ geri alabilirsin.
+2257|Clang derleyicisi
+2258|.NET ve Microsoft derleyicisi
+2259|Aranıyor…
+2260|{0} sürümü hazır
+2261|Güncel
+2262|Kurulu
+2263|Dahil
+2264|Betik dilleri
+2265|Oyunu dışa aktar:
+2266|Metin olarak yazılmış Scratch blokları
+2267|Kod tamamlamalı web dili
+2268|Okulların ve bilimin dili
+2269|Rust'a benzer, hatalar başlatmadan önce bulunur
+2270|Xcode projesi
+2271|Denetlenemiyor: bağlantı yok.
+2272|Bu aramayla eşleşen şablon yok.
+2273|İndiriliyor: %{0}
+2274|Şablonu indir
+2275|Bu proje açık: önce kapat.
+2276|GB
+2277|Temel malzemeler
+2278|En çok kullanılan 80 yüzey: tuğla, ahşap, beton, çimen, metal. İlk alınacak paket, hızlı iner.
+2279|Duvarlar, tuğlalar ve beton
+2280|Cepheler, sıvalar, ham ya da boyalı beton, çatılar. Kabartma ve pürüzlülük içeren 2K görseller.
+2281|Ahşap, parke ve ağaç kabuğu
+2282|Tahtalar, parkeler, kontrplak, ağaç kabukları. Kabartma ve pürüzlülük içeren 2K görseller.
+2283|Kumaş, deri, metal ve fayans
+2284|İç mekânlar, giysiler ve makineler için. Kabartma, pürüzlülük ve metal içeren 2K görseller.
+2285|Zeminler, kayalar ve yollar
+2286|Toprak, çimen, kum, kar, uçurumlar, parke taşı ve asfalt. Kabartma ve pürüzlülük içeren 2K görseller.
+2287|Temel gökyüzleri
+2288|Fotoğraflanmış 24 gökyüzü: sabah, gündüz, gün batımı, bulutlar, gece. Sahneyi aydınlatır ve güneşi yerleştirir.
+2289|Dış mekân: şehir ve doğa
+2290|360° fotoğraflanmış 200 yer: sokaklar, ormanlar, plajlar, dağlar, tarlalar.
+2291|4K saf gökyüzleri
+2292|Zemin ve binalar olmadan yalnızca gökyüzü, 4K. Kendi dekorlarının arkasına koymak için.
+2293|İç mekânlar ve fotoğraf stüdyoları
+2294|Atölyeler, salonlar, depolar ve stüdyolar. Bir odayı aydınlatmak ya da bir nesneyi sunmak için.
+2295|Temel modeller
+2296|En çok kullanılan gerçekçi nesnelerden 60'ı: mobilyalar, bitkiler, kayalar, aletler. Hızlı iner.
+2297|Mobilya ve dekorasyon
+2298|Koltuklar, masalar, lambalar, sofra takımları, çerçeveler, ev aletleri. 2K dokular.
+2299|Sanayi, aletler ve şehir
+2300|Variller, kasalar, makineler, aletler, bariyerler, bina parçaları. 2K dokular.
+2301|Fotogerçekçi doğa
+2302|Taranmış kayalar ve uçurumlar, ağaçlar, çalılar, çiçekler, kütükler ve ölü ağaçlar.
+2303|Gerçekçi projeler
+2304|Açıp değiştirebileceğin, birinci şahıs görünümünde eksiksiz sahneler.
+2305|İkindi güneşinde taranmış uçurumlar arasında bir geçit. Kayalar, sukulentler ve sadak ağaçları.
+2306|Ara sokak
+2307|Günün sonunda tuğla bir ara sokak: örtülü araba, variller, klimalar, yangın merdiveni.
+2308|Oturma odası
+2309|Parkeli, kanepeli, bitkili ve büyük pencereden güneş alan bir oturma odası.
+2310|, altta:

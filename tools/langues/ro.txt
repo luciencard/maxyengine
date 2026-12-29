@@ -2211,3 +2211,101 @@
 2210|indisponibil
 2211|MB
 2212|Salut, călătorule. Mai ai {0} monede, iar eu am nevoie de o mână de ajutor.
+2213|Listă
+2214|Caută un șablon
+2215|Instalări
+2216|Noutăți
+2217|Setări
+2218|Favorite
+2219|Caută actualizări
+2220|Descoperă motorul
+2221|Învață cu un joc adevărat
+2222|Noțiuni de bază
+2223|Limba editorului și a acestui ecran.
+2224|Dosarul proiectelor
+2225|Datele MaxyEngine
+2226|Dosarul motorului
+2227|Versiunea editorului:
+2228|Numele proiectului
+2229|3D de înaltă calitate
+2230|Cer, apă, reflexii, lumină și efecte de imagine deja reglate pentru un aspect realist. Pentru un calculator cu o placă grafică bună.
+2231|Persoana a treia
+2232|Un personaj animat care merge, aleargă și sare din bloc în bloc deasupra mării, și 5 monede de adunat.
+2233|Privire cu mouse-ul, mișcare, săritură și pistol pe un teren de probă cu 6 ținte.
+2234|Cursă de karturi
+2235|Un circuit complet, trei adversari, cronometru și trei ture. Mașina are suspensii adevărate.
+2236|Temniță 2D
+2237|Vedere de sus: ziduri din dale, torțe care fac umbre adevărate, cufere de găsit și o fantomă care te urmărește.
+2238|O insulă realistă de 1,2 km de survolat: munte înzăpezit, păduri, lacuri, râu și cascadă, plaje, ocean.
+2239|Joc de platforme
+2240|Un erou care aleargă și sare pe o hartă din dale, 5 monede, țepi și un steag.
+2241|Toate șabloanele
+2242|De bază
+2243|Exemple
+2244|Învățare
+2245|Niciun proiect deocamdată
+2246|Creează primul tău joc dintr-un șablon sau deschide un proiect existent.
+2247|Niciun proiect nu corespunde acestei căutări.
+2248|Favorit
+2249|Mai multe acțiuni
+2250|Modificat
+2251|Elimină din favorite
+2252|Adaugă la favorite
+2253|Proiect duplicat.
+2254|Elimină din listă
+2255|Mută la coșul de gunoi
+2256|Tot dosarul proiectului merge în coșul de gunoi al calculatorului. Îl poți recupera de acolo.
+2257|Compilator Clang
+2258|.NET și compilatorul Microsoft
+2259|Se caută…
+2260|Versiunea {0} este disponibilă
+2261|La zi
+2262|Instalat
+2263|Inclus
+2264|Limbaje de script
+2265|Exportă un joc pentru
+2266|Blocurile Scratch, scrise ca text
+2267|Limbajul webului, cu completare automată
+2268|Limbajul școlilor și al științei
+2269|Asemănător cu Rust, erori găsite înainte de lansare
+2270|Proiect Xcode
+2271|Verificare imposibilă: fără conexiune.
+2272|Niciun șablon nu corespunde acestei căutări.
+2273|Descărcare {0} %
+2274|Descarcă șablonul
+2275|Acest proiect este deschis: închide-l mai întâi.
+2276|GB
+2277|Materiale esențiale
+2278|Cele mai folosite 80 de suprafețe: cărămidă, lemn, beton, iarbă, metal. Primul pachet de luat, ușor de descărcat.
+2279|Ziduri, cărămizi și beton
+2280|Fațade, tencuieli, beton brut sau vopsit, acoperișuri. Imagini 2K cu relief și rugozitate.
+2281|Lemn, parchet și scoarță
+2282|Scânduri, parchet, placaj, scoarță de copac. Imagini 2K cu relief și rugozitate.
+2283|Țesături, piele, metal și faianță
+2284|Pentru interioare, haine și mașini. Imagini 2K cu relief, rugozitate și metal.
+2285|Soluri, roci și drumuri
+2286|Pământ, iarbă, nisip, zăpadă, faleze, pavaj și asfalt. Imagini 2K cu relief și rugozitate.
+2287|Ceruri esențiale
+2288|24 de ceruri fotografiate: dimineață, plină zi, apus, nori, noapte. Luminează scena și așază soarele.
+2289|Exterioare: oraș și natură
+2290|200 de locuri fotografiate la 360°: străzi, păduri, plaje, munți, câmpuri.
+2291|Ceruri pure în 4K
+2292|Doar cerul, fără sol și clădiri, în 4K. De pus în spatele propriilor decoruri.
+2293|Interioare și studiouri foto
+2294|Ateliere, săli, depozite și studiouri. Pentru a lumina o cameră sau a prezenta un obiect.
+2295|Modele esențiale
+2296|60 de obiecte realiste dintre cele mai folosite: mobilă, plante, stânci, unelte. Ușor de descărcat.
+2297|Mobilier și decorațiuni
+2298|Fotolii, mese, lămpi, veselă, rame, electrocasnice. Texturi 2K.
+2299|Industrie, unelte și oraș
+2300|Butoaie, lăzi, mașini, unelte, bariere, părți de clădiri. Texturi 2K.
+2301|Natură fotorealistă
+2302|Stânci și faleze scanate, copaci, tufișuri, flori, cioturi și lemn uscat.
+2303|Proiecte realiste
+2304|Scene complete de deschis și de modificat, la persoana întâi.
+2305|O trecere între faleze scanate, în soarele de după-amiază târzie. Stânci, plante suculente și arbori-tolbă.
+2306|Alee
+2307|O alee din cărămidă la sfârșitul zilei: mașină acoperită, butoaie, aparate de aer condiționat, scară de incendiu.
+2308|Sufragerie
+2309|O cameră de zi cu parchet, canapea, plante și soare prin fereastra mare.
+2310|, jos:

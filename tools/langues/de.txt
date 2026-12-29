@@ -2211,3 +2211,101 @@
 2210|nicht verfügbar
 2211|MB
 2212|Hallo, Reisender. Du hast noch {0} Münzen und ich könnte Hilfe gebrauchen.
+2213|Liste
+2214|Vorlage suchen
+2215|Installationen
+2216|Neuigkeiten
+2217|Einstellungen
+2218|Favoriten
+2219|Nach Updates suchen
+2220|Die Engine entdecken
+2221|Mit einem echten Spiel lernen
+2222|Die Grundlagen
+2223|Die Sprache des Editors und dieses Bildschirms.
+2224|Projektordner
+2225|MaxyEngine-Daten
+2226|Ordner der Engine
+2227|Editor-Version:
+2228|Projektname
+2229|3D in hoher Qualität
+2230|Himmel, Wasser, Spiegelungen, Licht und Bildeffekte sind schon für ein realistisches Bild eingestellt. Für einen Computer mit guter Grafikkarte.
+2231|Dritte Person
+2232|Eine animierte Figur, die über dem Meer von Block zu Block geht, rennt und springt, und 5 Münzen zum Einsammeln.
+2233|Umsehen mit der Maus, Bewegung, Sprung und Pistole auf einem Testgelände mit 6 Zielscheiben.
+2234|Kartrennen
+2235|Eine komplette Strecke, drei Gegner, Zeitmessung und drei Runden. Das Auto hat eine echte Federung.
+2236|2D-Verlies
+2237|Ansicht von oben: Wände aus Kacheln, Fackeln mit echten Schatten, Truhen zum Finden und ein Geist, der dir folgt.
+2238|Eine realistische, 1,2 km große Insel zum Überfliegen: verschneiter Berg, Wälder, Seen, Fluss und Wasserfall, Strände, Ozean.
+2239|Jump-and-Run
+2240|Ein Held, der auf einer Kachelkarte rennt und springt, 5 Münzen, Stacheln und eine Flagge.
+2241|Alle Vorlagen
+2242|Grundlage
+2243|Beispiele
+2244|Lernen
+2245|Noch keine Projekte
+2246|Erstelle dein erstes Spiel aus einer Vorlage oder öffne ein vorhandenes Projekt.
+2247|Kein Projekt passt zu dieser Suche.
+2248|Favorit
+2249|Weitere Aktionen
+2250|Geändert
+2251|Aus Favoriten entfernen
+2252|Zu Favoriten hinzufügen
+2253|Projekt dupliziert.
+2254|Aus der Liste entfernen
+2255|In den Papierkorb verschieben
+2256|Der ganze Projektordner kommt in den Papierkorb des Computers. Von dort kannst du ihn noch wiederherstellen.
+2257|Clang-Compiler
+2258|.NET und der Compiler von Microsoft
+2259|Suche…
+2260|Version {0} ist verfügbar
+2261|Aktuell
+2262|Installiert
+2263|Enthalten
+2264|Skriptsprachen
+2265|Ein Spiel exportieren für
+2266|Scratch-Blöcke, als Text geschrieben
+2267|Die Sprache des Webs, mit Code-Vervollständigung
+2268|Die Sprache der Schulen und der Wissenschaft
+2269|Ähnlich wie Rust, Fehler werden vor dem Start gefunden
+2270|Xcode-Projekt
+2271|Prüfung nicht möglich: keine Verbindung.
+2272|Keine Vorlage passt zu dieser Suche.
+2273|Download {0} %
+2274|Vorlage herunterladen
+2275|Dieses Projekt ist geöffnet: Schließe es zuerst.
+2276|GB
+2277|Wichtige Materialien
+2278|Die 80 meistgenutzten Oberflächen: Ziegel, Holz, Beton, Gras, Metall. Das Paket für den Anfang, schnell heruntergeladen.
+2279|Wände, Ziegel und Beton
+2280|Fassaden, Putz, roher oder gestrichener Beton, Dächer. 2K-Bilder mit Relief und Rauheit.
+2281|Holz, Parkett und Rinde
+2282|Bretter, Parkett, Sperrholz, Baumrinde. 2K-Bilder mit Relief und Rauheit.
+2283|Stoffe, Leder, Metall und Fliesen
+2284|Für Innenräume, Kleidung und Maschinen. 2K-Bilder mit Relief, Rauheit und Metall.
+2285|Böden, Felsen und Straßen
+2286|Erde, Gras, Sand, Schnee, Klippen, Pflaster und Asphalt. 2K-Bilder mit Relief und Rauheit.
+2287|Wichtige Himmel
+2288|24 fotografierte Himmel: Morgen, Tageslicht, Sonnenuntergang, Wolken, Nacht. Sie beleuchten die Szene und setzen die Sonne.
+2289|Außen: Stadt und Natur
+2290|200 Orte in 360° fotografiert: Straßen, Wälder, Strände, Berge, Felder.
+2291|Reine Himmel in 4K
+2292|Nur der Himmel, ohne Boden und Gebäude, in 4K. Für den Hintergrund deiner eigenen Kulissen.
+2293|Innenräume und Fotostudios
+2294|Werkstätten, Säle, Lagerhallen und Studios. Um einen Raum zu beleuchten oder ein Objekt zu zeigen.
+2295|Wichtige Modelle
+2296|60 der meistgenutzten realistischen Objekte: Möbel, Pflanzen, Felsen, Werkzeuge. Schnell heruntergeladen.
+2297|Möbel und Dekoration
+2298|Sessel, Tische, Lampen, Geschirr, Rahmen, Haushaltsgeräte. 2K-Texturen.
+2299|Industrie, Werkzeuge und Stadt
+2300|Fässer, Kisten, Maschinen, Werkzeuge, Absperrungen, Gebäudeteile. 2K-Texturen.
+2301|Fotorealistische Natur
+2302|Gescannte Felsen und Klippen, Bäume, Büsche, Blumen, Baumstümpfe und Totholz.
+2303|Realistische Projekte
+2304|Komplette Szenen zum Öffnen und Verändern, in der Ich-Perspektive.
+2305|Ein Durchgang zwischen gescannten Klippen in der späten Nachmittagssonne. Felsen, Sukkulenten und Köcherbäume.
+2306|Gasse
+2307|Eine Backsteingasse am Ende des Tages: abgedecktes Auto, Fässer, Klimageräte, Feuertreppe.
+2308|Wohnzimmer
+2309|Ein Wohnzimmer mit Parkett, Sofa, Pflanzen und Sonne durch die große Fensterfront.
+2310|, unten:

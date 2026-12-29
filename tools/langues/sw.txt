@@ -2211,3 +2211,101 @@
 2210|haipatikani
 2211|MB
 2212|Habari msafiri. Umebakiwa na sarafu {0} nami nahitaji msaada.
+2213|Orodha
+2214|Tafuta kiolezo
+2215|Usakinishaji
+2216|Mapya
+2217|Mipangilio
+2218|Vipendwa
+2219|Tafuta sasisho
+2220|Ifahamu injini
+2221|Jifunze kwa mchezo halisi
+2222|Misingi
+2223|Lugha ya kihariri na ya skrini hii.
+2224|Folda ya miradi
+2225|Data za MaxyEngine
+2226|Folda ya injini
+2227|Toleo la kihariri:
+2228|Jina la mradi
+2229|3D ya ubora wa juu
+2230|Anga, maji, miakisi, mwanga na athari za picha tayari zimewekwa kwa mwonekano halisi. Kwa kompyuta yenye kadi nzuri ya picha.
+2231|Mtazamo wa nafsi ya tatu
+2232|Mhusika anayetembea, kukimbia na kuruka kutoka kizuizi hadi kizuizi juu ya bahari, na sarafu 5 za kukusanya.
+2233|Kutazama kwa kipanya, mwendo, kuruka na bastola katika uwanja wa majaribio wenye shabaha 6.
+2234|Mbio za kart
+2235|Njia kamili, wapinzani watatu, saa ya kupima na mizunguko mitatu. Gari lina springi halisi.
+2236|Gereza la 2D
+2237|Mtazamo wa juu: kuta za vigae, mienge yenye vivuli halisi, masanduku ya kutafuta na mzimu unaokufuata.
+2238|Kisiwa halisi cha km 1.2 cha kuruka juu yake: mlima wa theluji, misitu, maziwa, mto na maporomoko, fukwe, bahari.
+2239|Mchezo wa majukwaa
+2240|Shujaa anayekimbia na kuruka kwenye ramani ya vigae, sarafu 5, miiba na bendera.
+2241|Violezo vyote
+2242|Msingi
+2243|Mifano
+2244|Kujifunza
+2245|Bado hakuna mradi
+2246|Tengeneza mchezo wako wa kwanza kwa kiolezo, au fungua mradi uliopo.
+2247|Hakuna mradi unaolingana na utafutaji huu.
+2248|Kipendwa
+2249|Vitendo zaidi
+2250|Imebadilishwa
+2251|Ondoa kwenye vipendwa
+2252|Ongeza kwenye vipendwa
+2253|Mradi umenakiliwa.
+2254|Ondoa kwenye orodha
+2255|Hamishia kwenye pipa la taka
+2256|Folda yote ya mradi inaenda kwenye pipa la taka la kompyuta. Bado unaweza kuirejesha kutoka huko.
+2257|Kikusanyaji cha Clang
+2258|.NET na kikusanyaji cha Microsoft
+2259|Inatafuta…
+2260|Toleo {0} linapatikana
+2261|Ni la kisasa
+2262|Imesakinishwa
+2263|Imejumuishwa
+2264|Lugha za skripti
+2265|Hamisha mchezo kwenda
+2266|Vizuizi vya Scratch, vilivyoandikwa kama maandishi
+2267|Lugha ya wavuti, yenye ukamilishaji wa msimbo
+2268|Lugha ya shule na sayansi
+2269|Inafanana na Rust, makosa hupatikana kabla ya kuanza
+2270|Mradi wa Xcode
+2271|Haiwezekani kukagua: hakuna muunganisho.
+2272|Hakuna kiolezo kinacholingana na utafutaji huu.
+2273|Inapakua {0} %
+2274|Pakua kiolezo
+2275|Mradi huu umefunguliwa: ufunge kwanza.
+2276|GB
+2277|Nyenzo muhimu
+2278|Nyuso 80 zinazotumika zaidi: tofali, mbao, zege, nyasi, chuma. Pakiti ya kuchukua kwanza, nyepesi kupakua.
+2279|Kuta, matofali na zege
+2280|Kuta za nje, plasta, zege tupu au iliyopakwa rangi, paa. Picha za 2K zenye mwinuko na ukwaru.
+2281|Mbao, sakafu na magome
+2282|Mbao, sakafu za mbao, plywood, magome ya miti. Picha za 2K zenye mwinuko na ukwaru.
+2283|Vitambaa, ngozi, chuma na vigae
+2284|Kwa ndani ya nyumba, nguo na mashine. Picha za 2K zenye mwinuko, ukwaru na chuma.
+2285|Ardhi, miamba na barabara
+2286|Udongo, nyasi, mchanga, theluji, majabali, mawe ya njia na lami. Picha za 2K zenye mwinuko na ukwaru.
+2287|Anga muhimu
+2288|Anga 24 zilizopigwa picha: asubuhi, mchana, machweo, mawingu, usiku. Zinaangaza mandhari na kuweka jua.
+2289|Nje: mji na asili
+2290|Maeneo 200 yaliyopigwa picha kwa 360°: mitaa, misitu, fukwe, milima, mashamba.
+2291|Anga safi za 4K
+2292|Anga pekee, bila ardhi wala majengo, katika 4K. Ya kuweka nyuma ya mandhari yako.
+2293|Ndani na studio za picha
+2294|Karakana, kumbi, maghala na studio. Kuangaza chumba au kuonyesha kitu.
+2295|Modeli muhimu
+2296|Vitu halisi 60 kati ya vinavyotumika zaidi: samani, mimea, miamba, zana. Nyepesi kupakua.
+2297|Samani na mapambo
+2298|Viti, meza, taa, vyombo, fremu, vifaa vya nyumbani. Tekscha za 2K.
+2299|Viwanda, zana na mji
+2300|Mapipa, makreti, mashine, zana, vizuizi, sehemu za majengo. Tekscha za 2K.
+2301|Asili kama ya picha
+2302|Miamba na majabali yaliyoskanwa, miti, vichaka, maua, visiki na mbao kavu.
+2303|Miradi halisi
+2304|Mandhari kamili za kufungua na kubadilisha, kwa mtazamo wa nafsi ya kwanza.
+2305|Njia kati ya majabali yaliyoskanwa, kwenye jua la alasiri. Miamba, mimea yenye maji na miti ya podo.
+2306|Kichochoro
+2307|Kichochoro cha matofali mwisho wa siku: gari lililofunikwa, mapipa, viyoyozi, ngazi ya dharura.
+2308|Sebule
+2309|Sebule yenye sakafu ya mbao, sofa, mimea na jua kupitia dirisha kubwa.
+2310|, chini:

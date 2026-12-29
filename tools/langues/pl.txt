@@ -2211,3 +2211,101 @@
 2210|niedostępne
 2211|MB
 2212|Witaj, wędrowcze. Zostało ci monet: {0}, a mnie przyda się pomoc.
+2213|Lista
+2214|Szukaj szablonu
+2215|Instalacje
+2216|Nowości
+2217|Ustawienia
+2218|Ulubione
+2219|Sprawdź aktualizacje
+2220|Poznaj silnik
+2221|Ucz się na prawdziwej grze
+2222|Podstawy
+2223|Język edytora i tego ekranu.
+2224|Folder projektów
+2225|Dane MaxyEngine
+2226|Folder silnika
+2227|Wersja edytora:
+2228|Nazwa projektu
+2229|3D wysokiej jakości
+2230|Niebo, woda, odbicia, światło i efekty obrazu już ustawione na realistyczny wygląd. Dla komputera z dobrą kartą graficzną.
+2231|Trzecia osoba
+2232|Animowana postać, która chodzi, biega i skacze z bloku na blok nad morzem, oraz 5 monet do zebrania.
+2233|Rozglądanie się myszą, ruch, skok i pistolet na poligonie z 6 celami.
+2234|Wyścig kartów
+2235|Pełny tor, trzech przeciwników, stoper i trzy okrążenia. Samochód ma prawdziwe zawieszenie.
+2236|Loch 2D
+2237|Widok z góry: ściany z kafelków, pochodnie rzucające prawdziwe cienie, skrzynie do znalezienia i duch, który za tobą podąża.
+2238|Realistyczna wyspa o wielkości 1,2 km do przelotu: ośnieżona góra, lasy, jeziora, rzeka i wodospad, plaże, ocean.
+2239|Gra platformowa
+2240|Bohater, który biega i skacze po mapie z kafelków, 5 monet, kolce i flaga.
+2241|Wszystkie szablony
+2242|Podstawowe
+2243|Przykłady
+2244|Nauka
+2245|Nie ma jeszcze projektów
+2246|Stwórz pierwszą grę z szablonu albo otwórz istniejący projekt.
+2247|Żaden projekt nie pasuje do tego wyszukiwania.
+2248|Ulubiony
+2249|Więcej działań
+2250|Zmieniono
+2251|Usuń z ulubionych
+2252|Dodaj do ulubionych
+2253|Projekt zduplikowany.
+2254|Usuń z listy
+2255|Przenieś do kosza
+2256|Cały folder projektu trafi do kosza na komputerze. Nadal możesz go stamtąd odzyskać.
+2257|Kompilator Clang
+2258|.NET i kompilator Microsoftu
+2259|Szukanie…
+2260|Dostępna jest wersja {0}
+2261|Aktualne
+2262|Zainstalowano
+2263|W zestawie
+2264|Języki skryptowe
+2265|Eksportuj grę na
+2266|Bloki Scratcha zapisane jako tekst
+2267|Język internetu, z podpowiadaniem kodu
+2268|Język szkół i nauki
+2269|Podobny do Rusta, błędy znajdowane przed uruchomieniem
+2270|Projekt Xcode
+2271|Nie można sprawdzić: brak połączenia.
+2272|Żaden szablon nie pasuje do tego wyszukiwania.
+2273|Pobieranie {0} %
+2274|Pobierz szablon
+2275|Ten projekt jest otwarty: najpierw go zamknij.
+2276|GB
+2277|Podstawowe materiały
+2278|80 najczęściej używanych powierzchni: cegła, drewno, beton, trawa, metal. Pakiet na początek, szybki do pobrania.
+2279|Ściany, cegły i beton
+2280|Fasady, tynki, beton surowy lub malowany, dachy. Obrazy 2K z wypukłością i chropowatością.
+2281|Drewno, parkiety i kora
+2282|Deski, parkiety, sklejka, kora drzew. Obrazy 2K z wypukłością i chropowatością.
+2283|Tkaniny, skóra, metal i płytki
+2284|Do wnętrz, ubrań i maszyn. Obrazy 2K z wypukłością, chropowatością i metalicznością.
+2285|Grunty, skały i drogi
+2286|Ziemia, trawa, piasek, śnieg, klify, bruk i asfalt. Obrazy 2K z wypukłością i chropowatością.
+2287|Podstawowe nieba
+2288|24 sfotografowane nieba: poranek, dzień, zachód słońca, chmury, noc. Oświetlają scenę i ustawiają słońce.
+2289|Plener: miasto i przyroda
+2290|200 miejsc sfotografowanych w 360°: ulice, lasy, plaże, góry, pola.
+2291|Czyste nieba w 4K
+2292|Samo niebo, bez ziemi i budynków, w 4K. Do umieszczenia za własną scenerią.
+2293|Wnętrza i studia fotograficzne
+2294|Warsztaty, sale, magazyny i studia. Do oświetlenia pokoju lub pokazania przedmiotu.
+2295|Podstawowe modele
+2296|60 najczęściej używanych realistycznych obiektów: meble, rośliny, skały, narzędzia. Szybkie do pobrania.
+2297|Meble i dekoracje
+2298|Fotele, stoły, lampy, naczynia, ramy, sprzęt AGD. Tekstury 2K.
+2299|Przemysł, narzędzia i miasto
+2300|Beczki, skrzynie, maszyny, narzędzia, barierki, części budynków. Tekstury 2K.
+2301|Fotorealistyczna przyroda
+2302|Zeskanowane skały i klify, drzewa, krzewy, kwiaty, pnie i martwe drewno.
+2303|Realistyczne projekty
+2304|Kompletne sceny do otwarcia i zmiany, w widoku pierwszoosobowym.
+2305|Przejście między zeskanowanymi klifami w późnym popołudniowym słońcu. Skały, sukulenty i drzewa kołczanowe.
+2306|Zaułek
+2307|Ceglany zaułek pod koniec dnia: przykryty samochód, beczki, klimatyzatory, schody przeciwpożarowe.
+2308|Salon
+2309|Pokój dzienny z parkietem, kanapą, roślinami i słońcem wpadającym przez duże okno.
+2310|, na dole:
