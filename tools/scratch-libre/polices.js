@@ -1,0 +1,4 @@
+// Remplace l'entrée de @turbowarp/scratch-render-fonts : les polices sont déjà dans le fichier, donc prêtes tout de suite, sans attendre un chargement.
+const sources = { 'Sans Serif': require('@turbowarp/scratch-render-fonts/src/NotoSans-Medium.woff2'), Serif: require('@turbowarp/scratch-render-fonts/src/SourceSerifPro-Regular.woff2'), Handwriting: require('@turbowarp/scratch-render-fonts/src/handlee-regular.woff2'), Marker: require('@turbowarp/scratch-render-fonts/src/Knewave.woff2'), Curly: require('@turbowarp/scratch-render-fonts/src/Griffy-Regular.woff2'), Pixel: require('@turbowarp/scratch-render-fonts/src/Grand9K-Pixel.woff2'), Scratch: require('@turbowarp/scratch-render-fonts/src/ScratchSavers_b2.woff2') };
+const FONTS = {}; for (const [nom, s] of Object.entries(sources)) FONTS[nom] = `@font-face{font-family:"${nom}";src:url("${s.default || s}");}`;
+module.exports = () => FONTS;
