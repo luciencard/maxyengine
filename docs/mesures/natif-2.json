@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-29T20:00:46.203Z",
+ "processeur": "Intel(R) Core(TM) i7-14650HX",
+ "systeme": "10.0.26300",
+ "images": 300,
+ "essais": 1,
+ "scenes": {
+  "foule-2000": {
+   "natif": [
+    {
+     "moteur": "MaxyEngine natif",
+     "scene": "foule-2000",
+     "fps": 1732.4,
+     "low1": 751,
+     "ms": 0.5772,
+     "processeur": 0.1247,
+     "carte": 0.1842,
+     "attente": 0.1972,
+     "dessins": 2,
+     "triangles": 42240,
+     "fils": 8,
+     "taille": "1920x1080",
+     "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU"
+    }
+   ],
+   "godot": [
+    {
+     "carte": 0.323,
+     "dessins": 7,
+     "fps": 928.9,
+     "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+     "low1": 694.9,
+     "moteur": "Godot 4.8-stable (official)",
+     "ms": 1.0765,
+     "pilote": "vulkan",
+     "processeur": 0.899,
+     "scene": "foule-2000",
+     "taille": "(1920.0, 1080.0)",
+     "triangles": 37716
+    }
+   ],
+   "actuel": [
+    {
+     "moteur": "MaxyEngine 4.1.0 (WebGL 2)",
+     "scene": "foule-2000",
+     "fps": 226.41184573002784,
+     "low1": 165.74585635359617,
+     "ms": 4.416730038022808,
+     "processeur": 2.8999999994412065,
+     "carte": 0.28832,
+     "dessins": 3,
+     "triangles": 48984,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+   ]
+  },
+  "cubes-20000": {
+   "actuel": [
+    {
+     "moteur": "MaxyEngine 4.1.0 (WebGL 2)",
+     "scene": "cubes-20000",
+     "fps": 62.01660064138843,
+     "low1": 28.735632183908148,
+     "ms": 16.124714828897336,
+     "processeur": 15.399999999906868,
+     "carte": 1.645536,
+     "dessins": 2,
+     "triangles": 240972,
+     "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D18) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+   ]
+  }
+ }
+}
