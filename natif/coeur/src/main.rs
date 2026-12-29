@@ -1,0 +1,68 @@
+//! Programme d'essai et de mesure du moteur natif.
+//!   maxy-natif cubes-2000            les mêmes cubes que `npm run banc -- Cubes-2000-0`
+//!   maxy-natif foule-2000            pareil, et chaque cube tourne
+//!   maxy-natif spheres-1000          1000 sphères de 20 000 triangles
+//! Options : --images=600 --chauffe=90 --fils=N --taille=1920x1080 --capture=fichier.bmp --synchro --validation --regarder (sans fin, Échap pour sortir)
+use maxy_coeur::{equipe::Equipe, formes, maths::*, pont::*, scene::*};
+use std::ffi::{c_char, CStr, CString};
+use std::time::Instant;
+
+#[repr(C)] struct Rendu { _prive: [u8; 0] }
+#[link(name = "maxy_rendu")]
+extern "C" {
+    fn mxr_version() -> u32;
+    fn mxr_creer(c: *const Config) -> *mut Rendu;
+    fn mxr_detruire(r: *mut Rendu);
+    fn mxr_erreur() -> *const c_char;
+    fn mxr_carte(r: *const Rendu) -> *const c_char;
+    fn mxr_maillage(r: *mut Rendu, s: *const Sommet, ns: u32, i: *const u32, ni: u32) -> i32;
+    fn mxr_commencer(r: *mut Rendu, t: *mut Tampons) -> i32;
+    fn mxr_finir(r: *mut Rendu, v: *const Vue, l: *const Lot, n: u32) -> i32;
+    fn mxr_stats(r: *const Rendu, s: *mut Stats);
+    fn mxr_capture(r: *mut Rendu, f: *const c_char) -> i32;
+}
+fn erreur() -> ! { eprintln!("Erreur du rendu : {}", unsafe { CStr::from_ptr(mxr_erreur()) }.to_string_lossy()); std::process::exit(1) }
+fn lineaire(hex: u32) -> V3 { [16, 8, 0].map(|d| { let c = (hex >> d & 255) as f32 / 255.0; if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) } }) }
+fn mediane(v: &[f64]) -> f64 { let mut s = v.to_vec(); s.sort_by(f64::total_cmp); if s.is_empty() { 0.0 } else { s[s.len() / 2] } }
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let opt = |n: &str| args.iter().find_map(|a| a.strip_prefix(&format!("--{n}=")).map(str::to_string)); let oui = |n: &str| args.iter().any(|a| a == &format!("--{n}")); let nombre = |n: &str, d: usize| opt(n).and_then(|v| v.parse().ok()).unwrap_or(d);
+    let nom = args.iter().find(|a| !a.starts_with("--")).cloned().unwrap_or("cubes-2000".into()); let (genre, n) = nom.split_once('-').and_then(|(g, n)| Some((g.to_string(), n.parse::<usize>().ok()?))).unwrap_or_else(|| { eprintln!("Scène inconnue : {nom}"); std::process::exit(2) });
+    let (images, chauffe) = (nombre("images", 600), nombre("chauffe", 90)); let fils = nombre("fils", std::thread::available_parallelism().map_or(4, |x| x.get()).min(8));
+    let taille = opt("taille").unwrap_or("1920x1080".into()); let (l, h) = taille.split_once('x').and_then(|(a, b)| Some((a.parse().ok()?, b.parse().ok()?))).unwrap_or((1920u32, 1080u32));
+
+    let mut eq = Equipe::new(fils); let mut sc = Scene::new(); let total = n + 1; const OMBRE: u32 = 2048;
+    if unsafe { mxr_version() } != VERSION { eprintln!("maxy_rendu.dll n'a pas la bonne version"); std::process::exit(1) }
+    let conf = Config { largeur: l, hauteur: h, max_objets: total as u32, max_visibles: 2 * total as u32, ombre_taille: OMBRE, synchro: oui("synchro") as u32, validation: oui("validation") as u32, reserve: 0 };
+    let r = unsafe { mxr_creer(&conf) }; if r.is_null() { erreur() }
+    let mut maille = |f: &formes::Forme| { let a = sc.forme(&f.sommets); let b = unsafe { mxr_maillage(r, f.sommets.as_ptr(), f.sommets.len() as u32, f.indices.as_ptr(), f.indices.len() as u32) }; if b != a as i32 { erreur() } a };
+    let cube = maille(&formes::cube()); let boule = if genre == "spheres" { maille(&formes::sphere(100, 101)) } else { cube };
+    let brun = Matiere { couleur: lineaire(0xb08060), rugosite: 0.8, metal: 0.0 }; let droit = [0.0, 0.0, 0.0, 1.0];
+    sc.ajoute(RACINE, [0.0, -0.5, 0.0], droit, [120.0, 1.0, 120.0], cube, brun); let cote = (n as f64).sqrt().ceil() as usize;
+    for i in 0..n { sc.ajoute(RACINE, [((i % cote) as f32 - cote as f32 / 2.0) * 2.2, 0.5, ((i / cote) as f32 - cote as f32 / 2.0) * 2.2], droit, [1.0; 3], boule, brun); }
+
+    let base = Camera { position: [0.0, 18.0, 46.0], rotation: quaternion([-20.0, 0.0, 0.0]), fov: 60.0, aspect: l as f32 / h as f32, pres: 0.1, loin: 1000.0 }; let soleil = normalise([-0.6, -1.0, -0.4]);
+    let (mut lots, mut t_image, mut t_coeur, mut t_gpu, mut t_attente) = (vec![], vec![], vec![], vec![], vec![]); let mut stats = Stats::default(); let sans_fin = oui("regarder"); let mut dernier = Instant::now(); let mut image = 0usize;
+    loop {
+        if !sans_fin && image >= images + chauffe { break; }
+        let mut t = Tampons { instances: std::ptr::null_mut(), visibles: std::ptr::null_mut(), image: 0, fermer: 0 }; if unsafe { mxr_commencer(r, &mut t) } != 0 { erreur() } if t.fermer != 0 { break; }
+        let debut = Instant::now();
+        // Même trajet que P.measure dans renderer/maxy-perf.js
+        let u = image.saturating_sub(chauffe) as f32 / images as f32; let s = (u * std::f32::consts::TAU).sin(); let y = quaternion([0.0, (s * 0.7).to_degrees(), 0.0]); let q = base.rotation;
+        let cam = Camera { position: [base.position[0], base.position[1], base.position[2] - s * 1.2], rotation: [y[3] * q[0] + y[1] * q[2], y[3] * q[1] + y[1] * q[3], y[3] * q[2] - y[1] * q[0], y[3] * q[3] - y[1] * q[1]], ..base };
+        if genre == "foule" { let a = image as f32; sc.tourne_tous(&mut eq, 1, &|i| quaternion([0.0, a + i as f32, 0.0])); }
+        let lum = lumiere(&cam, soleil, 100.0, OMBRE); unsafe { sc.prepare(&mut eq, &cam.plans(), &lum.plans, &t, &mut lots) };
+        let c4 = |c: V3, k: f32| [c[0] * k, c[1] * k, c[2] * k, 0.0];
+        let vue = Vue { vue_projection: cam.matrice(), lumiere_projection: lum.matrice, camera: [cam.position[0], cam.position[1], cam.position[2], 1.0], soleil_direction: [soleil[0], soleil[1], soleil[2], lum.texel], soleil_couleur: c4(lineaire(0xfff6e5), 4.0), ciel_haut: c4(lineaire(0x4a86c8), 1.0), ciel_horizon: c4(lineaire(0xcfe2f0), 0.9), sol_couleur: c4(lineaire(0x6b5a48), 0.6) };
+        let coeur = debut.elapsed().as_secs_f64() * 1e3;
+        if !sans_fin && image + 1 == images + chauffe { if let Some(f) = opt("capture") { let c = CString::new(f).unwrap(); unsafe { mxr_capture(r, c.as_ptr()) }; } }
+        if unsafe { mxr_finir(r, &vue, lots.as_ptr(), lots.len() as u32) } != 0 { erreur() }
+        unsafe { mxr_stats(r, &mut stats) }; let ici = Instant::now(); let dt = (ici - dernier).as_secs_f64() * 1e3; dernier = ici;
+        if image >= chauffe && image + 1 < images + chauffe { t_image.push(dt); t_coeur.push(coeur + stats.commandes_ms); t_gpu.push(stats.gpu_ms); t_attente.push(stats.attente_ms); } image += 1;
+        if sans_fin { t_image.clear(); }
+    }
+    let carte = unsafe { CStr::from_ptr(mxr_carte(r)) }.to_string_lossy().into_owned(); unsafe { mxr_detruire(r) }; if sans_fin { return; }
+    let moyenne = t_image.iter().sum::<f64>() / t_image.len().max(1) as f64; let mut tri = t_image.clone(); tri.sort_by(|a, b| b.total_cmp(a)); let p1 = &tri[..(tri.len() / 100).max(1).min(tri.len())]; let bas = p1.iter().sum::<f64>() / p1.len().max(1) as f64;
+    println!("{{\"moteur\":\"MaxyEngine natif\",\"scene\":\"{nom}\",\"fps\":{:.1},\"low1\":{:.1},\"ms\":{:.4},\"processeur\":{:.4},\"carte\":{:.4},\"attente\":{:.4},\"dessins\":{},\"triangles\":{},\"fils\":{},\"taille\":\"{l}x{h}\",\"gpu\":\"{carte}\"}}", 1e3 / moyenne, 1e3 / bas, moyenne, mediane(&t_coeur), mediane(&t_gpu), mediane(&t_attente), stats.dessins, stats.triangles, eq.taille());
+}
