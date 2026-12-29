@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"스프라이트, 전체 애니메이션 포함",
 "Costume de plus pour « {0} »":"\"{0}\"에 모양 하나 더",
 "Tuiles de « {0} »":"\"{0}\"용 타일",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, 모든 권리 보유. 엔진은 무료이며 게임은 당신의 것입니다: 출시하고 판매할 수 있습니다.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"엔진은 무료이며 게임은 당신의 것입니다: 출시하고 판매할 수 있습니다.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"물, 구름, 하늘, 지형, 나무, 풀, 꽃: MIT 라이선스.",
 "Boîte à musique":"오르골",
 "Luth":"류트",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"하루가 끝날 무렵의 벽돌 골목: 덮개를 씌운 자동차, 드럼통, 에어컨, 비상계단.",
 "Salon":"거실",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"마루, 소파, 식물이 있고 큰 창으로 햇살이 드는 거실.",
-", en bas :":", 아래:"}}
+", en bas :":", 아래:",
+"Aperçu natif (expérimental)…":"네이티브 미리보기(실험적)…",
+"Aperçu natif (expérimental)":"네이티브 미리보기(실험적)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"장면이 Rust와 Vulkan으로 만든 미래의 네이티브 엔진에서 열립니다. 물체, 텍스처, 빛, 하늘이 표시됩니다. 스크립트, 물리, 애니메이션은 아직 작동하지 않습니다.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"클릭 유지: 둘러보기. 화살표: 이동. 스페이스와 Ctrl: 위아래로. Shift: 더 빠르게. Esc: 닫기.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"이 컴퓨터에서는 네이티브 미리보기를 열 수 없습니다."}}

@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"पात्र, अपने पूरे एनिमेशन के साथ",
 "Costume de plus pour « {0} »":"“{0}” के लिए एक और पोशाक",
 "Tuiles de « {0} »":"“{0}” के लिए टाइलें",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, सर्वाधिकार सुरक्षित। इंजन मुफ़्त है और आपके खेल आपके हैं: आप उन्हें प्रकाशित कर सकते हैं और बेच सकते हैं।",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"इंजन मुफ़्त है और आपके खेल आपके हैं: आप उन्हें प्रकाशित कर सकते हैं और बेच सकते हैं।",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"पानी, बादल, आसमान, भूभाग, पेड़, घास और फूल: MIT लाइसेंस।",
 "Boîte à musique":"म्यूज़िक बॉक्स",
 "Luth":"ल्यूट",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"दिन के अंत में ईंटों की गली: ढकी हुई गाड़ी, ड्रम, एयर कंडीशनर, आपातकालीन सीढ़ी।",
 "Salon":"बैठक",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"लकड़ी के फ़र्श, सोफ़े, पौधों और बड़ी खिड़की से आती धूप वाला कमरा।",
-", en bas :":", नीचे:"}}
+", en bas :":", नीचे:",
+"Aperçu natif (expérimental)…":"नेटिव पूर्वावलोकन (प्रायोगिक)…",
+"Aperçu natif (expérimental)":"नेटिव पूर्वावलोकन (प्रायोगिक)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"तुम्हारा दृश्य Rust और Vulkan से बने भविष्य के नेटिव इंजन में खुलता है। वस्तुएँ, टेक्सचर, रोशनी और आकाश दिखते हैं। स्क्रिप्ट, भौतिकी और एनिमेशन अभी काम नहीं करते।",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"क्लिक दबाए रखें: देखें। तीर: चलें। स्पेस और Ctrl: ऊपर और नीचे। Shift: तेज़। Esc: बंद करें।",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"नेटिव पूर्वावलोकन इस कंप्यूटर पर नहीं खुल सकता।"}}

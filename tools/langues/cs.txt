@@ -1751,7 +1751,7 @@
 1750|Sprite s celou animací
 1751|Další kostým pro „{0}“
 1752|Dlaždice pro „{0}“
-1753|© 2026 Haydar, všechna práva vyhrazena. Engine je zdarma a tvé hry patří tobě: můžeš je vydávat a prodávat.
+1753|Engine je zdarma a tvé hry patří tobě: můžeš je vydávat a prodávat.
 1754|Voda, mraky, obloha, terény, stromy, tráva a květiny: licence MIT.
 1755|Hrací skříňka
 1756|Loutna
@@ -2309,3 +2309,8 @@
 2308|Obývací pokoj
 2309|Obývací pokoj s parketami, pohovkou, rostlinami a sluncem z velkého okna.
 2310|, dole:
+2311|Nativní náhled (experimentální)…
+2312|Nativní náhled (experimentální)
+2313|Tvoje scéna se otevře v budoucím nativním enginu v Rustu a Vulkanu. Zobrazí se objekty, textury, světlo a obloha. Skripty, fyzika a animace zatím nefungují.
+2314|Podržené tlačítko myši: rozhlížení. Šipky: pohyb. Mezerník a Ctrl: nahoru a dolů. Shift: rychleji. Esc: zavřít.
+2315|Nativní náhled nelze na tomto počítači otevřít.

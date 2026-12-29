@@ -1751,7 +1751,7 @@
 1750|Personaj, cu toată animația sa
 1751|Încă un costum pentru „{0}”
 1752|Dale pentru „{0}”
-1753|© 2026 Haydar, toate drepturile rezervate. Motorul este gratuit, iar jocurile tale îți aparțin: le poți publica și vinde.
+1753|Motorul este gratuit, iar jocurile tale îți aparțin: le poți publica și vinde.
 1754|Apă, nori, cer, terenuri, copaci, iarbă și flori: licență MIT.
 1755|Cutie muzicală
 1756|Lăută
@@ -2309,3 +2309,8 @@
 2308|Sufragerie
 2309|O cameră de zi cu parchet, canapea, plante și soare prin fereastra mare.
 2310|, jos:
+2311|Previzualizare nativă (experimentală)…
+2312|Previzualizare nativă (experimentală)
+2313|Scena ta se deschide în viitorul motor nativ, în Rust și Vulkan. Obiectele, texturile, lumina și cerul sunt afișate. Scripturile, fizica și animațiile nu funcționează încă.
+2314|Clic menținut: privește. Săgeți: avansează. Spațiu și Ctrl: urcă și coboară. Shift: mai repede. Esc: închide.
+2315|Previzualizarea nativă nu se poate deschide pe acest calculator.

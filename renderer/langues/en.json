@@ -1720,7 +1720,7 @@
 "Lutin, avec toute son animation":"Sprite, with its whole animation",
 "Costume de plus pour « {0} »":"One more costume for “{0}”",
 "Tuiles de « {0} »":"Tiles for “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, all rights reserved. The engine is free and your games are yours: you can publish and sell them.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"The engine is free and your games are yours: you can publish and sell them.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Water, clouds, sky, terrain, trees, grass and flowers: MIT License.",
 "Érable":"Maple",
 "Cerisier":"Cherry tree",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"A brick alley at the end of the day: covered car, barrels, air conditioners, fire escape.",
 "Salon":"Living room",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"A living room with a wooden floor, a sofa, plants and sunlight through the bay window.",
-", en bas :":", at the bottom:"}}
+", en bas :":", at the bottom:",
+"Aperçu natif (expérimental)…":"Native preview (experimental)…",
+"Aperçu natif (expérimental)":"Native preview (experimental)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Your scene opens in the future native engine, built with Rust and Vulkan. Objects, textures, light and sky are shown. Scripts, physics and animations do not work yet.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Hold click: look around. Arrows: move. Space and Ctrl: go up and down. Shift: faster. Esc: close.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"The native preview cannot open on this computer."}}

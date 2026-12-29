@@ -1751,7 +1751,7 @@
 1750|Sprite, con tutta la sua animazione
 1751|Un costume in più per “{0}”
 1752|Tessere di “{0}”
-1753|© 2026 Haydar, tutti i diritti riservati. Il motore è gratuito e i tuoi giochi sono tuoi: puoi pubblicarli e venderli.
+1753|Il motore è gratuito e i tuoi giochi sono tuoi: puoi pubblicarli e venderli.
 1754|Acqua, nuvole, cielo, terreni, alberi, erba e fiori: licenza MIT.
 1755|Carillon
 1756|Liuto
@@ -2309,3 +2309,8 @@
 2308|Soggiorno
 2309|Un soggiorno con parquet, divano, piante e sole dalla vetrata.
 2310|, in basso:
+2311|Anteprima nativa (sperimentale)…
+2312|Anteprima nativa (sperimentale)
+2313|La tua scena si apre nel futuro motore nativo, in Rust e Vulkan. Oggetti, texture, luce e cielo vengono mostrati. Script, fisica e animazioni non funzionano ancora.
+2314|Clic tenuto premuto: guardare. Frecce: avanzare. Spazio e Ctrl: salire e scendere. Maiusc: più veloce. Esc: chiudere.
+2315|L'anteprima nativa non può aprirsi su questo computer.

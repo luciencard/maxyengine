@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"شخصیت، با همهٔ پویانمایی‌اش",
 "Costume de plus pour « {0} »":"یک لباس دیگر برای «{0}»",
 "Tuiles de « {0} »":"کاشی‌ها برای «{0}»",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar، همهٔ حقوق محفوظ است. موتور رایگان است و بازی‌هایت مال خودت است: می‌توانی منتشرشان کنی و بفروشی.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"موتور رایگان است و بازی‌هایت مال خودت است: می‌توانی منتشرشان کنی و بفروشی.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"آب، ابر، آسمان، زمین، درخت، چمن و گل: مجوز MIT.",
 "Boîte à musique":"جعبهٔ موسیقی",
 "Luth":"لوت",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"کوچه‌ای آجری در پایان روز: خودروی پوشیده، بشکه، کولر، پلهٔ اضطراری.",
 "Salon":"اتاق نشیمن",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"اتاق نشیمنی با پارکت، کاناپه، گیاه و آفتابی که از پنجرهٔ بزرگ می‌تابد.",
-", en bas :":"، پایین:"}}
+", en bas :":"، پایین:",
+"Aperçu natif (expérimental)…":"پیش‌نمایش بومی (آزمایشی)…",
+"Aperçu natif (expérimental)":"پیش‌نمایش بومی (آزمایشی)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"صحنهٔ تو در موتور بومی آینده با Rust و Vulkan باز می‌شود. اشیا، بافت‌ها، نور و آسمان نمایش داده می‌شوند. اسکریپت‌ها، فیزیک و پویانمایی‌ها هنوز کار نمی‌کنند.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"نگه داشتن کلیک: نگاه کردن. پیکان‌ها: حرکت. فاصله و Ctrl: بالا و پایین. Shift: سریع‌تر. Esc: بستن.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"پیش‌نمایش بومی در این رایانه باز نمی‌شود."}}

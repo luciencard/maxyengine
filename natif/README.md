@@ -1,6 +1,6 @@
 # Moteur natif de MaxyEngine (expérimental)
 
-Un cœur en **Rust** et un rendu en **C++ avec Vulkan 1.3**, à côté du moteur actuel. Rien de ce dossier n'est encore livré dans l'application : `package.json` ne l'inclut pas.
+Un cœur en **Rust** et un rendu en **C++ avec Vulkan 1.3**, à côté du moteur actuel. L'application pour Windows contient un aperçu depuis la 4.2.0 (menu Fenêtre, « Aperçu natif ») : il affiche la scène, sans scripts, physique ni animations. Les jeux exportés n'utilisent pas encore ce moteur.
 
 | Partie | Rôle | Fichiers |
 |---|---|---|
@@ -21,6 +21,7 @@ Aucun objet C++, aucune exception et aucun type Rust ne passe la frontière. La 
 ## Construire et essayer
 
     node natif/construire.mjs --tests
+    node natif/construire.mjs --livrer        copie les deux fichiers embarqués par l'application dans natif/livre
     natif/sortie/maxy-natif.exe foule-20000 --regarder
 
 Il faut Rust (`stable-x86_64-pc-windows-gnullvm`), le SDK Vulkan et [LLVM-MinGW](https://github.com/mstorsjo/llvm-mingw) dans `../outils-natif/llvm-mingw` (ou `MAXY_LLVM`). `--validation` active le contrôle de Vulkan.

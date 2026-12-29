@@ -67,6 +67,7 @@ contextBridge.exposeInMainWorld('studio', {
   reveal: (dir, rel) => ipcRenderer.invoke('shell:reveal', dir, rel),
   showHub: () => ipcRenderer.invoke('hub:show'),
   openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),
+  natif: { present: () => ipcRenderer.invoke('natif:present'), ouvrir: dir => ipcRenderer.invoke('natif:ouvrir', dir) },
   editors: {
     list: () => ipcRenderer.invoke('editors:list'),
     open: (id, dir, rel, line) => ipcRenderer.invoke('editors:open', id, dir, rel, line)

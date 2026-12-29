@@ -1751,7 +1751,7 @@
 1750|Duszek z całą animacją
 1751|Kolejny kostium dla „{0}”
 1752|Kafelki dla „{0}”
-1753|© 2026 Haydar, wszelkie prawa zastrzeżone. Silnik jest darmowy, a twoje gry należą do ciebie: możesz je publikować i sprzedawać.
+1753|Silnik jest darmowy, a twoje gry należą do ciebie: możesz je publikować i sprzedawać.
 1754|Woda, chmury, niebo, tereny, drzewa, trawa i kwiaty: licencja MIT.
 1755|Pozytywka
 1756|Lutnia
@@ -2309,3 +2309,8 @@
 2308|Salon
 2309|Pokój dzienny z parkietem, kanapą, roślinami i słońcem wpadającym przez duże okno.
 2310|, na dole:
+2311|Podgląd natywny (eksperymentalny)…
+2312|Podgląd natywny (eksperymentalny)
+2313|Twoja scena otwiera się w przyszłym silniku natywnym, w Rust i Vulkan. Widać obiekty, tekstury, światło i niebo. Skrypty, fizyka i animacje jeszcze nie działają.
+2314|Przytrzymany przycisk myszy: rozglądanie. Strzałki: ruch. Spacja i Ctrl: w górę i w dół. Shift: szybciej. Esc: zamknij.
+2315|Podglądu natywnego nie można otworzyć na tym komputerze.

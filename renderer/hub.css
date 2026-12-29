@@ -98,3 +98,6 @@
 @media (max-width: 1080px) { .np-body { grid-template-columns: 160px minmax(0, 1fr) 320px; } .hb-panel { padding-inline: 24px; } .hb-tr { grid-template-columns: 34px minmax(180px, 1fr) 84px 100px 74px 40px; } .hb-tr > :nth-child(6) { display: none; } }
 @media (max-height: 690px) { .np-img { aspect-ratio: 21 / 9; } }
 .toast { right: auto; left: 24px; }
+
+@media (max-width: 1100px) { .hb-app .st-row, .st-row { grid-template-columns: 150px minmax(0, 1fr) 62px auto; } }
+#filtre button { white-space: nowrap; }

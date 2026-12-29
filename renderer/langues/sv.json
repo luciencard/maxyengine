@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Sprajt, med hela sin animation",
 "Costume de plus pour « {0} »":"En klädsel till för ”{0}”",
 "Tuiles de « {0} »":"Rutor för ”{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, alla rättigheter förbehållna. Motorn är gratis och dina spel är dina: du får publicera och sälja dem.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Motorn är gratis och dina spel är dina: du får publicera och sälja dem.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Vatten, moln, himmel, terränger, träd, gräs och blommor: MIT-licens.",
 "Boîte à musique":"Speldosa",
 "Luth":"Luta",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"En tegelgränd i slutet av dagen: täckt bil, tunnor, luftkonditionering, brandtrappa.",
 "Salon":"Vardagsrum",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Ett vardagsrum med parkett, soffa, växter och sol genom det stora fönstret.",
-", en bas :":", längst ner:"}}
+", en bas :":", längst ner:",
+"Aperçu natif (expérimental)…":"Inbyggd förhandsvisning (experimentell)…",
+"Aperçu natif (expérimental)":"Inbyggd förhandsvisning (experimentell)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Din scen öppnas i den framtida inbyggda motorn, i Rust och Vulkan. Objekt, texturer, ljus och himmel visas. Skript, fysik och animationer fungerar inte ännu.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Håll ned musknappen: se dig omkring. Pilar: flytta. Mellanslag och Ctrl: upp och ned. Skift: snabbare. Esc: stäng.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Den inbyggda förhandsvisningen kan inte öppnas på den här datorn."}}

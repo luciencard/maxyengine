@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Ator, com toda a sua animação",
 "Costume de plus pour « {0} »":"Mais um traje para “{0}”",
 "Tuiles de « {0} »":"Blocos de “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, todos os direitos reservados. O motor é gratuito e seus jogos são seus: você pode publicá-los e vendê-los.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"O motor é gratuito e seus jogos são seus: você pode publicá-los e vendê-los.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Água, nuvens, céu, terrenos, árvores, grama e flores: licença MIT.",
 "Boîte à musique":"Caixa de música",
 "Luth":"Alaúde",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Um beco de tijolos no fim do dia: carro coberto, barris, aparelhos de ar-condicionado, escada de incêndio.",
 "Salon":"Sala de estar",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Uma sala de estar com piso de madeira, sofá, plantas e sol pela janela grande.",
-", en bas :":", embaixo:"}}
+", en bas :":", embaixo:",
+"Aperçu natif (expérimental)…":"Pré-visualização nativa (experimental)…",
+"Aperçu natif (expérimental)":"Pré-visualização nativa (experimental)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"A tua cena abre no futuro motor nativo, em Rust e Vulkan. Os objetos, as texturas, a luz e o céu aparecem. Os scripts, a física e as animações ainda não funcionam.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Clique mantido: olhar. Setas: avançar. Espaço e Ctrl: subir e descer. Shift: mais rápido. Esc: fechar.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"A pré-visualização nativa não pode abrir neste computador."}}

@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Αντικείμενο 2D, με όλη την κίνησή του",
 "Costume de plus pour « {0} »":"Άλλη μια ενδυμασία για «{0}»",
 "Tuiles de « {0} »":"Πλακίδια για «{0}»",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, με επιφύλαξη παντός δικαιώματος. Η μηχανή είναι δωρεάν και τα παιχνίδια σου είναι δικά σου: μπορείς να τα δημοσιεύσεις και να τα πουλήσεις.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Η μηχανή είναι δωρεάν και τα παιχνίδια σου είναι δικά σου: μπορείς να τα δημοσιεύσεις και να τα πουλήσεις.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Νερό, σύννεφα, ουρανός, εδάφη, δέντρα, γρασίδι και λουλούδια: άδεια MIT.",
 "Boîte à musique":"Μουσικό κουτί",
 "Luth":"Λαούτο",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Ένα σοκάκι από τούβλα στο τέλος της μέρας: σκεπασμένο αυτοκίνητο, βαρέλια, κλιματιστικά, σκάλα κινδύνου.",
 "Salon":"Σαλόνι",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Ένα σαλόνι με παρκέ, καναπέ, φυτά και ήλιο από το μεγάλο παράθυρο.",
-", en bas :":", κάτω:"}}
+", en bas :":", κάτω:",
+"Aperçu natif (expérimental)…":"Εγγενής προεπισκόπηση (πειραματική)…",
+"Aperçu natif (expérimental)":"Εγγενής προεπισκόπηση (πειραματική)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Η σκηνή σου ανοίγει στη μελλοντική εγγενή μηχανή, σε Rust και Vulkan. Εμφανίζονται τα αντικείμενα, οι υφές, το φως και ο ουρανός. Τα σενάρια, η φυσική και οι κινήσεις δεν λειτουργούν ακόμη.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Κράτημα κλικ: κοίταγμα. Βέλη: κίνηση. Κενό και Ctrl: πάνω και κάτω. Shift: πιο γρήγορα. Esc: κλείσιμο.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Η εγγενής προεπισκόπηση δεν μπορεί να ανοίξει σε αυτόν τον υπολογιστή."}}

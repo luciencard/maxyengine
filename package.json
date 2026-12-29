@@ -1,11 +1,11 @@
 {
   "name": "maxyengine",
   "productName": "MaxyEngine",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "description": "MaxyEngine : moteur de jeu 2D et 3D. Scripts MaxyCode, JavaScript, Python, Rattle, C++ et C#, export vers Windows, macOS, Linux, Android et iPhone.",
   "main": "main.js",
   "author": "MaxyEngine",
-  "license": "SEE LICENSE IN LICENSE.txt",
+  "license": "MIT",
   "homepage": "https://maxyengine.web.app",
   "scripts": {
     "start": "electron .",
@@ -48,6 +48,7 @@
       "langue.js",
       "LICENSE.txt",
       "LICENCE-NATURE-MIT.txt",
+      "LICENCES-TIERS.md",
       "kroma.js",
       "kroma2d/**",
       "compilers/**",
@@ -86,6 +87,12 @@
       }
     ],
     "win": {
+      "extraResources": [
+        {
+          "from": "natif/livre",
+          "to": "natif"
+        }
+      ],
       "icon": "build/icon.png",
       "target": [
         {

@@ -1751,7 +1751,7 @@
 1750|Kukla, tüm animasyonuyla
 1751|“{0}” için bir kostüm daha
 1752|“{0}” için karolar
-1753|© 2026 Haydar, tüm hakları saklıdır. Motor ücretsizdir ve oyunların sana aittir: onları yayınlayabilir ve satabilirsin.
+1753|Motor ücretsizdir ve oyunların sana aittir: onları yayınlayabilir ve satabilirsin.
 1754|Su, bulutlar, gökyüzü, araziler, ağaçlar, çimen ve çiçekler: MIT lisansı.
 1755|Müzik kutusu
 1756|Lavta
@@ -2309,3 +2309,8 @@
 2308|Oturma odası
 2309|Parkeli, kanepeli, bitkili ve büyük pencereden güneş alan bir oturma odası.
 2310|, altta:
+2311|Yerel önizleme (deneysel)…
+2312|Yerel önizleme (deneysel)
+2313|Sahnen, Rust ve Vulkan ile yapılan gelecekteki yerel motorda açılır. Nesneler, dokular, ışık ve gökyüzü gösterilir. Betikler, fizik ve animasyonlar henüz çalışmıyor.
+2314|Tıklamayı basılı tut: etrafa bak. Oklar: ilerle. Boşluk ve Ctrl: yüksel ve alçal. Shift: daha hızlı. Esc: kapat.
+2315|Yerel önizleme bu bilgisayarda açılamıyor.

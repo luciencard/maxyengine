@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"スプライト、アニメーションすべてつき",
 "Costume de plus pour « {0} »":"「{0}」にコスチュームをもう 1 つ",
 "Tuiles de « {0} »":"「{0}」のタイル",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar、無断転載を禁じます。エンジンは無料で、作ったゲームはあなたのものです。公開も販売もできます。",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"エンジンは無料で、作ったゲームはあなたのものです。公開も販売もできます。",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"水、雲、空、地形、木、草、花：MIT ライセンス。",
 "Boîte à musique":"オルゴール",
 "Luth":"リュート",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"一日の終わりのれんがの路地: カバーのかかった車、ドラム缶、エアコン、非常階段。",
 "Salon":"リビング",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"フローリング、ソファ、植物、大きな窓から日が差す居間。",
-", en bas :":"、下に："}}
+", en bas :":"、下に：",
+"Aperçu natif (expérimental)…":"ネイティブプレビュー（実験的）…",
+"Aperçu natif (expérimental)":"ネイティブプレビュー（実験的）",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"シーンは Rust と Vulkan で作られた将来のネイティブエンジンで開きます。オブジェクト、テクスチャ、光、空が表示されます。スクリプト、物理、アニメーションはまだ動きません。",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"クリックしたまま：見回す。矢印：移動。スペースと Ctrl：上昇と下降。Shift：速く。Esc：閉じる。",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"このコンピューターではネイティブプレビューを開けません。"}}

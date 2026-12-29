@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Спрайт з усією анімацією",
 "Costume de plus pour « {0} »":"Ще один костюм для «{0}»",
 "Tuiles de « {0} »":"Тайли для «{0}»",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, усі права захищено. Рушій безкоштовний, а твої ігри належать тобі: їх можна публікувати й продавати.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Рушій безкоштовний, а твої ігри належать тобі: їх можна публікувати й продавати.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Вода, хмари, небо, ландшафти, дерева, трава та квіти: ліцензія MIT.",
 "Boîte à musique":"Музична скринька",
 "Luth":"Лютня",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Цегляний провулок наприкінці дня: накрита машина, бочки, кондиціонери, пожежні сходи.",
 "Salon":"Вітальня",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Вітальня з паркетом, диваном, рослинами і сонцем з великого вікна.",
-", en bas :":", внизу:"}}
+", en bas :":", внизу:",
+"Aperçu natif (expérimental)…":"Нативний перегляд (експериментальний)…",
+"Aperçu natif (expérimental)":"Нативний перегляд (експериментальний)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Твоя сцена відкриється в майбутньому нативному рушії на Rust і Vulkan. Показуються об'єкти, текстури, світло та небо. Скрипти, фізика й анімації ще не працюють.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Утримувати кнопку миші: огляд. Стрілки: рух. Пробіл і Ctrl: вгору та вниз. Shift: швидше. Esc: закрити.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Нативний перегляд не може відкритися на цьому комп'ютері."}}

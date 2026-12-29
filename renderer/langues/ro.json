@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Personaj, cu toată animația sa",
 "Costume de plus pour « {0} »":"Încă un costum pentru „{0}”",
 "Tuiles de « {0} »":"Dale pentru „{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, toate drepturile rezervate. Motorul este gratuit, iar jocurile tale îți aparțin: le poți publica și vinde.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Motorul este gratuit, iar jocurile tale îți aparțin: le poți publica și vinde.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Apă, nori, cer, terenuri, copaci, iarbă și flori: licență MIT.",
 "Boîte à musique":"Cutie muzicală",
 "Luth":"Lăută",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"O alee din cărămidă la sfârșitul zilei: mașină acoperită, butoaie, aparate de aer condiționat, scară de incendiu.",
 "Salon":"Sufragerie",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"O cameră de zi cu parchet, canapea, plante și soare prin fereastra mare.",
-", en bas :":", jos:"}}
+", en bas :":", jos:",
+"Aperçu natif (expérimental)…":"Previzualizare nativă (experimentală)…",
+"Aperçu natif (expérimental)":"Previzualizare nativă (experimentală)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Scena ta se deschide în viitorul motor nativ, în Rust și Vulkan. Obiectele, texturile, lumina și cerul sunt afișate. Scripturile, fizica și animațiile nu funcționează încă.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Clic menținut: privește. Săgeți: avansează. Spațiu și Ctrl: urcă și coboară. Shift: mai repede. Esc: închide.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Previzualizarea nativă nu se poate deschide pe acest calculator."}}

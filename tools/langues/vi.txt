@@ -1751,7 +1751,7 @@
 1750|Nhân vật, cùng toàn bộ chuyển động
 1751|Thêm một trang phục cho “{0}”
 1752|Ô gạch cho “{0}”
-1753|© 2026 Haydar, mọi quyền được bảo lưu. Công cụ này miễn phí và trò chơi của bạn thuộc về bạn: bạn có thể phát hành và bán.
+1753|Công cụ này miễn phí và trò chơi của bạn thuộc về bạn: bạn có thể phát hành và bán.
 1754|Nước, mây, trời, địa hình, cây, cỏ và hoa: giấy phép MIT.
 1755|Hộp nhạc
 1756|Đàn luýt
@@ -2309,3 +2309,8 @@
 2308|Phòng khách
 2309|Phòng khách có sàn gỗ, ghế sofa, cây xanh và nắng qua cửa sổ lớn.
 2310|, bên dưới:
+2311|Xem trước gốc (thử nghiệm)…
+2312|Xem trước gốc (thử nghiệm)
+2313|Cảnh của bạn mở trong công cụ gốc tương lai, viết bằng Rust và Vulkan. Vật thể, kết cấu, ánh sáng và bầu trời được hiển thị. Tập lệnh, vật lý và hoạt ảnh chưa hoạt động.
+2314|Giữ chuột: nhìn quanh. Mũi tên: di chuyển. Phím cách và Ctrl: lên và xuống. Shift: nhanh hơn. Esc: đóng.
+2315|Không thể mở bản xem trước gốc trên máy tính này.

@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Nhân vật, cùng toàn bộ chuyển động",
 "Costume de plus pour « {0} »":"Thêm một trang phục cho “{0}”",
 "Tuiles de « {0} »":"Ô gạch cho “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, mọi quyền được bảo lưu. Công cụ này miễn phí và trò chơi của bạn thuộc về bạn: bạn có thể phát hành và bán.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Công cụ này miễn phí và trò chơi của bạn thuộc về bạn: bạn có thể phát hành và bán.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Nước, mây, trời, địa hình, cây, cỏ và hoa: giấy phép MIT.",
 "Boîte à musique":"Hộp nhạc",
 "Luth":"Đàn luýt",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Một con hẻm gạch lúc cuối ngày: xe phủ bạt, thùng phuy, máy lạnh, thang thoát hiểm.",
 "Salon":"Phòng khách",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Phòng khách có sàn gỗ, ghế sofa, cây xanh và nắng qua cửa sổ lớn.",
-", en bas :":", bên dưới:"}}
+", en bas :":", bên dưới:",
+"Aperçu natif (expérimental)…":"Xem trước gốc (thử nghiệm)…",
+"Aperçu natif (expérimental)":"Xem trước gốc (thử nghiệm)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Cảnh của bạn mở trong công cụ gốc tương lai, viết bằng Rust và Vulkan. Vật thể, kết cấu, ánh sáng và bầu trời được hiển thị. Tập lệnh, vật lý và hoạt ảnh chưa hoạt động.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Giữ chuột: nhìn quanh. Mũi tên: di chuyển. Phím cách và Ctrl: lên và xuống. Shift: nhanh hơn. Esc: đóng.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Không thể mở bản xem trước gốc trên máy tính này."}}

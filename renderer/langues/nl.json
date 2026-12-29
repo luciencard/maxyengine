@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Sprite, met zijn hele animatie",
 "Costume de plus pour « {0} »":"Een extra uiterlijk voor “{0}”",
 "Tuiles de « {0} »":"Tegels voor “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, alle rechten voorbehouden. De engine is gratis en je games zijn van jou: je mag ze publiceren en verkopen.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"De engine is gratis en je games zijn van jou: je mag ze publiceren en verkopen.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Water, wolken, lucht, terreinen, bomen, gras en bloemen: MIT-licentie.",
 "Boîte à musique":"Muziekdoos",
 "Luth":"Luit",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Een bakstenen steegje aan het eind van de dag: afgedekte auto, vaten, airco's, brandtrap.",
 "Salon":"Woonkamer",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Een woonkamer met parket, bank, planten en zon door het grote raam.",
-", en bas :":", onderaan:"}}
+", en bas :":", onderaan:",
+"Aperçu natif (expérimental)…":"Native voorbeeld (experimenteel)…",
+"Aperçu natif (expérimental)":"Native voorbeeld (experimenteel)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Je scène opent in de toekomstige native engine, in Rust en Vulkan. Objecten, texturen, licht en lucht worden getoond. Scripts, fysica en animaties werken nog niet.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Klik vasthouden: rondkijken. Pijlen: bewegen. Spatie en Ctrl: omhoog en omlaag. Shift: sneller. Esc: sluiten.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Het native voorbeeld kan niet openen op deze computer."}}

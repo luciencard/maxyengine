@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Спрайт со всей анимацией",
 "Costume de plus pour « {0} »":"Ещё один костюм для «{0}»",
 "Tuiles de « {0} »":"Тайлы для «{0}»",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, все права защищены. Движок бесплатный, а твои игры принадлежат тебе: их можно публиковать и продавать.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Движок бесплатный, а твои игры принадлежат тебе: их можно публиковать и продавать.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Вода, облака, небо, ландшафты, деревья, трава и цветы: лицензия MIT.",
 "Boîte à musique":"Музыкальная шкатулка",
 "Luth":"Лютня",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Кирпичный переулок в конце дня: накрытая машина, бочки, кондиционеры, пожарная лестница.",
 "Salon":"Гостиная",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Гостиная с паркетом, диваном, растениями и солнцем из большого окна.",
-", en bas :":", внизу:"}}
+", en bas :":", внизу:",
+"Aperçu natif (expérimental)…":"Нативный просмотр (экспериментальный)…",
+"Aperçu natif (expérimental)":"Нативный просмотр (экспериментальный)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Твоя сцена откроется в будущем нативном движке на Rust и Vulkan. Показываются объекты, текстуры, свет и небо. Скрипты, физика и анимации пока не работают.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Удерживать кнопку мыши: осмотр. Стрелки: движение. Пробел и Ctrl: вверх и вниз. Shift: быстрее. Esc: закрыть.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Нативный просмотр не может открыться на этом компьютере."}}

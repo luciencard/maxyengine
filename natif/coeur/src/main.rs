@@ -3,11 +3,11 @@
 //!   maxy-natif foule-2000            pareil, et chaque cube tourne
 //!   maxy-natif spheres-1000          1000 sphères de 20 000 triangles
 //!   maxy-natif chemin/du/projet       un projet 3D de MaxyEngine (formes, modèles glTF, images, ciel photo, lumières ; ce qui manque est listé)
-//! Options : --images=600 --chauffe=90 --fils=N --taille=1920x1080 --capture=fichier.bmp --synchro --validation --regarder (sans fin, Échap pour sortir)
+//! Options : --images=600 --chauffe=90 --fils=N --taille=1920x1080 --capture=fichier.bmp --synchro --validation --regarder (sans fin, caméra libre dans un projet, Échap pour sortir)
 //!           --rayons (éclairage par lancer de rayons) --fixe (la caméra ne bouge pas) --cachee (sans fenêtre visible)
 //!           --trajet=N (images pour un tour complet) --arret=N (la caméra s'arrête à cette image du trajet)
 //!           --sans-lampes (ignore les lumières locales du projet)
-use maxy_coeur::{equipe::Equipe, formes, maths::*, pont::*, projet, ressources, scene::*};
+use maxy_coeur::{equipe::Equipe, formes, maths::*, pont::*, projet, ressources, scene::*, vol};
 use std::ffi::{c_char, CStr, CString};
 use std::time::Instant;
 
@@ -69,14 +69,14 @@ fn main() {
         if f.soleil { force *= if clair { 1.6 } else { 0.12 }; if clair { soleil = [-(d[0] * c + d[2] * s), -d[1], d[0] * s - d[2] * c]; } } coul_soleil = mul(if f.soleil && clair { photo.couleur } else { p.soleil.couleur }, force);
         if oui("details") { eprintln!("SOLEIL {{\"direction\":{soleil:?},\"couleur\":{coul_soleil:?}}}"); }
     }
-    let (mut lots, mut t_image, mut t_coeur, mut t_gpu, mut t_attente) = (vec![], vec![], vec![], vec![], vec![]); let mut stats = Stats::default(); let sans_fin = oui("regarder"); let mut dernier = Instant::now(); let mut image = 0usize;
+    let (mut lots, mut t_image, mut t_coeur, mut t_gpu, mut t_attente) = (vec![], vec![], vec![], vec![], vec![]); let mut stats = Stats::default(); let sans_fin = oui("regarder"); let mut dernier = Instant::now(); let mut image = 0usize; let mut vol = if sans_fin && projet.is_some() && !oui("fixe") { Some(vol::Vol::new(&base)) } else { None };
     loop {
         if !sans_fin && image >= images + chauffe { break; }
         let mut t = Tampons { instances: std::ptr::null_mut(), visibles: std::ptr::null_mut(), rayons: std::ptr::null_mut(), lumieres: std::ptr::null_mut(), image: 0, fermer: 0 }; if unsafe { mxr_commencer(r, &mut t) } != 0 { erreur() } if t.fermer != 0 { break; }
         let debut = Instant::now();
         // Même trajet que P.measure dans renderer/maxy-perf.js
         let u = if oui("fixe") { 0.0 } else { image.saturating_sub(chauffe).min(nombre("arret", usize::MAX)) as f32 / nombre("trajet", images) as f32 }; let s = (u * std::f32::consts::TAU).sin(); let y = quaternion([0.0, (s * 0.7).to_degrees(), 0.0]); let q = base.rotation;
-        let cam = Camera { position: [base.position[0], base.position[1], base.position[2] - s * 1.2], rotation: [y[3] * q[0] + y[1] * q[2], y[3] * q[1] + y[1] * q[3], y[3] * q[2] - y[1] * q[0], y[3] * q[3] - y[1] * q[1]], ..base };
+        let cam = Camera { position: [base.position[0], base.position[1], base.position[2] - s * 1.2], rotation: [y[3] * q[0] + y[1] * q[2], y[3] * q[1] + y[1] * q[3], y[3] * q[2] - y[1] * q[0], y[3] * q[3] - y[1] * q[1]], ..base }; let cam = if let Some(v) = &mut vol { v.avance(dernier.elapsed().as_secs_f32()); v.camera(&base) } else { cam };
         if genre == "foule" { let a = image as f32; sc.tourne_tous(&mut eq, 1, &|i| quaternion([0.0, a + i as f32, 0.0])); }
         let lum = lumiere(&cam, soleil, 100.0, OMBRE); unsafe { sc.prepare(&mut eq, &cam.plans(), &lum.plans, &t, &mut lots) };
         let c4 = |c: V3, k: f32| [c[0] * k, c[1] * k, c[2] * k, 0.0];

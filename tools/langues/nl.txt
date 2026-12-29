@@ -1751,7 +1751,7 @@
 1750|Sprite, met zijn hele animatie
 1751|Een extra uiterlijk voor “{0}”
 1752|Tegels voor “{0}”
-1753|© 2026 Haydar, alle rechten voorbehouden. De engine is gratis en je games zijn van jou: je mag ze publiceren en verkopen.
+1753|De engine is gratis en je games zijn van jou: je mag ze publiceren en verkopen.
 1754|Water, wolken, lucht, terreinen, bomen, gras en bloemen: MIT-licentie.
 1755|Muziekdoos
 1756|Luit
@@ -2309,3 +2309,8 @@
 2308|Woonkamer
 2309|Een woonkamer met parket, bank, planten en zon door het grote raam.
 2310|, onderaan:
+2311|Native voorbeeld (experimenteel)…
+2312|Native voorbeeld (experimenteel)
+2313|Je scène opent in de toekomstige native engine, in Rust en Vulkan. Objecten, texturen, licht en lucht worden getoond. Scripts, fysica en animaties werken nog niet.
+2314|Klik vasthouden: rondkijken. Pijlen: bewegen. Spatie en Ctrl: omhoog en omlaag. Shift: sneller. Esc: sluiten.
+2315|Het native voorbeeld kan niet openen op deze computer.

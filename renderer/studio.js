@@ -2698,6 +2698,15 @@ $('#snapBtn').onclick = e => view.setSnapMode(e.currentTarget.classList.toggle('
 $('#gridBtn').onclick = e => view.setGrid(e.currentTarget.classList.toggle('on'));
 $('#focusBtn').onclick = () => view.focus();
 
+// ---------------- Aperçu natif ----------------
+let NATIF = false; if (studio.natif) studio.natif.present().then(x => { NATIF = x; }).catch(() => {});
+async function apercuNatif() {
+  if (!await modal('Aperçu natif (expérimental)', `<p class="in-note" style="font-size:13px">Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.</p><p class="in-note" style="font-size:13px">Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.</p>`, { ok: 'Ouvrir' })) return;
+  await saveAll();
+  const x = await studio.natif.ouvrir(DIR).catch(e => ({ ok: false, erreur: e.message }));
+  if (!x.ok) modal('Aperçu natif (expérimental)', `<p class="in-note" style="font-size:13px">L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.</p><p class="in-note" data-brut>${esc(x.erreur)}</p>`, { cancel: null });
+}
+
 // ---------------- Menus principaux ----------------
 const MENUS = {
   file: () => [
@@ -2761,6 +2770,7 @@ const MENUS = {
     { label: 'Studio son', ic: 'music', key: 'Ctrl+Maj+M', fn: soundStudio },
     { label: 'MCP : assistants, bibliothèques, modèles par IA', ic: 'plug', fn: () => showInsp('mcp') },
     { label: 'Profiler', ic: 'sliders', key: 'F3', fn: toggleProfiler },
+    ...(NATIF && S.type === '3d' ? [{ label: 'Aperçu natif (expérimental)…', ic: 'eye', fn: apercuNatif }] : []),
     '-',
     { label: 'Disposition par défaut', ic: 'grid', fn: () => { const m = $('#main'); m.style.removeProperty('--hier-w'); m.style.removeProperty('--insp-w'); m.style.removeProperty('--bottom-h'); localStorage.removeItem('studio.layout'); } }
   ],
@@ -2773,7 +2783,7 @@ const MENUS = {
     { label: 'Raccourcis clavier', ic: 'list', fn: shortcutsHelp },
     { label: 'Site de MaxyEngine', ic: 'external', fn: () => window.open('https://maxyengine.web.app') },
     '-',
-    { label: 'À propos de MaxyEngine', ic: 'info', fn: async () => modal('MaxyEngine', `<p class="in-note" style="font-size:13px">Version ${esc(await studio.version())}<br>Moteur 2D : Scratch 3 (machine virtuelle TurboWarp, licence MPL-2.0). Moteur 3D : three.js.<br>Projets au format .maxycode.</p><p class="in-note" style="font-size:13px">© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.<br>Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.</p>`, { cancel: '' }) }
+    { label: 'À propos de MaxyEngine', ic: 'info', fn: async () => modal('MaxyEngine', `<p class="in-note" style="font-size:13px">Version ${esc(await studio.version())}<br>Moteur 2D : Scratch 3 (machine virtuelle TurboWarp, licence MPL-2.0). Moteur 3D : three.js.<br>Projets au format .maxycode.</p><p class="in-note" style="font-size:13px"><span data-brut>© 2026 Haydar · MIT License</span><br>Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.</p>`, { cancel: '' }) }
   ]
 };
 document.querySelectorAll('.un-menu').forEach(b => {

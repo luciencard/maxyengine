@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Mhusika, pamoja na uhuishaji wake wote",
 "Costume de plus pour « {0} »":"Vazi moja zaidi kwa “{0}”",
 "Tuiles de « {0} »":"Vigae vya “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, haki zote zimehifadhiwa. Injini ni ya bure na michezo yako ni yako: unaweza kuichapisha na kuiuza.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Injini ni ya bure na michezo yako ni yako: unaweza kuichapisha na kuiuza.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Maji, mawingu, anga, ardhi, miti, nyasi na maua: leseni ya MIT.",
 "Boîte à musique":"Sanduku la muziki",
 "Luth":"Udi wa Ulaya",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Kichochoro cha matofali mwisho wa siku: gari lililofunikwa, mapipa, viyoyozi, ngazi ya dharura.",
 "Salon":"Sebule",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Sebule yenye sakafu ya mbao, sofa, mimea na jua kupitia dirisha kubwa.",
-", en bas :":", chini:"}}
+", en bas :":", chini:",
+"Aperçu natif (expérimental)…":"Onyesho la asili (la majaribio)…",
+"Aperçu natif (expérimental)":"Onyesho la asili (la majaribio)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Onyesho lako linafunguka katika injini ya asili ya baadaye, kwa Rust na Vulkan. Vitu, maumbile, mwanga na anga vinaonyeshwa. Hati, fizikia na uhuishaji bado havifanyi kazi.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Shikilia kubofya: tazama. Mishale: songa. Nafasi na Ctrl: panda na shuka. Shift: haraka zaidi. Esc: funga.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Onyesho la asili haliwezi kufunguka kwenye kompyuta hii."}}

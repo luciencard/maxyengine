@@ -8,4 +8,4 @@ pub mod maths;
 pub mod pont;
 pub mod projet;
 pub mod ressources;
-pub mod scene;
+pub mod scene; #[cfg(windows)] pub mod vol;

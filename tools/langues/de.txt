@@ -1751,7 +1751,7 @@
 1750|Figur mit ihrer ganzen Animation
 1751|Ein weiteres Kostüm für „{0}“
 1752|Kacheln für „{0}“
-1753|© 2026 Haydar, alle Rechte vorbehalten. Die Engine ist kostenlos und deine Spiele gehören dir: Du darfst sie veröffentlichen und verkaufen.
+1753|Die Engine ist kostenlos und deine Spiele gehören dir: Du darfst sie veröffentlichen und verkaufen.
 1754|Wasser, Wolken, Himmel, Gelände, Bäume, Gras und Blumen: MIT-Lizenz.
 1755|Spieluhr
 1756|Laute
@@ -2309,3 +2309,8 @@
 2308|Wohnzimmer
 2309|Ein Wohnzimmer mit Parkett, Sofa, Pflanzen und Sonne durch die große Fensterfront.
 2310|, unten:
+2311|Native Vorschau (experimentell)…
+2312|Native Vorschau (experimentell)
+2313|Deine Szene öffnet sich in der künftigen nativen Engine mit Rust und Vulkan. Objekte, Texturen, Licht und Himmel werden angezeigt. Skripte, Physik und Animationen funktionieren noch nicht.
+2314|Maustaste halten: umsehen. Pfeiltasten: bewegen. Leertaste und Strg: hoch und runter. Umschalt: schneller. Esc: schließen.
+2315|Die native Vorschau kann auf diesem Computer nicht geöffnet werden.

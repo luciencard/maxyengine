@@ -1104,6 +1104,21 @@ ipcMain.handle('editors:open', (_e, id, dir, rel, line) => {
   return true;
 });
 
+// ---------- Aperçu natif : le futur moteur (Rust et Vulkan) ouvre la scène du projet dans sa propre fenêtre. Windows seulement pour l'instant. ----------
+const natifExe = () => path.join(app.isPackaged ? path.join(process.resourcesPath, 'natif') : path.join(__dirname, 'natif', 'livre'), 'maxy-natif.exe');
+let natif = null;
+ipcMain.handle('natif:present', () => process.platform === 'win32' && fs.existsSync(natifExe()));
+ipcMain.handle('natif:ouvrir', (_e, dir) => new Promise((res, rej) => {
+  if (!fs.existsSync(path.join(dir, CFG))) return rej(new Error('Projet introuvable.'));
+  if (natif) { natif.kill(); natif = null; }
+  const d = require('electron').screen.getPrimaryDisplay(), t = `${Math.round(d.size.width * d.scaleFactor)}x${Math.round(d.size.height * d.scaleFactor)}`;
+  const p = natif = require('child_process').spawn(natifExe(), [dir, '--rayons', '--regarder', '--synchro', `--taille=${t}`], { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true });
+  let dit = ''; p.stderr.setEncoding('utf8'); p.stderr.on('data', x => { dit = (dit + x).slice(-4000); if (dit.includes('Envoyé à la carte graphique')) res({ ok: true }); });
+  p.on('error', e => res({ ok: false, erreur: e.message }));
+  p.on('exit', code => { if (natif === p) natif = null; res(code ? { ok: false, erreur: dit.trim().split('\n').pop() || `code ${code}` } : { ok: true }); });
+}));
+app.on('will-quit', () => { if (natif) natif.kill(); });
+
 app.whenReady().then(async () => {
   await migrateFromScratchCodeStudio().catch(() => {});
   registerProtocol();

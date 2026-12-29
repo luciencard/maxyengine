@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"كائن مع كامل حركته",
 "Costume de plus pour « {0} »":"زي إضافي لـ «{0}»",
 "Tuiles de « {0} »":"بلاطات لـ «{0}»",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar، جميع الحقوق محفوظة. المحرك مجاني وألعابك ملك لك: يمكنك نشرها وبيعها.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"المحرك مجاني وألعابك ملك لك: يمكنك نشرها وبيعها.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"الماء والغيوم والسماء والتضاريس والأشجار والعشب والزهور: رخصة MIT.",
 "Boîte à musique":"صندوق موسيقى",
 "Luth":"عود أوروبي",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"زقاق من الطوب في آخر النهار: سيارة مغطاة وبراميل ومكيفات وسلم نجاة.",
 "Salon":"غرفة جلوس",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"غرفة معيشة بأرضية خشبية وأريكة ونباتات وشمس تدخل من النافذة الكبيرة.",
-", en bas :":"، وفي الأسفل:"}}
+", en bas :":"، وفي الأسفل:",
+"Aperçu natif (expérimental)…":"معاينة أصلية (تجريبية)…",
+"Aperçu natif (expérimental)":"معاينة أصلية (تجريبية)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"يُفتح مشهدك في المحرك الأصلي القادم المبني بلغة Rust وواجهة Vulkan. تظهر الكائنات والخامات والضوء والسماء. البرامج النصية والفيزياء والرسوم المتحركة لا تعمل بعد.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"النقر المطوّل: النظر حولك. الأسهم: التحرك. المسافة وCtrl: الصعود والنزول. Shift: أسرع. Esc: إغلاق.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"لا يمكن فتح المعاينة الأصلية على هذا الحاسوب."}}

@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Figur mit ihrer ganzen Animation",
 "Costume de plus pour « {0} »":"Ein weiteres Kostüm für „{0}“",
 "Tuiles de « {0} »":"Kacheln für „{0}“",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, alle Rechte vorbehalten. Die Engine ist kostenlos und deine Spiele gehören dir: Du darfst sie veröffentlichen und verkaufen.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Die Engine ist kostenlos und deine Spiele gehören dir: Du darfst sie veröffentlichen und verkaufen.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Wasser, Wolken, Himmel, Gelände, Bäume, Gras und Blumen: MIT-Lizenz.",
 "Boîte à musique":"Spieluhr",
 "Luth":"Laute",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Eine Backsteingasse am Ende des Tages: abgedecktes Auto, Fässer, Klimageräte, Feuertreppe.",
 "Salon":"Wohnzimmer",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Ein Wohnzimmer mit Parkett, Sofa, Pflanzen und Sonne durch die große Fensterfront.",
-", en bas :":", unten:"}}
+", en bas :":", unten:",
+"Aperçu natif (expérimental)…":"Native Vorschau (experimentell)…",
+"Aperçu natif (expérimental)":"Native Vorschau (experimentell)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Deine Szene öffnet sich in der künftigen nativen Engine mit Rust und Vulkan. Objekte, Texturen, Licht und Himmel werden angezeigt. Skripte, Physik und Animationen funktionieren noch nicht.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Maustaste halten: umsehen. Pfeiltasten: bewegen. Leertaste und Strg: hoch und runter. Umschalt: schneller. Esc: schließen.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Die native Vorschau kann auf diesem Computer nicht geöffnet werden."}}

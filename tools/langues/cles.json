@@ -1752,7 +1752,7 @@
  "Lutin, avec toute son animation",
  "Costume de plus pour « {0} »",
  "Tuiles de « {0} »",
- "© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.",
+ "Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.",
  "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.",
  "Boîte à musique",
  "Luth",
@@ -2309,5 +2309,10 @@
  "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.",
  "Salon",
  "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.",
- ", en bas :"
+ ", en bas :",
+ "Aperçu natif (expérimental)…",
+ "Aperçu natif (expérimental)",
+ "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.",
+ "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.",
+ "L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur."
 ]

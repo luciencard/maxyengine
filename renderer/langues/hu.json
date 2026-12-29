@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Szereplő a teljes animációjával",
 "Costume de plus pour « {0} »":"Még egy jelmez ehhez: „{0}”",
 "Tuiles de « {0} »":"Csempék ehhez: „{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, minden jog fenntartva. A motor ingyenes, a játékaid a tieid: kiadhatod és eladhatod őket.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"A motor ingyenes, a játékaid a tieid: kiadhatod és eladhatod őket.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Víz, felhők, ég, terep, fák, fű és virágok: MIT-licenc.",
 "Boîte à musique":"Zenedoboz",
 "Luth":"Lant",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Téglás sikátor a nap végén: letakart autó, hordók, klímaberendezések, tűzlétra.",
 "Salon":"Nappali",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Nappali parkettával, kanapéval, növényekkel és a nagy ablakon besütő nappal.",
-", en bas :":", alul:"}}
+", en bas :":", alul:",
+"Aperçu natif (expérimental)…":"Natív előnézet (kísérleti)…",
+"Aperçu natif (expérimental)":"Natív előnézet (kísérleti)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"A jeleneted a jövőbeli natív motorban nyílik meg, amely Rust és Vulkan alapú. Az objektumok, a textúrák, a fény és az ég megjelennek. A szkriptek, a fizika és az animációk még nem működnek.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Nyomva tartott egérgomb: körülnézés. Nyilak: mozgás. Szóköz és Ctrl: fel és le. Shift: gyorsabban. Esc: bezárás.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"A natív előnézet nem nyitható meg ezen a számítógépen."}}

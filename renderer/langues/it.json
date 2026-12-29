@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Sprite, con tutta la sua animazione",
 "Costume de plus pour « {0} »":"Un costume in più per “{0}”",
 "Tuiles de « {0} »":"Tessere di “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, tutti i diritti riservati. Il motore è gratuito e i tuoi giochi sono tuoi: puoi pubblicarli e venderli.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Il motore è gratuito e i tuoi giochi sono tuoi: puoi pubblicarli e venderli.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Acqua, nuvole, cielo, terreni, alberi, erba e fiori: licenza MIT.",
 "Boîte à musique":"Carillon",
 "Luth":"Liuto",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Un vicolo di mattoni a fine giornata: auto coperta, barili, condizionatori, scala antincendio.",
 "Salon":"Soggiorno",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Un soggiorno con parquet, divano, piante e sole dalla vetrata.",
-", en bas :":", in basso:"}}
+", en bas :":", in basso:",
+"Aperçu natif (expérimental)…":"Anteprima nativa (sperimentale)…",
+"Aperçu natif (expérimental)":"Anteprima nativa (sperimentale)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"La tua scena si apre nel futuro motore nativo, in Rust e Vulkan. Oggetti, texture, luce e cielo vengono mostrati. Script, fisica e animazioni non funzionano ancora.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Clic tenuto premuto: guardare. Frecce: avanzare. Spazio e Ctrl: salire e scendere. Maiusc: più veloce. Esc: chiudere.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"L'anteprima nativa non può aprirsi su questo computer."}}

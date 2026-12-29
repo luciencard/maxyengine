@@ -1751,7 +1751,7 @@
 1750|Objeto 2D, con toda su animación
 1751|Un disfraz más para «{0}»
 1752|Baldosas de «{0}»
-1753|© 2026 Haydar, todos los derechos reservados. El motor es gratuito y tus juegos te pertenecen: puedes publicarlos y venderlos.
+1753|El motor es gratuito y tus juegos te pertenecen: puedes publicarlos y venderlos.
 1754|Agua, nubes, cielo, terrenos, árboles, hierba y flores: licencia MIT.
 1755|Caja de música
 1756|Laúd
@@ -2309,3 +2309,8 @@
 2308|Sala de estar
 2309|Una sala de estar con parqué, sofá, plantas y sol por el ventanal.
 2310|, abajo:
+2311|Vista previa nativa (experimental)…
+2312|Vista previa nativa (experimental)
+2313|Tu escena se abre en el futuro motor nativo, en Rust y Vulkan. Se muestran los objetos, las texturas, la luz y el cielo. Los scripts, la física y las animaciones aún no funcionan.
+2314|Clic mantenido: mirar. Flechas: avanzar. Espacio y Ctrl: subir y bajar. Mayús: más rápido. Esc: cerrar.
+2315|La vista previa nativa no se puede abrir en este ordenador.

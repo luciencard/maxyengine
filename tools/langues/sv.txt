@@ -1751,7 +1751,7 @@
 1750|Sprajt, med hela sin animation
 1751|En klädsel till för ”{0}”
 1752|Rutor för ”{0}”
-1753|© 2026 Haydar, alla rättigheter förbehållna. Motorn är gratis och dina spel är dina: du får publicera och sälja dem.
+1753|Motorn är gratis och dina spel är dina: du får publicera och sälja dem.
 1754|Vatten, moln, himmel, terränger, träd, gräs och blommor: MIT-licens.
 1755|Speldosa
 1756|Luta
@@ -2309,3 +2309,8 @@
 2308|Vardagsrum
 2309|Ett vardagsrum med parkett, soffa, växter och sol genom det stora fönstret.
 2310|, längst ner:
+2311|Inbyggd förhandsvisning (experimentell)…
+2312|Inbyggd förhandsvisning (experimentell)
+2313|Din scen öppnas i den framtida inbyggda motorn, i Rust och Vulkan. Objekt, texturer, ljus och himmel visas. Skript, fysik och animationer fungerar inte ännu.
+2314|Håll ned musknappen: se dig omkring. Pilar: flytta. Mellanslag och Ctrl: upp och ned. Skift: snabbare. Esc: stäng.
+2315|Den inbyggda förhandsvisningen kan inte öppnas på den här datorn.

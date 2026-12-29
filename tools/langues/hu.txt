@@ -1751,7 +1751,7 @@
 1750|Szereplő a teljes animációjával
 1751|Még egy jelmez ehhez: „{0}”
 1752|Csempék ehhez: „{0}”
-1753|© 2026 Haydar, minden jog fenntartva. A motor ingyenes, a játékaid a tieid: kiadhatod és eladhatod őket.
+1753|A motor ingyenes, a játékaid a tieid: kiadhatod és eladhatod őket.
 1754|Víz, felhők, ég, terep, fák, fű és virágok: MIT-licenc.
 1755|Zenedoboz
 1756|Lant
@@ -2309,3 +2309,8 @@
 2308|Nappali
 2309|Nappali parkettával, kanapéval, növényekkel és a nagy ablakon besütő nappal.
 2310|, alul:
+2311|Natív előnézet (kísérleti)…
+2312|Natív előnézet (kísérleti)
+2313|A jeleneted a jövőbeli natív motorban nyílik meg, amely Rust és Vulkan alapú. Az objektumok, a textúrák, a fény és az ég megjelennek. A szkriptek, a fizika és az animációk még nem működnek.
+2314|Nyomva tartott egérgomb: körülnézés. Nyilak: mozgás. Szóköz és Ctrl: fel és le. Shift: gyorsabban. Esc: bezárás.
+2315|A natív előnézet nem nyitható meg ezen a számítógépen.

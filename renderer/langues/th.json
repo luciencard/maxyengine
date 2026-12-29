@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"ตัวละครพร้อมแอนิเมชันทั้งหมด",
 "Costume de plus pour « {0} »":"อีกหนึ่งชุดสำหรับ “{0}”",
 "Tuiles de « {0} »":"ไทล์สำหรับ “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar สงวนลิขสิทธิ์ เอนจินนี้ใช้ฟรีและเกมของคุณเป็นของคุณ: เผยแพร่และขายได้",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"เอนจินนี้ใช้ฟรีและเกมของคุณเป็นของคุณ: เผยแพร่และขายได้",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"น้ำ เมฆ ท้องฟ้า ภูมิประเทศ ต้นไม้ หญ้า และดอกไม้: สัญญาอนุญาต MIT",
 "Boîte à musique":"กล่องดนตรี",
 "Luth":"ลูท",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"ตรอกอิฐตอนท้ายวัน: รถคลุมผ้า ถัง เครื่องปรับอากาศ บันไดหนีไฟ",
 "Salon":"ห้องนั่งเล่น",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"ห้องนั่งเล่นที่มีพื้นไม้ โซฟา ต้นไม้ และแสงแดดจากหน้าต่างบานใหญ่",
-", en bas :":"ด้านล่าง:"}}
+", en bas :":"ด้านล่าง:",
+"Aperçu natif (expérimental)…":"ตัวอย่างแบบเนทีฟ (ทดลอง)…",
+"Aperçu natif (expérimental)":"ตัวอย่างแบบเนทีฟ (ทดลอง)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"ฉากของคุณจะเปิดในเอนจินเนทีฟในอนาคต ที่สร้างด้วย Rust และ Vulkan วัตถุ พื้นผิว แสง และท้องฟ้าจะแสดงผล สคริปต์ ฟิสิกส์ และแอนิเมชันยังใช้ไม่ได้",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"คลิกค้าง: มองรอบ ๆ ลูกศร: เคลื่อนที่ เว้นวรรคและ Ctrl: ขึ้นและลง Shift: เร็วขึ้น Esc: ปิด",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"เปิดตัวอย่างแบบเนทีฟบนคอมพิวเตอร์เครื่องนี้ไม่ได้"}}

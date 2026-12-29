@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Kukla, tüm animasyonuyla",
 "Costume de plus pour « {0} »":"“{0}” için bir kostüm daha",
 "Tuiles de « {0} »":"“{0}” için karolar",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, tüm hakları saklıdır. Motor ücretsizdir ve oyunların sana aittir: onları yayınlayabilir ve satabilirsin.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Motor ücretsizdir ve oyunların sana aittir: onları yayınlayabilir ve satabilirsin.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Su, bulutlar, gökyüzü, araziler, ağaçlar, çimen ve çiçekler: MIT lisansı.",
 "Boîte à musique":"Müzik kutusu",
 "Luth":"Lavta",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Günün sonunda tuğla bir ara sokak: örtülü araba, variller, klimalar, yangın merdiveni.",
 "Salon":"Oturma odası",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Parkeli, kanepeli, bitkili ve büyük pencereden güneş alan bir oturma odası.",
-", en bas :":", altta:"}}
+", en bas :":", altta:",
+"Aperçu natif (expérimental)…":"Yerel önizleme (deneysel)…",
+"Aperçu natif (expérimental)":"Yerel önizleme (deneysel)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Sahnen, Rust ve Vulkan ile yapılan gelecekteki yerel motorda açılır. Nesneler, dokular, ışık ve gökyüzü gösterilir. Betikler, fizik ve animasyonlar henüz çalışmıyor.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Tıklamayı basılı tut: etrafa bak. Oklar: ilerle. Boşluk ve Ctrl: yüksel ve alçal. Shift: daha hızlı. Esc: kapat.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Yerel önizleme bu bilgisayarda açılamıyor."}}

@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Karakter, dengan seluruh animasinya",
 "Costume de plus pour « {0} »":"Satu kostum lagi untuk “{0}”",
 "Tuiles de « {0} »":"Ubin untuk “{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, semua hak dilindungi. Mesin ini gratis dan gimmu milikmu: kamu boleh menerbitkan dan menjualnya.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Mesin ini gratis dan gimmu milikmu: kamu boleh menerbitkan dan menjualnya.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Air, awan, langit, medan, pohon, rumput, dan bunga: lisensi MIT.",
 "Boîte à musique":"Kotak musik",
 "Luth":"Lute",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Gang bata di penghujung hari: mobil tertutup kain, tong, AC, tangga darurat.",
 "Salon":"Ruang tamu",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Ruang keluarga dengan parket, sofa, tanaman, dan sinar matahari dari jendela besar.",
-", en bas :":", di bawah:"}}
+", en bas :":", di bawah:",
+"Aperçu natif (expérimental)…":"Pratinjau native (eksperimental)…",
+"Aperçu natif (expérimental)":"Pratinjau native (eksperimental)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Adeganmu dibuka di mesin native masa depan, dengan Rust dan Vulkan. Objek, tekstur, cahaya, dan langit ditampilkan. Skrip, fisika, dan animasi belum berfungsi.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Tahan klik: melihat sekitar. Panah: bergerak. Spasi dan Ctrl: naik dan turun. Shift: lebih cepat. Esc: tutup.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Pratinjau native tidak dapat dibuka di komputer ini."}}

@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Objeto 2D, con toda su animación",
 "Costume de plus pour « {0} »":"Un disfraz más para «{0}»",
 "Tuiles de « {0} »":"Baldosas de «{0}»",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, todos los derechos reservados. El motor es gratuito y tus juegos te pertenecen: puedes publicarlos y venderlos.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"El motor es gratuito y tus juegos te pertenecen: puedes publicarlos y venderlos.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Agua, nubes, cielo, terrenos, árboles, hierba y flores: licencia MIT.",
 "Boîte à musique":"Caja de música",
 "Luth":"Laúd",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Un callejón de ladrillo al final del día: coche cubierto, barriles, aires acondicionados, escalera de incendios.",
 "Salon":"Sala de estar",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Una sala de estar con parqué, sofá, plantas y sol por el ventanal.",
-", en bas :":", abajo:"}}
+", en bas :":", abajo:",
+"Aperçu natif (expérimental)…":"Vista previa nativa (experimental)…",
+"Aperçu natif (expérimental)":"Vista previa nativa (experimental)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Tu escena se abre en el futuro motor nativo, en Rust y Vulkan. Se muestran los objetos, las texturas, la luz y el cielo. Los scripts, la física y las animaciones aún no funcionan.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Clic mantenido: mirar. Flechas: avanzar. Espacio y Ctrl: subir y bajar. Mayús: más rápido. Esc: cerrar.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"La vista previa nativa no se puede abrir en este ordenador."}}

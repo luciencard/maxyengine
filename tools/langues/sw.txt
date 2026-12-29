@@ -1751,7 +1751,7 @@
 1750|Mhusika, pamoja na uhuishaji wake wote
 1751|Vazi moja zaidi kwa “{0}”
 1752|Vigae vya “{0}”
-1753|© 2026 Haydar, haki zote zimehifadhiwa. Injini ni ya bure na michezo yako ni yako: unaweza kuichapisha na kuiuza.
+1753|Injini ni ya bure na michezo yako ni yako: unaweza kuichapisha na kuiuza.
 1754|Maji, mawingu, anga, ardhi, miti, nyasi na maua: leseni ya MIT.
 1755|Sanduku la muziki
 1756|Udi wa Ulaya
@@ -2309,3 +2309,8 @@
 2308|Sebule
 2309|Sebule yenye sakafu ya mbao, sofa, mimea na jua kupitia dirisha kubwa.
 2310|, chini:
+2311|Onyesho la asili (la majaribio)…
+2312|Onyesho la asili (la majaribio)
+2313|Onyesho lako linafunguka katika injini ya asili ya baadaye, kwa Rust na Vulkan. Vitu, maumbile, mwanga na anga vinaonyeshwa. Hati, fizikia na uhuishaji bado havifanyi kazi.
+2314|Shikilia kubofya: tazama. Mishale: songa. Nafasi na Ctrl: panda na shuka. Shift: haraka zaidi. Esc: funga.
+2315|Onyesho la asili haliwezi kufunguka kwenye kompyuta hii.

@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"کردار، اپنی پوری حرکت کے ساتھ",
 "Costume de plus pour « {0} »":"”{0}“ کے لیے ایک اور لباس",
 "Tuiles de « {0} »":"”{0}“ کے لیے ٹائلیں",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar، جملہ حقوق محفوظ ہیں۔ انجن مفت ہے اور آپ کے کھیل آپ کے ہیں: آپ انہیں شائع کر سکتے اور بیچ سکتے ہیں۔",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"انجن مفت ہے اور آپ کے کھیل آپ کے ہیں: آپ انہیں شائع کر سکتے اور بیچ سکتے ہیں۔",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"پانی، بادل، آسمان، زمین، درخت، گھاس اور پھول: MIT لائسنس۔",
 "Boîte à musique":"میوزک باکس",
 "Luth":"لیوٹ",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"دن کے آخر میں اینٹوں کی گلی: ڈھکی ہوئی گاڑی، ڈرم، ایئر کنڈیشنر، ہنگامی سیڑھی۔",
 "Salon":"بیٹھک",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"لکڑی کے فرش، صوفے، پودوں اور بڑی کھڑکی سے آتی دھوپ والا کمرہ۔",
-", en bas :":"، نیچے:"}}
+", en bas :":"، نیچے:",
+"Aperçu natif (expérimental)…":"مقامی پیش منظر (تجرباتی)…",
+"Aperçu natif (expérimental)":"مقامی پیش منظر (تجرباتی)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"آپ کا منظر مستقبل کے مقامی انجن میں کھلتا ہے جو Rust اور Vulkan سے بنا ہے۔ اشیا، بناوٹیں، روشنی اور آسمان دکھائی دیتے ہیں۔ اسکرپٹس، فزکس اور اینیمیشن ابھی کام نہیں کرتے۔",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"کلک دبائے رکھیں: دیکھیں۔ تیر: آگے بڑھیں۔ اسپیس اور Ctrl: اوپر اور نیچے۔ Shift: تیز۔ Esc: بند کریں۔",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"مقامی پیش منظر اس کمپیوٹر پر نہیں کھل سکتا۔"}}

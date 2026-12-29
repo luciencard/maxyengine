@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Sprite s celou animací",
 "Costume de plus pour « {0} »":"Další kostým pro „{0}“",
 "Tuiles de « {0} »":"Dlaždice pro „{0}“",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, všechna práva vyhrazena. Engine je zdarma a tvé hry patří tobě: můžeš je vydávat a prodávat.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Engine je zdarma a tvé hry patří tobě: můžeš je vydávat a prodávat.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Voda, mraky, obloha, terény, stromy, tráva a květiny: licence MIT.",
 "Boîte à musique":"Hrací skříňka",
 "Luth":"Loutna",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Cihlová ulička na sklonku dne: zakryté auto, sudy, klimatizace, požární schodiště.",
 "Salon":"Obývací pokoj",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Obývací pokoj s parketami, pohovkou, rostlinami a sluncem z velkého okna.",
-", en bas :":", dole:"}}
+", en bas :":", dole:",
+"Aperçu natif (expérimental)…":"Nativní náhled (experimentální)…",
+"Aperçu natif (expérimental)":"Nativní náhled (experimentální)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Tvoje scéna se otevře v budoucím nativním enginu v Rustu a Vulkanu. Zobrazí se objekty, textury, světlo a obloha. Skripty, fyzika a animace zatím nefungují.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Podržené tlačítko myši: rozhlížení. Šipky: pohyb. Mezerník a Ctrl: nahoru a dolů. Shift: rychleji. Esc: zavřít.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Nativní náhled nelze na tomto počítači otevřít."}}

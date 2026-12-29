@@ -1778,7 +1778,7 @@
 "Lutin, avec toute son animation":"Duszek z całą animacją",
 "Costume de plus pour « {0} »":"Kolejny kostium dla „{0}”",
 "Tuiles de « {0} »":"Kafelki dla „{0}”",
-"© 2026 Haydar, tous droits réservés. Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"© 2026 Haydar, wszelkie prawa zastrzeżone. Silnik jest darmowy, a twoje gry należą do ciebie: możesz je publikować i sprzedawać.",
+"Le moteur est gratuit et tes jeux t’appartiennent : tu peux les publier et les vendre.":"Silnik jest darmowy, a twoje gry należą do ciebie: możesz je publikować i sprzedawać.",
 "Eau, nuages, ciel, terrains, arbres, herbe et fleurs : licence MIT.":"Woda, chmury, niebo, tereny, drzewa, trawa i kwiaty: licencja MIT.",
 "Boîte à musique":"Pozytywka",
 "Luth":"Lutnia",
@@ -2333,4 +2333,9 @@
 "Une ruelle de briques en fin de journée : voiture bâchée, barils, climatiseurs, escalier de secours.":"Ceglany zaułek pod koniec dnia: przykryty samochód, beczki, klimatyzatory, schody przeciwpożarowe.",
 "Salon":"Salon",
 "Une pièce à vivre avec parquet, canapé, plantes et soleil par la baie vitrée.":"Pokój dzienny z parkietem, kanapą, roślinami i słońcem wpadającym przez duże okno.",
-", en bas :":", na dole:"}}
+", en bas :":", na dole:",
+"Aperçu natif (expérimental)…":"Podgląd natywny (eksperymentalny)…",
+"Aperçu natif (expérimental)":"Podgląd natywny (eksperymentalny)",
+"Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Twoja scena otwiera się w przyszłym silniku natywnym, w Rust i Vulkan. Widać obiekty, tekstury, światło i niebo. Skrypty, fizyka i animacje jeszcze nie działają.",
+"Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Przytrzymany przycisk myszy: rozglądanie. Strzałki: ruch. Spacja i Ctrl: w górę i w dół. Shift: szybciej. Esc: zamknij.",
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Podglądu natywnego nie można otworzyć na tym komputerze."}}
