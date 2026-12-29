@@ -3,19 +3,26 @@
 #include "commun.glsl"
 #include "lumiere.glsl"
 // Filtre « à trous » : mélange des voisins de plus en plus lointains, seulement s'ils sont sur la même surface et d'une lumière proche.
+// Chaque voisin ne coûte que deux petites lectures : sa lumière et le guide. Sa distance au plan se déduit de la profondeur, sans relire sa position.
 layout(local_size_x = 8, local_size_y = 8) in;
 vec4 lis(ivec2 c) { return r.etape % 2 == 0 ? imageLoad(iFiltre0, c) : imageLoad(iFiltre1, c); }
 void main() {
-  ivec2 c = ivec2(gl_GlobalInvocationID.xy), t = imageSize(iPosition); if (any(greaterThanEqual(c, t))) return;
-  vec4 P = imageLoad(iPosition, c), moi = lis(c), somme = moi; vec3 n = imageLoad(iNormale, c).xyz; const float K[3] = float[](1.0, 2.0 / 3.0, 1.0 / 6.0);
-  if (P.w > 0.0) {
+  ivec2 c = ivec2(gl_GlobalInvocationID.xy), t = imageSize(iGuide); if (any(greaterThanEqual(c, t))) return;
+  uvec2 G = imageLoad(iGuide, c).rg; vec4 moi = lis(c), somme = moi; const float K[3] = float[](1.0, 2.0 / 3.0, 1.0 / 6.0);
+  if (G.y != 0u) {
+    // Un point d'écran (x, y) à la profondeur z est en caméra + z * D(x, y) ; dot(D, n) est donc linéaire en x et y.
+    mat4 V = vue.vueProjection; mat3 I = inverse(transpose(mat3(vec3(V[0].x, V[1].x, V[2].x), vec3(V[0].y, V[1].y, V[2].y), vec3(V[0].w, V[1].w, V[2].w))));
+    vec3 n = deoct(unpackSnorm2x16(G.x)), e = vec3((vec2(c) + 0.5) / vec2(t) * 2.0 - 1.0, 1.0), pente = n * I; float z = uintBitsToFloat(G.y), ici = z * dot(e, pente); pente.xy *= 2.0 / vec2(t); float base = ici / z;
     // Un point qui n'a encore rien reçu se croit sûr de lui : on prend le doute moyen de son voisinage
-    float va = 0.0, vn = 0.0; int R = r.etape == 0 ? 2 : r.etape == 1 ? 1 : 0; for (int y = -R; y <= R; y++) for (int x = -R; x <= R; x++) { ivec2 q = clamp(c + ivec2(x, y), ivec2(0), t - 1); if (imageLoad(iPosition, q).w > 0.0 && dot(imageLoad(iNormale, q).xyz, n) > 0.9) { va += lis(q).a; vn += 1.0; } }
-    float l = lum(moi.rgb), s = 4.0 * sqrt(va / max(vn, 1.0)) + 1e-3, total = 1.0, ecart = 0.004 * distance(P.xyz, vue.camera.xyz) * float(r.pas) + 0.002; somme = moi;
-    for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
-      ivec2 q = c + ivec2(x, y) * r.pas; if ((x == 0 && y == 0) || any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, t))) continue;
-      vec4 Q = imageLoad(iPosition, q); if (Q.w == 0.0) continue; vec4 v = lis(q);
-      float w = K[abs(x)] * K[abs(y)] * pow(max(dot(n, imageLoad(iNormale, q).xyz), 0.0), 64.0) * exp(-abs(dot(Q.xyz - P.xyz, n)) / ecart - abs(lum(v.rgb) - l) / s);
+    float va = moi.a, vn = 1.0; int R = r.etape == 0 ? 2 : r.etape == 1 ? 1 : 0; for (int y = -R; y <= R; y++) for (int x = -R; x <= R; x++) { if (x == 0 && y == 0) continue; ivec2 q = clamp(c + ivec2(x, y), ivec2(0), t - 1); uvec2 g = imageLoad(iGuide, q).rg; if (g.y != 0u && dot(deoct(unpackSnorm2x16(g.x)), n) > 0.9) { va += lis(q).a; vn += 1.0; } }
+    float l = lum(moi.rgb), doute = sqrt(va / vn);
+    if (doute < 0.01 * l) { if (r.etape % 2 == 0) imageStore(iFiltre1, c, moi); else imageStore(iFiltre0, c, moi); return; }      // déjà propre à 1 % près
+    float s = 1.0 / (4.0 * doute + 1e-3), total = 1.0, ecart = 1.0 / (0.004 * z * length(I * e) * float(r.pas) + 0.002);
+    // 24 voisins au premier passage, 8 aux suivants : même portée, trois fois moins de lectures
+    int N = r.etape == 0 ? 2 : 1; for (int y = -N; y <= N; y++) for (int x = -N; x <= N; x++) {
+      ivec2 o = ivec2(x, y) * r.pas, q = c + o; if ((x == 0 && y == 0) || any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, t))) continue;
+      uvec2 g = imageLoad(iGuide, q).rg; if (g.y == 0u) continue; vec4 v = lis(q); float k = max(dot(n, deoct(unpackSnorm2x16(g.x))), 0.0); k *= k; k *= k; k *= k; k *= k; k *= k; k *= k;
+      float w = K[abs(x)] * K[abs(y)] * k * exp(-abs(uintBitsToFloat(g.y) * (base + dot(vec2(o), pente.xy)) - ici) * ecart - abs(lum(v.rgb) - l) * s);
       somme += vec4(v.rgb * w, v.a * w * w); total += w;
     }
     somme = vec4(somme.rgb / total, somme.a / (total * total));

@@ -29,6 +29,16 @@ Avec `--rayons`, la lumière indirecte est calculée par lancer de rayons (carte
 
     natif/sortie/maxy-natif.exe natif/banc/lumiere/projet --rayons --fixe --regarder
 
+La même scène dans Godot et dans Blender, pour comparer :
+
+    maxy-natif <projet> --rayons --details        écrit la ligne SOLEIL, à enregistrer (sans le mot SOLEIL) dans soleil.json
+    blender -b --factory-startup --python natif/banc/lumiere/reference.py -- <projet> soleil.json reference.exr
+    godot --path natif/banc/godot res://projet.tscn -- <projet> soleil.json --ciel=ciel16.hdr --capture=godot.png
+
+`MAXY_ETAPES=1` écrit le temps de chaque étape du mode rayons.
+
 Comparer avec le moteur actuel et Godot : `node natif/banc/comparer.mjs`. Résultats : `docs/mesures/natif.md`.
 
 Licence : MIT.
+
+Le rendu contient `rendu/tiers/stb_image.h` (stb_image 2.34, Sean Barrett et contributeurs, domaine public ou MIT au choix), qui lit les images.

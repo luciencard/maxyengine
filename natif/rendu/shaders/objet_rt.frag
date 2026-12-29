@@ -1,22 +1,20 @@
 #version 460
 #extension GL_GOOGLE_include_directive : require
 #include "commun.glsl"
+#include "matieres.glsl"
 #include "rayons.glsl"
+#define FINESSE 0.6      // le lissage dans le temps réunit plusieurs visées par pixel : on peut lire des images plus fines sans scintillement
+#include "surface.glsl"
+#include "paquets.glsl"
 // Lumière directe avec une ombre par rayon (pas de carte d'ombre), et ce qu'il faut garder pour la lumière indirecte.
-layout(location = 0) in vec3 vMonde;
-layout(location = 1) in vec3 vNormale;
-layout(location = 2) flat in vec4 vMatiere;
-layout(location = 3) flat in float vMetal;
 layout(location = 0) out vec4 sLumiere;
 layout(location = 1) out vec4 sPosition;
 layout(location = 2) out vec4 sNormale;
 layout(location = 3) out vec4 sMatiere;
 void main() {
-  vec3 n = normalize(vNormale), v = normalize(vue.camera.xyz - vMonde), l = -vue.soleilDirection.xyz, h = normalize(v + l);
-  float nl = max(dot(n, l), 0.0), nv = max(dot(n, v), 1e-4), nh = max(dot(n, h), 0.0), vh = max(dot(v, h), 0.0), a = max(vMatiere.a * vMatiere.a, 0.002), a2 = a * a;
-  vec3 f0 = mix(vec3(0.04), vMatiere.rgb, vMetal), diffus = vMatiere.rgb * (1.0 - vMetal);
-  float d = nh * nh * (a2 - 1.0) + 1.0, D = a2 / (PI * d * d), V = 0.5 / (nl * sqrt(nv * nv * (1.0 - a2) + a2) + nv * sqrt(nl * nl * (1.0 - a2) + a2) + 1e-5);
-  vec3 F = f0 + (1.0 - f0) * pow(1.0 - vh, 5.0);
-  sLumiere = vec4(nl > 0.0 ? (diffus / PI * (1.0 - F) + D * V * F) * soleil(vMonde, n) : vec3(0.0), 1.0);
-  sPosition = vec4(vMonde, 1.0); sNormale = vec4(n, vMatiere.a); sMatiere = vec4(sqrt(vMatiere.rgb), vMetal);
+  Surface s = surface(); vec3 v = normalize(vue.camera.xyz - vMonde), l = -vue.soleilDirection.xyz, somme = s.emission; float nl = dot(s.n, l);
+  if (s.nue) { sLumiere = vec4(s.couleur, 1.0); sPosition = vec4(vMonde, range(1.0, 0.0)); sNormale = vec4(oct(s.lisse), oct(s.n)); sMatiere = vec4(0.0); return; }
+  if (nl > 0.0 && dot(s.lisse, l) > 0.0 && !cache(decale(vMonde, s.lisse), l, 10000.0)) somme += brdf(s.n, v, l, s.couleur, s.rugosite, s.metal) * vue.soleilCouleur.rgb * nl;
+  for (uint i = 0u; i < vue.nombres.x; i++) { vec4 q; vec3 e = lampeVue(i, vMonde, s.n, s.lisse, q); if (e.r + e.g + e.b > 0.0) somme += brdf(s.n, v, q.xyz, s.couleur, s.rugosite, s.metal) * e; }
+  sLumiere = vec4(somme, 1.0); sPosition = vec4(vMonde, range(s.rugosite, s.occlusion)); sNormale = vec4(oct(s.lisse), oct(s.n)); sMatiere = vec4(sqrt(s.couleur), s.metal);
 }

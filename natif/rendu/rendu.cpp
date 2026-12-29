@@ -9,6 +9,7 @@
 #include <windows.h>
 #include <vulkan/vulkan.h>
 #include <cstdio>
+#include <cstdlib>
 #include <cstdarg>
 #include <cstring>
 #include <cstddef>
@@ -17,12 +18,25 @@
 #include <vector>
 #include "../include/maxy_rendu.h"
 #include "shaders_spv.h"        // fabriqué par construire.mjs
+#include <cmath>
+#include <algorithm>
+#define STB_IMAGE_IMPLEMENTATION
+#define STB_IMAGE_STATIC
+#define STBI_ONLY_JPEG
+#define STBI_ONLY_PNG
+#define STBI_ONLY_HDR
+#define STBI_NO_STDIO
+#define STBI_MAX_DIMENSIONS 16384
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunused-function"
+#include "tiers/stb_image.h"
+#pragma clang diagnostic pop
 
-static_assert(sizeof(MxrSommet) == 24 && sizeof(MxrInstance) == 64 && sizeof(MxrRayon) == sizeof(VkAccelerationStructureInstanceKHR) && sizeof(MxrLot) == 16 && sizeof(MxrVue) == 224 && sizeof(MxrConfig) == 32 && sizeof(MxrTampons) == 32 && sizeof(MxrStats) == 48);
-static_assert(offsetof(MxrInstance, couleur) == 48 && offsetof(MxrInstance, rugo_metal) == 60 && offsetof(MxrVue, camera) == 128 && offsetof(MxrStats, triangles) == 40);
+static_assert(sizeof(MxrSommet) == 32 && sizeof(MxrInstance) == 64 && sizeof(MxrRayon) == sizeof(VkAccelerationStructureInstanceKHR) && sizeof(MxrLot) == 16 && sizeof(MxrVue) == 256 && sizeof(MxrConfig) == 40 && sizeof(MxrTampons) == 40 && sizeof(MxrStats) == 48 && sizeof(MxrMatiere) == 80 && sizeof(MxrLumiere) == 48 && sizeof(MxrSoleilPhoto) == 32);
+static_assert(offsetof(MxrInstance, couleur) == 48 && offsetof(MxrInstance, rugo_metal) == 56 && offsetof(MxrVue, camera) == 128 && offsetof(MxrVue, ciel_photo) == 224 && offsetof(MxrStats, triangles) == 40 && offsetof(MxrMatiere, uv) == 48);
 
 #define FONCTIONS_GLOBALES(X) X(vkCreateInstance)
-#define FONCTIONS_INSTANCE(X) X(vkDestroyInstance) X(vkEnumeratePhysicalDevices) X(vkGetPhysicalDeviceProperties) X(vkGetPhysicalDeviceProperties2) X(vkEnumerateDeviceExtensionProperties) X(vkGetPhysicalDeviceFeatures2) X(vkGetPhysicalDeviceMemoryProperties) \
+#define FONCTIONS_INSTANCE(X) X(vkDestroyInstance) X(vkEnumeratePhysicalDevices) X(vkGetPhysicalDeviceProperties) X(vkGetPhysicalDeviceProperties2) X(vkEnumerateDeviceExtensionProperties) X(vkGetPhysicalDeviceFeatures2) X(vkGetPhysicalDeviceMemoryProperties) X(vkGetPhysicalDeviceFormatProperties) \
   X(vkGetPhysicalDeviceQueueFamilyProperties) X(vkCreateDevice) X(vkGetDeviceProcAddr) X(vkCreateWin32SurfaceKHR) X(vkDestroySurfaceKHR) X(vkGetPhysicalDeviceSurfaceSupportKHR) \
   X(vkGetPhysicalDeviceSurfaceCapabilitiesKHR) X(vkGetPhysicalDeviceSurfaceFormatsKHR) X(vkGetPhysicalDeviceSurfacePresentModesKHR) X(vkCreateDebugUtilsMessengerEXT) X(vkDestroyDebugUtilsMessengerEXT)
 #define FONCTIONS_APPAREIL(X) X(vkDestroyDevice) X(vkGetDeviceQueue) X(vkDeviceWaitIdle) X(vkCreateSwapchainKHR) X(vkDestroySwapchainKHR) X(vkGetSwapchainImagesKHR) X(vkAcquireNextImageKHR) X(vkQueuePresentKHR) \
@@ -32,7 +46,7 @@ static_assert(offsetof(MxrInstance, couleur) == 48 && offsetof(MxrInstance, rugo
   X(vkCreateDescriptorSetLayout) X(vkDestroyDescriptorSetLayout) X(vkCreateDescriptorPool) X(vkDestroyDescriptorPool) X(vkAllocateDescriptorSets) X(vkUpdateDescriptorSets) X(vkCreatePipelineLayout) X(vkDestroyPipelineLayout) \
   X(vkCreateGraphicsPipelines) X(vkDestroyPipeline) X(vkCreateShaderModule) X(vkDestroyShaderModule) X(vkCreateQueryPool) X(vkDestroyQueryPool) X(vkGetQueryPoolResults) X(vkCmdResetQueryPool) X(vkCmdWriteTimestamp2) \
   X(vkCmdPipelineBarrier2) X(vkCmdBeginRendering) X(vkCmdEndRendering) X(vkCmdBindPipeline) X(vkCmdBindDescriptorSets) X(vkCmdSetViewport) X(vkCmdSetScissor) X(vkCmdBindVertexBuffers) X(vkCmdBindIndexBuffer) \
-  X(vkCmdDrawIndexed) X(vkCmdDraw) X(vkCmdCopyBuffer) X(vkCmdCopyImageToBuffer) X(vkGetBufferDeviceAddress) X(vkCreateComputePipelines) X(vkCmdDispatch) X(vkCmdPushConstants) X(vkCmdClearColorImage)
+  X(vkCmdDrawIndexed) X(vkCmdDraw) X(vkCmdCopyBuffer) X(vkCmdCopyImageToBuffer) X(vkGetBufferDeviceAddress) X(vkCreateComputePipelines) X(vkCmdDispatch) X(vkCmdPushConstants) X(vkCmdClearColorImage) X(vkCmdCopyBufferToImage) X(vkCmdBlitImage) X(vkCmdSetCullMode)
 #define FONCTIONS_RAYONS(X) X(vkCreateAccelerationStructureKHR) X(vkDestroyAccelerationStructureKHR) X(vkGetAccelerationStructureBuildSizesKHR) X(vkCmdBuildAccelerationStructuresKHR) X(vkGetAccelerationStructureDeviceAddressKHR)
 #define X(f) static PFN_##f f;
 static PFN_vkGetInstanceProcAddr vkGetInstanceProcAddr;
@@ -47,8 +61,8 @@ static bool echec(const char* f, ...) { char t[600]; va_list a; va_start(a, f); 
 struct Tampon { VkBuffer b = VK_NULL_HANDLE; VkDeviceMemory m = VK_NULL_HANDLE; void* p = nullptr; VkDeviceSize taille = 0; };
 struct Image { VkImage i = VK_NULL_HANDLE; VkDeviceMemory m = VK_NULL_HANDLE; VkImageView v = VK_NULL_HANDLE; };
 struct Structure { VkAccelerationStructureKHR a = VK_NULL_HANDLE; VkDeviceAddress adresse = 0; Tampon t; };
-struct Maillage { uint32_t premier_indice, n_indices; int32_t base; Structure bas; };
-struct EnVol { VkCommandPool pool = VK_NULL_HANDLE; VkCommandBuffer cmd = VK_NULL_HANDLE; VkFence fini = VK_NULL_HANDLE; VkSemaphore prete = VK_NULL_HANDLE; Tampon vue, instances, visibles, rayons, brouillon; Structure monde; VkDescriptorSet jeu = VK_NULL_HANDLE; VkQueryPool temps = VK_NULL_HANDLE; bool mesure = false; uint32_t dessins = 0; uint64_t triangles = 0; };
+struct Maillage { uint32_t premier_indice, n_indices; int32_t base; uint32_t options; Structure bas; };
+struct EnVol { VkCommandPool pool = VK_NULL_HANDLE; VkCommandBuffer cmd = VK_NULL_HANDLE; VkFence fini = VK_NULL_HANDLE; VkSemaphore prete = VK_NULL_HANDLE; Tampon vue, instances, visibles, rayons, lumieres, brouillon; Structure monde; VkDescriptorSet jeu = VK_NULL_HANDLE; VkQueryPool temps = VK_NULL_HANDLE; bool mesure = false; uint32_t dessins = 0; uint64_t triangles = 0; };
 
 struct MxrRendu {
   MxrConfig c{}; HWND fenetre = nullptr; bool fermer = false; HMODULE dll = nullptr;
@@ -60,9 +74,12 @@ struct MxrRendu {
   EnVol vol[MXR_IMAGES_EN_VOL]; uint32_t n = 0; bool ouverte = false;
   Tampon sommets, indices; uint32_t n_sommets = 0, n_indices = 0; std::vector<Maillage> maillages;
   MxrStats stats{}; double attente = 0; std::string capture; Tampon lecture;
-  bool rt = false; VkDeviceSize aligne = 256; Tampon table; Image position[2], normale[2], indirect[2], moments[2], filtre[2], matiere, reflet; VkPipeline p_objet_rt = VK_NULL_HANDLE, p_ciel_rt = VK_NULL_HANDLE, c_indirect = VK_NULL_HANDLE, c_filtre = VK_NULL_HANDLE, c_compose = VK_NULL_HANDLE; float avant[16]{}; uint32_t compte = 0;
+  bool rt = false; VkDeviceSize aligne = 256; Tampon table; Image position[2], normale[2], indirect[2], moments[2], filtre[2], matiere, reflet[2], finale[2], guide; VkPipeline p_objet_rt = VK_NULL_HANDLE, p_ciel_rt = VK_NULL_HANDLE, c_indirect = VK_NULL_HANDLE, c_filtre = VK_NULL_HANDLE, c_compose = VK_NULL_HANDLE, c_lisse = VK_NULL_HANDLE; float avant[16]{}; uint32_t compte = 0; const bool etapes = getenv("MAXY_ETAPES") != nullptr; double somme_etapes[7]{}; uint32_t n_etapes = 0;      // MAXY_ETAPES=1 : temps de chaque étape, écrit à la fermeture
+  VkPipeline p_ombre_masque = VK_NULL_HANDLE, p_objet_masque = VK_NULL_HANDLE, p_objet_rt_masque = VK_NULL_HANDLE, p_avant = VK_NULL_HANDLE;
+  VkDescriptorSetLayout disposition2 = VK_NULL_HANDLE; VkDescriptorPool jeux2 = VK_NULL_HANDLE; VkDescriptorSet jeu2 = VK_NULL_HANDLE; Tampon matieres; uint32_t n_matieres = 1; std::vector<Image> textures; Image photo; VkSampler repete[9]{}, s_photo = VK_NULL_HANDLE; float finesse = 1;
 };
 static const VkDeviceSize MAX_SOMMETS = 4u << 20, MAX_INDICES = 16u << 20, MAX_MAILLAGES = 4096;
+static const uint32_t MAX_MATIERES = 4096, MAX_TEXTURES = 2048;
 static double maintenant() { static LARGE_INTEGER f = [] { LARGE_INTEGER x; QueryPerformanceFrequency(&x); return x; }(); LARGE_INTEGER t; QueryPerformanceCounter(&t); return t.QuadPart * 1000.0 / f.QuadPart; }
 
 static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
@@ -89,10 +106,10 @@ static bool tampon(MxrRendu* r, Tampon* t, VkDeviceSize taille, VkBufferUsageFla
 static void libere(MxrRendu* r, Tampon* t) { if (t->b) vkDestroyBuffer(r->d, t->b, nullptr); if (t->m) vkFreeMemory(r->d, t->m, nullptr); *t = {}; }
 static void libere(MxrRendu* r, Structure* s) { if (s->a) vkDestroyAccelerationStructureKHR(r->d, s->a, nullptr); libere(r, &s->t); *s = {}; }
 static void libere(MxrRendu* r, Image* t) { if (t->v) vkDestroyImageView(r->d, t->v, nullptr); if (t->i) vkDestroyImage(r->d, t->i, nullptr); if (t->m) vkFreeMemory(r->d, t->m, nullptr); *t = {}; }
-static bool vue_image(MxrRendu* r, VkImage i, VkFormat f, VkImageAspectFlags a, VkImageView* v) { VkImageViewCreateInfo c{ VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO }; c.image = i; c.viewType = VK_IMAGE_VIEW_TYPE_2D; c.format = f; c.subresourceRange = { a, 0, 1, 0, 1 }; VK(vkCreateImageView(r->d, &c, nullptr, v)); return true; }
-static bool image(MxrRendu* r, Image* t, VkFormat f, uint32_t l, uint32_t h, VkImageUsageFlags u, VkImageAspectFlags a) {
-  VkImageCreateInfo c{ VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO }; c.imageType = VK_IMAGE_TYPE_2D; c.format = f; c.extent = { l, h, 1 }; c.mipLevels = c.arrayLayers = 1; c.samples = VK_SAMPLE_COUNT_1_BIT; c.usage = u; VK(vkCreateImage(r->d, &c, nullptr, &t->i));
-  VkMemoryRequirements q; vkGetImageMemoryRequirements(r->d, t->i, &q); if (!memoire(r, q, LOCALE, LOCALE, &t->m)) return false; VK(vkBindImageMemory(r->d, t->i, t->m, 0)); return vue_image(r, t->i, f, a, &t->v);
+static bool vue_image(MxrRendu* r, VkImage i, VkFormat f, VkImageAspectFlags a, VkImageView* v, uint32_t niveaux = 1) { VkImageViewCreateInfo c{ VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO }; c.image = i; c.viewType = VK_IMAGE_VIEW_TYPE_2D; c.format = f; c.subresourceRange = { a, 0, niveaux, 0, 1 }; VK(vkCreateImageView(r->d, &c, nullptr, v)); return true; }
+static bool image(MxrRendu* r, Image* t, VkFormat f, uint32_t l, uint32_t h, VkImageUsageFlags u, VkImageAspectFlags a, uint32_t niveaux = 1) {
+  VkImageCreateInfo c{ VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO }; c.imageType = VK_IMAGE_TYPE_2D; c.format = f; c.extent = { l, h, 1 }; c.mipLevels = niveaux; c.arrayLayers = 1; c.samples = VK_SAMPLE_COUNT_1_BIT; c.usage = u; VK(vkCreateImage(r->d, &c, nullptr, &t->i));
+  VkMemoryRequirements q; vkGetImageMemoryRequirements(r->d, t->i, &q); if (!memoire(r, q, LOCALE, LOCALE, &t->m)) return false; VK(vkBindImageMemory(r->d, t->i, t->m, 0)); return vue_image(r, t->i, f, a, &t->v, niveaux);
 }
 static void barriere(VkCommandBuffer cmd, VkImage i, VkImageAspectFlags a, VkImageLayout de, VkImageLayout vers, VkPipelineStageFlags2 e0, VkAccessFlags2 a0, VkPipelineStageFlags2 e1, VkAccessFlags2 a1) {
   VkImageMemoryBarrier2 b{ VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2, nullptr, e0, a0, e1, a1, de, vers, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, i, { a, 0, 1, 0, 1 } };
@@ -119,22 +136,25 @@ static bool ouvrir_vulkan(MxrRendu* r) {
   int meilleur = -1;
   for (auto c : cartes) {
     VkPhysicalDeviceProperties p; vkGetPhysicalDeviceProperties(c, &p); if (p.apiVersion < VK_API_VERSION_1_3) continue;
-    VkPhysicalDeviceVulkan13Features f13{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES }; VkPhysicalDeviceFeatures2 f2{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, &f13 }; vkGetPhysicalDeviceFeatures2(c, &f2); if (!f13.dynamicRendering || !f13.synchronization2) continue;
+    VkPhysicalDeviceVulkan12Features f12{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES }; VkPhysicalDeviceVulkan13Features f13{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES, &f12 }; VkPhysicalDeviceFeatures2 f2{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, &f13 }; vkGetPhysicalDeviceFeatures2(c, &f2); if (!f13.dynamicRendering || !f13.synchronization2 || !f13.shaderDemoteToHelperInvocation) continue;
+    if (!f12.descriptorIndexing || !f12.runtimeDescriptorArray || !f12.shaderSampledImageArrayNonUniformIndexing || !f12.descriptorBindingPartiallyBound || !f12.descriptorBindingSampledImageUpdateAfterBind) continue;
     uint32_t q = 0; vkGetPhysicalDeviceQueueFamilyProperties(c, &q, nullptr); std::vector<VkQueueFamilyProperties> fam(q); vkGetPhysicalDeviceQueueFamilyProperties(c, &q, fam.data());
     for (uint32_t i = 0; i < q; i++) { VkBool32 ok = VK_FALSE; vkGetPhysicalDeviceSurfaceSupportKHR(c, i, r->surface, &ok); if (!ok || !(fam[i].queueFlags & VK_QUEUE_GRAPHICS_BIT)) continue;
-      int note = p.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU ? 3 : p.deviceType == VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU ? 2 : 1; if (note > meilleur) { meilleur = note; r->carte = c; r->famille = i; r->prop = p; } break; }
+      int note = p.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU ? 3 : p.deviceType == VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU ? 2 : 1; if (note > meilleur) { meilleur = note; r->carte = c; r->famille = i; r->prop = p; r->finesse = f2.features.samplerAnisotropy ? std::min(8.0f, p.limits.maxSamplerAnisotropy) : 0; } break; }
   }
   if (meilleur < 0) return echec("aucune carte graphique compatible Vulkan 1.3");
   vkGetPhysicalDeviceMemoryProperties(r->carte, &r->mem);
   if (r->c.eclairage) {      // rayons : seulement si la carte sait les lancer depuis un shader ordinaire
     uint32_t k = 0; vkEnumerateDeviceExtensionProperties(r->carte, nullptr, &k, nullptr); std::vector<VkExtensionProperties> e(k); vkEnumerateDeviceExtensionProperties(r->carte, nullptr, &k, e.data()); int vus = 0; for (auto& x : e) vus += !strcmp(x.extensionName, VK_KHR_RAY_QUERY_EXTENSION_NAME) || !strcmp(x.extensionName, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME);
+    // Le lissage relit une image de 32 bits entre ses pixels : toutes les cartes ne savent pas le faire
+    VkFormatProperties lisible{}; vkGetPhysicalDeviceFormatProperties(r->carte, VK_FORMAT_R32G32B32A32_SFLOAT, &lisible); if (!(lisible.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT)) vus = 0;
     if (vus == 2) { VkPhysicalDeviceAccelerationStructurePropertiesKHR pa{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_PROPERTIES_KHR }; VkPhysicalDeviceProperties2 p2{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, &pa }; vkGetPhysicalDeviceProperties2(r->carte, &p2); r->aligne = pa.minAccelerationStructureScratchOffsetAlignment; r->rt = true; }
   }
   float un = 1; VkDeviceQueueCreateInfo q{ VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO }; q.queueFamilyIndex = r->famille; q.queueCount = 1; q.pQueuePriorities = &un;
-  VkPhysicalDeviceVulkan13Features f13{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES }; f13.dynamicRendering = f13.synchronization2 = VK_TRUE;
-  VkPhysicalDeviceFeatures2 f2{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, &f13 }; f2.features.depthClamp = VK_TRUE;
+  VkPhysicalDeviceVulkan13Features f13{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES }; f13.dynamicRendering = f13.synchronization2 = f13.shaderDemoteToHelperInvocation = VK_TRUE;
+  VkPhysicalDeviceFeatures2 f2{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2, &f13 }; f2.features.depthClamp = VK_TRUE; f2.features.samplerAnisotropy = r->finesse > 0;
   VkPhysicalDeviceRayQueryFeaturesKHR fq{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR }; fq.rayQuery = VK_TRUE; VkPhysicalDeviceAccelerationStructureFeaturesKHR fa{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ACCELERATION_STRUCTURE_FEATURES_KHR, &fq }; fa.accelerationStructure = VK_TRUE;
-  VkPhysicalDeviceVulkan12Features f12{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES, &fa }; f12.bufferDeviceAddress = VK_TRUE; if (r->rt) { f13.pNext = &f12; f2.features.independentBlend = f2.features.shaderStorageImageExtendedFormats = VK_TRUE; }
+  VkPhysicalDeviceVulkan12Features f12{ VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES, r->rt ? &fa : nullptr }; f12.descriptorIndexing = f12.runtimeDescriptorArray = f12.shaderSampledImageArrayNonUniformIndexing = f12.descriptorBindingPartiallyBound = f12.descriptorBindingSampledImageUpdateAfterBind = VK_TRUE; f13.pNext = &f12; if (r->rt) { f12.bufferDeviceAddress = VK_TRUE; f2.features.independentBlend = f2.features.shaderStorageImageExtendedFormats = VK_TRUE; }
   const char* dext[] = { VK_KHR_SWAPCHAIN_EXTENSION_NAME, VK_KHR_ACCELERATION_STRUCTURE_EXTENSION_NAME, VK_KHR_RAY_QUERY_EXTENSION_NAME, VK_KHR_DEFERRED_HOST_OPERATIONS_EXTENSION_NAME }; VkDeviceCreateInfo d{ VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO, &f2 }; d.queueCreateInfoCount = 1; d.pQueueCreateInfos = &q; d.enabledExtensionCount = r->rt ? 4 : 1; d.ppEnabledExtensionNames = dext;
   VK(vkCreateDevice(r->carte, &d, nullptr, &r->d));
 #define X(f) f = (PFN_##f)vkGetDeviceProcAddr(r->d, #f);
@@ -159,19 +179,19 @@ static bool ouvrir_chaine(MxrRendu* r) {
     && image(r, &r->ombre, VK_FORMAT_D32_SFLOAT, r->c.ombre_taille, r->c.ombre_taille, VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, VK_IMAGE_ASPECT_DEPTH_BIT);
 }
 static bool module(MxrRendu* r, const uint32_t* code, size_t octets, VkShaderModule* m) { VkShaderModuleCreateInfo c{ VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO }; c.codeSize = octets; c.pCode = code; VK(vkCreateShaderModule(r->d, &c, nullptr, m)); return true; }
-struct Recette { const uint32_t* vs; size_t nvs; const uint32_t* fs; size_t nfs; bool sommets, normales; VkFormat couleur, profondeur; VkCompareOp test; bool ecrit, serre, rt = false; };
+struct Recette { const uint32_t* vs; size_t nvs; const uint32_t* fs; size_t nfs; bool sommets, normales; VkFormat couleur, profondeur; VkCompareOp test; bool ecrit, serre, rt = false, masque = false; };
 static bool pipeline(MxrRendu* r, const Recette& k, VkPipeline* p) {
   VkShaderModule v = VK_NULL_HANDLE, f = VK_NULL_HANDLE; if (!module(r, k.vs, k.nvs, &v)) return false; if (k.fs && !module(r, k.fs, k.nfs, &f)) return false;
-  VkPipelineShaderStageCreateInfo e[2]{}; e[0] = { VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_VERTEX_BIT, v, "main", nullptr }; e[1] = { VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_FRAGMENT_BIT, f, "main", nullptr };
-  VkVertexInputBindingDescription b{ 0, sizeof(MxrSommet), VK_VERTEX_INPUT_RATE_VERTEX }; VkVertexInputAttributeDescription a[2] = { { 0, 0, VK_FORMAT_R32G32B32_SFLOAT, 0 }, { 1, 0, VK_FORMAT_R32G32B32_SFLOAT, 12 } };
-  VkPipelineVertexInputStateCreateInfo vi{ VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO }; if (k.sommets) { vi.vertexBindingDescriptionCount = 1; vi.pVertexBindingDescriptions = &b; vi.vertexAttributeDescriptionCount = k.normales ? 2 : 1; vi.pVertexAttributeDescriptions = a; }
+  VkPipelineShaderStageCreateInfo e[2]{}; e[0] = { VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_VERTEX_BIT, v, "main", nullptr }; e[1] = { VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_FRAGMENT_BIT, f, "main", nullptr }; VkBool32 troue = k.masque; VkSpecializationMapEntry se{ 0, 0, 4 }; VkSpecializationInfo si{ 1, &se, 4, &troue }; if (k.sommets && k.normales) e[1].pSpecializationInfo = &si;
+  VkVertexInputBindingDescription b{ 0, sizeof(MxrSommet), VK_VERTEX_INPUT_RATE_VERTEX }; VkVertexInputAttributeDescription a[3] = { { 0, 0, VK_FORMAT_R32G32B32_SFLOAT, 0 }, { 2, 0, VK_FORMAT_R32G32_SFLOAT, 24 }, { 1, 0, VK_FORMAT_R32G32B32_SFLOAT, 12 } };
+  VkPipelineVertexInputStateCreateInfo vi{ VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO }; if (k.sommets) { vi.vertexBindingDescriptionCount = 1; vi.pVertexBindingDescriptions = &b; vi.vertexAttributeDescriptionCount = k.normales ? 3 : k.masque ? 2 : 1; vi.pVertexAttributeDescriptions = a; }
   VkPipelineInputAssemblyStateCreateInfo ia{ VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO }; ia.topology = VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
   VkPipelineViewportStateCreateInfo vp{ VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO }; vp.viewportCount = vp.scissorCount = 1;
   VkPipelineRasterizationStateCreateInfo rs{ VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO }; rs.cullMode = k.sommets ? VK_CULL_MODE_BACK_BIT : VK_CULL_MODE_NONE; rs.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE; rs.lineWidth = 1; rs.depthClampEnable = k.serre; if (k.serre) { rs.depthBiasEnable = VK_TRUE; rs.depthBiasSlopeFactor = 1.5f; }
   VkPipelineMultisampleStateCreateInfo ms{ VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO }; ms.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
   VkPipelineDepthStencilStateCreateInfo ds{ VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO }; ds.depthTestEnable = k.profondeur != VK_FORMAT_UNDEFINED; ds.depthWriteEnable = k.ecrit; ds.depthCompareOp = k.test;
-  VkPipelineColorBlendAttachmentState ca[4]{}; for (int i = 0; i < 4; i++) ca[i].colorWriteMask = i && !k.sommets ? 0 : 15; const VkFormat f4[4] = { k.couleur, VK_FORMAT_R32G32B32A32_SFLOAT, VK_FORMAT_R16G16B16A16_SFLOAT, VK_FORMAT_R8G8B8A8_UNORM }; VkPipelineColorBlendStateCreateInfo cb{ VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO }; cb.attachmentCount = k.rt ? 4 : k.couleur != VK_FORMAT_UNDEFINED; cb.pAttachments = ca;
-  VkDynamicState dy[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR }; VkPipelineDynamicStateCreateInfo dn{ VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO }; dn.dynamicStateCount = 2; dn.pDynamicStates = dy;
+  VkPipelineColorBlendAttachmentState ca[4]{}; for (int i = 0; i < 4; i++) ca[i].colorWriteMask = (i && !k.sommets) || !k.fs ? 0 : 15; const VkFormat f4[4] = { k.couleur, VK_FORMAT_R32G32B32A32_SFLOAT, VK_FORMAT_R16G16B16A16_SFLOAT, VK_FORMAT_R8G8B8A8_UNORM }; VkPipelineColorBlendStateCreateInfo cb{ VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO }; cb.attachmentCount = k.rt ? 4 : k.couleur != VK_FORMAT_UNDEFINED; cb.pAttachments = ca;
+  VkDynamicState dy[] = { VK_DYNAMIC_STATE_VIEWPORT, VK_DYNAMIC_STATE_SCISSOR, VK_DYNAMIC_STATE_CULL_MODE }; VkPipelineDynamicStateCreateInfo dn{ VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO }; dn.dynamicStateCount = k.sommets ? 3 : 2; dn.pDynamicStates = dy;
   VkPipelineRenderingCreateInfo rd{ VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO }; rd.colorAttachmentCount = cb.attachmentCount; rd.pColorAttachmentFormats = f4; rd.depthAttachmentFormat = k.profondeur;
   VkGraphicsPipelineCreateInfo c{ VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO, &rd }; c.stageCount = k.fs ? 2 : 1; c.pStages = e; c.pVertexInputState = &vi; c.pInputAssemblyState = &ia; c.pViewportState = &vp; c.pRasterizationState = &rs; c.pMultisampleState = &ms; c.pDepthStencilState = &ds; c.pColorBlendState = &cb; c.pDynamicState = &dn; c.layout = r->plan;
   VkResult ok = vkCreateGraphicsPipelines(r->d, VK_NULL_HANDLE, 1, &c, nullptr, p); vkDestroyShaderModule(r->d, v, nullptr); if (f) vkDestroyShaderModule(r->d, f, nullptr);
@@ -192,7 +212,7 @@ static void batir(MxrRendu* r, VkCommandBuffer cmd, Batir& b, uint32_t n, const 
   VkAccelerationStructureBuildRangeInfoKHR p{ n, 0, 0, 0 }; const VkAccelerationStructureBuildRangeInfoKHR* q = &p; vkCmdBuildAccelerationStructuresKHR(cmd, 1, &b.i, &q);
 }
 static Batir du_maillage(MxrRendu* r, const Maillage& m, uint32_t n_sommets) {
-  Batir b; b.i.type = VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR; b.i.flags = VK_BUILD_ACCELERATION_STRUCTURE_PREFER_FAST_TRACE_BIT_KHR; b.g.geometryType = VK_GEOMETRY_TYPE_TRIANGLES_KHR; b.g.flags = VK_GEOMETRY_OPAQUE_BIT_KHR;
+  Batir b; b.i.type = VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR; b.i.flags = VK_BUILD_ACCELERATION_STRUCTURE_PREFER_FAST_TRACE_BIT_KHR; b.g.geometryType = VK_GEOMETRY_TYPE_TRIANGLES_KHR; b.g.flags = m.options & MXR_MASQUE ? 0 : VK_GEOMETRY_OPAQUE_BIT_KHR;
   auto& t = b.g.geometry.triangles; t = { VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_TRIANGLES_DATA_KHR }; t.vertexFormat = VK_FORMAT_R32G32B32_SFLOAT; t.vertexStride = sizeof(MxrSommet); t.maxVertex = n_sommets - 1; t.indexType = VK_INDEX_TYPE_UINT32;
   t.vertexData.deviceAddress = adresse(r, r->sommets.b) + (VkDeviceSize)m.base * sizeof(MxrSommet); t.indexData.deviceAddress = adresse(r, r->indices.b) + (VkDeviceSize)m.premier_indice * 4; return b;
 }
@@ -208,49 +228,86 @@ static void tout_attend(VkCommandBuffer cmd) {
   VkMemoryBarrier2 m{ VK_STRUCTURE_TYPE_MEMORY_BARRIER_2 }; m.srcStageMask = m.dstStageMask = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT; m.srcAccessMask = VK_ACCESS_2_MEMORY_WRITE_BIT; m.dstAccessMask = VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT;
   VkDependencyInfo d{ VK_STRUCTURE_TYPE_DEPENDENCY_INFO }; d.memoryBarrierCount = 1; d.pMemoryBarriers = &m; vkCmdPipelineBarrier2(cmd, &d);
 }
-struct Reglages { float avant[16]; uint32_t image; int32_t pas, etape, memoire; };
+struct Reglages { float avant[16], ici[16]; uint32_t image; int32_t pas, etape, memoire, bouge; };
 static const VkFormat F_POSITION = VK_FORMAT_R32G32B32A32_SFLOAT, F_NORMALE = VK_FORMAT_R16G16B16A16_SFLOAT, F_MATIERE = VK_FORMAT_R8G8B8A8_UNORM;
 
 static bool ouvrir_images_rayons(MxrRendu* r) {
   const VkImageUsageFlags S = VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, A = S | VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT; const uint32_t w = r->taille.width, h = r->taille.height; const auto C = VK_IMAGE_ASPECT_COLOR_BIT; const VkFormat L = VK_FORMAT_R16G16B16A16_SFLOAT;
-  for (int k = 0; k < 2; k++) if (!image(r, &r->position[k], F_POSITION, w, h, A, C) || !image(r, &r->normale[k], F_NORMALE, w, h, A, C) || !image(r, &r->indirect[k], F_POSITION, w, h, S, C) || !image(r, &r->moments[k], VK_FORMAT_R32G32_SFLOAT, w, h, S, C) || !image(r, &r->filtre[k], L, w, h, S, C)) return false;
-  return image(r, &r->matiere, F_MATIERE, w, h, A, C) && image(r, &r->reflet, L, w, h, S, C);
+  for (int k = 0; k < 2; k++) if (!image(r, &r->position[k], F_POSITION, w, h, A, C) || !image(r, &r->normale[k], F_NORMALE, w, h, A, C) || !image(r, &r->indirect[k], F_POSITION, w, h, S, C) || !image(r, &r->moments[k], VK_FORMAT_R32G32_SFLOAT, w, h, S, C) || !image(r, &r->filtre[k], L, w, h, S, C) || !image(r, &r->reflet[k], F_POSITION, w, h, S, C) || !image(r, &r->finale[k], F_POSITION, w, h, S | VK_IMAGE_USAGE_SAMPLED_BIT, C)) return false;
+  return image(r, &r->matiere, F_MATIERE, w, h, A, C) && image(r, &r->guide, VK_FORMAT_R32G32_UINT, w, h, S, C);
 }
 static bool vider_images_rayons(MxrRendu* r) {
   return commandes(r, [&](VkCommandBuffer cmd) { VkClearColorValue noir{}; VkImageSubresourceRange z{ VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1 };
-    for (auto* i : { &r->position[0], &r->position[1], &r->normale[0], &r->normale[1], &r->indirect[0], &r->indirect[1], &r->moments[0], &r->moments[1], &r->filtre[0], &r->filtre[1], &r->matiere, &r->reflet }) {
+    for (auto* i : { &r->position[0], &r->position[1], &r->normale[0], &r->normale[1], &r->indirect[0], &r->indirect[1], &r->moments[0], &r->moments[1], &r->filtre[0], &r->filtre[1], &r->matiere, &r->reflet[0], &r->reflet[1], &r->finale[0], &r->finale[1], &r->guide }) {
       barriere(cmd, i->i, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, VK_PIPELINE_STAGE_2_NONE, 0, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_ACCESS_2_MEMORY_WRITE_BIT); vkCmdClearColorImage(cmd, i->i, VK_IMAGE_LAYOUT_GENERAL, &noir, 1, &z); } tout_attend(cmd); });
 }
 static bool calcul(MxrRendu* r, const uint32_t* code, size_t octets, VkPipeline* p) {
   VkShaderModule m; if (!module(r, code, octets, &m)) return false; VkComputePipelineCreateInfo c{ VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO }; c.stage = { VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO, nullptr, 0, VK_SHADER_STAGE_COMPUTE_BIT, m, "main", nullptr }; c.layout = r->plan;
   VkResult ok = vkCreateComputePipelines(r->d, VK_NULL_HANDLE, 1, &c, nullptr, p); vkDestroyShaderModule(r->d, m, nullptr); return ok == VK_SUCCESS || echec("calcul refusé : erreur Vulkan %d", (int)ok);
 }
-static void lots(MxrRendu* r, EnVol& f, const MxrLot* l, uint32_t n, uint32_t passe);
+static void lots(MxrRendu* r, EnVol& f, const MxrLot* l, uint32_t n, uint32_t passe, VkPipeline plein, VkPipeline troue);
 static void image_rayons(MxrRendu* r, EnVol& f, const MxrVue* vue, const MxrLot* l, uint32_t n, uint32_t n_objets) {
   VkCommandBuffer cmd = f.cmd; const auto C = VK_IMAGE_ASPECT_COLOR_BIT, P = VK_IMAGE_ASPECT_DEPTH_BIT; const auto G = VK_IMAGE_LAYOUT_GENERAL, CO = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, PR = VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL, U = VK_IMAGE_LAYOUT_UNDEFINED; const uint32_t w = r->taille.width, h = r->taille.height;
   const VkPipelineStageFlags2 TOUT = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT; const VkAccessFlags2 E = VK_ACCESS_2_MEMORY_WRITE_BIT, LE = E | VK_ACCESS_2_MEMORY_READ_BIT;
-  tout_attend(cmd); Batir b = du_monde(r, f); batir(r, cmd, b, n_objets, f.monde, f.brouillon); tout_attend(cmd);
+  tout_attend(cmd); Batir b = du_monde(r, f); batir(r, cmd, b, n_objets, f.monde, f.brouillon); tout_attend(cmd); auto marque = [&](uint32_t k) { vkCmdWriteTimestamp2(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, f.temps, k); }; marque(3);
   barriere(cmd, r->lumiere.i, C, U, CO, TOUT, E, TOUT, LE); barriere(cmd, r->profondeur.i, P, U, PR, TOUT, E, TOUT, LE);
   VkRenderingAttachmentInfo a[4]; const VkImageView v[4] = { r->lumiere.v, r->position[r->n].v, r->normale[r->n].v, r->matiere.v };
   for (int k = 0; k < 4; k++) { a[k] = { VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO }; a[k].imageView = v[k]; a[k].imageLayout = k ? G : CO; a[k].loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR; a[k].storeOp = VK_ATTACHMENT_STORE_OP_STORE; }
   VkRenderingAttachmentInfo d{ VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO }; d.imageView = r->profondeur.v; d.imageLayout = PR; d.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR; d.storeOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
   VkRenderingInfo i{ VK_STRUCTURE_TYPE_RENDERING_INFO }; i.renderArea.extent = { w, h }; i.layerCount = 1; i.colorAttachmentCount = 4; i.pColorAttachments = a; i.pDepthAttachment = &d; vkCmdBeginRendering(cmd, &i);
   VkViewport vp{ 0, 0, (float)w, (float)h, 0, 1 }; VkRect2D s{ { 0, 0 }, { w, h } }; vkCmdSetViewport(cmd, 0, 1, &vp); vkCmdSetScissor(cmd, 0, 1, &s);
-  vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p_objet_rt); lots(r, f, l, n, 0); vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p_ciel_rt); vkCmdDraw(cmd, 3, 1, 0, 0); vkCmdEndRendering(cmd);
+  // La profondeur d'abord : une surface cachée ne lancera aucun rayon. Inutile si les triangles coûtent plus cher que les pixels.
+  uint64_t t = 0; for (uint32_t k = 0; k < n; k++) if (l[k].passe == 0) t += (uint64_t)r->maillages[l[k].maillage].n_indices / 3 * l[k].nombre; if (t < (uint64_t)w * h) lots(r, f, l, n, 0, r->p_avant, VK_NULL_HANDLE);
+  lots(r, f, l, n, 0, r->p_objet_rt, r->p_objet_rt_masque); vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p_ciel_rt); vkCmdDraw(cmd, 3, 1, 0, 0); vkCmdEndRendering(cmd);
   barriere(cmd, r->lumiere.i, C, CO, G, TOUT, E, TOUT, LE); tout_attend(cmd); vkCmdWriteTimestamp2(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, f.temps, 1);
-  Reglages g{}; memcpy(g.avant, r->avant, sizeof g.avant); g.image = r->compte++; g.memoire = 256; vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, r->plan, 0, 1, &f.jeu, 0, nullptr);
+  Reglages g{}; memcpy(g.avant, r->avant, sizeof g.avant); memcpy(g.ici, vue->vue_projection, sizeof g.ici); g.bouge = memcmp(g.avant, g.ici, sizeof g.ici) != 0; g.image = r->compte++; g.memoire = 256; const VkDescriptorSet jj[2] = { f.jeu, r->jeu2 }; vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, r->plan, 0, 2, jj, 0, nullptr);
   auto passe = [&](VkPipeline p) { vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, p); vkCmdPushConstants(cmd, r->plan, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof g, &g); vkCmdDispatch(cmd, (w + 7) / 8, (h + 7) / 8, 1); tout_attend(cmd); };
-  passe(r->c_indirect); for (g.etape = 0; g.etape < 5; g.etape++) { g.pas = 1 << g.etape; passe(r->c_filtre); } passe(r->c_compose);
+  passe(r->c_indirect); marque(4); for (g.etape = 0; g.etape < 5; g.etape++) { g.pas = 1 << g.etape; passe(r->c_filtre); } marque(5); passe(r->c_compose); marque(6); passe(r->c_lisse); marque(7);
   barriere(cmd, r->lumiere.i, C, G, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, TOUT, E, TOUT, LE); memcpy(r->avant, vue->vue_projection, sizeof r->avant);
+}
+// ---------- Matières et images ----------
+static void range_image(MxrRendu* r, uint32_t liaison, uint32_t numero, VkImageView v, VkSampler s) {
+  VkDescriptorImageInfo i{ s, v, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL }; VkWriteDescriptorSet w{ VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET }; w.dstSet = r->jeu2; w.dstBinding = liaison; w.dstArrayElement = numero; w.descriptorCount = 1; w.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER; w.pImageInfo = &i; vkUpdateDescriptorSets(r->d, 1, &w, 0, nullptr);
+}
+/// Envoie une image à la carte et fabrique ses versions réduites, chacune à partir de la précédente.
+static bool envoyer_image(MxrRendu* r, Image* t, VkFormat f, uint32_t l, uint32_t h, const void* pixels, VkDeviceSize octets) {
+  VkFormatProperties fp; vkGetPhysicalDeviceFormatProperties(r->carte, f, &fp); const VkFormatFeatureFlags faut = VK_FORMAT_FEATURE_BLIT_SRC_BIT | VK_FORMAT_FEATURE_BLIT_DST_BIT | VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+  uint32_t n = 1; if ((fp.optimalTilingFeatures & faut) == faut) while ((std::max(l, h) >> n) > 0) n++;
+  const auto C = VK_IMAGE_ASPECT_COLOR_BIT; const auto DST = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, SRC = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, LU = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL; Tampon p;
+  auto faire = [&]() -> bool {
+    if (l > r->prop.limits.maxImageDimension2D || h > r->prop.limits.maxImageDimension2D) return echec("image trop grande pour la carte : %u x %u", l, h);
+    if (!image(r, t, f, l, h, VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT, C, n) || !tampon(r, &p, octets, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, VISIBLE, VISIBLE)) return false; memcpy(p.p, pixels, octets);
+    return commandes(r, [&](VkCommandBuffer cmd) {
+      auto change = [&](uint32_t de, uint32_t nb, VkImageLayout a, VkImageLayout b) { VkImageMemoryBarrier2 m{ VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2, nullptr, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_ACCESS_2_MEMORY_WRITE_BIT, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, VK_ACCESS_2_MEMORY_READ_BIT | VK_ACCESS_2_MEMORY_WRITE_BIT, a, b, VK_QUEUE_FAMILY_IGNORED, VK_QUEUE_FAMILY_IGNORED, t->i, { C, de, nb, 0, 1 } }; VkDependencyInfo d{ VK_STRUCTURE_TYPE_DEPENDENCY_INFO }; d.imageMemoryBarrierCount = 1; d.pImageMemoryBarriers = &m; vkCmdPipelineBarrier2(cmd, &d); };
+      change(0, n, VK_IMAGE_LAYOUT_UNDEFINED, DST); VkBufferImageCopy c{}; c.imageSubresource = { C, 0, 0, 1 }; c.imageExtent = { l, h, 1 }; vkCmdCopyBufferToImage(cmd, p.b, t->i, DST, 1, &c);
+      for (uint32_t i = 1; i < n; i++) { change(i - 1, 1, DST, SRC); auto cote = [&](uint32_t x, uint32_t k) { return (int32_t)std::max(1u, x >> k); }; VkImageBlit b{}; b.srcSubresource = { C, i - 1, 0, 1 }; b.dstSubresource = { C, i, 0, 1 }; b.srcOffsets[1] = { cote(l, i - 1), cote(h, i - 1), 1 }; b.dstOffsets[1] = { cote(l, i), cote(h, i), 1 }; vkCmdBlitImage(cmd, t->i, SRC, t->i, DST, 1, &b, VK_FILTER_LINEAR); }
+      if (n > 1) change(0, n - 1, SRC, LU); change(n - 1, 1, DST, LU); });
+  };
+  bool ok = faire(); libere(r, &p); if (!ok) libere(r, t); return ok;
+}
+static bool ouvrir_matieres(MxrRendu* r) {
+  const VkShaderStageFlags S = VK_SHADER_STAGE_FRAGMENT_BIT | VK_SHADER_STAGE_COMPUTE_BIT; const VkDescriptorSetLayoutBinding b[3] = { { 0, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, S, nullptr }, { 1, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, S, nullptr }, { 2, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, MAX_TEXTURES, S, nullptr } };
+  const VkDescriptorBindingFlags o = VK_DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT | VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT, oo[3] = { 0, o, o }; VkDescriptorSetLayoutBindingFlagsCreateInfo bf{ VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO, nullptr, 3, oo };
+  VkDescriptorSetLayoutCreateInfo l{ VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO, &bf, VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT, 3, b }; VK(vkCreateDescriptorSetLayout(r->d, &l, nullptr, &r->disposition2));
+  const VkDescriptorPoolSize ps[2] = { { VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1 }, { VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, MAX_TEXTURES + 1 } }; VkDescriptorPoolCreateInfo dp{ VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO }; dp.flags = VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT; dp.maxSets = 1; dp.poolSizeCount = 2; dp.pPoolSizes = ps; VK(vkCreateDescriptorPool(r->d, &dp, nullptr, &r->jeux2));
+  VkDescriptorSetAllocateInfo da{ VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO, nullptr, r->jeux2, 1, &r->disposition2 }; VK(vkAllocateDescriptorSets(r->d, &da, &r->jeu2));
+  if (!tampon(r, &r->matieres, MAX_MATIERES * sizeof(MxrMatiere), VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE)) return false; MxrMatiere unie{ -1, -1, -1, -1, -1, -1, 0, 0, { 0, 0, 0 }, 1, { 1, 0, 0, 1 }, { 0, 0 }, 1, 0 }; memcpy(r->matieres.p, &unie, sizeof unie);
+  VkDescriptorBufferInfo bi{ r->matieres.b, 0, VK_WHOLE_SIZE }; VkWriteDescriptorSet w{ VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET }; w.dstSet = r->jeu2; w.descriptorCount = 1; w.descriptorType = VK_DESCRIPTOR_TYPE_STORAGE_BUFFER; w.pBufferInfo = &bi; vkUpdateDescriptorSets(r->d, 1, &w, 0, nullptr);
+  VkSamplerCreateInfo s{ VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO }; s.magFilter = s.minFilter = VK_FILTER_LINEAR; s.mipmapMode = VK_SAMPLER_MIPMAP_MODE_LINEAR; s.maxLod = VK_LOD_CLAMP_NONE; s.addressModeV = s.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE; VK(vkCreateSampler(r->d, &s, nullptr, &r->s_photo));
+  s.anisotropyEnable = r->finesse > 0; s.maxAnisotropy = std::max(1.0f, r->finesse); const VkSamplerAddressMode m[3] = { VK_SAMPLER_ADDRESS_MODE_REPEAT, VK_SAMPLER_ADDRESS_MODE_MIRRORED_REPEAT, VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE };
+  for (int i = 0; i < 9; i++) { s.addressModeU = m[i % 3]; s.addressModeV = m[i / 3]; VK(vkCreateSampler(r->d, &s, nullptr, &r->repete[i])); } return true;
+}
+static uint16_t demi(float x) {      // nombre positif sur 16 bits, arrondi vers zéro
+  uint32_t u; memcpy(&u, &x, 4); int e = (int)(u >> 23 & 255) - 112; if (!(x > 0) || e < -10) return 0; if (e > 30) return 0x7bff; uint32_t m = u & 0x7fffff; return (uint16_t)(e <= 0 ? (m | 0x800000) >> (14 - e) : (uint32_t)e << 10 | m >> 13);
 }
 static bool preparer(MxrRendu* r) {
   VkSamplerCreateInfo s{ VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO }; s.addressModeU = s.addressModeV = s.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE; VK(vkCreateSampler(r->d, &s, nullptr, &r->lisse));
   s.magFilter = s.minFilter = VK_FILTER_LINEAR; s.compareEnable = VK_TRUE; s.compareOp = VK_COMPARE_OP_LESS_OR_EQUAL; VK(vkCreateSampler(r->d, &s, nullptr, &r->compare));
-  const VkShaderStageFlags VF = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT | VK_SHADER_STAGE_COMPUTE_BIT; const uint32_t NB = r->rt ? 22 : 5;
-  VkDescriptorSetLayoutBinding b[22] = { { 0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VF, nullptr }, { 1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VF, nullptr }, { 2, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VF, nullptr }, { 3, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VF, nullptr }, { 4, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VF, nullptr } };
-  VkDescriptorSetLayoutCreateInfo l{ VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO }; b[5] = { 5, VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR, 1, VF, nullptr }; for (uint32_t i = 6; i < 22; i++) b[i] = { i, i < 9 ? VK_DESCRIPTOR_TYPE_STORAGE_BUFFER : VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 1, i < 9 ? VF : (VkShaderStageFlags)VK_SHADER_STAGE_COMPUTE_BIT, nullptr }; l.bindingCount = NB; l.pBindings = b; VK(vkCreateDescriptorSetLayout(r->d, &l, nullptr, &r->disposition));
-  VkPipelineLayoutCreateInfo pl{ VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO }; pl.setLayoutCount = 1; pl.pSetLayouts = &r->disposition; VkPushConstantRange pc{ VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(Reglages) }; pl.pushConstantRangeCount = 1; pl.pPushConstantRanges = &pc; VK(vkCreatePipelineLayout(r->d, &pl, nullptr, &r->plan));
-  VkDescriptorPoolSize ps[] = { { VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 5 * MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 2 * MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 13 * MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR, MXR_IMAGES_EN_VOL } };
+  const VkShaderStageFlags VF = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT | VK_SHADER_STAGE_COMPUTE_BIT; const uint32_t NB = r->rt ? 27 : 6;
+  VkDescriptorSetLayoutBinding b[27] = { { 0, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, 1, VF, nullptr }, { 1, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VF, nullptr }, { 2, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VF, nullptr }, { 3, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VF, nullptr }, { 4, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VF, nullptr } };
+  VkDescriptorSetLayoutCreateInfo l{ VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO }; b[5] = { 5, VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR, 1, VF, nullptr }; for (uint32_t i = 6; i < 22; i++) b[i] = { i, i < 9 ? VK_DESCRIPTOR_TYPE_STORAGE_BUFFER : VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 1, i < 9 ? VF : (VkShaderStageFlags)VK_SHADER_STAGE_COMPUTE_BIT, nullptr }; for (uint32_t i = 23; i < 27; i++) b[i] = { i, i != 25 ? VK_DESCRIPTOR_TYPE_STORAGE_IMAGE : VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1, VK_SHADER_STAGE_COMPUTE_BIT, nullptr }; const uint32_t LAMPES = r->rt ? 22 : 5; b[LAMPES] = { 22, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 1, VF, nullptr }; l.bindingCount = NB; l.pBindings = b; VK(vkCreateDescriptorSetLayout(r->d, &l, nullptr, &r->disposition));
+  VkPipelineLayoutCreateInfo pl{ VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO }; if (!ouvrir_matieres(r)) return false; const VkDescriptorSetLayout dd[2] = { r->disposition, r->disposition2 }; pl.setLayoutCount = 2; pl.pSetLayouts = dd; VkPushConstantRange pc{ VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof(Reglages) }; pl.pushConstantRangeCount = 1; pl.pPushConstantRanges = &pc; VK(vkCreatePipelineLayout(r->d, &pl, nullptr, &r->plan));
+  VkDescriptorPoolSize ps[] = { { VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER, MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, 6 * MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 3 * MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_STORAGE_IMAGE, 16 * MXR_IMAGES_EN_VOL }, { VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR, MXR_IMAGES_EN_VOL } };
   VkDescriptorPoolCreateInfo dp{ VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO }; dp.maxSets = MXR_IMAGES_EN_VOL; dp.poolSizeCount = r->rt ? 5 : 3; dp.pPoolSizes = ps; VK(vkCreateDescriptorPool(r->d, &dp, nullptr, &r->jeux));
   const VkBufferUsageFlags GEO = r->rt ? VK_BUFFER_USAGE_STORAGE_BUFFER_BIT | VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR : 0;
   if (!tampon(r, &r->sommets, MAX_SOMMETS * sizeof(MxrSommet), GEO | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT, LOCALE, LOCALE) || !tampon(r, &r->indices, MAX_INDICES * 4, GEO | VK_BUFFER_USAGE_INDEX_BUFFER_BIT | VK_BUFFER_USAGE_TRANSFER_DST_BIT, LOCALE, LOCALE)) return false;
@@ -259,22 +316,22 @@ static bool preparer(MxrRendu* r) {
     VkCommandPoolCreateInfo cp{ VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO }; cp.queueFamilyIndex = r->famille; VK(vkCreateCommandPool(r->d, &cp, nullptr, &f.pool));
     VkCommandBufferAllocateInfo ca{ VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO }; ca.commandPool = f.pool; ca.commandBufferCount = 1; VK(vkAllocateCommandBuffers(r->d, &ca, &f.cmd));
     VkFenceCreateInfo fc{ VK_STRUCTURE_TYPE_FENCE_CREATE_INFO }; fc.flags = VK_FENCE_CREATE_SIGNALED_BIT; VK(vkCreateFence(r->d, &fc, nullptr, &f.fini)); VkSemaphoreCreateInfo sc{ VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO }; VK(vkCreateSemaphore(r->d, &sc, nullptr, &f.prete));
-    VkQueryPoolCreateInfo qp{ VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO }; qp.queryType = VK_QUERY_TYPE_TIMESTAMP; qp.queryCount = 3; VK(vkCreateQueryPool(r->d, &qp, nullptr, &f.temps));
+    VkQueryPoolCreateInfo qp{ VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO }; qp.queryType = VK_QUERY_TYPE_TIMESTAMP; qp.queryCount = 8; VK(vkCreateQueryPool(r->d, &qp, nullptr, &f.temps));
     // Mémoire de la carte directement accessible au processeur si elle existe (ReBAR), sinon mémoire partagée
-    if (!tampon(r, &f.vue, sizeof(MxrVue), VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE) || !tampon(r, &f.instances, (VkDeviceSize)r->c.max_objets * sizeof(MxrInstance), VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE) || !tampon(r, &f.visibles, (VkDeviceSize)r->c.max_visibles * 4, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE)) return false;
+    if (!tampon(r, &f.vue, sizeof(MxrVue), VK_BUFFER_USAGE_UNIFORM_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE) || !tampon(r, &f.instances, (VkDeviceSize)r->c.max_objets * sizeof(MxrInstance), VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE) || !tampon(r, &f.lumieres, MXR_LUMIERES * sizeof(MxrLumiere), VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE) || !tampon(r, &f.visibles, (VkDeviceSize)r->c.max_visibles * 4, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT, VISIBLE | LOCALE, VISIBLE)) return false;
     if (r->rt) { if (!tampon(r, &f.rayons, (VkDeviceSize)r->c.max_objets * sizeof(MxrRayon), VK_BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR, VISIBLE | LOCALE, VISIBLE)) return false; Batir m = du_monde(r, f); if (!creer_as(r, m, r->c.max_objets, &f.monde, &f.brouillon)) return false; }
     VkDescriptorSetAllocateInfo da{ VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO }; da.descriptorPool = r->jeux; da.descriptorSetCount = 1; da.pSetLayouts = &r->disposition; VK(vkAllocateDescriptorSets(r->d, &da, &f.jeu));
-    VkDescriptorBufferInfo bi[3] = { { f.vue.b, 0, VK_WHOLE_SIZE }, { f.instances.b, 0, VK_WHOLE_SIZE }, { f.visibles.b, 0, VK_WHOLE_SIZE } }; VkDescriptorImageInfo ii[2] = { { r->compare, r->ombre.v, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL }, { r->lisse, r->lumiere.v, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL } };
-    const int k = (int)(&f - r->vol), z = 1 - k; VkDescriptorBufferInfo bj[3] = { { r->sommets.b, 0, VK_WHOLE_SIZE }, { r->indices.b, 0, VK_WHOLE_SIZE }, { r->table.b, 0, VK_WHOLE_SIZE } }; VkDescriptorImageInfo ij[13]; { const Image* im[13] = { &r->position[k], &r->position[z], &r->normale[k], &r->normale[z], &r->matiere, &r->indirect[k], &r->indirect[z], &r->moments[k], &r->moments[z], &r->filtre[0], &r->filtre[1], &r->reflet, &r->lumiere }; for (int i = 0; i < 13; i++) ij[i] = { VK_NULL_HANDLE, im[i]->v, VK_IMAGE_LAYOUT_GENERAL }; }
+    VkDescriptorBufferInfo bi[3] = { { f.vue.b, 0, VK_WHOLE_SIZE }, { f.instances.b, 0, VK_WHOLE_SIZE }, { f.visibles.b, 0, VK_WHOLE_SIZE } }; VkDescriptorImageInfo ii[2] = { { r->compare, r->ombre.v, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL }, { r->lisse, r->rt ? r->finale[&f - r->vol].v : r->lumiere.v, r->rt ? VK_IMAGE_LAYOUT_GENERAL : VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL } };
+    const int k = (int)(&f - r->vol), z = 1 - k; VkDescriptorBufferInfo bj[3] = { { r->sommets.b, 0, VK_WHOLE_SIZE }, { r->indices.b, 0, VK_WHOLE_SIZE }, { r->table.b, 0, VK_WHOLE_SIZE } }; VkDescriptorImageInfo ij[13]; { const Image* im[13] = { &r->position[k], &r->position[z], &r->normale[k], &r->normale[z], &r->matiere, &r->indirect[k], &r->indirect[z], &r->moments[k], &r->moments[z], &r->filtre[0], &r->filtre[1], &r->reflet[k], &r->lumiere }; for (int i = 0; i < 13; i++) ij[i] = { VK_NULL_HANDLE, im[i]->v, VK_IMAGE_LAYOUT_GENERAL }; }
     VkWriteDescriptorSetAccelerationStructureKHR wa{ VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR, nullptr, 1, &f.monde.a };
-    VkWriteDescriptorSet w[22]{}; for (uint32_t i = 0; i < NB; i++) { w[i] = { VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET }; w[i].dstSet = f.jeu; w[i].dstBinding = i; w[i].descriptorCount = 1; w[i].descriptorType = b[i].descriptorType; if (i < 3) w[i].pBufferInfo = &bi[i]; else if (i < 5) w[i].pImageInfo = &ii[i - 3]; else if (i == 5) w[i].pNext = &wa; else if (i < 9) w[i].pBufferInfo = &bj[i - 6]; else w[i].pImageInfo = &ij[i - 9]; }
+    VkDescriptorBufferInfo bl{ f.lumieres.b, 0, VK_WHOLE_SIZE }; const VkDescriptorImageInfo ik[4] = { { VK_NULL_HANDLE, r->reflet[z].v, VK_IMAGE_LAYOUT_GENERAL }, { VK_NULL_HANDLE, r->finale[k].v, VK_IMAGE_LAYOUT_GENERAL }, { r->s_photo, r->finale[z].v, VK_IMAGE_LAYOUT_GENERAL }, { VK_NULL_HANDLE, r->guide.v, VK_IMAGE_LAYOUT_GENERAL } }; VkWriteDescriptorSet w[27]{}; for (uint32_t i = 0; i < NB; i++) { w[i] = { VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET }; w[i].dstSet = f.jeu; w[i].dstBinding = b[i].binding; w[i].descriptorCount = 1; w[i].descriptorType = b[i].descriptorType; if (i == LAMPES) w[i].pBufferInfo = &bl; else if (i > 22) w[i].pImageInfo = &ik[i - 23]; else if (i < 3) w[i].pBufferInfo = &bi[i]; else if (i < 5) w[i].pImageInfo = &ii[i - 3]; else if (i == 5) w[i].pNext = &wa; else if (i < 9) w[i].pBufferInfo = &bj[i - 6]; else w[i].pImageInfo = &ij[i - 9]; }
     vkUpdateDescriptorSets(r->d, NB, w, 0, nullptr);
   }
   const VkFormat L = VK_FORMAT_R16G16B16A16_SFLOAT, P = VK_FORMAT_D32_SFLOAT, NON = VK_FORMAT_UNDEFINED;
 #define S(x) x, sizeof(x)
-  if (r->rt && (!vider_images_rayons(r) || !pipeline(r, { S(spv_objet_vert), S(spv_objet_rt_frag), true, true, L, P, VK_COMPARE_OP_GREATER, true, false, true }, &r->p_objet_rt) || !pipeline(r, { S(spv_plein_vert), S(spv_ciel_frag), false, false, L, P, VK_COMPARE_OP_EQUAL, false, false, true }, &r->p_ciel_rt)
-    || !calcul(r, S(spv_indirect_comp), &r->c_indirect) || !calcul(r, S(spv_filtre_comp), &r->c_filtre) || !calcul(r, S(spv_compose_comp), &r->c_compose))) return false;
-  return pipeline(r, { S(spv_ombre_vert), nullptr, 0, true, false, NON, P, VK_COMPARE_OP_LESS, true, true }, &r->p_ombre) && pipeline(r, { S(spv_objet_vert), S(spv_objet_frag), true, true, L, P, VK_COMPARE_OP_GREATER, true, false }, &r->p_objet)
+  if (r->rt && (!vider_images_rayons(r) || !pipeline(r, { S(spv_objet_vert), S(spv_objet_rt_frag), true, true, L, P, VK_COMPARE_OP_GREATER_OR_EQUAL, true, false, true }, &r->p_objet_rt) || !pipeline(r, { S(spv_objet_vert), nullptr, 0, true, true, L, P, VK_COMPARE_OP_GREATER, true, false, true }, &r->p_avant) || !pipeline(r, { S(spv_objet_vert), S(spv_objet_rt_frag), true, true, L, P, VK_COMPARE_OP_GREATER, true, false, true, true }, &r->p_objet_rt_masque) || !pipeline(r, { S(spv_plein_vert), S(spv_ciel_frag), false, false, L, P, VK_COMPARE_OP_EQUAL, false, false, true }, &r->p_ciel_rt)
+    || !calcul(r, S(spv_indirect_comp), &r->c_indirect) || !calcul(r, S(spv_filtre_comp), &r->c_filtre) || !calcul(r, S(spv_compose_comp), &r->c_compose) || !calcul(r, S(spv_lisse_comp), &r->c_lisse))) return false;
+  return pipeline(r, { S(spv_ombre_vert), nullptr, 0, true, false, NON, P, VK_COMPARE_OP_LESS, true, true }, &r->p_ombre) && pipeline(r, { S(spv_ombre_masque_vert), S(spv_ombre_masque_frag), true, false, NON, P, VK_COMPARE_OP_LESS, true, true, false, true }, &r->p_ombre_masque) && pipeline(r, { S(spv_objet_vert), S(spv_objet_frag), true, true, L, P, VK_COMPARE_OP_GREATER, true, false, false, true }, &r->p_objet_masque) && pipeline(r, { S(spv_objet_vert), S(spv_objet_frag), true, true, L, P, VK_COMPARE_OP_GREATER, true, false }, &r->p_objet)
     && pipeline(r, { S(spv_plein_vert), S(spv_ciel_frag), false, false, L, P, VK_COMPARE_OP_EQUAL, false, false }, &r->p_ciel) && pipeline(r, { S(spv_plein_vert), S(spv_image_frag), false, false, r->format, NON, VK_COMPARE_OP_ALWAYS, false, false }, &r->p_image);
 #undef S
 }
@@ -289,7 +346,7 @@ MxrRendu* mxr_creer(const MxrConfig* c) {
   auto* r = new MxrRendu; r->c = *c;
   SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
   WNDCLASSW k{}; k.lpfnWndProc = proc; k.hInstance = GetModuleHandleW(nullptr); k.lpszClassName = L"MaxyNatif"; k.hCursor = LoadCursorW(nullptr, IDC_ARROW); RegisterClassW(&k);
-  r->fenetre = CreateWindowExW(0, k.lpszClassName, L"MaxyEngine natif", WS_POPUP | WS_VISIBLE, 0, 0, (int)c->largeur, (int)c->hauteur, nullptr, nullptr, k.hInstance, nullptr);
+  r->fenetre = CreateWindowExW(0, k.lpszClassName, L"MaxyEngine natif", WS_POPUP | (c->cachee ? 0u : WS_VISIBLE), 0, 0, (int)c->largeur, (int)c->hauteur, nullptr, nullptr, k.hInstance, nullptr);
   if (!r->fenetre) { echec("la fenêtre n'a pas pu s'ouvrir"); delete r; return nullptr; } SetWindowLongPtrW(r->fenetre, GWLP_USERDATA, (LONG_PTR)r);
   if (!ouvrir_vulkan(r) || !ouvrir_chaine(r) || !preparer(r)) { std::string e = g_erreur; mxr_detruire(r); g_erreur = e; return nullptr; }
   return r;
@@ -298,11 +355,13 @@ void mxr_detruire(MxrRendu* r) {
   if (!r) return;
   if (r->d) {
     vkDeviceWaitIdle(r->d);
-    for (auto& f : r->vol) { libere(r, &f.vue); libere(r, &f.instances); libere(r, &f.visibles); libere(r, &f.rayons); libere(r, &f.brouillon); libere(r, &f.monde); if (f.temps) vkDestroyQueryPool(r->d, f.temps, nullptr); if (f.prete) vkDestroySemaphore(r->d, f.prete, nullptr); if (f.fini) vkDestroyFence(r->d, f.fini, nullptr); if (f.pool) vkDestroyCommandPool(r->d, f.pool, nullptr); }
-    for (auto p : { r->p_ombre, r->p_objet, r->p_ciel, r->p_image, r->p_objet_rt, r->p_ciel_rt, r->c_indirect, r->c_filtre, r->c_compose }) if (p) vkDestroyPipeline(r->d, p, nullptr);
+    if (r->n_etapes) { const char* noms[7] = { "structure", "surfaces", "rayons", "filtre", "assemblage", "lissage", "affichage" }; for (int i = 0; i < 7; i++) fprintf(stderr, "%s %.2f ms%s", noms[i], r->somme_etapes[i] / r->n_etapes, i < 6 ? ", " : "\n"); }
+    for (auto& f : r->vol) { libere(r, &f.vue); libere(r, &f.instances); libere(r, &f.visibles); libere(r, &f.rayons); libere(r, &f.lumieres); libere(r, &f.brouillon); libere(r, &f.monde); if (f.temps) vkDestroyQueryPool(r->d, f.temps, nullptr); if (f.prete) vkDestroySemaphore(r->d, f.prete, nullptr); if (f.fini) vkDestroyFence(r->d, f.fini, nullptr); if (f.pool) vkDestroyCommandPool(r->d, f.pool, nullptr); }
+    for (auto p : { r->p_ombre, r->p_objet, r->p_ciel, r->p_image, r->p_objet_rt, r->p_ciel_rt, r->c_indirect, r->c_filtre, r->c_compose, r->c_lisse, r->p_ombre_masque, r->p_objet_masque, r->p_objet_rt_masque, r->p_avant }) if (p) vkDestroyPipeline(r->d, p, nullptr);
     if (r->plan) vkDestroyPipelineLayout(r->d, r->plan, nullptr); if (r->jeux) vkDestroyDescriptorPool(r->d, r->jeux, nullptr); if (r->disposition) vkDestroyDescriptorSetLayout(r->d, r->disposition, nullptr);
+    if (r->jeux2) vkDestroyDescriptorPool(r->d, r->jeux2, nullptr); if (r->disposition2) vkDestroyDescriptorSetLayout(r->d, r->disposition2, nullptr); for (auto x : r->repete) if (x) vkDestroySampler(r->d, x, nullptr); if (r->s_photo) vkDestroySampler(r->d, r->s_photo, nullptr); for (auto& t : r->textures) libere(r, &t); libere(r, &r->photo); libere(r, &r->matieres);
     if (r->lisse) vkDestroySampler(r->d, r->lisse, nullptr); if (r->compare) vkDestroySampler(r->d, r->compare, nullptr);
-    for (auto& m : r->maillages) libere(r, &m.bas); libere(r, &r->table); for (int k = 0; k < 2; k++) for (auto* i : { &r->position[k], &r->normale[k], &r->indirect[k], &r->moments[k], &r->filtre[k] }) libere(r, i); libere(r, &r->matiere); libere(r, &r->reflet);
+    for (auto& m : r->maillages) libere(r, &m.bas); libere(r, &r->table); for (int k = 0; k < 2; k++) for (auto* i : { &r->position[k], &r->normale[k], &r->indirect[k], &r->moments[k], &r->filtre[k], &r->reflet[k], &r->finale[k] }) libere(r, i); libere(r, &r->matiere); libere(r, &r->guide);
     libere(r, &r->sommets); libere(r, &r->indices); libere(r, &r->lecture); libere(r, &r->lumiere); libere(r, &r->profondeur); libere(r, &r->ombre);
     for (auto s : r->dessinees) if (s) vkDestroySemaphore(r->d, s, nullptr); for (auto v : r->vues) if (v) vkDestroyImageView(r->d, v, nullptr); if (r->chaine) vkDestroySwapchainKHR(r->d, r->chaine, nullptr);
     vkDestroyDevice(r->d, nullptr);
@@ -313,7 +372,7 @@ void mxr_detruire(MxrRendu* r) {
   delete r;
 }
 
-int32_t mxr_maillage(MxrRendu* r, const MxrSommet* s, uint32_t ns, const uint32_t* ix, uint32_t ni) {
+int32_t mxr_maillage(MxrRendu* r, const MxrSommet* s, uint32_t ns, const uint32_t* ix, uint32_t ni, uint32_t options) {
   if (r->ouverte) { echec("mxr_maillage : pas pendant une image"); return -1; }
   if (!s || !ix || !ns || !ni || ni % 3) { echec("maillage vide ou incomplet"); return -1; }
   if (r->n_sommets + (uint64_t)ns > MAX_SOMMETS || r->n_indices + (uint64_t)ni > MAX_INDICES || r->maillages.size() >= MAX_MAILLAGES) { echec("trop de sommets"); return -1; }
@@ -326,33 +385,60 @@ int32_t mxr_maillage(MxrRendu* r, const MxrSommet* s, uint32_t ns, const uint32_
     VkCommandBufferSubmitInfo ci{ VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO }; ci.commandBuffer = f.cmd; VkSubmitInfo2 su{ VK_STRUCTURE_TYPE_SUBMIT_INFO_2 }; su.commandBufferInfoCount = 1; su.pCommandBufferInfos = &ci; VK(vkQueueSubmit2(r->file, 1, &su, VK_NULL_HANDLE)); VK(vkQueueWaitIdle(r->file)); return true;
   };
   bool ok = envoyer(); libere(r, &t); if (!ok) return -1;
-  Maillage m{ r->n_indices, ni, (int32_t)r->n_sommets, {} };
+  Maillage m{ r->n_indices, ni, (int32_t)r->n_sommets, options, {} };
   if (r->rt) { uint32_t* t4 = (uint32_t*)r->table.p + 4 * r->maillages.size(); t4[0] = m.premier_indice; t4[1] = (uint32_t)m.base; Tampon br; Batir g = du_maillage(r, m, ns); bool bon = creer_as(r, g, ni / 3, &m.bas, &br) && commandes(r, [&](VkCommandBuffer cmd) { batir(r, cmd, g, ni / 3, m.bas, br); tout_attend(cmd); }); libere(r, &br); if (!bon) { libere(r, &m.bas); return -1; } }
   r->maillages.push_back(m); r->n_sommets += ns; r->n_indices += ni; return (int32_t)r->maillages.size() - 1;
+}
+
+int32_t mxr_texture(MxrRendu* r, const uint8_t* o, uint32_t n, uint32_t options) {
+  if (r->ouverte) { echec("mxr_texture : pas pendant une image"); return -1; } if (r->textures.size() >= MAX_TEXTURES) { echec("trop d'images (%u au plus)", MAX_TEXTURES); return -1; }
+  int l = 0, h = 0, k = 0; stbi_uc* p = o && n <= INT32_MAX ? stbi_load_from_memory(o, (int)n, &l, &h, &k, 4) : nullptr; if (!p) { echec("image illisible : %s", o ? stbi_failure_reason() : "vide"); return -1; }
+  Image t; bool ok = envoyer_image(r, &t, options & MXR_SRGB ? VK_FORMAT_R8G8B8A8_SRGB : VK_FORMAT_R8G8B8A8_UNORM, (uint32_t)l, (uint32_t)h, p, (VkDeviceSize)l * h * 4); stbi_image_free(p); if (!ok) return -1;
+  auto mode = [&](uint32_t miroir, uint32_t bord) { return options & miroir ? 1 : options & bord ? 2 : 0; }; uint32_t i = (uint32_t)r->textures.size(); r->textures.push_back(t); range_image(r, 2, i, t.v, r->repete[mode(MXR_MIROIR_U, MXR_BORD_U) + 3 * mode(MXR_MIROIR_V, MXR_BORD_V)]); return (int32_t)i;
+}
+int32_t mxr_matiere(MxrRendu* r, const MxrMatiere* m) {
+  if (r->ouverte) { echec("mxr_matiere : pas pendant une image"); return -1; } if (!m || r->n_matieres >= MAX_MATIERES) { echec("trop de matières (%u au plus)", MAX_MATIERES); return -1; }
+  for (int32_t t : { m->couleur, m->relief, m->rugosite, m->metal, m->occlusion, m->emission }) if (t < -1 || t >= (int32_t)r->textures.size()) { echec("matière : image %d inconnue", (int)t); return -1; }
+  memcpy((MxrMatiere*)r->matieres.p + r->n_matieres, m, sizeof *m); return (int32_t)r->n_matieres++;
+}
+int32_t mxr_ciel(MxrRendu* r, const uint8_t* o, uint32_t n, MxrSoleilPhoto* s) {
+  if (r->ouverte) { echec("mxr_ciel : pas pendant une image"); return -1; } int l = 0, h = 0, k = 0; float* p = o && n <= INT32_MAX && stbi_is_hdr_from_memory(o, (int)n) ? stbi_loadf_from_memory(o, (int)n, &l, &h, &k, 3) : nullptr; if (!p) { echec("ciel illisible : fichier .hdr attendu"); return -1; }
+  // Même recherche du soleil que loadSky dans renderer/sc3d-core.js : le point le plus lumineux au-dessus de l'horizon.
+  double somme = 0; uint32_t nb = 0; float haut = 0; int ou = 0; const int pas = std::max(1, (l + 512) / 1024); for (int y = 0; y < (h + 1) / 2; y += pas) for (int x = 0; x < l; x += pas) { const float* c = p + 3 * ((size_t)y * l + x); float e = std::min(c[0], 65504.0f) * 0.2126f + std::min(c[1], 65504.0f) * 0.7152f + std::min(c[2], 65504.0f) * 0.0722f; somme += std::min(e, 20.0f); nb++; if (e > haut) { haut = e; ou = y * l + x; } }
+  if (s) { const float PI = 3.14159265f, el = (0.5f - (ou / l + 0.5f) / h) * PI, az = ((ou % l + 0.5f) / l - 0.5f) * 2 * PI; const float* c = p + 3 * (size_t)ou; float m = std::max({ c[0], c[1], c[2], 1e-6f }); *s = { { cosf(el) * cosf(az), sinf(el), cosf(el) * sinf(az) }, haut, { 0.35f + 0.65f * c[0] / m, 0.35f + 0.65f * c[1] / m, 0.35f + 0.65f * c[2] / m }, (float)(somme / std::max(1u, nb)) }; }
+  // Éclat limité à 16 : la lumière du soleil vient de sa lampe, qui fait les ombres.
+  std::vector<uint16_t> d((size_t)l * h * 4); for (size_t i = 0; i < (size_t)l * h; i++) { for (int c = 0; c < 3; c++) d[i * 4 + c] = demi(std::min(p[i * 3 + c], 16.0f)); d[i * 4 + 3] = 0x3c00; } stbi_image_free(p);
+  Image t; if (!envoyer_image(r, &t, VK_FORMAT_R16G16B16A16_SFLOAT, (uint32_t)l, (uint32_t)h, d.data(), d.size() * 2)) return -1; libere(r, &r->photo); r->photo = t; range_image(r, 1, 0, t.v, r->s_photo); return 0;
 }
 
 static bool commencer(MxrRendu* r, MxrTampons* t) {
   if (r->ouverte) return echec("mxr_commencer appelé deux fois de suite");
   MSG m; while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); }
   auto& f = r->vol[r->n]; double t0 = maintenant(); VK(vkWaitForFences(r->d, 1, &f.fini, VK_TRUE, UINT64_MAX));
-  if (f.mesure) { uint64_t q[3]; if (vkGetQueryPoolResults(r->d, f.temps, 0, 3, sizeof q, q, 8, VK_QUERY_RESULT_64_BIT) == VK_SUCCESS) { double k = r->prop.limits.timestampPeriod * 1e-6; r->stats.gpu_ombre_ms = (q[1] - q[0]) * k; r->stats.gpu_ms = (q[2] - q[0]) * k; r->stats.dessins = f.dessins; r->stats.triangles = f.triangles; } }
+  if (f.mesure) { uint64_t q[3]; if (vkGetQueryPoolResults(r->d, f.temps, 0, 3, sizeof q, q, 8, VK_QUERY_RESULT_64_BIT) == VK_SUCCESS) { double k = r->prop.limits.timestampPeriod * 1e-6; r->stats.gpu_ombre_ms = (q[1] - q[0]) * k; r->stats.gpu_ms = (q[2] - q[0]) * k; r->stats.dessins = f.dessins; r->stats.triangles = f.triangles; }
+    uint64_t e[8]; if (r->etapes && r->rt && vkGetQueryPoolResults(r->d, f.temps, 0, 8, sizeof e, e, 8, VK_QUERY_RESULT_64_BIT) == VK_SUCCESS) { const int o[8] = { 0, 3, 1, 4, 5, 6, 7, 2 }; for (int i = 0; i < 7; i++) r->somme_etapes[i] += (e[o[i + 1]] - e[o[i]]) * r->prop.limits.timestampPeriod * 1e-6; r->n_etapes++; } }
   VkResult ok = vkAcquireNextImageKHR(r->d, r->chaine, UINT64_MAX, f.prete, VK_NULL_HANDLE, &r->courante); if (ok != VK_SUCCESS && ok != VK_SUBOPTIMAL_KHR) return echec("image d'écran perdue : erreur Vulkan %d", (int)ok);
   r->attente = maintenant() - t0; VK(vkResetFences(r->d, 1, &f.fini)); VK(vkResetCommandPool(r->d, f.pool, 0));
-  *t = { (MxrInstance*)f.instances.p, (uint32_t*)f.visibles.p, (MxrRayon*)f.rayons.p, r->n, r->fermer }; r->ouverte = true; return true;
+  *t = { (MxrInstance*)f.instances.p, (uint32_t*)f.visibles.p, (MxrRayon*)f.rayons.p, (MxrLumiere*)f.lumieres.p, r->n, r->fermer }; r->ouverte = true; return true;
 }
 int32_t mxr_commencer(MxrRendu* r, MxrTampons* t) { return commencer(r, t) ? 0 : -1; }
 
-static void lots(MxrRendu* r, EnVol& f, const MxrLot* l, uint32_t n, uint32_t passe) {
-  for (uint32_t i = 0; i < n; i++) { if (l[i].passe != passe || !l[i].nombre) continue; const Maillage& m = r->maillages[l[i].maillage]; vkCmdDrawIndexed(f.cmd, m.n_indices, l[i].nombre, m.premier_indice, m.base, l[i].premier); f.dessins++; f.triangles += (uint64_t)m.n_indices / 3 * l[i].nombre; }
+static void lots(MxrRendu* r, EnVol& f, const MxrLot* l, uint32_t n, uint32_t passe, VkPipeline plein, VkPipeline troue) {
+  for (uint32_t tour = 0; tour < 2; tour++) { uint32_t faces = ~0u;      // d'abord les surfaces pleines, puis celles qui ont des trous
+    for (uint32_t i = 0; i < n; i++) { if (l[i].passe != passe || !l[i].nombre) continue; const Maillage& m = r->maillages[l[i].maillage]; if ((m.options & MXR_MASQUE) != tour || !(tour ? troue : plein)) continue;
+      if (faces == ~0u) vkCmdBindPipeline(f.cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tour ? troue : plein); uint32_t c = m.options & MXR_DOUBLE_FACE ? VK_CULL_MODE_NONE : VK_CULL_MODE_BACK_BIT; if (c != faces) vkCmdSetCullMode(f.cmd, faces = c);
+      vkCmdDrawIndexed(f.cmd, m.n_indices, l[i].nombre, m.premier_indice, m.base, l[i].premier); f.dessins++; f.triangles += (uint64_t)m.n_indices / 3 * l[i].nombre; } }
 }
 static bool finir(MxrRendu* r, const MxrVue* vue, const MxrLot* l, uint32_t n, uint32_t n_objets) {
-  if (n_objets > r->c.max_objets) return echec("trop d'objets");
+  if (n_objets > r->c.max_objets) return echec("trop d'objets"); if (vue->nombres[0] > MXR_LUMIERES) return echec("trop de lumières locales"); if (vue->ciel_photo[0] > 0 && !r->photo.i) return echec("ciel photographique demandé sans mxr_ciel");
   if (!r->ouverte) return echec("mxr_finir sans mxr_commencer");
   for (uint32_t i = 0; i < n; i++) if (l[i].maillage >= r->maillages.size() || (uint64_t)l[i].premier + l[i].nombre > r->c.max_visibles) return echec("lot %u hors limites", i);
-  double t0 = maintenant(); auto& f = r->vol[r->n]; memcpy(f.vue.p, vue, sizeof *vue); f.dessins = 0; f.triangles = 0;
+  double t0 = maintenant(); auto& f = r->vol[r->n]; MxrVue v2 = *vue;
+  if (r->rt) { auto halton = [](uint32_t i, uint32_t b) { float x = 0, k = 1; while (i) { k /= (float)b; x += k * (float)(i % b); i /= b; } return x - 0.5f; }; const uint32_t i = r->compte % 32 + 1; const float jx = 2 * halton(i, 2) / (float)r->taille.width, jy = 2 * halton(i, 3) / (float)r->taille.height; for (int c = 0; c < 4; c++) { v2.vue_projection[c * 4] += jx * v2.vue_projection[c * 4 + 3]; v2.vue_projection[c * 4 + 1] += jy * v2.vue_projection[c * 4 + 3]; } }
+  memcpy(f.vue.p, &v2, sizeof v2); f.dessins = 0; f.triangles = 0;
   VkCommandBufferBeginInfo b{ VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO }; b.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT; VK(vkBeginCommandBuffer(f.cmd, &b)); VkCommandBuffer cmd = f.cmd;
-  vkCmdResetQueryPool(cmd, f.temps, 0, 3); vkCmdWriteTimestamp2(cmd, VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT, f.temps, 0);
-  vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->plan, 0, 1, &f.jeu, 0, nullptr); VkDeviceSize zero = 0; vkCmdBindVertexBuffers(cmd, 0, 1, &r->sommets.b, &zero); vkCmdBindIndexBuffer(cmd, r->indices.b, 0, VK_INDEX_TYPE_UINT32);
+  vkCmdResetQueryPool(cmd, f.temps, 0, 8); vkCmdWriteTimestamp2(cmd, VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT, f.temps, 0);
+  const VkDescriptorSet jj[2] = { f.jeu, r->jeu2 }; vkCmdBindDescriptorSets(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->plan, 0, 2, jj, 0, nullptr); VkDeviceSize zero = 0; vkCmdBindVertexBuffers(cmd, 0, 1, &r->sommets.b, &zero); vkCmdBindIndexBuffer(cmd, r->indices.b, 0, VK_INDEX_TYPE_UINT32);
   auto cadre = [&](uint32_t w, uint32_t h) { VkViewport v{ 0, 0, (float)w, (float)h, 0, 1 }; VkRect2D s{ { 0, 0 }, { w, h } }; vkCmdSetViewport(cmd, 0, 1, &v); vkCmdSetScissor(cmd, 0, 1, &s); };
   auto passe = [&](VkImageView coul, VkAttachmentLoadOp charge, VkImageView prof, float vide, bool garde, uint32_t w, uint32_t h) {
     VkRenderingAttachmentInfo c{ VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO }; c.imageView = coul; c.imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL; c.loadOp = charge; c.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
@@ -365,10 +451,10 @@ static bool finir(MxrRendu* r, const MxrVue* vue, const MxrLot* l, uint32_t n, u
 
   if (r->rt) image_rayons(r, f, vue, l, n, n_objets); else {
   barriere(cmd, r->ombre.i, P, RIEN, PR, EF, AL, EP, AP); passe(VK_NULL_HANDLE, VK_ATTACHMENT_LOAD_OP_DONT_CARE, r->ombre.v, 1, true, r->c.ombre_taille, r->c.ombre_taille);
-  vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p_ombre); lots(r, f, l, n, 1); vkCmdEndRendering(cmd); barriere(cmd, r->ombre.i, P, PR, LU, EP, AP, EF, AL); vkCmdWriteTimestamp2(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, f.temps, 1);
+  lots(r, f, l, n, 1, r->p_ombre, r->p_ombre_masque); vkCmdEndRendering(cmd); barriere(cmd, r->ombre.i, P, PR, LU, EP, AP, EF, AL); vkCmdWriteTimestamp2(cmd, VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT, f.temps, 1);
 
   barriere(cmd, r->lumiere.i, C, RIEN, CO, EF, AL, EC, AC); barriere(cmd, r->profondeur.i, P, RIEN, PR, EP, AP, EP, AP); passe(r->lumiere.v, VK_ATTACHMENT_LOAD_OP_DONT_CARE, r->profondeur.v, 0, false, r->taille.width, r->taille.height);
-  vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p_objet); lots(r, f, l, n, 0); vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p_ciel); vkCmdDraw(cmd, 3, 1, 0, 0); vkCmdEndRendering(cmd); barriere(cmd, r->lumiere.i, C, CO, LU, EC, AC, EF, AL);
+  lots(r, f, l, n, 0, r->p_objet, r->p_objet_masque); vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, r->p_ciel); vkCmdDraw(cmd, 3, 1, 0, 0); vkCmdEndRendering(cmd); barriere(cmd, r->lumiere.i, C, CO, LU, EC, AC, EF, AL);
   }
 
   VkImage ecran = r->images[r->courante]; barriere(cmd, ecran, C, RIEN, CO, EC, 0, EC, AC); passe(r->vues[r->courante], VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_NULL_HANDLE, 0, false, r->taille.width, r->taille.height);

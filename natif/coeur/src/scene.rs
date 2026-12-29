@@ -5,7 +5,9 @@ use crate::pont::*;
 
 pub const RACINE: u32 = u32::MAX;
 const MORCEAU: usize = 2048;
-#[derive(Clone, Copy, Debug, PartialEq)] pub struct Matiere { pub couleur: V3, pub rugosite: f32, pub metal: f32 }
+#[derive(Clone, Copy, Debug, PartialEq)] pub struct Matiere { pub couleur: V3, pub alpha: f32, pub rugosite: f32, pub metal: f32, /// Numéro donné par `mxr_matiere`, 0 = sans image.
+    pub numero: u32 }
+impl Matiere { pub const fn unie(couleur: V3, rugosite: f32, metal: f32) -> Self { Matiere { couleur, alpha: 1.0, rugosite, metal, numero: 0 } } }
 #[derive(Default)] struct Tri { camera: Vec<Vec<u32>>, ombre: Vec<Vec<u32>> }
 
 pub struct Scene {
@@ -61,7 +63,7 @@ impl Scene {
             eq.executer(morceaux, &|m| {
                 let x = tr.case(m); for l in x.camera.iter_mut().chain(&mut x.ombre) { l.clear(); }
                 for i in m * MORCEAU..((m + 1) * MORCEAU).min(n) {
-                    let reste = ae.case(i); if *reste > 0 { let q = mt[i]; *sortie.case(i) = Instance { monde: mo[i], couleur: q.couleur, rugo_metal: rugo_metal(q.rugosite, q.metal) };
+                    let reste = ae.case(i); if *reste > 0 { let q = mt[i]; *sortie.case(i) = Instance { monde: mo[i], couleur: [unorm16(q.couleur[0]), unorm16(q.couleur[1]), unorm16(q.couleur[2]), unorm16(q.alpha)], rugo_metal: rugo_metal(q.rugosite, q.metal), matiere: q.numero };
                         if let Some(r) = &rayons { let k = ma[i]; *r.case(i) = Rayon { monde: mo[i], numero_masque: i as u32 | (vi[i] as u32 * 255) << 24, maillage_options: k | 1 << 24, bas: bas[k as usize] }; } *reste -= 1; } *sa.case(i) = false;
                     if vi[i] { let k = ma[i] as usize; if dans(camera, sp[i]) { x.camera[k].push(i as u32); } if dans(ombre, sp[i]) { x.ombre[k].push(i as u32); } }
                 }
@@ -77,10 +79,10 @@ impl Scene {
 #[cfg(test)]
 mod tests {
     use super::*; use crate::formes;
-    const GRIS: Matiere = Matiere { couleur: [0.5; 3], rugosite: 0.8, metal: 0.0 };
+    const GRIS: Matiere = Matiere::unie([0.5; 3], 0.8, 0.0);
     const Q: [f32; 4] = [0.0, 0.0, 0.0, 1.0];
     struct Faux { i: Vec<Instance>, v: Vec<u32> }
-    impl Faux { fn new(n: usize) -> Self { Faux { i: vec![Instance { monde: [f32::NAN; 12], couleur: [0.0; 3], rugo_metal: 0 }; n], v: vec![0; 2 * n] } } fn t(&mut self) -> Tampons { Tampons { instances: self.i.as_mut_ptr(), visibles: self.v.as_mut_ptr(), rayons: std::ptr::null_mut(), image: 0, fermer: 0 } } }
+    impl Faux { fn new(n: usize) -> Self { Faux { i: vec![Instance { monde: [f32::NAN; 12], couleur: [0; 4], rugo_metal: 0, matiere: 0 }; n], v: vec![0; 2 * n] } } fn t(&mut self) -> Tampons { Tampons { instances: self.i.as_mut_ptr(), visibles: self.v.as_mut_ptr(), rayons: std::ptr::null_mut(), lumieres: std::ptr::null_mut(), image: 0, fermer: 0 } } }
     fn tout() -> [Plan; 1] { [[0.0, 0.0, 0.0, 1.0]] }
     fn camera() -> Camera { Camera { position: [0.0, 18.0, 46.0], rotation: quaternion([-20.0, 0.0, 0.0]), fov: 60.0, aspect: 16.0 / 9.0, pres: 0.1, loin: 1000.0 } }
     fn grille(n: usize) -> Scene { let mut s = Scene::new(); let c = s.forme(&formes::cube().sommets); let b = s.forme(&formes::sphere(8, 6).sommets); for i in 0..n { s.ajoute(RACINE, [(i % 97) as f32 * 3.0 - 140.0, (i % 5) as f32, (i / 97) as f32 * -3.0 + 60.0], quaternion([i as f32, 0.0, 3.0 * i as f32]), [1.0, 1.0 + (i % 3) as f32, 1.0], if i % 4 == 0 { b } else { c }, GRIS); } s }
@@ -92,9 +94,9 @@ mod tests {
     #[test] fn seul_ce_qui_change_est_reecrit_dans_les_deux_images_en_vol() {
         let mut s = grille(5000); let (mut a, mut b, mut e, mut l) = (Faux::new(5000), Faux::new(5000), Equipe::new(4), vec![]);
         unsafe { s.prepare(&mut e, &tout(), &tout(), &a.t(), &mut l); s.prepare(&mut e, &tout(), &tout(), &b.t(), &mut l); } assert_eq!(a.i, b.i);
-        for x in a.i.iter_mut().chain(&mut b.i) { x.couleur = [9.0; 3]; } s.place(4321, [1.0, 2.0, 3.0]);
-        for f in [&mut a, &mut b] { unsafe { s.prepare(&mut e, &tout(), &tout(), &f.t(), &mut l) }; let ecrits: Vec<usize> = (0..5000).filter(|&i| f.i[i].couleur != [9.0; 3]).collect(); assert_eq!(ecrits, [4321]); assert_eq!(f.i[4321].monde[3], 1.0); }
-        a.i[4321].couleur = [9.0; 3]; unsafe { s.prepare(&mut e, &tout(), &tout(), &a.t(), &mut l) }; assert_eq!(a.i[4321].couleur, [9.0; 3]);
+        for x in a.i.iter_mut().chain(&mut b.i) { x.couleur = [9; 4]; } s.place(4321, [1.0, 2.0, 3.0]);
+        for f in [&mut a, &mut b] { unsafe { s.prepare(&mut e, &tout(), &tout(), &f.t(), &mut l) }; let ecrits: Vec<usize> = (0..5000).filter(|&i| f.i[i].couleur != [9; 4]).collect(); assert_eq!(ecrits, [4321]); assert_eq!(f.i[4321].monde[3], 1.0); }
+        a.i[4321].couleur = [9; 4]; unsafe { s.prepare(&mut e, &tout(), &tout(), &a.t(), &mut l) }; assert_eq!(a.i[4321].couleur, [9; 4]);
     }
     #[test] fn le_tri_ne_perd_aucun_objet_visible_et_ne_depend_pas_du_nombre_de_fils() {
         let cam = camera(); let lum = lumiere(&cam, [-0.6, -1.0, -0.4], 100.0, 2048); let mut ref_: Option<(Vec<Lot>, Vec<u32>)> = None;

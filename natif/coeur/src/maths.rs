@@ -28,6 +28,17 @@ pub fn produit(a: &M34, b: &M34) -> M34 {
     r
 }
 pub fn applique(m: &M34, p: V3) -> V3 { [0, 4, 8].map(|l| m[l] * p[0] + m[l + 1] * p[1] + m[l + 2] * p[2] + m[l + 3]) }
+pub fn determinant(m: &M34) -> f32 { dot([m[0], m[1], m[2]], cross([m[4], m[5], m[6]], [m[8], m[9], m[10]])) }
+/// L'inverse de `compose`. Rien si la matrice est penchée (cisaillement) ou plate : aucun trio position, rotation, échelle ne la redonne.
+pub fn decompose(m: &M34) -> Option<(V3, [f32; 4], V3)> {
+    let col = |c: usize| [m[c], m[4 + c], m[8 + c]]; let mut e = [0, 1, 2].map(|c| dot(col(c), col(c)).sqrt()); if e.iter().any(|x| *x < 1e-12) { return None; } if determinant(m) < 0.0 { e[0] = -e[0]; }
+    let [x, y, z] = [0, 1, 2].map(|c| mul(col(c), 1.0 / e[c])); let (a, b, c) = (x[0], y[1], z[2]); let trace = a + b + c;
+    let q = if trace > 0.0 { let s = 0.5 / (trace + 1.0).sqrt(); [(y[2] - z[1]) * s, (z[0] - x[2]) * s, (x[1] - y[0]) * s, 0.25 / s] }
+        else if a > b && a > c { let s = 2.0 * (1.0 + a - b - c).sqrt(); [0.25 * s, (y[0] + x[1]) / s, (z[0] + x[2]) / s, (y[2] - z[1]) / s] }
+        else if b > c { let s = 2.0 * (1.0 + b - a - c).sqrt(); [(y[0] + x[1]) / s, 0.25 * s, (z[1] + y[2]) / s, (z[0] - x[2]) / s] }
+        else { let s = 2.0 * (1.0 + c - a - b).sqrt(); [(z[0] + x[2]) / s, (z[1] + y[2]) / s, 0.25 * s, (x[1] - y[0]) / s] };
+    let p = [m[3], m[7], m[11]]; let r = compose(p, q, e); let seuil = 1e-4 * e.iter().fold(0.0f32, |g, x| g.max(x.abs())); (0..12).filter(|i| i % 4 != 3).all(|i| (r[i] - m[i]).abs() <= seuil).then_some((p, q, e))
+}
 /// Plus grand étirement de la matrice : agrandit les sphères sans jamais les sous-estimer.
 #[inline(always)]
 pub fn etirement(m: &M34) -> f32 {
@@ -79,6 +90,12 @@ mod tests {
     fn proj(m: &[f32; 16], p: V3) -> [f32; 4] { [0, 1, 2, 3].map(|l| m[l] * p[0] + m[4 + l] * p[1] + m[8 + l] * p[2] + m[12 + l]) }
     fn proche(a: f32, b: f32, e: f32) { assert!((a - b).abs() <= e, "{a} au lieu de {b}"); }
     fn cam() -> Camera { Camera { position: [3.0, 18.0, 46.0], rotation: quaternion([-20.0, 30.0, 0.0]), fov: 60.0, aspect: 16.0 / 9.0, pres: 0.1, loin: 1000.0 } }
+    #[test] fn decomposer_redonne_la_matrice() {
+        for (r, e) in [([10.0, 200.0, -35.0], [1.0, 2.0, 3.0]), ([180.0, 0.0, 0.0], [0.01, 0.01, 0.02]), ([0.0, 180.0, 5.0], [-1.0, 1.0, 1.0]), ([90.0, 90.0, 180.0], [5.0, 5.0, -5.0])] {
+            let m = compose([1.0, -2.0, 3.0], quaternion(r), e); let (p, q, k) = decompose(&m).unwrap(); let n = compose(p, q, k); for i in 0..12 { assert!((m[i] - n[i]).abs() < 1e-4, "{r:?} {e:?} : {m:?} {n:?}"); }
+        }
+        assert!(decompose(&produit(&compose([0.0; 3], quaternion([0.0; 3]), [1.0, 3.0, 1.0]), &compose([0.0; 3], quaternion([0.0, 0.0, 30.0]), [1.0; 3]))).is_none()); assert!(decompose(&compose([0.0; 3], quaternion([0.0; 3]), [1.0, 0.0, 1.0])).is_none());
+    }
     #[test] fn rotation_comme_three_js() {
         let m = compose([0.0; 3], quaternion([90.0, 0.0, 0.0]), [1.0; 3]); let p = applique(&m, [0.0, 1.0, 0.0]); proche(p[1], 0.0, 1e-6); proche(p[2], 1.0, 1e-6);
         // three.js : new Vector3(1,2,3).applyEuler(new Euler(.3,.7,1.1)), valeurs recalculées par RxRyRz
