@@ -4,6 +4,7 @@
 //!   maxy-natif spheres-1000          1000 sphères de 20 000 triangles
 //!   maxy-natif chemin/du/projet       un projet 3D de MaxyEngine (formes simples pour l'instant ; le reste est listé)
 //! Options : --images=600 --chauffe=90 --fils=N --taille=1920x1080 --capture=fichier.bmp --synchro --validation --regarder (sans fin, Échap pour sortir)
+//!           --rayons (éclairage par lancer de rayons) --fixe (la caméra ne bouge pas)
 use maxy_coeur::{equipe::Equipe, formes, maths::*, pont::*, projet, scene::*};
 use std::ffi::{c_char, CStr, CString};
 use std::time::Instant;
@@ -18,7 +19,8 @@ extern "C" {
     fn mxr_carte(r: *const Rendu) -> *const c_char;
     fn mxr_maillage(r: *mut Rendu, s: *const Sommet, ns: u32, i: *const u32, ni: u32) -> i32;
     fn mxr_commencer(r: *mut Rendu, t: *mut Tampons) -> i32;
-    fn mxr_finir(r: *mut Rendu, v: *const Vue, l: *const Lot, n: u32) -> i32;
+    fn mxr_finir(r: *mut Rendu, v: *const Vue, l: *const Lot, n: u32, objets: u32) -> i32;
+    fn mxr_bas(r: *const Rendu, maillage: i32) -> u64;
     fn mxr_stats(r: *const Rendu, s: *mut Stats);
     fn mxr_capture(r: *mut Rendu, f: *const c_char) -> i32;
 }
@@ -43,27 +45,28 @@ fn main() {
         for i in 0..n { sc.ajoute(RACINE, [((i % cote) as f32 - cote as f32 / 2.0) * 2.2, 0.5, ((i / cote) as f32 - cote as f32 / 2.0) * 2.2], droit, [1.0; 3], numeros[(genre == "spheres") as usize], brun); }
     }
     if unsafe { mxr_version() } != VERSION { eprintln!("maxy_rendu.dll n'a pas la bonne version"); std::process::exit(1) }
-    let conf = Config { largeur: l, hauteur: h, max_objets: sc.len().max(1) as u32, max_visibles: 2 * sc.len().max(1) as u32, ombre_taille: OMBRE, synchro: oui("synchro") as u32, validation: oui("validation") as u32, reserve: 0 };
+    let conf = Config { largeur: l, hauteur: h, max_objets: sc.len().max(1) as u32, max_visibles: 2 * sc.len().max(1) as u32, ombre_taille: OMBRE, synchro: oui("synchro") as u32, validation: oui("validation") as u32, eclairage: oui("rayons") as u32 };
     let r = unsafe { mxr_creer(&conf) }; if r.is_null() { erreur() }
     for (i, f) in maillages.iter().enumerate() { if unsafe { mxr_maillage(r, f.sommets.as_ptr(), f.sommets.len() as u32, f.indices.as_ptr(), f.indices.len() as u32) } != numeros[i] as i32 { erreur() } }
+    if oui("rayons") { for k in numeros { let b = unsafe { mxr_bas(r, k as i32) }; if b == 0 { eprintln!("Cette carte ne lance pas de rayons : éclairage simple."); break; } sc.rayons(k, b); } }
 
-    let mut base = Camera { position: [0.0, 18.0, 46.0], rotation: quaternion([-20.0, 0.0, 0.0]), fov: 60.0, aspect: l as f32 / h as f32, pres: 0.1, loin: 1000.0 }; let mut soleil = normalise([-0.6, -1.0, -0.4]); let (mut coul_soleil, mut haut, mut horizon) = (mul(lineaire(0xfff6e5), 4.0), lineaire(0x4a86c8), mul(lineaire(0xcfe2f0), 0.9));
-    if let Some(p) = &projet { base = Camera { aspect: base.aspect, pres: base.pres, ..p.camera }; soleil = p.soleil.direction; coul_soleil = mul(p.soleil.couleur, p.soleil.intensite * 2.5); haut = p.ciel_haut; horizon = p.ciel_bas; }
+    let mut base = Camera { position: [0.0, 18.0, 46.0], rotation: quaternion([-20.0, 0.0, 0.0]), fov: 60.0, aspect: l as f32 / h as f32, pres: 0.1, loin: 1000.0 }; let mut soleil = normalise([-0.6, -1.0, -0.4]); let (mut coul_soleil, mut haut, mut horizon, mut sol) = (mul(lineaire(0xfff6e5), 4.0), lineaire(0x4a86c8), mul(lineaire(0xcfe2f0), 0.9), mul(lineaire(0x6b5a48), 0.6));
+    if let Some(p) = &projet { base = Camera { aspect: base.aspect, pres: base.pres, ..p.camera }; soleil = p.soleil.direction; coul_soleil = mul(p.soleil.couleur, p.soleil.intensite * 2.5); haut = p.ciel_haut; horizon = p.ciel_bas; sol = p.ciel_bas; }
     let (mut lots, mut t_image, mut t_coeur, mut t_gpu, mut t_attente) = (vec![], vec![], vec![], vec![], vec![]); let mut stats = Stats::default(); let sans_fin = oui("regarder"); let mut dernier = Instant::now(); let mut image = 0usize;
     loop {
         if !sans_fin && image >= images + chauffe { break; }
-        let mut t = Tampons { instances: std::ptr::null_mut(), visibles: std::ptr::null_mut(), image: 0, fermer: 0 }; if unsafe { mxr_commencer(r, &mut t) } != 0 { erreur() } if t.fermer != 0 { break; }
+        let mut t = Tampons { instances: std::ptr::null_mut(), visibles: std::ptr::null_mut(), rayons: std::ptr::null_mut(), image: 0, fermer: 0 }; if unsafe { mxr_commencer(r, &mut t) } != 0 { erreur() } if t.fermer != 0 { break; }
         let debut = Instant::now();
         // Même trajet que P.measure dans renderer/maxy-perf.js
-        let u = image.saturating_sub(chauffe) as f32 / images as f32; let s = (u * std::f32::consts::TAU).sin(); let y = quaternion([0.0, (s * 0.7).to_degrees(), 0.0]); let q = base.rotation;
+        let u = if oui("fixe") { 0.0 } else { image.saturating_sub(chauffe) as f32 / images as f32 }; let s = (u * std::f32::consts::TAU).sin(); let y = quaternion([0.0, (s * 0.7).to_degrees(), 0.0]); let q = base.rotation;
         let cam = Camera { position: [base.position[0], base.position[1], base.position[2] - s * 1.2], rotation: [y[3] * q[0] + y[1] * q[2], y[3] * q[1] + y[1] * q[3], y[3] * q[2] - y[1] * q[0], y[3] * q[3] - y[1] * q[1]], ..base };
         if genre == "foule" { let a = image as f32; sc.tourne_tous(&mut eq, 1, &|i| quaternion([0.0, a + i as f32, 0.0])); }
         let lum = lumiere(&cam, soleil, 100.0, OMBRE); unsafe { sc.prepare(&mut eq, &cam.plans(), &lum.plans, &t, &mut lots) };
         let c4 = |c: V3, k: f32| [c[0] * k, c[1] * k, c[2] * k, 0.0];
-        let vue = Vue { vue_projection: cam.matrice(), lumiere_projection: lum.matrice, camera: [cam.position[0], cam.position[1], cam.position[2], 1.0], soleil_direction: [soleil[0], soleil[1], soleil[2], lum.texel], soleil_couleur: c4(coul_soleil, 1.0), ciel_haut: c4(haut, 1.0), ciel_horizon: c4(horizon, 1.0), sol_couleur: c4(lineaire(0x6b5a48), 0.6) };
+        let vue = Vue { vue_projection: cam.matrice(), lumiere_projection: lum.matrice, camera: [cam.position[0], cam.position[1], cam.position[2], 1.0], soleil_direction: [soleil[0], soleil[1], soleil[2], lum.texel], soleil_couleur: c4(coul_soleil, 1.0), ciel_haut: c4(haut, 1.0), ciel_horizon: c4(horizon, 1.0), sol_couleur: c4(sol, 1.0) };
         let coeur = debut.elapsed().as_secs_f64() * 1e3;
         if !sans_fin && image + 1 == images + chauffe { if let Some(f) = opt("capture") { let c = CString::new(f).unwrap(); unsafe { mxr_capture(r, c.as_ptr()) }; } }
-        if unsafe { mxr_finir(r, &vue, lots.as_ptr(), lots.len() as u32) } != 0 { erreur() }
+        if unsafe { mxr_finir(r, &vue, lots.as_ptr(), lots.len() as u32, sc.len() as u32) } != 0 { erreur() }
         unsafe { mxr_stats(r, &mut stats) }; let ici = Instant::now(); let dt = (ici - dernier).as_secs_f64() * 1e3; dernier = ici;
         if image >= chauffe && image + 1 < images + chauffe { t_image.push(dt); t_coeur.push(coeur + stats.commandes_ms); t_gpu.push(stats.gpu_ms); t_attente.push(stats.attente_ms); } image += 1;
         if sans_fin { t_image.clear(); }

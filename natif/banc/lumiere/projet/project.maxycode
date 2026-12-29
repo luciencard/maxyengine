@@ -1,0 +1,7 @@
+{
+ "format": "scratchcode",
+ "version": 2,
+ "name": "Pièce témoin",
+ "type": "3d",
+ "mainScene": "scenes/Main.scene"
+}

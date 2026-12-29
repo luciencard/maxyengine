@@ -289,7 +289,7 @@ mod tests {
     fn prepare(s: &mut Scene) -> (Vec<Instance>, Vec<u32>, Vec<Lot>) {
         let mut instances = vec![Instance { monde: IDENTITE, couleur: [0.0; 3], rugo_metal: 0 }; s.len()];
         let mut visibles = vec![0; 2 * s.len()]; let mut lots = Vec::new();
-        let t = Tampons { instances: instances.as_mut_ptr(), visibles: visibles.as_mut_ptr(), image: 0, fermer: 0 };
+        let t = Tampons { instances: instances.as_mut_ptr(), visibles: visibles.as_mut_ptr(), rayons: std::ptr::null_mut(), image: 0, fermer: 0 };
         // Les deux tableaux gardent leurs adresses et ont une et deux cases par objet.
         unsafe { s.prepare(&mut Equipe::new(1), &[], &[], &t, &mut lots); }
         lots.retain(|l| l.passe == 0);

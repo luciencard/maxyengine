@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-#define MXR_VERSION 1u            // à changer dès qu'une structure change
+#define MXR_VERSION 2u            // à changer dès qu'une structure change
 #define MXR_IMAGES_EN_VOL 2u      // le cœur doit réécrire un objet modifié pendant autant d'images
 
 typedef struct MxrRendu MxrRendu;
@@ -23,6 +23,8 @@ typedef struct { float position[3]; float normale[3]; } MxrSommet;              
 /// Un objet : matrice monde 3x4 rangée par lignes, puis la matière.
 typedef struct { float monde[12]; float couleur[3]; uint32_t rugo_metal; } MxrInstance;               // 64 octets ; rugo_metal = deux unorm16
 /// « Dessine `nombre` objets avec ce maillage » : leurs numéros sont dans visibles[premier..premier+nombre].
+/// Le même objet pour le lancer de rayons (disposition de VkAccelerationStructureInstanceKHR). bas = mxr_bas du maillage.
+typedef struct { float monde[12]; uint32_t numero_masque, maillage_options; uint64_t bas; } MxrRayon;     // 64 octets ; masque dans les 8 bits du haut, 0 = invisible
 typedef struct { uint32_t maillage, premier, nombre, passe; } MxrLot;                                 // passe : 0 caméra, 1 ombre
 
 typedef struct {
@@ -34,8 +36,8 @@ typedef struct {
   float ciel_haut[4], ciel_horizon[4], sol_couleur[4];
 } MxrVue;                                                                                             // 224 octets
 
-typedef struct { uint32_t largeur, hauteur, max_objets, max_visibles, ombre_taille, synchro, validation, reserve; } MxrConfig;
-typedef struct { MxrInstance* instances; uint32_t* visibles; uint32_t image; uint32_t fermer; } MxrTampons;
+typedef struct { uint32_t largeur, hauteur, max_objets, max_visibles, ombre_taille, synchro, validation, eclairage; } MxrConfig;      // eclairage : 0 simple, 1 rayons si la carte le permet
+typedef struct { MxrInstance* instances; uint32_t* visibles; MxrRayon* rayons; uint32_t image; uint32_t fermer; } MxrTampons;    // rayons = NULL en éclairage simple
 typedef struct { double gpu_ms, gpu_ombre_ms, attente_ms, commandes_ms; uint32_t dessins, reserve; uint64_t triangles; } MxrStats;
 
 uint32_t    mxr_version(void);
@@ -44,8 +46,9 @@ void        mxr_detruire(MxrRendu* r);
 const char* mxr_erreur(void);
 const char* mxr_carte(const MxrRendu* r);
 int32_t     mxr_maillage(MxrRendu* r, const MxrSommet* sommets, uint32_t n_sommets, const uint32_t* indices, uint32_t n_indices);  // numéro, ou -1
+uint64_t    mxr_bas(const MxrRendu* r, int32_t maillage);          // adresse à mettre dans MxrRayon.bas, 0 en éclairage simple
 int32_t     mxr_commencer(MxrRendu* r, MxrTampons* tampons);        // 0 = réussi
-int32_t     mxr_finir(MxrRendu* r, const MxrVue* vue, const MxrLot* lots, uint32_t n_lots);
+int32_t     mxr_finir(MxrRendu* r, const MxrVue* vue, const MxrLot* lots, uint32_t n_lots, uint32_t n_objets);
 void        mxr_stats(const MxrRendu* r, MxrStats* stats);          // de la dernière image terminée ; commandes_ms = temps processeur du rendu, hors attente et hors affichage
 int32_t     mxr_capture(MxrRendu* r, const char* fichier_bmp);      // la prochaine image est écrite dans ce fichier
 

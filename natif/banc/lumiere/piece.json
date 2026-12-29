@@ -1,0 +1,219 @@
+{
+ "camera": {
+  "position": [
+   0,
+   1.7,
+   3.7
+  ],
+  "rotation": [
+   -6,
+   0,
+   0
+  ],
+  "fov": 65
+ },
+ "soleil": {
+  "direction": [
+   -1,
+   -0.8,
+   -0.25
+  ],
+  "couleur": "#fff6e5",
+  "irradiance": 8
+ },
+ "ciel": "#8fb4e0",
+ "objets": [
+  {
+   "nom": "Sol",
+   "forme": "cube",
+   "position": [
+    0,
+    -0.1,
+    0
+   ],
+   "taille": [
+    8.4,
+    0.2,
+    8.4
+   ],
+   "couleur": "#d0d0d0",
+   "ry": 0
+  },
+  {
+   "nom": "Plafond",
+   "forme": "cube",
+   "position": [
+    0,
+    3.7,
+    0
+   ],
+   "taille": [
+    8.4,
+    0.2,
+    8.4
+   ],
+   "couleur": "#d0d0d0",
+   "ry": 0
+  },
+  {
+   "nom": "Fond",
+   "forme": "cube",
+   "position": [
+    0,
+    1.8,
+    -4.1
+   ],
+   "taille": [
+    8.4,
+    3.6,
+    0.2
+   ],
+   "couleur": "#d0d0d0",
+   "ry": 0
+  },
+  {
+   "nom": "Devant",
+   "forme": "cube",
+   "position": [
+    0,
+    1.8,
+    4.1
+   ],
+   "taille": [
+    8.4,
+    3.6,
+    0.2
+   ],
+   "couleur": "#d0d0d0",
+   "ry": 0
+  },
+  {
+   "nom": "Gauche",
+   "forme": "cube",
+   "position": [
+    -4.1,
+    1.8,
+    0
+   ],
+   "taille": [
+    0.2,
+    3.6,
+    8
+   ],
+   "couleur": "#c03028",
+   "ry": 0
+  },
+  {
+   "nom": "Droite bas",
+   "forme": "cube",
+   "position": [
+    4.1,
+    0.5,
+    0
+   ],
+   "taille": [
+    0.2,
+    1,
+    8
+   ],
+   "couleur": "#30a040",
+   "ry": 0
+  },
+  {
+   "nom": "Droite haut",
+   "forme": "cube",
+   "position": [
+    4.1,
+    3.4,
+    0
+   ],
+   "taille": [
+    0.2,
+    0.4,
+    8
+   ],
+   "couleur": "#30a040",
+   "ry": 0
+  },
+  {
+   "nom": "Droite avant",
+   "forme": "cube",
+   "position": [
+    4.1,
+    2.1,
+    2.75
+   ],
+   "taille": [
+    0.2,
+    2.2,
+    2.5
+   ],
+   "couleur": "#30a040",
+   "ry": 0
+  },
+  {
+   "nom": "Droite arrière",
+   "forme": "cube",
+   "position": [
+    4.1,
+    2.1,
+    -3.25
+   ],
+   "taille": [
+    0.2,
+    2.2,
+    1.5
+   ],
+   "couleur": "#30a040",
+   "ry": 0
+  },
+  {
+   "nom": "Grande boîte",
+   "forme": "cube",
+   "position": [
+    -1.5,
+    1,
+    -1.8
+   ],
+   "taille": [
+    1.4,
+    2,
+    1.4
+   ],
+   "couleur": "#d0d0d0",
+   "ry": 20
+  },
+  {
+   "nom": "Petite boîte",
+   "forme": "cube",
+   "position": [
+    1.1,
+    0.45,
+    -0.9
+   ],
+   "taille": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "couleur": "#d0d0d0",
+   "ry": -15
+  },
+  {
+   "nom": "Boule",
+   "forme": "sphere",
+   "position": [
+    -0.2,
+    0.45,
+    0.6
+   ],
+   "taille": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "couleur": "#d0d0d0",
+   "ry": 0
+  }
+ ]
+}

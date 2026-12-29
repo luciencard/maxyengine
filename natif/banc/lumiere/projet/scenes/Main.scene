@@ -1,0 +1,422 @@
+{
+ "format": "scratchcode-scene",
+ "version": 1,
+ "type": "3d",
+ "environment": {
+  "skyTop": "#8fb4e0",
+  "skyBottom": "#8fb4e0",
+  "ambient": 0.55,
+  "sun": {
+   "color": "#fff6e5",
+   "intensity": 3.2,
+   "direction": [
+    -1,
+    -0.8,
+    -0.25
+   ],
+   "shadows": true
+  }
+ },
+ "objects": [
+  {
+   "id": "Caméra",
+   "name": "Caméra",
+   "kind": "camera",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    0,
+    1.7,
+    3.7
+   ],
+   "rotation": [
+    -6,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "camera": {
+    "fov": 65,
+    "main": true
+   }
+  },
+  {
+   "id": "Sol",
+   "name": "Sol",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    0,
+    -0.1,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8.4,
+    0.2,
+    8.4
+   ],
+   "mesh": {
+    "color": "#d0d0d0",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Plafond",
+   "name": "Plafond",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    0,
+    3.7,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8.4,
+    0.2,
+    8.4
+   ],
+   "mesh": {
+    "color": "#d0d0d0",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Fond",
+   "name": "Fond",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    0,
+    1.8,
+    -4.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8.4,
+    3.6,
+    0.2
+   ],
+   "mesh": {
+    "color": "#d0d0d0",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Devant",
+   "name": "Devant",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    0,
+    1.8,
+    4.1
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    8.4,
+    3.6,
+    0.2
+   ],
+   "mesh": {
+    "color": "#d0d0d0",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Gauche",
+   "name": "Gauche",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    -4.1,
+    1.8,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.2,
+    3.6,
+    8
+   ],
+   "mesh": {
+    "color": "#c03028",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Droite bas",
+   "name": "Droite bas",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    4.1,
+    0.5,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.2,
+    1,
+    8
+   ],
+   "mesh": {
+    "color": "#30a040",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Droite haut",
+   "name": "Droite haut",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    4.1,
+    3.4,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.2,
+    0.4,
+    8
+   ],
+   "mesh": {
+    "color": "#30a040",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Droite avant",
+   "name": "Droite avant",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    4.1,
+    2.1,
+    2.75
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.2,
+    2.2,
+    2.5
+   ],
+   "mesh": {
+    "color": "#30a040",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Droite arrière",
+   "name": "Droite arrière",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    4.1,
+    2.1,
+    -3.25
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.2,
+    2.2,
+    1.5
+   ],
+   "mesh": {
+    "color": "#30a040",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Grande boîte",
+   "name": "Grande boîte",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    -1.5,
+    1,
+    -1.8
+   ],
+   "rotation": [
+    0,
+    20,
+    0
+   ],
+   "scale": [
+    1.4,
+    2,
+    1.4
+   ],
+   "mesh": {
+    "color": "#d0d0d0",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Petite boîte",
+   "name": "Petite boîte",
+   "kind": "cube",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    1.1,
+    0.45,
+    -0.9
+   ],
+   "rotation": [
+    0,
+    -15,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "mesh": {
+    "color": "#d0d0d0",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  },
+  {
+   "id": "Boule",
+   "name": "Boule",
+   "kind": "sphere",
+   "active": true,
+   "parent": null,
+   "script": "",
+   "collider": false,
+   "position": [
+    -0.2,
+    0.45,
+    0.6
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ],
+   "mesh": {
+    "color": "#d0d0d0",
+    "roughness": 1,
+    "metalness": 0,
+    "castShadow": true,
+    "receiveShadow": true
+   }
+  }
+ ]
+}

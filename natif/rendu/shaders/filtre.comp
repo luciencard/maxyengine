@@ -1,0 +1,24 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "commun.glsl"
+#include "lumiere.glsl"
+// Filtre « à trous » : mélange des voisins de plus en plus lointains, seulement s'ils sont sur la même surface et d'une lumière proche.
+layout(local_size_x = 8, local_size_y = 8) in;
+vec4 lis(ivec2 c) { return r.etape % 2 == 0 ? imageLoad(iFiltre0, c) : imageLoad(iFiltre1, c); }
+void main() {
+  ivec2 c = ivec2(gl_GlobalInvocationID.xy), t = imageSize(iPosition); if (any(greaterThanEqual(c, t))) return;
+  vec4 P = imageLoad(iPosition, c), moi = lis(c), somme = moi; vec3 n = imageLoad(iNormale, c).xyz; const float K[3] = float[](1.0, 2.0 / 3.0, 1.0 / 6.0);
+  if (P.w > 0.0) {
+    // Un point qui n'a encore rien reçu se croit sûr de lui : on prend le doute moyen de son voisinage
+    float va = 0.0, vn = 0.0; int R = r.etape == 0 ? 2 : r.etape == 1 ? 1 : 0; for (int y = -R; y <= R; y++) for (int x = -R; x <= R; x++) { ivec2 q = clamp(c + ivec2(x, y), ivec2(0), t - 1); if (imageLoad(iPosition, q).w > 0.0 && dot(imageLoad(iNormale, q).xyz, n) > 0.9) { va += lis(q).a; vn += 1.0; } }
+    float l = lum(moi.rgb), s = 4.0 * sqrt(va / max(vn, 1.0)) + 1e-3, total = 1.0, ecart = 0.004 * distance(P.xyz, vue.camera.xyz) * float(r.pas) + 0.002; somme = moi;
+    for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
+      ivec2 q = c + ivec2(x, y) * r.pas; if ((x == 0 && y == 0) || any(lessThan(q, ivec2(0))) || any(greaterThanEqual(q, t))) continue;
+      vec4 Q = imageLoad(iPosition, q); if (Q.w == 0.0) continue; vec4 v = lis(q);
+      float w = K[abs(x)] * K[abs(y)] * pow(max(dot(n, imageLoad(iNormale, q).xyz), 0.0), 64.0) * exp(-abs(dot(Q.xyz - P.xyz, n)) / ecart - abs(lum(v.rgb) - l) / s);
+      somme += vec4(v.rgb * w, v.a * w * w); total += w;
+    }
+    somme = vec4(somme.rgb / total, somme.a / (total * total));
+  }
+  if (r.etape % 2 == 0) imageStore(iFiltre1, c, somme); else imageStore(iFiltre0, c, somme);
+}

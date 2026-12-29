@@ -11,18 +11,20 @@ const MORCEAU: usize = 2048;
 pub struct Scene {
     pub positions: Vec<V3>, pub rotations: Vec<[f32; 4]>, pub echelles: Vec<V3>,
     parents: Vec<u32>, enfants: Vec<u32>, maillages: Vec<u32>, matieres: Vec<Matiere>, visibles: Vec<bool>,
-    mondes: Vec<M34>, spheres: Vec<[f32; 4]>, sales: Vec<bool>, a_ecrire: Vec<u8>, formes: Vec<[f32; 4]>, tris: Vec<Tri>,
+    mondes: Vec<M34>, spheres: Vec<[f32; 4]>, sales: Vec<bool>, a_ecrire: Vec<u8>, formes: Vec<[f32; 4]>, bas: Vec<u64>, tris: Vec<Tri>,
 }
 impl Default for Scene { fn default() -> Self { Self::new() } }
 impl Scene {
-    pub fn new() -> Self { Scene { positions: vec![], rotations: vec![], echelles: vec![], parents: vec![], enfants: vec![], maillages: vec![], matieres: vec![], visibles: vec![], mondes: vec![], spheres: vec![], sales: vec![], a_ecrire: vec![], formes: vec![], tris: vec![] } }
+    pub fn new() -> Self { Scene { positions: vec![], rotations: vec![], echelles: vec![], parents: vec![], enfants: vec![], maillages: vec![], matieres: vec![], visibles: vec![], mondes: vec![], spheres: vec![], sales: vec![], a_ecrire: vec![], formes: vec![], bas: vec![], tris: vec![] } }
     pub fn len(&self) -> usize { self.positions.len() }
     pub fn is_empty(&self) -> bool { self.positions.is_empty() }
     /// Déclare un maillage. Les numéros se suivent, comme ceux de `mxr_maillage`.
     pub fn forme(&mut self, s: &[Sommet]) -> u32 {
         let (mut bas, mut haut) = ([f32::MAX; 3], [f32::MIN; 3]); for p in s { for k in 0..3 { bas[k] = bas[k].min(p.position[k]); haut[k] = haut[k].max(p.position[k]); } }
-        let c = [0, 1, 2].map(|k| (bas[k] + haut[k]) * 0.5); let r = s.iter().map(|p| { let e = add(p.position, mul(c, -1.0)); dot(e, e) }).fold(0.0, f32::max).sqrt(); self.formes.push([c[0], c[1], c[2], r]); self.formes.len() as u32 - 1
+        let c = [0, 1, 2].map(|k| (bas[k] + haut[k]) * 0.5); let r = s.iter().map(|p| { let e = add(p.position, mul(c, -1.0)); dot(e, e) }).fold(0.0, f32::max).sqrt(); self.formes.push([c[0], c[1], c[2], r]); self.bas.push(0); self.formes.len() as u32 - 1
     }
+    /// Adresse donnée par `mxr_bas` : nécessaire à l'éclairage par rayons.
+    pub fn rayons(&mut self, forme: u32, bas: u64) { self.bas[forme as usize] = bas; self.a_ecrire.fill(IMAGES_EN_VOL); }
     pub fn ajoute(&mut self, parent: u32, position: V3, rotation: [f32; 4], echelle: V3, maillage: u32, matiere: Matiere) -> u32 {
         let id = self.len() as u32; assert!(parent == RACINE || parent < id, "le parent doit exister avant l'enfant"); assert!((maillage as usize) < self.formes.len(), "maillage inconnu");
         self.positions.push(position); self.rotations.push(rotation); self.echelles.push(echelle); self.parents.push(parent); self.maillages.push(maillage); self.matieres.push(matiere); self.visibles.push(true);
@@ -31,7 +33,7 @@ impl Scene {
     pub fn place(&mut self, id: u32, p: V3) { self.positions[id as usize] = p; self.sales[id as usize] = true; }
     pub fn tourne(&mut self, id: u32, q: [f32; 4]) { self.rotations[id as usize] = q; self.sales[id as usize] = true; }
     pub fn matiere(&mut self, id: u32, m: Matiere) { self.matieres[id as usize] = m; self.a_ecrire[id as usize] = IMAGES_EN_VOL; }
-    pub fn montre(&mut self, id: u32, oui: bool) { self.visibles[id as usize] = oui; }
+    pub fn montre(&mut self, id: u32, oui: bool) { self.visibles[id as usize] = oui; self.a_ecrire[id as usize] = IMAGES_EN_VOL; }
     pub fn monde(&self, id: u32) -> &M34 { &self.mondes[id as usize] }
     /// Tourne tous les objets, sur tous les fils : le cas « tout bouge » des mesures.
     pub fn tourne_tous(&mut self, eq: &mut Equipe, de: usize, f: &(dyn Fn(usize) -> [f32; 4] + Sync)) {
@@ -41,7 +43,7 @@ impl Scene {
 
     /// Met les matrices à jour, écrit ce qui a changé et liste ce qui se voit.
     /// # Safety
-    /// `t.instances` doit avoir au moins `len()` cases et `t.visibles` deux fois plus. Ce sont les tableaux prêtés par `mxr_commencer`.
+    /// `t.instances` (et `t.rayons` s'il n'est pas nul) doit avoir au moins `len()` cases et `t.visibles` deux fois plus. Ce sont les tableaux prêtés par `mxr_commencer`.
     pub unsafe fn prepare(&mut self, eq: &mut Equipe, camera: &[Plan], ombre: &[Plan], t: &Tampons, lots: &mut Vec<Lot>) {
         let n = self.len(); let nm = self.formes.len(); let morceaux = n.div_ceil(MORCEAU); lots.clear();
         if self.tris.len() < morceaux { self.tris.resize_with(morceaux, Tri::default); }
@@ -55,11 +57,12 @@ impl Scene {
         for &e in &self.enfants { let (i, p) = (e as usize, self.parents[e as usize] as usize); if self.sales[i] || self.sales[p] { let w = produit(&self.mondes[p], &compose(self.positions[i], self.rotations[i], self.echelles[i])); self.mondes[i] = w; self.spheres[i] = sphere(&w, self.formes[self.maillages[i] as usize]); self.a_ecrire[i] = IMAGES_EN_VOL; self.sales[i] = true; } }
         // 3. Écriture directe dans la mémoire de la carte, et tri de ce qui se voit
         {
-            let (tr, ae, sa, sortie) = (Partage::new(&mut self.tris), Partage::new(&mut self.a_ecrire), Partage::new(&mut self.sales), Partage::brut(t.instances, n)); let (mo, sp, mt, ma, vi) = (&self.mondes, &self.spheres, &self.matieres, &self.maillages, &self.visibles);
+            let (tr, ae, sa, sortie) = (Partage::new(&mut self.tris), Partage::new(&mut self.a_ecrire), Partage::new(&mut self.sales), Partage::brut(t.instances, n)); let rayons = (!t.rayons.is_null()).then(|| Partage::brut(t.rayons, n)); let bas = &self.bas; let (mo, sp, mt, ma, vi) = (&self.mondes, &self.spheres, &self.matieres, &self.maillages, &self.visibles);
             eq.executer(morceaux, &|m| {
                 let x = tr.case(m); for l in x.camera.iter_mut().chain(&mut x.ombre) { l.clear(); }
                 for i in m * MORCEAU..((m + 1) * MORCEAU).min(n) {
-                    let reste = ae.case(i); if *reste > 0 { let q = mt[i]; *sortie.case(i) = Instance { monde: mo[i], couleur: q.couleur, rugo_metal: rugo_metal(q.rugosite, q.metal) }; *reste -= 1; } *sa.case(i) = false;
+                    let reste = ae.case(i); if *reste > 0 { let q = mt[i]; *sortie.case(i) = Instance { monde: mo[i], couleur: q.couleur, rugo_metal: rugo_metal(q.rugosite, q.metal) };
+                        if let Some(r) = &rayons { let k = ma[i]; *r.case(i) = Rayon { monde: mo[i], numero_masque: i as u32 | (vi[i] as u32 * 255) << 24, maillage_options: k | 1 << 24, bas: bas[k as usize] }; } *reste -= 1; } *sa.case(i) = false;
                     if vi[i] { let k = ma[i] as usize; if dans(camera, sp[i]) { x.camera[k].push(i as u32); } if dans(ombre, sp[i]) { x.ombre[k].push(i as u32); } }
                 }
             });
@@ -77,7 +80,7 @@ mod tests {
     const GRIS: Matiere = Matiere { couleur: [0.5; 3], rugosite: 0.8, metal: 0.0 };
     const Q: [f32; 4] = [0.0, 0.0, 0.0, 1.0];
     struct Faux { i: Vec<Instance>, v: Vec<u32> }
-    impl Faux { fn new(n: usize) -> Self { Faux { i: vec![Instance { monde: [f32::NAN; 12], couleur: [0.0; 3], rugo_metal: 0 }; n], v: vec![0; 2 * n] } } fn t(&mut self) -> Tampons { Tampons { instances: self.i.as_mut_ptr(), visibles: self.v.as_mut_ptr(), image: 0, fermer: 0 } } }
+    impl Faux { fn new(n: usize) -> Self { Faux { i: vec![Instance { monde: [f32::NAN; 12], couleur: [0.0; 3], rugo_metal: 0 }; n], v: vec![0; 2 * n] } } fn t(&mut self) -> Tampons { Tampons { instances: self.i.as_mut_ptr(), visibles: self.v.as_mut_ptr(), rayons: std::ptr::null_mut(), image: 0, fermer: 0 } } }
     fn tout() -> [Plan; 1] { [[0.0, 0.0, 0.0, 1.0]] }
     fn camera() -> Camera { Camera { position: [0.0, 18.0, 46.0], rotation: quaternion([-20.0, 0.0, 0.0]), fov: 60.0, aspect: 16.0 / 9.0, pres: 0.1, loin: 1000.0 } }
     fn grille(n: usize) -> Scene { let mut s = Scene::new(); let c = s.forme(&formes::cube().sommets); let b = s.forme(&formes::sphere(8, 6).sommets); for i in 0..n { s.ajoute(RACINE, [(i % 97) as f32 * 3.0 - 140.0, (i % 5) as f32, (i / 97) as f32 * -3.0 + 60.0], quaternion([i as f32, 0.0, 3.0 * i as f32]), [1.0, 1.0 + (i % 3) as f32, 1.0], if i % 4 == 0 { b } else { c }, GRIS); } s }
@@ -102,6 +105,11 @@ mod tests {
             assert!(vus.len() > 1000 && vus.len() < 19000, "{}", vus.len()); for x in &l { for &i in &f.v[x.premier as usize..(x.premier + x.nombre) as usize] { assert_eq!(s.maillages[i as usize], x.maillage); } }
             f.v.truncate(fin); match &ref_ { None => ref_ = Some((l, f.v)), Some(r) => { assert_eq!(r.0, l); assert_eq!(r.1, f.v); } }
         }
+    }
+    #[test] fn les_rayons_suivent_les_objets() {
+        let mut s = grille(3000); s.rayons(0, 77); s.rayons(1, 88); let vide = Rayon { monde: [0.0; 12], numero_masque: 9, maillage_options: 9, bas: 9 }; let (mut f, mut e, mut l, mut r) = (Faux::new(3000), Equipe::new(4), vec![], vec![vide; 3000]); let mut t = f.t(); t.rayons = r.as_mut_ptr();
+        unsafe { s.prepare(&mut e, &tout(), &tout(), &t, &mut l); s.prepare(&mut e, &tout(), &tout(), &t, &mut l) }; assert_eq!((r[4].bas, r[5].bas, r[5].numero_masque), (88, 77, 5 | 255 << 24)); assert_eq!(r[2999].monde, *s.monde(2999));
+        r.fill(vide); s.montre(12, false); unsafe { s.prepare(&mut e, &tout(), &tout(), &t, &mut l) }; assert_eq!(r[12].numero_masque, 12); assert_eq!(r[13], vide);
     }
     #[test] fn un_objet_cache_ne_se_dessine_pas() { let mut s = grille(3); s.montre(1, false); let (mut f, mut e, mut l) = (Faux::new(3), Equipe::new(1), vec![]); unsafe { s.prepare(&mut e, &tout(), &tout(), &f.t(), &mut l) }; assert_eq!(l.iter().filter(|x| x.passe == 0).map(|x| x.nombre).sum::<u32>(), 2); }
     #[test] #[should_panic(expected = "le parent doit exister")] fn parent_inconnu_refuse() { let mut s = Scene::new(); let c = s.forme(&formes::cube().sommets); s.ajoute(7, [0.0; 3], Q, [1.0; 3], c, GRIS); }

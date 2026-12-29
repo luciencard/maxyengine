@@ -1,0 +1,13 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "commun.glsl"
+#include "lumiere.glsl"
+// Lumière directe + indirecte filtrée x couleur de la surface.
+layout(local_size_x = 8, local_size_y = 8) in;
+void main() {
+  ivec2 c = ivec2(gl_GlobalInvocationID.xy); if (any(greaterThanEqual(c, imageSize(iPosition)))) return; vec4 P = imageLoad(iPosition, c); if (P.w == 0.0) return;
+  vec4 N = imageLoad(iNormale, c), M = imageLoad(iMatiere, c); vec3 couleur = M.rgb * M.rgb, f0 = mix(vec3(0.04), couleur, M.a), i = (r.etape % 2 == 0 ? imageLoad(iFiltre0, c) : imageLoad(iFiltre1, c)).rgb;
+  float nv = max(dot(N.xyz, normalize(vue.camera.xyz - P.xyz)), 0.0); vec3 F = f0 + (max(vec3(1.0 - N.w), f0) - f0) * pow(1.0 - nv, 5.0);
+  vec3 reflet = mix(imageLoad(iReflet, c).rgb, i, smoothstep(0.3, 0.6, N.w));
+  imageStore(iLumiere, c, vec4(imageLoad(iLumiere, c).rgb + couleur * (1.0 - M.a) * (1.0 - F) * i + F * reflet, 1.0));
+}

@@ -1,0 +1,36 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "commun.glsl"
+#include "rayons.glsl"
+#include "lumiere.glsl"
+// Un chemin par pixel, huit rebonds au plus. Quand le point touché était déjà à l'écran à l'image précédente, sa lumière indirecte déjà
+// calculée remplace les rebonds suivants : la lumière rebondit alors sans limite, sans coûter plus cher. Le résultat est cumulé dans le temps.
+layout(local_size_x = 8, local_size_y = 8) in;
+uint etat; uint hasard() { etat = etat * 747796405u + 2891336453u; uint x = ((etat >> ((etat >> 28u) + 4u)) ^ etat) * 277803737u; return (x >> 22u) ^ x; }
+float h01() { return float(hasard() >> 8) / 16777216.0; }
+vec3 autour(vec3 n) {      // direction au hasard, plus souvent près de la normale (cosinus)
+  float a = 2.0 * PI * h01(), z = h01() * 2.0 - 1.0, k = sqrt(max(0.0, 1.0 - z * z)); vec3 d = n + vec3(k * cos(a), k * sin(a), z); return dot(d, d) < 1e-6 ? n : normalize(d);
+}
+vec3 chemin(vec3 p, vec3 n) {      // irradiance reçue / PI
+  vec3 somme = vec3(0.0), poids = vec3(1.0);
+  for (int k = 0; k < 8; k++) {
+    vec3 d = autour(n); Impact i = lance(decale(p, n), d); if (!i.touche) return somme + poids * ciel(d);
+    poids *= i.couleur; somme += poids * soleil(i.position, i.normale) / PI; p = i.position; n = i.normale;
+    ivec3 c = retrouve(p, n, 0.03); if (c.z != 0) { vec4 g = imageLoad(iIndirectAvant, c.xy); if (g.a >= 4.0) return somme + poids * g.rgb; }
+  }
+  return somme;
+}
+void main() {
+  ivec2 c = ivec2(gl_GlobalInvocationID.xy), t = imageSize(iPosition); if (any(greaterThanEqual(c, t))) return; vec4 P = imageLoad(iPosition, c);
+  if (P.w == 0.0) { imageStore(iIndirect, c, vec4(0.0)); imageStore(iFiltre0, c, vec4(0.0)); imageStore(iReflet, c, vec4(0.0)); return; }
+  vec4 N = imageLoad(iNormale, c); vec3 n = normalize(N.xyz); etat = uint(c.x) * 1973u + uint(c.y) * 9277u + r.image * 26699u; hasard(); etat ^= hasard();
+  vec3 x = chemin(P.xyz, n); float l = lum(x); x *= min(1.0, 20.0 / max(l, 1e-4)); l = min(l, 20.0);
+  vec4 g = vec4(x, 1.0); vec2 m = vec2(l, l * l); ivec3 a = retrouve(P.xyz, n, 0.01 + 0.002 * distance(P.xyz, vue.camera.xyz));
+  if (a.z != 0) { vec4 v = imageLoad(iIndirectAvant, a.xy); float k = min(v.a + 1.0, float(r.memoire)); g = vec4(mix(v.rgb, x, 1.0 / k), k); m = mix(imageLoad(iMomentsAvant, a.xy).rg, m, 1.0 / k); }
+  imageStore(iIndirect, c, g); imageStore(iMoments, c, vec4(m, 0.0, 0.0));
+  // Doute qui reste sur la moyenne : guide le filtre. Peu d'images cumulées = on filtre largement.
+  float doute = g.a < 4.0 ? 1.0 + m.x * m.x : max(m.y - m.x * m.x, g.a < 32.0 ? m.x * m.x : 0.0) / g.a; imageStore(iFiltre0, c, vec4(g.rgb, doute));
+  // Surfaces lisses : un rayon miroir
+  vec3 miroir = vec3(0.0); if (N.w < 0.6) { vec3 d = reflect(normalize(P.xyz - vue.camera.xyz), n); Impact i = lance(decale(P.xyz, n), d); if (!i.touche) miroir = ciel(d); else { miroir = i.couleur * soleil(i.position, i.normale) / PI; ivec3 q = retrouve(i.position, i.normale, 0.03); miroir += i.couleur * (q.z != 0 ? imageLoad(iIndirectAvant, q.xy).rgb : g.rgb); } }
+  imageStore(iReflet, c, vec4(miroir, 1.0));
+}
