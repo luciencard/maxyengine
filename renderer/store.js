@@ -44,9 +44,10 @@ export function initStore(host) {
     loading = true;
     const online = studio.packs.catalog();
     online.catch(() => {});
-    // Les plugins sont sur l'ordinateur : affichés tout de suite, sans attendre la liste des packs
-    const [p, mine] = await Promise.all([studio.plugins.catalog(), studio.plugins.list()]);
+    // Les plugins sont sur l'ordinateur : affichés tout de suite. Les packs aussi, avec la dernière liste connue, sans attendre le réseau
+    const [p, mine, ici] = await Promise.all([studio.plugins.catalog(), studio.plugins.list(), studio.packs.catalog(true).catch(() => null)]);
     plugins = [...p, ...mine.filter(m => !p.some(x => x.id === m.id)).map(m => ({ ...m, own: true, installed: m.version || '1' }))].map(x => ({ ...x, enabled: (mine.find(m => m.id === x.id) || {}).enabled }));
+    if (ici && !data.packs.length) data = ici;
     if (open) render();
     let c;
     try { c = data = await online; } finally { loading = false; }
