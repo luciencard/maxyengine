@@ -1,6 +1,6 @@
 # Code signing policy
 
-**Today, the MaxyEngine installers are not signed.** Windows shows "Unknown publisher". We are preparing an application to the [SignPath Foundation](https://signpath.org), which signs open source projects for free. This page will say so when signed files exist.
+**Today, the MaxyEngine installers are not signed.** Windows shows "Unknown publisher". We applied to the [SignPath Foundation](https://signpath.org), which signs open source projects for free, on December 30, 2026. We are waiting for an answer. This page will say so when signed files exist.
 
 ## How a release is built
 
