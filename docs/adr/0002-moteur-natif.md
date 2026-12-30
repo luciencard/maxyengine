@@ -14,7 +14,7 @@
 | Mer, nuages, météo, relief, plantes inclus | oui | non, ou par extensions | MaxyEngine |
 | Langages de script inclus | 6 | 2, et le C++ par extension | MaxyEngine |
 | Construire avec une IA | serveur MCP intégré | par extension | MaxyEngine |
-| Licence | MIT depuis cette étape, sauf Kroma2D | MIT | Égalité, Kroma2D à part |
+| Licence | MIT, Kroma2D compris depuis la 4.2.1 | MIT | Égalité |
 
 Chiffres et limites : [natif.md](../mesures/natif.md). Conclusion : le frein est le processeur, à cause de JavaScript et de WebGL. Optimiser encore le moteur actuel ne suffira pas à rattraper cet écart.
 

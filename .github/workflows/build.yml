@@ -1,4 +1,4 @@
-# Compile les installateurs de MaxyEngine sur les machines de GitHub
+# Construit Kroma2D et le moteur natif depuis leur source, compile les installateurs de MaxyEngine
 # (Windows, macOS, Linux) et les joint à la Release du tag poussé (ex. v1.1.0).
 name: Installateurs
 on:
@@ -7,7 +7,34 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Le moteur natif (Rust et C++) : outils pris sur leurs sites officiels, version fixe, empreinte vérifiée.
+  natif:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions: { contents: read }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: LLVM-MinGW
+        run: |
+          curl -fsSL --retry 4 -o llvm.zip https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip
+          echo "3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797  llvm.zip" | sha256sum -c -
+          7z x -y -bso0 -o"$(cygpath -w "$RUNNER_TEMP")" llvm.zip; rm llvm.zip
+          echo "MAXY_LLVM=$(cygpath -w "$RUNNER_TEMP")\\llvm-mingw-20261215-ucrt-x86_64\\bin" >> "$GITHUB_ENV"
+      - name: SDK Vulkan
+        run: |
+          curl -fsSL --retry 4 -o vulkan.exe https://sdk.lunarg.com/sdk/download/1.4.363.0/windows/vulkansdk-windows-X64-1.4.363.0.exe
+          echo "94a82d378f7a5e3e54c9db7d2fb7016af136e14ac0a18dbf0f2f67a36352d141  vulkan.exe" | sha256sum -c -
+          ./vulkan.exe --accept-licenses --default-answer --confirm-command install; rm vulkan.exe
+          echo 'VULKAN_SDK=C:\VulkanSDK\1.4.363.0' >> "$GITHUB_ENV"
+      - name: Rust
+        run: rustup toolchain install stable-x86_64-pc-windows-gnullvm --profile minimal --force-non-host
+      - run: node natif/construire.mjs --tests --livrer
+      - uses: actions/upload-artifact@v4
+        with: { name: moteur-natif, path: natif/livre/, if-no-files-found: error }
+
   build:
+    needs: natif
     strategy:
       fail-fast: false
       matrix:
@@ -27,6 +54,12 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Kroma2D depuis sa source
+        run: node tools/kroma.mjs --verifie
+      - name: Moteur natif construit plus haut
+        if: runner.os == 'Windows'
+        uses: actions/download-artifact@v4
+        with: { name: moteur-natif, path: natif/livre }
       - run: npx electron-builder ${{ matrix.args }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false

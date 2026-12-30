@@ -1,6 +1,8 @@
 # Logiciels et contenus d'autres auteurs
 
-Le code propre à MaxyEngine est sous licence MIT (`LICENSE.txt`). Voici le reste, vérifié le 29 décembre 2026. Ce fichier est un inventaire technique, pas un avis juridique.
+Le code propre à MaxyEngine est sous licence MIT (`LICENSE.txt`), à partir de la version 4.2.0. La licence ne couvre pas le nom « MaxyEngine » ni son logo : une version modifiée doit porter un autre nom. Les jeux créés avec MaxyEngine appartiennent à leurs créateurs.
+
+Voici les éléments d'autres auteurs, vérifiés le 30 décembre 2026. Ce fichier est un inventaire technique, pas un avis juridique.
 
 | Élément | Où | Licence | Compatible avec un code MIT ? |
 |---|---|---|---|
@@ -23,13 +25,13 @@ Le code propre à MaxyEngine est sous licence MIT (`LICENSE.txt`). Voici le rest
 | Modèles et sons Kenney | `library/` | CC0 | Oui |
 | Matières, ciels et modèles Poly Haven | packs à télécharger | CC0 | Oui |
 | Clang (YoWASP), .NET | téléchargés à la demande | ISC et Apache-2.0 avec exception LLVM, MIT | Oui : pas livrés avec le moteur |
-| Kroma2D Studio | `kroma2d/` | propriétaire, même auteur | À part : voir plus bas |
+| Kroma2D Studio 9.0.2 | `kroma2d/` | MIT, même auteur | Oui ; ses bibliothèques sont dans `kroma2d/LICENCES-TIERS.txt` |
 
 ## Points d'attention
 
 **AGPL, corrigé.** Jusqu'à la 4.1.0, l'application contenait scratch-render 2.2.8x et scratch-storage 6.2.x (identifiés par empreinte) et un scratch-audio de version inconnue. La Scratch Foundation a passé ces paquets en AGPL-3.0 en novembre 2024. L'AGPL demande de publier tout l'ensemble sous AGPL, ce qui ne va pas avec « tous droits réservés » et empêche de promettre du MIT aux créateurs de jeux 2D. Ils sont remplacés par les versions de TurboWarp. Les anciennes versions publiées contiennent toujours les anciens fichiers.
 
-**Kroma2D n'est pas MIT.** Il est livré avec l'application sous « tous droits réservés ». Le dépôt MaxyEngine n'est donc pas entièrement libre tant que ce dossier est dedans.
+**Kroma2D.** Sa [source](https://github.com/luciencard/kroma2d-studio) est publique sous licence MIT depuis la 9.0.2. `node tools/kroma.mjs` refait le dossier `kroma2d/` à partir d'elle. Les versions de MaxyEngine jusqu'à la 4.2.0 contiennent Kroma2D 9.0.1, qui était sous « tous droits réservés ». FFmpeg et eSpeak NG (GPL 3.0) font partie de l'application Kroma2D séparée, pas de MaxyEngine.
 
 **Moteur natif.** `natif/` n'a aucune dépendance Rust externe. Le rendu utilise les en-têtes Vulkan (Apache-2.0 ou MIT) à la compilation et la bibliothèque C++ de LLVM (Apache-2.0 avec exception).
 

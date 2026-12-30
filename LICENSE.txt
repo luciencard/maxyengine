@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-----------------------------------------------------------------
-
-CE QUE CETTE LICENCE COUVRE / WHAT THIS LICENSE COVERS
-
-FR. Elle couvre le code et les textes de MaxyEngine écrits par son auteur et son équipe, à partir du 29 décembre 2026. Elle ne couvre pas :
-  - les logiciels d'autres auteurs, qui gardent leur licence : voir LICENCES-TIERS.md ;
-  - Kroma2D Studio (dossier kroma2d/), produit séparé avec sa propre licence : kroma2d/LICENSE.txt ;
-  - le nom « MaxyEngine » et son logo : une version modifiée doit porter un autre nom.
-Les jeux créés avec MaxyEngine appartiennent à leurs créateurs.
-
-EN. It covers the MaxyEngine code and texts written by its author and team, from December 29, 2026. It does not cover third-party software (see LICENCES-TIERS.md), Kroma2D Studio (kroma2d/, a separate product with its own license), or the "MaxyEngine" name and logo: a modified version must use another name. Games made with MaxyEngine belong to their creators.

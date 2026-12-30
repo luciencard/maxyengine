@@ -24,6 +24,6 @@ if (!ajour) taches.push(pendant('Rendu C++', path.join(LLVM, 'clang++.exe'), ['-
 if (process.argv.includes('--tests')) taches.push(pendant('Tests du cœur', CARGO, [...cible, 'test', '--lib', '-q'], COEUR));
 for (const r of await Promise.allSettled(taches)) if (r.status === 'rejected') { console.error(r.reason.message); process.exitCode = 1; } if (process.exitCode) process.exit();
 await pendant('Cœur Rust', CARGO, [...cible, 'build', '--release', '-q'], COEUR); fs.copyFileSync(path.join(COEUR, 'target', 'release', 'maxy-natif.exe'), path.join(SORTIE, 'maxy-natif.exe'));
-// --livrer : copie les deux fichiers que l'application embarque (natif/livre, enregistrés dans Git car GitHub n'a pas ces outils pour construire).
+// --livrer : copie les deux fichiers que l'application embarque (natif/livre, hors de Git : GitHub les refait à chaque version).
 if (process.argv.includes('--livrer')) { fs.mkdirSync(path.join(ICI, 'livre'), { recursive: true }); for (const f of ['maxy_rendu.dll', 'maxy-natif.exe']) fs.copyFileSync(path.join(SORTIE, f), path.join(ICI, 'livre', f)); }
 for (const f of ['maxy_rendu.dll', 'maxy-natif.exe']) console.log(`${f} : ${(fs.statSync(path.join(SORTIE, f)).size / 1024).toFixed(0)} Ko`);

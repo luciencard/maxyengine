@@ -1,34 +1,21 @@
-﻿KROMA2D STUDIO, LICENCE D'UTILISATION
-Copyright (c) 2026 Kroma2D Studio. Tous droits réservés. All rights reserved.
-S'applique à la version 9.0.1 et aux suivantes.
+MIT License
 
-1. À QUI APPARTIENT L'APPLICATION
-Kroma2D Studio (son code, son interface, son design, ses textes, son nom et son logo) appartient à son auteur. Télécharger l'application donne le droit de l'utiliser, pas d'en devenir propriétaire.
+Copyright (c) 2026 Haydar (Kroma2D Studio)
 
-2. CE QUI EST AUTORISÉ
-- Installer et utiliser l'application gratuitement, sur vos appareils, pour un usage personnel ou professionnel.
-- Partager le lien officiel : https://kroma2d.web.app
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-3. VOS CRÉATIONS SONT À VOUS
-Les images, animations, jeux, musiques et vidéos que vous créez avec l'application vous appartiennent. Vous pouvez les publier et les vendre. L'auteur de Kroma2D ne demande rien dessus. Les éléments techniques que l'application ajoute à un jeu exporté peuvent être distribués avec ce jeu.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-4. CE QUI EST INTERDIT SANS ACCORD ÉCRIT
-- Copier, cloner, republier, louer ou vendre l'application, en entier ou en partie.
-- Modifier l'application ou distribuer une version modifiée.
-- Reprendre son code, son interface ou ses éléments graphiques dans un autre produit, même en changeant le nom, les couleurs ou le design.
-- Utiliser le nom « Kroma2D », le logo, ou un nom ou un logo qui prête à confusion.
-- Décompiler l'application ou en extraire le code, sauf dans les cas où la loi l'autorise malgré cette interdiction.
-- Retirer ou changer les mentions de droits d'auteur.
-
-5. ÉLÉMENTS D'AUTRES AUTEURS
-Cette licence ne couvre pas les éléments créés par d'autres (bibliothèques, polices, sons, modèles 3D, modèles d'IA, FFmpeg, eSpeak NG). Chacun garde sa propre licence (MIT, CC0, OFL, Apache 2.0, Creative Commons, GPL 3.0...), et rien ici ne réduit les droits qu'elle vous donne. Les listes se trouvent dans LICENCES-TIERS.txt et dans l'application (Coffre, « Crédits et licences »). Les sprites et palettes indiqués « MIT » dans la Bibliothèque restent sous licence MIT.
-
-6. GARANTIE ET RESPONSABILITÉ
-L'application est fournie telle quelle, sans garantie. Dans les limites permises par la loi, l'auteur n'est pas responsable des dommages liés à son utilisation. Pensez à sauvegarder vos projets.
-
-7. FIN DE LA LICENCE
-Le droit d'utiliser l'application prend fin si vous ne respectez pas ces règles. Vos créations restent à vous.
-
-------------------------------------------------------------
-SUMMARY IN ENGLISH
-All rights reserved. You may install and use Kroma2D Studio free of charge, for personal or commercial work, and everything you create with it is yours. Without written permission you may not copy, redistribute, sell, modify or rebrand the application, reuse its code, interface or artwork in another product, or use the Kroma2D name or logo. Third-party components keep their own licences. The software is provided "as is", without warranty. The French text prevails.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
