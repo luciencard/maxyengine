@@ -2314,3 +2314,6 @@
 2313|Twoja scena otwiera się w przyszłym silniku natywnym, w Rust i Vulkan. Widać obiekty, tekstury, światło i niebo. Skrypty, fizyka i animacje jeszcze nie działają.
 2314|Przytrzymany przycisk myszy: rozglądanie. Strzałki: ruch. Spacja i Ctrl: w górę i w dół. Shift: szybciej. Esc: zamknij.
 2315|Podglądu natywnego nie można otworzyć na tym komputerze.
+2316|Ludzie
+2317|Mężczyzna {0}
+2318|Kobieta {0}

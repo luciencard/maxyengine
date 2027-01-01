@@ -2314,3 +2314,6 @@
 2313|A tua cena abre no futuro motor nativo, em Rust e Vulkan. Os objetos, as texturas, a luz e o céu aparecem. Os scripts, a física e as animações ainda não funcionam.
 2314|Clique mantido: olhar. Setas: avançar. Espaço e Ctrl: subir e descer. Shift: mais rápido. Esc: fechar.
 2315|A pré-visualização nativa não pode abrir neste computador.
+2316|Humanos
+2317|Homem {0}
+2318|Mulher {0}

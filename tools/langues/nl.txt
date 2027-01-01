@@ -2314,3 +2314,6 @@
 2313|Je scène opent in de toekomstige native engine, in Rust en Vulkan. Objecten, texturen, licht en lucht worden getoond. Scripts, fysica en animaties werken nog niet.
 2314|Klik vasthouden: rondkijken. Pijlen: bewegen. Spatie en Ctrl: omhoog en omlaag. Shift: sneller. Esc: sluiten.
 2315|Het native voorbeeld kan niet openen op deze computer.
+2316|Mensen
+2317|Man {0}
+2318|Vrouw {0}

@@ -23,6 +23,7 @@ Voici les éléments d'autres auteurs, vérifiés le 30 décembre 2026. Ce fichi
 | Icônes Lucide | `renderer/icons.js` | ISC | Oui |
 | JetBrains Mono | `renderer/fonts/` | OFL 1.1 | Oui |
 | Modèles et sons Kenney | `library/` | CC0 | Oui |
+| Humains et leurs animations, Quaternius (habillés et allégés par `tools/build-humains.py`) | `library/modeles/humains/` | CC0 | Oui |
 | Matières, ciels et modèles Poly Haven | packs à télécharger | CC0 | Oui |
 | Clang (YoWASP), .NET | téléchargés à la demande | ISC et Apache-2.0 avec exception LLVM, MIT | Oui : pas livrés avec le moteur |
 | Kroma2D Studio 9.0.2 | `kroma2d/` | MIT, même auteur | Oui ; ses bibliothèques sont dans `kroma2d/LICENCES-TIERS.txt` |

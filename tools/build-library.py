@@ -121,10 +121,14 @@ for pack_dir in sorted(SRC.iterdir()):
             if n.lower().endswith('.ttf'):
                 write(f'polices/{PurePosixPath(n).name}', z.read(n))
 
+# Les humains viennent d'un autre outil (build-humains.py) : on les garde
+old = json.loads((OUT / 'library.json').read_text(encoding='utf-8')) if (OUT / 'library.json').is_file() else {'packs': [], 'items': []}
+entries = [i for i in old['items'] if i['pack'] == 'humains'] + entries
+sources = {p['id']: {'source': p['source']} for p in old['packs'] if p.get('source')}
 packs = sorted({(e['pack'], e['packName']) for e in entries})
 (OUT / 'library.json').write_text(json.dumps({
-    'version': 1, 'source': 'Kenney (www.kenney.nl), licence CC0 1.0 : utilisables librement, même dans des jeux publiés.',
-    'packs': [{'id': p, 'name': n, 'count': sum(1 for e in entries if e['pack'] == p)} for p, n in packs],
+    'version': 1, 'source': 'Kenney (www.kenney.nl) et Quaternius (quaternius.com), licence CC0 1.0 : utilisables librement, même dans des jeux publiés.',
+    'packs': [{'id': p, 'name': n, 'count': sum(1 for e in entries if e['pack'] == p), **sources.get(p, {})} for p, n in packs],
     'items': entries}, ensure_ascii=False), encoding='utf-8')
 size = sum(f.stat().st_size for f in OUT.rglob('*') if f.is_file())
 by = {}

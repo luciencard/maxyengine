@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"ネイティブプレビュー（実験的）",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"シーンは Rust と Vulkan で作られた将来のネイティブエンジンで開きます。オブジェクト、テクスチャ、光、空が表示されます。スクリプト、物理、アニメーションはまだ動きません。",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"クリックしたまま：見回す。矢印：移動。スペースと Ctrl：上昇と下降。Shift：速く。Esc：閉じる。",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"このコンピューターではネイティブプレビューを開けません。"}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"このコンピューターではネイティブプレビューを開けません。",
+"Humains":"人間",
+"Homme {0}":"男性 {0}",
+"Femme {0}":"女性 {0}"}}

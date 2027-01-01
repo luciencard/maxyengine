@@ -2314,3 +2314,6 @@
 2313|Deine Szene öffnet sich in der künftigen nativen Engine mit Rust und Vulkan. Objekte, Texturen, Licht und Himmel werden angezeigt. Skripte, Physik und Animationen funktionieren noch nicht.
 2314|Maustaste halten: umsehen. Pfeiltasten: bewegen. Leertaste und Strg: hoch und runter. Umschalt: schneller. Esc: schließen.
 2315|Die native Vorschau kann auf diesem Computer nicht geöffnet werden.
+2316|Menschen
+2317|Mann {0}
+2318|Frau {0}

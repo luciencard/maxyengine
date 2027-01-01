@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Нативный просмотр (экспериментальный)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Твоя сцена откроется в будущем нативном движке на Rust и Vulkan. Показываются объекты, текстуры, свет и небо. Скрипты, физика и анимации пока не работают.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Удерживать кнопку мыши: осмотр. Стрелки: движение. Пробел и Ctrl: вверх и вниз. Shift: быстрее. Esc: закрыть.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Нативный просмотр не может открыться на этом компьютере."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Нативный просмотр не может открыться на этом компьютере.",
+"Humains":"Люди",
+"Homme {0}":"Мужчина {0}",
+"Femme {0}":"Женщина {0}"}}

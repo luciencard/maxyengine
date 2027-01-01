@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Nativní náhled (experimentální)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Tvoje scéna se otevře v budoucím nativním enginu v Rustu a Vulkanu. Zobrazí se objekty, textury, světlo a obloha. Skripty, fyzika a animace zatím nefungují.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Podržené tlačítko myši: rozhlížení. Šipky: pohyb. Mezerník a Ctrl: nahoru a dolů. Shift: rychleji. Esc: zavřít.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Nativní náhled nelze na tomto počítači otevřít."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Nativní náhled nelze na tomto počítači otevřít.",
+"Humains":"Lidé",
+"Homme {0}":"Muž {0}",
+"Femme {0}":"Žena {0}"}}

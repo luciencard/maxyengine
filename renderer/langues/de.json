@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Native Vorschau (experimentell)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Deine Szene öffnet sich in der künftigen nativen Engine mit Rust und Vulkan. Objekte, Texturen, Licht und Himmel werden angezeigt. Skripte, Physik und Animationen funktionieren noch nicht.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Maustaste halten: umsehen. Pfeiltasten: bewegen. Leertaste und Strg: hoch und runter. Umschalt: schneller. Esc: schließen.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Die native Vorschau kann auf diesem Computer nicht geöffnet werden."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Die native Vorschau kann auf diesem Computer nicht geöffnet werden.",
+"Humains":"Menschen",
+"Homme {0}":"Mann {0}",
+"Femme {0}":"Frau {0}"}}

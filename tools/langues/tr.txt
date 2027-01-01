@@ -2314,3 +2314,6 @@
 2313|Sahnen, Rust ve Vulkan ile yapılan gelecekteki yerel motorda açılır. Nesneler, dokular, ışık ve gökyüzü gösterilir. Betikler, fizik ve animasyonlar henüz çalışmıyor.
 2314|Tıklamayı basılı tut: etrafa bak. Oklar: ilerle. Boşluk ve Ctrl: yüksel ve alçal. Shift: daha hızlı. Esc: kapat.
 2315|Yerel önizleme bu bilgisayarda açılamıyor.
+2316|İnsanlar
+2317|Erkek {0}
+2318|Kadın {0}

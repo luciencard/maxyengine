@@ -1482,7 +1482,7 @@ function showBottom(tab) {
   if (tab === 'debug') renderDebug();
 }
 
-// ---------------- Bibliothèque d'assets (packs Kenney, CC0) ----------------
+// ---------------- Bibliothèque d'assets (Kenney et Quaternius, CC0) ----------------
 const LIB = { index: null, type: null, pack: '', q: '', sel: null, shown: 120, audio: null };
 const LIB_TYPES = [['modele', 'Modèles 3D'], ['matiere', 'Matières'], ['ciel', 'Ciels'], ['son', 'Sons'], ['texture', 'Textures'], ['image', 'Interface']];
 async function openLibrary() {
@@ -1525,9 +1525,9 @@ function renderLibrary() {
   $('#libInfo').textContent = `${list.length} élément${list.length > 1 ? 's' : ''}${list.length ? ` · ${librarySource(list)}` : ''}`;
   if (!list.length && !LIB.q && (LIB.type === 'matiere' || LIB.type === 'ciel')) { $('#libGrid').innerHTML = `<div class="lib-none">${LIB.type === 'matiere' ? 'Aucune matière installée. Les packs contiennent des surfaces photographiées : bois, pierre, métal, tissu…' : 'Aucun ciel installé. Les packs contiennent des ciels photographiés qui éclairent toute la scène.'}<button class="un-btn sm primary" id="libNone">Voir les packs</button></div>`; $('#libNone').onclick = () => $('#libStore').click(); return libActions(); }
   const shown = list.slice(0, LIB.shown);
-  $('#libGrid').innerHTML = shown.map((it, i) => `<button class="lib-card${LIB.sel === it ? ' sel' : ''}" data-i="${i}" title="${esc(it.name)} (${esc(window.maxyLangue.tr(it.packName))})">
+  $('#libGrid').innerHTML = shown.map((it, i) => `<button class="lib-card${LIB.sel === it ? ' sel' : ''}" data-i="${i}" title="${esc(window.maxyLangue.tr(it.name))} (${esc(window.maxyLangue.tr(it.packName))})">
       ${it.thumb ? `<img src="/library/${esc(it.thumb)}" loading="lazy" alt="">` : `<span class="lib-ic">${icon(it.type === 'son' ? 'volume' : 'box', 26)}</span>`}
-      <span class="nm">${esc(it.name)}</span></button>`).join('') +
+      <span class="nm">${esc(window.maxyLangue.tr(it.name))}</span></button>`).join('') +
     (list.length > shown.length ? `<button class="lib-more" id="libMore">Afficher plus (${list.length - shown.length})</button>` : '');
   $('#libGrid').querySelectorAll('.lib-card').forEach(b => {
     const it = shown[+b.dataset.i];

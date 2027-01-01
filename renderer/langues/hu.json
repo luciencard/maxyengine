@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Natív előnézet (kísérleti)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"A jeleneted a jövőbeli natív motorban nyílik meg, amely Rust és Vulkan alapú. Az objektumok, a textúrák, a fény és az ég megjelennek. A szkriptek, a fizika és az animációk még nem működnek.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Nyomva tartott egérgomb: körülnézés. Nyilak: mozgás. Szóköz és Ctrl: fel és le. Shift: gyorsabban. Esc: bezárás.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"A natív előnézet nem nyitható meg ezen a számítógépen."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"A natív előnézet nem nyitható meg ezen a számítógépen.",
+"Humains":"Emberek",
+"Homme {0}":"Férfi {0}",
+"Femme {0}":"Nő {0}"}}

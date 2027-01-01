@@ -2314,3 +2314,6 @@
 2313|A jeleneted a jövőbeli natív motorban nyílik meg, amely Rust és Vulkan alapú. Az objektumok, a textúrák, a fény és az ég megjelennek. A szkriptek, a fizika és az animációk még nem működnek.
 2314|Nyomva tartott egérgomb: körülnézés. Nyilak: mozgás. Szóköz és Ctrl: fel és le. Shift: gyorsabban. Esc: bezárás.
 2315|A natív előnézet nem nyitható meg ezen a számítógépen.
+2316|Emberek
+2317|Férfi {0}
+2318|Nő {0}

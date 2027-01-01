@@ -2314,3 +2314,6 @@
 2313|Onyesho lako linafunguka katika injini ya asili ya baadaye, kwa Rust na Vulkan. Vitu, maumbile, mwanga na anga vinaonyeshwa. Hati, fizikia na uhuishaji bado havifanyi kazi.
 2314|Shikilia kubofya: tazama. Mishale: songa. Nafasi na Ctrl: panda na shuka. Shift: haraka zaidi. Esc: funga.
 2315|Onyesho la asili haliwezi kufunguka kwenye kompyuta hii.
+2316|Binadamu
+2317|Mwanaume {0}
+2318|Mwanamke {0}

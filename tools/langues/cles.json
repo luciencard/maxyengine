@@ -2314,5 +2314,8 @@
  "Aperçu natif (expérimental)",
  "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.",
  "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.",
- "L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur."
+ "L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.",
+ "Humains",
+ "Homme {0}",
+ "Femme {0}"
 ]

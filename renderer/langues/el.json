@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Εγγενής προεπισκόπηση (πειραματική)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Η σκηνή σου ανοίγει στη μελλοντική εγγενή μηχανή, σε Rust και Vulkan. Εμφανίζονται τα αντικείμενα, οι υφές, το φως και ο ουρανός. Τα σενάρια, η φυσική και οι κινήσεις δεν λειτουργούν ακόμη.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Κράτημα κλικ: κοίταγμα. Βέλη: κίνηση. Κενό και Ctrl: πάνω και κάτω. Shift: πιο γρήγορα. Esc: κλείσιμο.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Η εγγενής προεπισκόπηση δεν μπορεί να ανοίξει σε αυτόν τον υπολογιστή."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Η εγγενής προεπισκόπηση δεν μπορεί να ανοίξει σε αυτόν τον υπολογιστή.",
+"Humains":"Άνθρωποι",
+"Homme {0}":"Άνδρας {0}",
+"Femme {0}":"Γυναίκα {0}"}}

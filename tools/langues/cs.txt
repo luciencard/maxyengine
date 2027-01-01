@@ -2314,3 +2314,6 @@
 2313|Tvoje scéna se otevře v budoucím nativním enginu v Rustu a Vulkanu. Zobrazí se objekty, textury, světlo a obloha. Skripty, fyzika a animace zatím nefungují.
 2314|Podržené tlačítko myši: rozhlížení. Šipky: pohyb. Mezerník a Ctrl: nahoru a dolů. Shift: rychleji. Esc: zavřít.
 2315|Nativní náhled nelze na tomto počítači otevřít.
+2316|Lidé
+2317|Muž {0}
+2318|Žena {0}

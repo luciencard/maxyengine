@@ -2314,3 +2314,6 @@
 2313|Adeganmu dibuka di mesin native masa depan, dengan Rust dan Vulkan. Objek, tekstur, cahaya, dan langit ditampilkan. Skrip, fisika, dan animasi belum berfungsi.
 2314|Tahan klik: melihat sekitar. Panah: bergerak. Spasi dan Ctrl: naik dan turun. Shift: lebih cepat. Esc: tutup.
 2315|Pratinjau native tidak dapat dibuka di komputer ini.
+2316|Manusia
+2317|Pria {0}
+2318|Wanita {0}

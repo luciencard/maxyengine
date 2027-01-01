@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Previzualizare nativă (experimentală)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Scena ta se deschide în viitorul motor nativ, în Rust și Vulkan. Obiectele, texturile, lumina și cerul sunt afișate. Scripturile, fizica și animațiile nu funcționează încă.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Clic menținut: privește. Săgeți: avansează. Spațiu și Ctrl: urcă și coboară. Shift: mai repede. Esc: închide.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Previzualizarea nativă nu se poate deschide pe acest calculator."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Previzualizarea nativă nu se poate deschide pe acest calculator.",
+"Humains":"Oameni",
+"Homme {0}":"Bărbat {0}",
+"Femme {0}":"Femeie {0}"}}

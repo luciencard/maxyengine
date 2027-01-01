@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Onyesho la asili (la majaribio)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Onyesho lako linafunguka katika injini ya asili ya baadaye, kwa Rust na Vulkan. Vitu, maumbile, mwanga na anga vinaonyeshwa. Hati, fizikia na uhuishaji bado havifanyi kazi.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Shikilia kubofya: tazama. Mishale: songa. Nafasi na Ctrl: panda na shuka. Shift: haraka zaidi. Esc: funga.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Onyesho la asili haliwezi kufunguka kwenye kompyuta hii."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Onyesho la asili haliwezi kufunguka kwenye kompyuta hii.",
+"Humains":"Binadamu",
+"Homme {0}":"Mwanaume {0}",
+"Femme {0}":"Mwanamke {0}"}}

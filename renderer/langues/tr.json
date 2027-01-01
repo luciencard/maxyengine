@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Yerel önizleme (deneysel)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Sahnen, Rust ve Vulkan ile yapılan gelecekteki yerel motorda açılır. Nesneler, dokular, ışık ve gökyüzü gösterilir. Betikler, fizik ve animasyonlar henüz çalışmıyor.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Tıklamayı basılı tut: etrafa bak. Oklar: ilerle. Boşluk ve Ctrl: yüksel ve alçal. Shift: daha hızlı. Esc: kapat.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Yerel önizleme bu bilgisayarda açılamıyor."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Yerel önizleme bu bilgisayarda açılamıyor.",
+"Humains":"İnsanlar",
+"Homme {0}":"Erkek {0}",
+"Femme {0}":"Kadın {0}"}}

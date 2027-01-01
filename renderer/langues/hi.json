@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"नेटिव पूर्वावलोकन (प्रायोगिक)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"तुम्हारा दृश्य Rust और Vulkan से बने भविष्य के नेटिव इंजन में खुलता है। वस्तुएँ, टेक्सचर, रोशनी और आकाश दिखते हैं। स्क्रिप्ट, भौतिकी और एनिमेशन अभी काम नहीं करते।",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"क्लिक दबाए रखें: देखें। तीर: चलें। स्पेस और Ctrl: ऊपर और नीचे। Shift: तेज़। Esc: बंद करें।",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"नेटिव पूर्वावलोकन इस कंप्यूटर पर नहीं खुल सकता।"}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"नेटिव पूर्वावलोकन इस कंप्यूटर पर नहीं खुल सकता।",
+"Humains":"मनुष्य",
+"Homme {0}":"पुरुष {0}",
+"Femme {0}":"महिला {0}"}}

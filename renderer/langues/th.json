@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"ตัวอย่างแบบเนทีฟ (ทดลอง)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"ฉากของคุณจะเปิดในเอนจินเนทีฟในอนาคต ที่สร้างด้วย Rust และ Vulkan วัตถุ พื้นผิว แสง และท้องฟ้าจะแสดงผล สคริปต์ ฟิสิกส์ และแอนิเมชันยังใช้ไม่ได้",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"คลิกค้าง: มองรอบ ๆ ลูกศร: เคลื่อนที่ เว้นวรรคและ Ctrl: ขึ้นและลง Shift: เร็วขึ้น Esc: ปิด",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"เปิดตัวอย่างแบบเนทีฟบนคอมพิวเตอร์เครื่องนี้ไม่ได้"}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"เปิดตัวอย่างแบบเนทีฟบนคอมพิวเตอร์เครื่องนี้ไม่ได้",
+"Humains":"มนุษย์",
+"Homme {0}":"ผู้ชาย {0}",
+"Femme {0}":"ผู้หญิง {0}"}}

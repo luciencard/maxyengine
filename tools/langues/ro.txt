@@ -2314,3 +2314,6 @@
 2313|Scena ta se deschide în viitorul motor nativ, în Rust și Vulkan. Obiectele, texturile, lumina și cerul sunt afișate. Scripturile, fizica și animațiile nu funcționează încă.
 2314|Clic menținut: privește. Săgeți: avansează. Spațiu și Ctrl: urcă și coboară. Shift: mai repede. Esc: închide.
 2315|Previzualizarea nativă nu se poate deschide pe acest calculator.
+2316|Oameni
+2317|Bărbat {0}
+2318|Femeie {0}

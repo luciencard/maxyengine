@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"תצוגה מקדימה מקורית (ניסיונית)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"הסצנה שלך נפתחת במנוע המקורי העתידי, ב-Rust וב-Vulkan. העצמים, המרקמים, האור והשמיים מוצגים. סקריפטים, פיזיקה ואנימציות עדיין לא פועלים.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"לחיצה ממושכת: להביט מסביב. חצים: תנועה. רווח ו-Ctrl: למעלה ולמטה. Shift: מהר יותר. Esc: סגירה.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"התצוגה המקדימה המקורית לא יכולה להיפתח במחשב הזה."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"התצוגה המקדימה המקורית לא יכולה להיפתח במחשב הזה.",
+"Humains":"בני אדם",
+"Homme {0}":"גבר {0}",
+"Femme {0}":"אישה {0}"}}

@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"مقامی پیش منظر (تجرباتی)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"آپ کا منظر مستقبل کے مقامی انجن میں کھلتا ہے جو Rust اور Vulkan سے بنا ہے۔ اشیا، بناوٹیں، روشنی اور آسمان دکھائی دیتے ہیں۔ اسکرپٹس، فزکس اور اینیمیشن ابھی کام نہیں کرتے۔",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"کلک دبائے رکھیں: دیکھیں۔ تیر: آگے بڑھیں۔ اسپیس اور Ctrl: اوپر اور نیچے۔ Shift: تیز۔ Esc: بند کریں۔",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"مقامی پیش منظر اس کمپیوٹر پر نہیں کھل سکتا۔"}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"مقامی پیش منظر اس کمپیوٹر پر نہیں کھل سکتا۔",
+"Humains":"انسان",
+"Homme {0}":"مرد {0}",
+"Femme {0}":"عورت {0}"}}

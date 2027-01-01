@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"پیش‌نمایش بومی (آزمایشی)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"صحنهٔ تو در موتور بومی آینده با Rust و Vulkan باز می‌شود. اشیا، بافت‌ها، نور و آسمان نمایش داده می‌شوند. اسکریپت‌ها، فیزیک و پویانمایی‌ها هنوز کار نمی‌کنند.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"نگه داشتن کلیک: نگاه کردن. پیکان‌ها: حرکت. فاصله و Ctrl: بالا و پایین. Shift: سریع‌تر. Esc: بستن.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"پیش‌نمایش بومی در این رایانه باز نمی‌شود."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"پیش‌نمایش بومی در این رایانه باز نمی‌شود.",
+"Humains":"انسان‌ها",
+"Homme {0}":"مرد {0}",
+"Femme {0}":"زن {0}"}}

@@ -2314,3 +2314,6 @@
 2313|Din scen öppnas i den framtida inbyggda motorn, i Rust och Vulkan. Objekt, texturer, ljus och himmel visas. Skript, fysik och animationer fungerar inte ännu.
 2314|Håll ned musknappen: se dig omkring. Pilar: flytta. Mellanslag och Ctrl: upp och ned. Skift: snabbare. Esc: stäng.
 2315|Den inbyggda förhandsvisningen kan inte öppnas på den här datorn.
+2316|Människor
+2317|Man {0}
+2318|Kvinna {0}

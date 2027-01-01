@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"네이티브 미리보기(실험적)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"장면이 Rust와 Vulkan으로 만든 미래의 네이티브 엔진에서 열립니다. 물체, 텍스처, 빛, 하늘이 표시됩니다. 스크립트, 물리, 애니메이션은 아직 작동하지 않습니다.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"클릭 유지: 둘러보기. 화살표: 이동. 스페이스와 Ctrl: 위아래로. Shift: 더 빠르게. Esc: 닫기.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"이 컴퓨터에서는 네이티브 미리보기를 열 수 없습니다."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"이 컴퓨터에서는 네이티브 미리보기를 열 수 없습니다.",
+"Humains":"사람",
+"Homme {0}":"남자 {0}",
+"Femme {0}":"여자 {0}"}}

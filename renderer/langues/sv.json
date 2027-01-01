@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"Inbyggd förhandsvisning (experimentell)",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"Din scen öppnas i den framtida inbyggda motorn, i Rust och Vulkan. Objekt, texturer, ljus och himmel visas. Skript, fysik och animationer fungerar inte ännu.",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"Håll ned musknappen: se dig omkring. Pilar: flytta. Mellanslag och Ctrl: upp och ned. Skift: snabbare. Esc: stäng.",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Den inbyggda förhandsvisningen kan inte öppnas på den här datorn."}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"Den inbyggda förhandsvisningen kan inte öppnas på den här datorn.",
+"Humains":"Människor",
+"Homme {0}":"Man {0}",
+"Femme {0}":"Kvinna {0}"}}

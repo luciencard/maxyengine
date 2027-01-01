@@ -1,0 +1,6 @@
+Humains : corps et animations de Quaternius (https://quaternius.com)
+Universal Base Characters [Standard] et Universal Animation Library [Standard]
+Licence : CC0 1.0 Universal (domaine public)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Habits, chaussures, couleurs et version allégée : MaxyEngine, sous la même licence CC0.

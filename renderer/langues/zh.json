@@ -2338,4 +2338,7 @@
 "Aperçu natif (expérimental)":"原生预览（实验性）",
 "Ta scène s'ouvre dans le futur moteur natif, en Rust et Vulkan. Les objets, les textures, la lumière et le ciel s'affichent. Les scripts, la physique et les animations ne marchent pas encore.":"你的场景会在未来的原生引擎中打开，它使用 Rust 和 Vulkan。物体、纹理、光照和天空可以显示。脚本、物理和动画还不能用。",
 "Clic maintenu : regarder. Flèches : avancer. Espace et Ctrl : monter et descendre. Maj : plus vite. Échap : fermer.":"按住鼠标：环顾。方向键：移动。空格和 Ctrl：上升和下降。Shift：加速。Esc：关闭。",
-"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"无法在这台电脑上打开原生预览。"}}
+"L'aperçu natif ne peut pas s'ouvrir sur cet ordinateur.":"无法在这台电脑上打开原生预览。",
+"Humains":"人类",
+"Homme {0}":"男性 {0}",
+"Femme {0}":"女性 {0}"}}
